@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPEC</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPEC</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryECP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryECM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryECM</module>        
+
+        <module>../data/DataTableInterfacesECM</module>
+        
+        <module>../QueueJavaLibraryECM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryECM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryECM</module>
+
+        <module>../JavaUtilLibraryECM</module>
+        <module>../NullInitInfoJavaLibraryECM</module>        
+        <module>../InitInfoJavaLibraryECM</module>
+        <module>../PreLoaderHttpJavaLibraryECM</module>
+        
+        <module>../TagsBaseJavaLibraryECM</module>
+        <module>../CustomLoaderJavaLibraryECM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryECM</module>
+        <module>../logic/data/file/FileJavaLibraryECM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryECM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryECM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryECM</module>
+
+        <module>../VisualStyleJavaLibraryECM</module>
+
+        <module>../ConfigurationJavaLibraryECM</module>
+
+        <module>../VisualTransformBaseJavaLibraryECM</module>
+
+        <module>../CategoryBaseJavaLibraryECM</module>
+        <module>../CategoryJavaLibraryECM</module>
+
+        <module>../UserJavaLibraryECM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryECM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryECM</module>
+        <module>../PaymentGatewayJavaLibraryECM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryECM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryECM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryECM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryECM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryECM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryECM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryECM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryECM</module>
+        <module>../data/EntityVisualTransformJavaLibraryECM</module>
+        <module>../data/EntityUserJavaLibraryECM</module>
+        <module>../data/EntityWorkflowJavaLibraryECM</module>
+
+        <module>../SMTPConfigurationJavaLibraryECM</module>
+        <module>../SMTPBaseJavaLibraryECM</module>
+
+        <module>../VisualTransformJavaLibraryECM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryECM</module>
+        <module>../GatewayJavaLibraryECM</module>
+        
+        <module>../WorkflowBaseJavaLibraryECM</module>
+        <module>../WorkflowJavaLibraryECM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryECM</module>
+        <module>../BlisketPreVOJavaLibraryECM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryECM</module>
+
+        <module>../UserCommerceJavaLibraryECM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryECM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryECM</module>
+        <module>../BlisketBaseJavaLibraryECM</module>
+
+        <module>../logging/LoggingGAEAllECM</module>
+        <module>../BlisketJavaLibraryECM</module>
+        
+    </modules>
+
+</project>
+

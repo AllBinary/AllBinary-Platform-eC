@@ -1,0 +1,92 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package views.generic.address.billing
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+import "BillingAddressView"
+import "ValidationComponentInterface"
+import "StreetAddressData"
+import "TransformInfoInterface"
+import "BillingAddressesEntity"
+import "Document"
+import "Node"
+
+public class EditValidationView : BillingAddressView
+{
+public:
+   JString value;
+
+   bool jimplements(const char * jname)
+   {
+      return !strcmp(jname, "ValidationComponentInterface") || !strcmp(jname, "TransformInterface") || !strcmp(jname, "ValidationInterface") || !strcmp(jname, "DomDocumentMappingInterface") || !strcmp(jname, "CompositeTransformInfoInterface") || BillingAddressView::jimplements(jname);
+   }
+   EditValidationView jinit_EditValidationView_1(JObject transformInfoInterface)
+   {
+      {
+        jinit_BillingAddressView_1(transformInfoInterface);
+        
+        
+        this.value = this.getPageContext().getRequest().getParameter((StreetAddressData_jclinit(), StreetAddressData_ID));
+      }
+      return this;
+   }
+   virtual Boolean isValid()
+   {
+        BillingAddressesEntity billingAddressesEntity;
+        
+        if (this.getWeblisketSession().getUserName() != null) {
+            return false;
+        }
+        
+        billingAddressesEntity = (BillingAddressesEntity { }).jinit_BillingAddressesEntity_1(this.getWeblisketSession().getUserName());
+        this.streetAddress = billingAddressesEntity.get__1((Integer { }).jinit_Integer_1(this.value));
+        if (this.streetAddress == null) {
+            return false;
+        }
+        return this.streetAddress.isValid();
+   }
+   virtual JString validationInfo()
+   {
+        return this.streetAddress.validationInfo();
+   }
+   virtual Document toValidationInfoDoc()
+   {
+        return null;
+   }
+   virtual Node toValidationInfoNode(Document document)
+   {
+        return null;
+   }
+   virtual JObject getTransformInfoInterface()
+   {
+        return BillingAddressView::getTransformInfoInterface();
+   }
+};
+
+
+void EditValidationView_jclinit()
+{
+   static bool jdone = false;
+   if (jdone) return;
+   jdone = true;
+}
+
+

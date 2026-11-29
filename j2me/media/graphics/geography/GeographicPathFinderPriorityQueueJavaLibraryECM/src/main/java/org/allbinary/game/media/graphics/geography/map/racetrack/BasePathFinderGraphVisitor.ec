@@ -1,0 +1,82 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.media.graphics.geography.map.racetrack
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+import "PathFinderGraphVisitorBase"
+import "BasicGeographicMap"
+import "BasicArrayList"
+import "PathFindingNode"
+import "StringUtil"
+
+//1.4.2
+public class BasePathFinderGraphVisitor : PathFinderGraphVisitorBase
+{
+public:
+   BasicGeographicMap geographicMapInterface;
+   int edgeMinimum;
+   int minPathWeight;
+   int maxPathWeight;
+   BasePathFinderGraphVisitor jinit_BasePathFinderGraphVisitor_4(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight)
+   {
+      jinit_PathFinderGraphVisitorBase_0();
+      {
+        this.geographicMapInterface = geographicMapInterface;
+        this.edgeMinimum = edgeMinimum;
+        this.minPathWeight = minPathWeight;
+        this.maxPathWeight = maxPathWeight;
+      }
+      return this;
+   }
+   virtual void visit_3_ObjectBasicArrayListBasicArrayList(JObject graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
+   {
+   }
+   virtual void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList)
+   {
+        PathFindingNode startPathFindingNode;
+        startPathFindingNode = null;
+        { int index; for (index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
+            startPathFindingNode = ((PathFindingNode)(startPathFindingNodeList.get_(index)));
+            pathList.remove(startPathFindingNode.geographicMapCellPosition);
+            pathList.addAt(0, startPathFindingNode.geographicMapCellPosition);
+        } }
+   }
+   virtual bool isValid_1_Object(JObject graphPath)
+   {
+        return false;
+   }
+   virtual JString getInvalidReason_1_Object(JObject graphPath)
+   {
+      StringUtil jtemp1;
+        jtemp1 = StringUtil_getInstance();
+        return jtemp1.EMPTY_STRING;
+   }
+};
+
+
+void BasePathFinderGraphVisitor_jclinit()
+{
+   static bool jdone = false;
+   if (jdone) return;
+   jdone = true;
+}
+
+

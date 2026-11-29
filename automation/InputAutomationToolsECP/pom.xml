@@ -1,0 +1,61 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>InputAutomationToolsEC</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>InputAutomationToolsEC</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <!--
+        <module>../AllBinaryCoreJavaLibraryECM</module>        
+        -->
+
+        <module>../../replace_these_stub_projects/osgi/YourOSGIComponentLibraryECM</module>
+        <module>../../allbinary_src/AllBinaryOSGIJavaLibraryECM</module>
+
+        <module>../../graphics/ColorJavaLibraryECM</module>
+        <module>../../graphics/ImageJavaLibraryECM</module>
+        <module>../../graphics/ImageComparisonJavaLibraryECM</module>
+        <module>../../graphics/AdvancedImageJ2SEJavaLibraryECM</module>
+        
+        <module>../InputAutomationModuleJavaLibraryECM</module>
+        
+        <module>../InputAutomationActionScriptJavaLibraryECM</module>
+        <module>../InputAutomationGenericModuleJavaLibraryECM</module>
+        <module>../InputAutomationGeneric2ModuleJavaLibraryECM</module>
+
+        <module>../../allbinary_src/HelpJavaLibraryECM</module>
+        <module>../InputAutomationJavaLibraryECM</module>
+
+        <module>../InputAutomationJavaApplicationECM</module>
+        
+        <module>../../game/InputAutomationGameModulesJavaLibraryECM</module>
+        
+        <module>../AllBinaryCoreJavaLibraryECM</module>
+    </modules>
+
+</project>
+

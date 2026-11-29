@@ -1,0 +1,69 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.input.motion.touch.action
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+import "GameKeyCompleteMotionGestureInputEvent"
+import "NullUtil"
+import "TouchMotionGestureFactory"
+import "PlatformInputMappingFactory"
+
+public class UpTouchInputToGameKeyEventAction : GameKeyCompleteMotionGestureInputEvent
+{
+public:
+   UpTouchInputToGameKeyEventAction jinit_UpTouchInputToGameKeyEventAction_0()
+   {
+      TouchMotionGestureFactory jtemp3;
+      PlatformInputMappingFactory jtemp5;
+      {
+        jtemp5 = PlatformInputMappingFactory_getInstance();
+        jtemp3 = TouchMotionGestureFactory_getInstance();
+        
+        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Up Action"), jtemp3.UP, jtemp5.getPersistentInputMappingInstance().getInputMapping());
+      }
+      return this;
+   }
+};
+
+JObject UpTouchInputToGameKeyEventAction_instance;
+
+void UpTouchInputToGameKeyEventAction_jclinit()
+{
+   static bool jdone = false;
+      NullUtil jtemp1;
+   if (jdone) return;
+   jdone = true;
+   jtemp1 = NullUtil_getInstance();
+    
+   UpTouchInputToGameKeyEventAction_instance = jtemp1.NULL_OBJECT;
+}
+
+GameKeyCompleteMotionGestureInputEvent UpTouchInputToGameKeyEventAction_getInstance()
+{
+      NullUtil jtemp2;
+        jtemp2 = NullUtil_getInstance();
+        if ((UpTouchInputToGameKeyEventAction_jclinit(), UpTouchInputToGameKeyEventAction_instance) == jtemp2.NULL_OBJECT) {
+            UpTouchInputToGameKeyEventAction_instance = (UpTouchInputToGameKeyEventAction { }).jinit_UpTouchInputToGameKeyEventAction_0();
+        }
+        return ((GameKeyCompleteMotionGestureInputEvent)((UpTouchInputToGameKeyEventAction_jclinit(), UpTouchInputToGameKeyEventAction_instance)));
+}
+
+

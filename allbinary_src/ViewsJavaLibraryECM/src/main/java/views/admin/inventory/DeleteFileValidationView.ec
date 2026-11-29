@@ -1,0 +1,153 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package views.admin.inventory
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+import "InventoryItemView"
+import "ValidationComponentInterface"
+import "StringUtil"
+import "TransformInfoInterface"
+import "RequestParams"
+import "HashMap"
+import "StringValidationUtil"
+import "InventoryEntityFactory"
+import "Document"
+import "Node"
+import "StringMaker"
+
+public class DeleteFileValidationView : InventoryItemView
+{
+public:
+   JString id;
+
+   bool jimplements(const char * jname)
+   {
+      return !strcmp(jname, "ValidationComponentInterface") || !strcmp(jname, "TransformInterface") || !strcmp(jname, "ValidationInterface") || !strcmp(jname, "DomDocumentMappingInterface") || !strcmp(jname, "CompositeTransformInfoInterface") || InventoryItemView::jimplements(jname);
+   }
+   DeleteFileValidationView jinit_DeleteFileValidationView_1(JObject transformInfoInterface)
+   {
+      StringUtil jtemp1;
+      {
+        jtemp1 = StringUtil_getInstance();
+        jinit_InventoryItemView_2(transformInfoInterface, jtemp1.EMPTY_STRING);
+        this.getFormData();
+      }
+      return this;
+   }
+   virtual void getFormData()
+   {
+      RequestParams jtemp2;
+        HashMap hashMap;
+        jtemp2 = (RequestParams { }).jinit_RequestParams_1_HttpServletRequest(this.request);
+        hashMap = jtemp2.toHashMap();
+        if (hashMap == null) {
+            JR_throw((Exception { }).jinit_Exception_1(JR_lit("No Request Params Found")));
+        }
+        this.id = ((JString)(hashMap.get_(this.basicItemData.ID)));
+   }
+   virtual Boolean isValid()
+   {
+      StringValidationUtil jtemp3;
+      InventoryEntityFactory jtemp5;
+        {
+            JR_Frame jtry1;
+            Throwable jrethrow1 = null;
+            JR_push(&jtry1);
+            if (setjmp(jtry1.buf) == 0) {
+            jtemp3 = StringValidationUtil_getInstance();
+            if (this.id == null || !jtemp3.isNumber(this.id)) {
+                { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
+            }
+            jtemp5 = InventoryEntityFactory_getInstance();
+            
+            this.itemInterface = jtemp5.getInventoryEntityInstance().getItem(this.id);
+            if (this.itemInterface == null) {
+                { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
+            }
+            { Boolean jreturnValue = true; JR_pop(&jtry1); return jreturnValue; }
+            JR_pop(&jtry1);
+            } else {
+            Throwable jcaught1 = jtry1.exception;
+            if (JR_isA(jcaught1, class(Exception))) {
+            Exception e = (Exception)jcaught1;
+            return false;
+            }
+            else jrethrow1 = jcaught1;
+            }
+            if (jrethrow1 != null) JR_throw(jrethrow1);
+        }
+   }
+   virtual Document toValidationInfoDoc()
+   {
+        return null;
+   }
+   virtual Node toValidationInfoNode(Document document)
+   {
+        return null;
+   }
+   virtual JString validationInfo()
+   {
+      StringValidationUtil jtemp6;
+      InventoryEntityFactory jtemp8;
+        {
+            JR_Frame jtry2;
+            Throwable jrethrow2 = null;
+            JR_push(&jtry2);
+            if (setjmp(jtry2.buf) == 0) {
+            StringMaker stringBuffer;
+            stringBuffer = (StringMaker { }).jinit_StringMaker_0();
+            jtemp6 = StringValidationUtil_getInstance();
+            if (this.id == null || !jtemp6.isNumber(this.id)) {
+                stringBuffer.append(JR_lit("Id is not valid.<br />"));
+            }
+            jtemp8 = InventoryEntityFactory_getInstance();
+            
+            if (jtemp8.getInventoryEntityInstance().getItem(this.id) == null) {
+                stringBuffer.append(JR_lit("Item does not exist.<br />"));
+            }
+            { JString jreturnValue = stringBuffer.toString(); JR_pop(&jtry2); return jreturnValue; }
+            JR_pop(&jtry2);
+            } else {
+            Throwable jcaught2 = jtry2.exception;
+            if (JR_isA(jcaught2, class(Exception))) {
+            Exception e = (Exception)jcaught2;
+            return JR_lit("Unkown Validation Error.<br />");
+            }
+            else jrethrow2 = jcaught2;
+            }
+            if (jrethrow2 != null) JR_throw(jrethrow2);
+        }
+   }
+   virtual JObject getTransformInfoInterface()
+   {
+        return InventoryItemView::getTransformInfoInterface();
+   }
+};
+
+
+void DeleteFileValidationView_jclinit()
+{
+   static bool jdone = false;
+   if (jdone) return;
+   jdone = true;
+}
+
+

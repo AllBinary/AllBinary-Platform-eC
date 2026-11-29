@@ -1,0 +1,86 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation.image
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+import "ImageSegmentAnimation"
+import "PrimitiveIntUtil"
+import "Image"
+import "AnimationBehavior"
+import "Anchor"
+import "Sprite"
+import "Graphics"
+
+public class BottomToTopImageAnimation : ImageSegmentAnimation
+{
+public:
+   int startHeight;
+   int currentHeight;
+   int anchor;
+
+   void jfields_BottomToTopImageAnimation()
+   {
+    this.anchor = (Anchor_jclinit(), Anchor_TOP_LEFT);
+   }
+   BottomToTopImageAnimation jinit_BottomToTopImageAnimation_2(Image image, AnimationBehavior animationBehavior)
+   {
+      {
+        jinit_ImageSegmentAnimation_3(image, PrimitiveIntUtil_getArrayInstance(), animationBehavior);
+        jfields_BottomToTopImageAnimation();
+        this.setFrame(this.getSize() - 1);
+      }
+      return this;
+   }
+   virtual void nextFrame()
+   {
+        ImageSegmentAnimation::previousFrame();
+        this.update();
+   }
+   virtual void previousFrame()
+   {
+        ImageSegmentAnimation::nextFrame();
+        this.update();
+   }
+   virtual void setFrame(int index)
+   {
+        ImageSegmentAnimation::setFrame(index);
+        this.update();
+   }
+   void update()
+   {
+        this.startHeight = this.getDrawHeight() * this.getFrame() / this.getSize();
+        this.currentHeight = this.getDrawHeight() - this.startHeight;
+   }
+   virtual void paintXY(Graphics graphics, int x, int y)
+   {
+        graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, (Sprite_jclinit(), Sprite_TRANS_NONE), x, y + this.startHeight, this.anchor);
+   }
+};
+
+
+void BottomToTopImageAnimation_jclinit()
+{
+   static bool jdone = false;
+   if (jdone) return;
+   jdone = true;
+}
+
+

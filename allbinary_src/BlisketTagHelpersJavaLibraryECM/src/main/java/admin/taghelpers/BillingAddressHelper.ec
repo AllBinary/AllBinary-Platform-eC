@@ -1,0 +1,434 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package admin.taghelpers
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+import "Table"
+import "LogUtil"
+import "StringUtil"
+import "WeblisketSession"
+import "HttpServletRequest"
+import "StreetAddress"
+import "Portion"
+import "HashMap"
+import "PageContext"
+import "UserData"
+import "WeblisketSessionData"
+import "BillingAddressesEntity"
+import "LogConfigTypes"
+import "LogConfigTypeFactory"
+import "AbSqlTableUtil"
+import "BillingAddressesEntityFactory"
+import "ShippingAddressesEntityFactory"
+
+public class BillingAddressHelper : Table
+{
+public:
+   LogUtil logUtil;
+   StringUtil stringUtil;
+   WeblisketSession weblisketSession;
+   HttpServletRequest request;
+   JString userName;
+   StreetAddress streetAddress;
+   Portion portion;
+
+   void jfields_BillingAddressHelper()
+   {
+    this.logUtil = LogUtil_getInstance();
+    this.stringUtil = StringUtil_getInstance();
+   }
+   BillingAddressHelper jinit_BillingAddressHelper_2(HashMap hashMap, PageContext pageContext)
+   {
+      jinit_Table_0();
+      jfields_BillingAddressHelper();
+      {
+        this.request = ((HttpServletRequest)(pageContext.getRequest()));
+        this.weblisketSession = (WeblisketSession { }).jinit_WeblisketSession_2_HashMapPageContext(hashMap, pageContext);
+        this.portion = (Portion { }).jinit_Portion_1(hashMap);
+        this.getAddressForm();
+      }
+      return this;
+   }
+   void getAddressForm()
+   {
+        this.userName = this.request.getParameter((UserData_jclinit(), UserData_USERNAME));
+        if (this.userName == null) {
+            this.userName = this.request.getParameter((WeblisketSessionData_jclinit(), WeblisketSessionData_REMOVABLEUSERNAME));
+        }
+        this.streetAddress = (StreetAddress { }).jinit_StreetAddress_1_HttpServletRequest(this.request);
+   }
+   virtual JString drop()
+   {
+      BillingAddressesEntity jtemp1;
+      LogConfigTypeFactory jtemp2;
+      LogConfigTypeFactory jtemp3;
+        {
+            JR_Frame jtry1;
+            Throwable jrethrow1 = null;
+            JR_push(&jtry1);
+            if (setjmp(jtry1.buf) == 0) {
+            JString success;
+            jtemp1 = (BillingAddressesEntity { }).jinit_BillingAddressesEntity_1(this.stringUtil.EMPTY_STRING);
+            success = jtemp1.drop();
+            jtemp2 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.SQLTAGS)) {
+                this.logUtil.putF(success, this, this.commonStrings.DROP);
+            }
+            { JString jreturnValue = success; JR_pop(&jtry1); return jreturnValue; }
+            JR_pop(&jtry1);
+            } else {
+            Throwable jcaught1 = jtry1.exception;
+            if (JR_isA(jcaught1, class(Exception))) {
+            Exception e = (Exception)jcaught1;
+            JString error;
+            error = JR_lit("Failed to drop Admin table");
+            jtemp3 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e);
+            }
+            return error;
+            }
+            else jrethrow1 = jcaught1;
+            }
+            if (jrethrow1 != null) JR_throw(jrethrow1);
+        }
+   }
+   virtual JString create()
+   {
+      BillingAddressesEntity jtemp4;
+      LogConfigTypeFactory jtemp5;
+      LogConfigTypeFactory jtemp6;
+        {
+            JR_Frame jtry2;
+            Throwable jrethrow2 = null;
+            JR_push(&jtry2);
+            if (setjmp(jtry2.buf) == 0) {
+            JString success;
+            jtemp4 = (BillingAddressesEntity { }).jinit_BillingAddressesEntity_1(this.stringUtil.EMPTY_STRING);
+            success = jtemp4.createTable();
+            jtemp5 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp5.SQLTAGS)) {
+                this.logUtil.putF(success, this, JR_lit("create()"));
+            }
+            { JString jreturnValue = success; JR_pop(&jtry2); return jreturnValue; }
+            JR_pop(&jtry2);
+            } else {
+            Throwable jcaught2 = jtry2.exception;
+            if (JR_isA(jcaught2, class(Exception))) {
+            Exception e = (Exception)jcaught2;
+            JString error;
+            error = JR_lit("Failed to create user table");
+            jtemp6 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp6.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("create()"), e);
+            }
+            return error;
+            }
+            else jrethrow2 = jcaught2;
+            }
+            if (jrethrow2 != null) JR_throw(jrethrow2);
+        }
+   }
+   virtual JString restore()
+   {
+      StringUtil jtemp7;
+      AbSqlTableUtil jtemp8;
+      LogConfigTypeFactory jtemp9;
+      LogConfigTypeFactory jtemp10;
+        {
+            JR_Frame jtry3;
+            Throwable jrethrow3 = null;
+            JR_push(&jtry3);
+            if (setjmp(jtry3.buf) == 0) {
+            JString success;
+            BillingAddressesEntity billingAddressesEntity;
+            JString result;
+            success = JR_lit("Restore Successful");
+            jtemp7 = StringUtil_getInstance();
+            billingAddressesEntity = (BillingAddressesEntity { }).jinit_BillingAddressesEntity_1(jtemp7.EMPTY_STRING);
+            jtemp8 = AbSqlTableUtil_getInstance();
+            result = jtemp8.restoreTable(billingAddressesEntity, this.portion);
+            jtemp9 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.SQLTAGS)) {
+                this.logUtil.putF(success, this, JR_lit("restore()"));
+            }
+            { JString jreturnValue = result; JR_pop(&jtry3); return jreturnValue; }
+            JR_pop(&jtry3);
+            } else {
+            Throwable jcaught3 = jtry3.exception;
+            if (JR_isA(jcaught3, class(Exception))) {
+            Exception e = (Exception)jcaught3;
+            JString error;
+            error = JR_lit("Failed to restore backup");
+            jtemp10 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp10.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("restore()"), e);
+            }
+            return error;
+            }
+            else jrethrow3 = jcaught3;
+            }
+            if (jrethrow3 != null) JR_throw(jrethrow3);
+        }
+   }
+   virtual JString backup()
+   {
+      AbSqlTableUtil jtemp11;
+      StringUtil jtemp12;
+      LogConfigTypeFactory jtemp13;
+      LogConfigTypeFactory jtemp14;
+        {
+            JR_Frame jtry4;
+            Throwable jrethrow4 = null;
+            JR_push(&jtry4);
+            if (setjmp(jtry4.buf) == 0) {
+            JString success;
+            JString result;
+            success = JR_lit("Backup Successful");
+            jtemp12 = StringUtil_getInstance();
+            jtemp11 = AbSqlTableUtil_getInstance();
+            result = jtemp11.backupTable((BillingAddressesEntity { }).jinit_BillingAddressesEntity_1(jtemp12.EMPTY_STRING));
+            jtemp13 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.SQLTAGS)) {
+                this.logUtil.putF(success, this, JR_lit("backup()"));
+            }
+            { JString jreturnValue = result; JR_pop(&jtry4); return jreturnValue; }
+            JR_pop(&jtry4);
+            } else {
+            Throwable jcaught4 = jtry4.exception;
+            if (JR_isA(jcaught4, class(Exception))) {
+            Exception e = (Exception)jcaught4;
+            JString error;
+            error = JR_lit("Failed to make backup");
+            jtemp14 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp14.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("backup()"), e);
+            }
+            return error;
+            }
+            else jrethrow4 = jcaught4;
+            }
+            if (jrethrow4 != null) JR_throw(jrethrow4);
+        }
+   }
+   virtual JString insert()
+   {
+      BillingAddressesEntityFactory jtemp16;
+      LogConfigTypeFactory jtemp17;
+      LogConfigTypeFactory jtemp18;
+        {
+            JR_Frame jtry5;
+            Throwable jrethrow5 = null;
+            JR_push(&jtry5);
+            if (setjmp(jtry5.buf) == 0) {
+            JString success;
+            success = JR_lit("Successfully Added Billing Address");
+            jtemp16 = BillingAddressesEntityFactory_getInstance();
+            
+            jtemp16.getInstance1(this.weblisketSession.getUserName()).add(this.streetAddress);
+            jtemp17 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp17.SQLTAGS)) {
+                this.logUtil.putF(success, this, JR_lit("add()"));
+            }
+            { JString jreturnValue = success; JR_pop(&jtry5); return jreturnValue; }
+            JR_pop(&jtry5);
+            } else {
+            Throwable jcaught5 = jtry5.exception;
+            if (JR_isA(jcaught5, class(Exception))) {
+            Exception e = (Exception)jcaught5;
+            JString error;
+            error = JR_lit("Failed to add Billing Address");
+            jtemp18 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp18.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("add()"), e);
+            }
+            return error;
+            }
+            else jrethrow5 = jcaught5;
+            }
+            if (jrethrow5 != null) JR_throw(jrethrow5);
+        }
+   }
+   virtual JString update()
+   {
+      BillingAddressesEntityFactory jtemp20;
+      LogConfigTypeFactory jtemp21;
+      LogConfigTypeFactory jtemp22;
+        {
+            JR_Frame jtry6;
+            Throwable jrethrow6 = null;
+            JR_push(&jtry6);
+            if (setjmp(jtry6.buf) == 0) {
+            JString success;
+            success = JR_lit("Successfully Updated Billing Address");
+            jtemp20 = BillingAddressesEntityFactory_getInstance();
+            
+            jtemp20.getInstance1(this.weblisketSession.getUserName()).update(this.streetAddress);
+            jtemp21 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp21.SQLTAGS)) {
+                this.logUtil.putF(JR_lit("Successfull update of a user Billing Address table"), this, JR_lit("update()"));
+            }
+            { JString jreturnValue = success; JR_pop(&jtry6); return jreturnValue; }
+            JR_pop(&jtry6);
+            } else {
+            Throwable jcaught6 = jtry6.exception;
+            if (JR_isA(jcaught6, class(Exception))) {
+            Exception e = (Exception)jcaught6;
+            JString error;
+            error = JR_lit("Failed update of a User Billing Address Table");
+            jtemp22 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp22.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("update()"), e);
+            }
+            return error;
+            }
+            else jrethrow6 = jcaught6;
+            }
+            if (jrethrow6 != null) JR_throw(jrethrow6);
+        }
+   }
+   JString setToShippingAddress()
+   {
+      StringUtil jtemp25;
+      LogConfigTypeFactory jtemp26;
+        {
+            JR_Frame jtry7;
+            Throwable jrethrow7 = null;
+            JR_push(&jtry7);
+            if (setjmp(jtry7.buf) == 0) {
+            ShippingAddressesEntityFactory shippingAddressesEntityFactory;
+            StreetAddress streetAddress;
+            shippingAddressesEntityFactory = ShippingAddressesEntityFactory_getInstance();
+            
+            streetAddress = shippingAddressesEntityFactory.getInstance1(this.weblisketSession.getUserName()).getDefault();
+            if (streetAddress != null) {
+                
+                shippingAddressesEntityFactory.getInstance1(this.weblisketSession.getUserName()).add(streetAddress);
+            } else {
+                { JString jreturnValue = JR_lit("No Shipping Address"); JR_pop(&jtry7); return jreturnValue; }
+            }
+            jtemp25 = StringUtil_getInstance();
+            { JString jreturnValue = jtemp25.EMPTY_STRING; JR_pop(&jtry7); return jreturnValue; }
+            JR_pop(&jtry7);
+            } else {
+            Throwable jcaught7 = jtry7.exception;
+            if (JR_isA(jcaught7, class(Exception))) {
+            Exception e = (Exception)jcaught7;
+            JString error;
+            error = JR_lit("Failed to Set Billing address to Shipping Address");
+            jtemp26 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp26.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("setToShippingAddress()"), e);
+            }
+            return error;
+            }
+            else jrethrow7 = jcaught7;
+            }
+            if (jrethrow7 != null) JR_throw(jrethrow7);
+        }
+   }
+   virtual JString delete_()
+   {
+      BillingAddressesEntityFactory jtemp28;
+      LogConfigTypeFactory jtemp29;
+      LogConfigTypeFactory jtemp30;
+        {
+            JR_Frame jtry8;
+            Throwable jrethrow8 = null;
+            JR_push(&jtry8);
+            if (setjmp(jtry8.buf) == 0) {
+            JString success;
+            success = JR_lit("Successfully Removed Billing Address");
+            jtemp28 = BillingAddressesEntityFactory_getInstance();
+            
+            jtemp28.getInstance1(this.weblisketSession.getUserName()).remove((Integer { }).jinit_Integer_1(this.streetAddress.getId()));
+            jtemp29 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp29.SQLTAGS)) {
+                this.logUtil.putF(success, this, JR_lit("delete()"));
+            }
+            { JString jreturnValue = success; JR_pop(&jtry8); return jreturnValue; }
+            JR_pop(&jtry8);
+            } else {
+            Throwable jcaught8 = jtry8.exception;
+            if (JR_isA(jcaught8, class(Exception))) {
+            Exception e = (Exception)jcaught8;
+            JString error;
+            error = JR_lit("Failed to remove Billing Address");
+            jtemp30 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp30.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("delete()"), e);
+            }
+            return error;
+            }
+            else jrethrow8 = jcaught8;
+            }
+            if (jrethrow8 != null) JR_throw(jrethrow8);
+        }
+   }
+   virtual JString set_()
+   {
+      BillingAddressesEntityFactory jtemp32;
+      LogConfigTypeFactory jtemp33;
+      LogConfigTypeFactory jtemp34;
+        {
+            JR_Frame jtry9;
+            Throwable jrethrow9 = null;
+            JR_push(&jtry9);
+            if (setjmp(jtry9.buf) == 0) {
+            JString success;
+            success = JR_lit("Successfully Set Billing Address");
+            jtemp32 = BillingAddressesEntityFactory_getInstance();
+            
+            jtemp32.getInstance1(this.weblisketSession.getUserName()).setDefault(this.streetAddress.getId());
+            jtemp33 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp33.SQLTAGS)) {
+                this.logUtil.putF(success, this, JR_lit("set()"));
+            }
+            { JString jreturnValue = success; JR_pop(&jtry9); return jreturnValue; }
+            JR_pop(&jtry9);
+            } else {
+            Throwable jcaught9 = jtry9.exception;
+            if (JR_isA(jcaught9, class(Exception))) {
+            Exception e = (Exception)jcaught9;
+            JString error;
+            error = JR_lit("Failed to set billing Address");
+            jtemp34 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp34.SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("set()"), e);
+            }
+            return error;
+            }
+            else jrethrow9 = jcaught9;
+            }
+            if (jrethrow9 != null) JR_throw(jrethrow9);
+        }
+   }
+};
+
+
+void BillingAddressHelper_jclinit()
+{
+   static bool jdone = false;
+   if (jdone) return;
+   jdone = true;
+}
+
+

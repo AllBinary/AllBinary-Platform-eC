@@ -1,0 +1,92 @@
+// Generated Code Do Not Modify
+// package org.allbinary.animation
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+import "IndexedAnimation"
+import "AnimationBehavior"
+import "BasicColor"
+import "Graphics"
+
+public class FillAnimation : IndexedAnimation
+{
+public:
+   int * pixelBuffer;
+   int width;
+   int height;
+   FillAnimation jinit_FillAnimation_4(int * pixelBuffer, int width, int height, AnimationBehavior animationBehavior)
+   {
+      {
+        jinit_IndexedAnimation_1(animationBehavior);
+        this.width = 100;
+        this.height = 100;
+        this.pixelBuffer = pixelBuffer;
+      }
+      return this;
+   }
+   virtual void setBasicColorP(BasicColor basicColor)
+   {
+        bool changed;
+        changed = false;
+        
+        if (this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
+            changed = true;
+        }
+        IndexedAnimation::setBasicColorP(basicColor);
+        if (changed) {
+            this.updateModifiers();
+        }
+   }
+   virtual void changeBasicColor(BasicColor basicColor)
+   {
+        bool changed;
+        changed = false;
+        
+        if (this.getChangeBasicColor() == null || this.getChangeBasicColor().intValue() != basicColor.intValue()) {
+            changed = true;
+        }
+        IndexedAnimation::changeBasicColor(basicColor);
+        if (changed) {
+            this.updateModifiers();
+        }
+   }
+   virtual void setAlpha(int alpha)
+   {
+        bool changed;
+        changed = false;
+        if (this.alphaP != alpha) {
+            changed = true;
+        }
+        IndexedAnimation::setAlpha(alpha);
+        if (changed) {
+            this.updateModifiers();
+        }
+   }
+   virtual void setScale(float scaleX, float scaleY)
+   {
+   }
+   virtual void setMaxScale(float maxScaleX, float maxScaleY)
+   {
+   }
+   void updateModifiers()
+   {
+   }
+   virtual void paint(Graphics g)
+   {
+        g.drawRGB(this.pixelBuffer, 0, this.width, 0, 0, this.width, this.height, true);
+   }
+};
+
+
+void FillAnimation_jclinit()
+{
+   static bool jdone = false;
+   if (jdone) return;
+   jdone = true;
+}
+
+

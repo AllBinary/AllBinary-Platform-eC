@@ -1,0 +1,13 @@
+// Generated Code Do Not Modify
+// package java.lang
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+
+// Java annotation Override: annotations have no eC form
+
+

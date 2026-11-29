@@ -1,0 +1,66 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.logic.visual.theme
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <setjmp.h>
+import "allbinary_java"
+import "DomNodeInterface"
+import "ThemeInterface"
+import "ModDomHelper"
+import "ThemeData"
+import "Node"
+import "Document"
+
+public class ThemePropertiesView : JObject
+{
+public:
+   JObject themeInterface;
+
+   bool jimplements(const char * jname)
+   {
+      return !strcmp(jname, "DomNodeInterface") || JObject::jimplements(jname);
+   }
+   ThemePropertiesView jinit_ThemePropertiesView_1(JObject themeInterface)
+   {
+      jinit_JObject_0();
+      {
+        this.themeInterface = themeInterface;
+      }
+      return this;
+   }
+   virtual Node toXmlNode(Document document)
+   {
+      ThemeData jtemp1;
+        Node node;
+        jtemp1 = ThemeData_getInstance();
+        node = ModDomHelper_createNameValueNodes_3_DocumentStringHashMap(document, jtemp1.NAME, ((HashMap)((void * (*)(void *))JR_method(this.themeInterface, "toHashMap"))(this.themeInterface)));
+        return node;
+   }
+};
+
+
+void ThemePropertiesView_jclinit()
+{
+   static bool jdone = false;
+   if (jdone) return;
+   jdone = true;
+}
+
+

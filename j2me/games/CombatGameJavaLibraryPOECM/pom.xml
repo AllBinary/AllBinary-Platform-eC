@@ -1,0 +1,142 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMEC</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMEC</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryECM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryECM</module>
+
+        <module>../../../physics/MovementJavaLibraryECM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryECM</module>
+        <module>../../games/PickupGameJavaLibraryECM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryECM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryECM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryECM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryECM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibraryECM</module>-->
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryECM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibraryECM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryECM</module>
+        <!--<module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryECM</module>-->
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryECM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryECM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryECM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryECM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryECM</module>
+        <!--<module>../../games/GameScoresRemoteAndLocalJavaLibraryECM</module>-->
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryECM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryECM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryECM</module>
+        <module>../../games/CollisionLibraryECM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryECM</module>
+
+        <module>../../games/PickupLayerJavaLibraryECM</module>
+
+        <module>../../games/DamageGameJavaLibraryECM</module>
+        <module>../../games/DropJavaLibraryECM</module>
+        <module>../../games/WeaponLayerJavaLibraryECM</module>
+
+        <module>../../games/CombatGameJavaLibraryECM</module>
+        <module>../../games/LifeJavaLibraryECM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryECM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryECM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryECM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryECM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryECM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryECM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryECM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryECM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackECP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../workec/j2me/games/strategy/rts/RTSGameJavaLibraryECP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryECP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryECM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryECM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryECM</module>
+
+        <module>../../input/TrackingEventJavaLibraryECM</module>
+        <module>../../../game/behavior/BehaviorLibraryECP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryECP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryECM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryECM</module>
+        <module>../../input/AllBinaryMagneticFieldSensorJavaLibraryECM</module>
+        <!--<module>../../android/VirtualKeyboardJavaLibraryECM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+
