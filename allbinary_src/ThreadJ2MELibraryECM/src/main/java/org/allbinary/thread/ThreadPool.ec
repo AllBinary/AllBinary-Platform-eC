@@ -240,7 +240,7 @@ void ThreadPool_jclinit()
    
    ThreadPool_ROOT_NAME = JR_lit("-PooledThread-");
    
-   ThreadPool_NORMAL_PRIORITY = (Thread_jclinit(), Thread_NORM_PRIORITY);
+   ThreadPool_NORMAL_PRIORITY = Thread_NORM_PRIORITY;
 }
 
 

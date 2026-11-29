@@ -35,7 +35,7 @@ public:
    void jfields_TimeDelayHelper()
    {
     this.startTime = ((int64) (-1));
-    this.elapsedTimeAtPause = (Long_jclinit(), Long_MIN_VALUE);
+    this.elapsedTimeAtPause = Long_MIN_VALUE;
    }
    TimeDelayHelper jinit_TimeDelayHelper_1(int delay)
    {
@@ -129,13 +129,13 @@ public:
    virtual void pause()
    {
         this.elapsedTimeAtPause = this.getElapsedTNT();
-        this.startTime = (Long_jclinit(), Long_MAX_VALUE);
+        this.startTime = Long_MAX_VALUE;
    }
    virtual bool resume()
    {
-        if (this.elapsedTimeAtPause != (Long_jclinit(), Long_MIN_VALUE)) {
+        if (this.elapsedTimeAtPause != Long_MIN_VALUE) {
             this.startTime = JR_currentTimeMillis() + this.elapsedTimeAtPause;
-            this.elapsedTimeAtPause = (Long_jclinit(), Long_MIN_VALUE);
+            this.elapsedTimeAtPause = Long_MIN_VALUE;
             this.setStartTimeTNT();
             return true;
         }

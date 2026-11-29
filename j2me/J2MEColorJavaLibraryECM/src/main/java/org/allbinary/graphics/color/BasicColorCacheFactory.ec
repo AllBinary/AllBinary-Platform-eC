@@ -47,7 +47,7 @@ public:
    }
    virtual void add(BasicColor basicDefaultColor)
    {
-        this.hashtable.put_2_ObjectObject((Integer { }).jinit_Integer_1(basicDefaultColor.intValue()), basicDefaultColor);
+        this.hashtable.put((Integer { }).jinit_Integer_1(basicDefaultColor.intValue()), basicDefaultColor);
    }
    virtual BasicColor getAndOrCreate(Integer integer)
    {
@@ -57,7 +57,7 @@ public:
         if (basicColor == null) {
             jtemp2 = BasicColorFactory_getInstance();
             basicColor = jtemp2.createInstance(integer.intValue());
-            this.hashtable.put_2_ObjectObject(integer, basicColor);
+            this.hashtable.put(integer, basicColor);
         }
         return basicColor;
    }

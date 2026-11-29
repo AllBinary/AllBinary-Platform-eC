@@ -44,7 +44,7 @@ public:
    }
    virtual void loop()
    {
-        if (this.lastStartTime == (Long_jclinit(), Long_MIN_VALUE)) {
+        if (this.lastStartTime == Long_MIN_VALUE) {
             this.timeDelta = 0LL;
         } else {
             this.timeDelta = JR_currentTimeMillis() - this.lastStartTime;

@@ -54,7 +54,7 @@ public:
         int64 MAX_VALUE;
         jtemp1 = AngleFactory_getInstance();
         TOTAL_ANGLE = ((int) jtemp1.TOTAL_ANGLE);
-        MAX_VALUE = (((int64) (Integer_jclinit(), Integer_MAX_VALUE)));
+        MAX_VALUE = (((int64) Integer_MAX_VALUE));
         this.noDecimalSin = ((int64 *) JR_newArray(sizeof(int64), TOTAL_ANGLE));
         this.noDecimalCos = ((int64 *) JR_newArray(sizeof(int64), TOTAL_ANGLE));
         this.noDecimalTan = ((int64 *) JR_newArray(sizeof(int64), TOTAL_ANGLE + 1));
@@ -1164,8 +1164,8 @@ public:
         int64 MIN_VALUE;
         int64 ratio;
         StringMaker stringBuffer;
-        MAX_VALUE = (((int64) (Integer_jclinit(), Integer_MAX_VALUE)));
-        MIN_VALUE = (((int64) (Integer_jclinit(), Integer_MIN_VALUE)));
+        MAX_VALUE = (((int64) Integer_MAX_VALUE));
+        MIN_VALUE = (((int64) Integer_MIN_VALUE));
         ratio = (MAX_VALUE - 1LL);
         if (dy != 0) {
             int64 dxl;

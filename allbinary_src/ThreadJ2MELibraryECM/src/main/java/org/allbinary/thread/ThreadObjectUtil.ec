@@ -44,7 +44,7 @@ public:
    virtual void processThread(JObject runnable)
    {
         Thread thread;
-        thread = (Thread { }).jinit_Thread_1_Runnable(runnable);
+        thread = (Thread { }).jinit_Thread_1(runnable);
         thread.start();
    }
 };

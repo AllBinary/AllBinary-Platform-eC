@@ -81,16 +81,16 @@ public:
         Integer closestDirection;
         jtemp4 = SmallIntegerSingletonFactory_getInstance();
         closestDirection = jtemp4.getAt(360);
-        if (this.UP_FRAME.intValue() - ((int) angle) < closestDirection.intValue() - ((int) angle)) {
+        if (this.UP_FRAME.intValue() - angle < closestDirection.intValue() - angle) {
             closestDirection = this.UP_FRAME;
         }
-        if (this.DOWN_FRAME.intValue() - ((int) angle) < closestDirection.intValue() - ((int) angle)) {
+        if (this.DOWN_FRAME.intValue() - angle < closestDirection.intValue() - angle) {
             closestDirection = this.DOWN_FRAME;
         }
-        if (this.LEFT_FRAME.intValue() - ((int) angle) < closestDirection.intValue() - ((int) angle)) {
+        if (this.LEFT_FRAME.intValue() - angle < closestDirection.intValue() - angle) {
             closestDirection = this.LEFT_FRAME;
         }
-        if (this.RIGHT_FRAME.intValue() - ((int) angle) < closestDirection.intValue() - ((int) angle)) {
+        if (this.RIGHT_FRAME.intValue() - angle < closestDirection.intValue() - angle) {
             closestDirection = this.RIGHT_FRAME;
         }
         return closestDirection.intValue();

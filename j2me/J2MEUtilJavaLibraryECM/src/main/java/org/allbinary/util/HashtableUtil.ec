@@ -56,7 +56,7 @@ public:
             valueCanBeNull = hashtable.get_(keyCanBeNull);
             if (valueCanBeNull == null) {
             } else {
-                hashtable.put_2_ObjectObject(keyCanBeNull, valueCanBeNull);
+                hashtable.put(keyCanBeNull, valueCanBeNull);
             }
         }
    }

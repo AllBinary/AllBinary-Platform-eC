@@ -53,8 +53,8 @@ public:
    virtual int getNextInt(int range)
    {
         int div;
-        div = ((Integer_jclinit(), Integer_MAX_VALUE) / range) + 1;
-        return (this.rand.nextInt_0() / div);
+        div = (Integer_MAX_VALUE / range) + 1;
+        return (this.rand.nextInt() / div);
    }
    virtual int getAbsoluteNextInt(int range)
    {

@@ -52,7 +52,7 @@ public:
    {
       ScaleFactorFactory jtemp1;
       StringUtil jtemp2;
-    this.timeDelayHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1((Integer_jclinit(), Integer_MAX_VALUE));
+    this.timeDelayHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1(Integer_MAX_VALUE);
     this.updateDelayHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1(2000);
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_getInstance();
     jtemp1 = ScaleFactorFactory_getInstance();
