@@ -43,13 +43,14 @@ public:
    }
    int turnAI(int frame)
    {
+      AngleIncrementInfo jtemp1;
         int keyDirection;
         int directionAngle;
         short angle;
         int degrees;
         keyDirection = -1;
-        
-        directionAngle = this.angleInfo.getAngleIncrementInfo().getFrameAngle(frame);
+        jtemp1 = this.angleInfo.getAngleIncrementInfo();
+        directionAngle = jtemp1.getFrameAngle(frame);
         angle = this.angleInfo.getAngle();
         degrees = ((directionAngle - ((int) angle)) < 0 ? -(directionAngle - ((int) angle)) : (directionAngle - ((int) angle)));
         if (degrees < 180) {
@@ -69,9 +70,10 @@ public:
    }
    int getAIKeyPressed(Integer frame)
    {
+      AngleIncrementInfo jtemp2;
         short angle;
-        
-        angle = ((short) this.angleInfo.getAngleIncrementInfo().getFrameAngle(frame.intValue()));
+        jtemp2 = this.angleInfo.getAngleIncrementInfo();
+        angle = ((short) jtemp2.getFrameAngle(frame.intValue()));
         if (this.angleInfo.getAngle() != angle) {
             return this.turnAI(frame.intValue());
         } else {

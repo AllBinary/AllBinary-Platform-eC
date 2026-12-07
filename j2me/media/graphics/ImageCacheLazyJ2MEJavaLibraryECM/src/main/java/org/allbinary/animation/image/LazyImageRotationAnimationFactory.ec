@@ -64,8 +64,9 @@ public:
    }
    virtual Animation getInstance1(int instanceId)
    {
-        
-        if (this.animationInterfaceFactoryInterface.getImage().isReady()) {
+      Image jtemp2;
+        jtemp2 = this.animationInterfaceFactoryInterface.getImage();
+        if (jtemp2.isReady()) {
             this.animationInterfaceFactoryInterface.setInitialScale(this.scaleProperties);
             return this.animationInterfaceFactoryInterface.getInstance1(instanceId);
         } else {

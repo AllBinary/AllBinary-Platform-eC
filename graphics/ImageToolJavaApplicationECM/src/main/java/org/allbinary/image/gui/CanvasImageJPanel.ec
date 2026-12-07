@@ -127,9 +127,9 @@ public:
         jPanel1Layout = (GroupLayout { }).jinit_GroupLayout_1(this.jPanel1);
         this.jPanel1.setLayout(jPanel1Layout);
         
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 0, (Short_jclinit(), Short_MAX_VALUE)));
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 0, Short_MAX_VALUE));
         
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 196, (Short_jclinit(), Short_MAX_VALUE)));
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 196, Short_MAX_VALUE));
         this.generateJButton.setText(JR_lit("Generate"));
         this.generateJButton.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
         this.jLabel4.setText(JR_lit("Results:"));
@@ -167,7 +167,7 @@ public:
         
         
         
-        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel2Layout.createSequentialGroup().addContainerGap().addComponent(this.jLabel8).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.widthReductionTextField1, GroupLayout_PREFERRED_SIZE, 41, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.widthReductionTextField, GroupLayout_PREFERRED_SIZE, 41, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel7).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.heightReductionTextField1, GroupLayout_PREFERRED_SIZE, 46, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel6).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.heightReductionTextField, GroupLayout_PREFERRED_SIZE, 46, GroupLayout_PREFERRED_SIZE).addContainerGap(140, (Short_jclinit(), Short_MAX_VALUE))));
+        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel2Layout.createSequentialGroup().addContainerGap().addComponent(this.jLabel8).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.widthReductionTextField1, GroupLayout_PREFERRED_SIZE, 41, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.widthReductionTextField, GroupLayout_PREFERRED_SIZE, 41, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel7).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.heightReductionTextField1, GroupLayout_PREFERRED_SIZE, 46, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel6).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.heightReductionTextField, GroupLayout_PREFERRED_SIZE, 46, GroupLayout_PREFERRED_SIZE).addContainerGap(140, Short_MAX_VALUE)));
         
         
         
@@ -182,7 +182,7 @@ public:
         
         
         
-        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, jPanel2Layout.createSequentialGroup().addGap(0, 16, (Short_jclinit(), Short_MAX_VALUE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel6).addComponent(this.heightReductionTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel8).addComponent(this.widthReductionTextField1, GroupLayout_PREFERRED_SIZE, 22, GroupLayout_PREFERRED_SIZE).addComponent(this.jLabel7).addComponent(this.heightReductionTextField1, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel5).addComponent(this.widthReductionTextField, GroupLayout_PREFERRED_SIZE, 22, GroupLayout_PREFERRED_SIZE)))));
+        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, jPanel2Layout.createSequentialGroup().addGap(0, 16, Short_MAX_VALUE).addGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel6).addComponent(this.heightReductionTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel8).addComponent(this.widthReductionTextField1, GroupLayout_PREFERRED_SIZE, 22, GroupLayout_PREFERRED_SIZE).addComponent(this.jLabel7).addComponent(this.heightReductionTextField1, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel5).addComponent(this.widthReductionTextField, GroupLayout_PREFERRED_SIZE, 22, GroupLayout_PREFERRED_SIZE)))));
         layout = (GroupLayout { }).jinit_GroupLayout_1(this);
         this.setLayout(layout);
         
@@ -202,7 +202,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jPanel2, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE)).addGap(78, 78, 78)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE))).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel4).addGroup(layout.createSequentialGroup().addComponent(this.writeOverOriginalJCheckBox).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.generateJButton))).addGap(0, 0, (Short_jclinit(), Short_MAX_VALUE)))).addContainerGap()));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jPanel2, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE).addGap(78, 78, 78)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel4).addGroup(layout.createSequentialGroup().addComponent(this.writeOverOriginalJCheckBox).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.generateJButton))).addGap(0, 0, Short_MAX_VALUE))).addContainerGap()));
         
         
         
@@ -213,7 +213,7 @@ public:
         
         
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jPanel2, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.generateJButton).addComponent(this.writeOverOriginalJCheckBox)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel4).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jPanel2, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.generateJButton).addComponent(this.writeOverOriginalJCheckBox)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel4).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE)));
    }
    void writeOverOriginalJCheckBoxActionPerformed(ActionEvent evt)
    {

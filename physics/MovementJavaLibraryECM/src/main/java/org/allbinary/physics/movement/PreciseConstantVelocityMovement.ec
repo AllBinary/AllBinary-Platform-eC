@@ -41,16 +41,19 @@ public:
    }
    virtual void process(AllBinaryGameLayer layer)
    {
+      BasicDecimal jtemp2;
+      BasicDecimal jtemp3;
+      BasicDecimal jtemp4;
         MathUtil mathUtil;
         BasicVelocityProperties velocityProperties;
         mathUtil = MathUtil_getInstance();
         velocityProperties = this.getVelocityProperties();
-        
-        this.accumulatedX = ((int) (((int64) this.accumulatedX) + velocityProperties.getVelocityXBasicDecimalP().getUnscaled()));
-        
-        this.accumulatedY = ((int) (((int64) this.accumulatedY) + velocityProperties.getVelocityYBasicDecimalP().getUnscaled()));
-        
-        this.accumulatedZ = ((int) (((int64) this.accumulatedZ) + velocityProperties.getVelocityZBasicDecimalP().getUnscaled()));
+        jtemp2 = velocityProperties.getVelocityXBasicDecimalP();
+        this.accumulatedX = ((int) (((int64) this.accumulatedX) + jtemp2.getUnscaled()));
+        jtemp3 = velocityProperties.getVelocityYBasicDecimalP();
+        this.accumulatedY = ((int) (((int64) this.accumulatedY) + jtemp3.getUnscaled()));
+        jtemp4 = velocityProperties.getVelocityZBasicDecimalP();
+        this.accumulatedZ = ((int) (((int64) this.accumulatedZ) + jtemp4.getUnscaled()));
         layer.moveDXYZ(this.accumulatedX / this.factorValue, this.accumulatedY / this.factorValue, this.accumulatedZ / this.factorValue);
         if (mathUtil.abs(this.accumulatedX) > this.factorValue) {
             this.accumulatedX = 0;

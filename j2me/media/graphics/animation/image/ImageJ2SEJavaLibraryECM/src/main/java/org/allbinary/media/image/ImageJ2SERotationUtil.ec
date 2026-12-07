@@ -38,7 +38,7 @@ public:
    {
     this.imageUtil = ImageUtil_getInstance();
     this.imageJ2SEUtil = ImageJ2SEUtil_getInstance();
-    this.TWO_PIE = 2.0 * (Math_jclinit(), Math_PI);
+    this.TWO_PIE = 2 * Math_PI;
    }
    ImageJ2SERotationUtil jinit_ImageJ2SERotationUtil_0()
    {

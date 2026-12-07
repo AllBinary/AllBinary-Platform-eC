@@ -97,13 +97,13 @@ public:
         jtemp1 = StdUtil_getInstance();
         hashMap = jtemp1.createHashMap();
         keys = ((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map));
-        keyArray = ((void (*)(void *))JR_method(keys, "toArray"))(keys);
+        keyArray = ((JObject *)((void * (*)(void *))JR_method(keys, "toArray"))(keys));
         size = JR_len(keyArray);
         { int index; for (index = 0; index < size; index++) {
             JString key;
             JString * values;
             key = ((JString)(keyArray[index]));
-            values = ((JString *)(((V)((void * (*)(void *, void *))JR_method(map, "get_"))(map, key))));
+            values = ((JString *)(((JObject)((void * (*)(void *, int))JR_method(map, "get_"))(map, key))));
             hashMap.put(JString_copy(key), JString_copy(values[0]));
             stringBuffer.delete_(0, stringBuffer.length());
             stringBuffer.append(JR_lit("key: "));

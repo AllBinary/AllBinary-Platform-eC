@@ -57,9 +57,9 @@ public:
         BufferedImage * bufferedImageArray;
         totalAngle = null;
         if (input == this.commonStrings.UP) {
-            totalAngle = Integer_valueOf_1(-90);
+            totalAngle = Integer_valueOf(-90);
         } else if (input == this.commonStrings.DOWN) {
-            totalAngle = Integer_valueOf_1(90);
+            totalAngle = Integer_valueOf(90);
         } else {
             totalAngle = Integer_valueOfString(input);
         }

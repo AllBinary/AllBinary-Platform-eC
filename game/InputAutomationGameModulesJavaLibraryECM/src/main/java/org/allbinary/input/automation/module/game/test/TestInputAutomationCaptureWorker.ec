@@ -65,23 +65,25 @@ public:
    }
    virtual void processDataWorkerResults()
    {
+      JObject jtemp1;
+      JObject jtemp2;
       GenericProfileActions jtemp3;
         JObject cacheInterface;
         cacheInterface = ((JObject)(CapturedBufferedImagesCacheSingleton_getInstance()));
-        
-        if (((int (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface)), "size"))(((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface))) > 0) {
+        jtemp1 = ((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface));
+        if (((int (*)(void *))JR_method(jtemp1, "size"))(jtemp1) > 0) {
             JObject anyType;
             HashMap hashMap;
             JObject set_;
             JObject * actionNameArray;
             int size;
             this.logUtil.putF(this.IMAGE_AVAILABLE_SO_PROCESSING, this, this.PROCESS_DATA_WORKER_RESULTS);
-            
-            anyType = ((void (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface)), "toArray"))(((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface)))[0];
+            jtemp2 = ((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface));
+            anyType = ((JObject *)((void * (*)(void *))JR_method(jtemp2, "toArray"))(jtemp2))[0];
             jtemp3 = this.getGenericProfileActions();
             hashMap = jtemp3.getHashMap();
             set_ = hashMap.keySet();
-            actionNameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+            actionNameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
             size = JR_len(actionNameArray);
             { int index; for (index = 0; index < size; index++) {
                 JString actionNameString;

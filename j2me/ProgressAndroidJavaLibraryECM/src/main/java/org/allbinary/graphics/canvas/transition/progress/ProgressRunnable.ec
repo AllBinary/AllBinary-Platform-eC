@@ -30,7 +30,7 @@ import "Activity"
 public class ProgressRunnable : ARunnable
 {
 public:
-   JObject midletActivity;
+   SimpleProgressActivityInterface midletActivity;
    ProgressCanvas progressCanvas;
    ProgressRunnable jinit_ProgressRunnable_2(Activity midletActivity, ProgressCanvas progressCanvas)
    {
@@ -38,7 +38,7 @@ public:
       {
         MidletActivityBase midletActivity2;
         midletActivity2 = ((MidletActivityBase)(midletActivity));
-        this.midletActivity = ((JObject)(midletActivity2));
+        this.midletActivity = ((SimpleProgressActivityInterface)(midletActivity2));
         this.progressCanvas = progressCanvas;
       }
       return this;

@@ -45,6 +45,7 @@ public:
    }
    virtual JString getKey(JObject abeClientInformation, JString keyName)
    {
+      JObject jtemp1;
       AbeLicenseInterfaceFactory jtemp2;
         {
             JR_Frame jtry1;
@@ -56,8 +57,8 @@ public:
                 { JString jreturnValue = JR_lit("Temp For Input Library"); JR_pop(&jtry1); return jreturnValue; }
             }
             jtemp2 = AbeLicenseInterfaceFactory_getInstance();
-            
-            { JString jreturnValue = ((JString)((void * (*)(void *, void *))JR_method(jtemp2.getLicenseInstance(abeClientInformation), "getKey"))(jtemp2.getLicenseInstance(abeClientInformation), keyName)); JR_pop(&jtry1); return jreturnValue; }
+            jtemp1 = jtemp2.getLicenseInstance(abeClientInformation);
+            { JString jreturnValue = ((JString)((void * (*)(void *, void *))JR_method(jtemp1, "getKey"))(jtemp1, keyName)); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

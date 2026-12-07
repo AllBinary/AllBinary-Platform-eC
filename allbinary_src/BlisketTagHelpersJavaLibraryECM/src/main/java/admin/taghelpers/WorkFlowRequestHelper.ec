@@ -60,6 +60,7 @@ public:
    }
    virtual JString delete_()
    {
+      WorkFlowEntity jtemp2;
       WorkFlowEntityFactory jtemp3;
       WorkFlowData jtemp4;
       LogConfigTypeFactory jtemp5;
@@ -75,8 +76,8 @@ public:
             JString success;
             stringUtil = StringUtil_getInstance();
             jtemp3 = WorkFlowEntityFactory_getInstance();
-            
-            jtemp3.create2().delete_(((JString)((void * (*)(void *))JR_method(this.workFlowInterface, "getName"))(this.workFlowInterface)), stringUtil.EMPTY_STRING);
+            jtemp2 = jtemp3.create2();
+            jtemp2.delete_(((JString)((void * (*)(void *))JR_method(this.workFlowInterface, "getName"))(this.workFlowInterface)), stringUtil.EMPTY_STRING);
             jtemp4 = WorkFlowData_getInstance();
             success = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Successfully Removed the workflow with ")), JR_ofString(jtemp4.NAME))), JR_ofString(JR_lit("= ")))), JR_ofString(((JString)((void * (*)(void *))JR_method(this.workFlowInterface, "getName"))(this.workFlowInterface))))), JR_ofString(JR_lit(" from ")));
             jtemp5 = LogConfigTypeFactory_getInstance();
@@ -101,7 +102,7 @@ public:
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("delete()"), e);
                 }
-                JR_throw((Exception { }).jinit_Exception_1(e));
+                JR_throw((Exception { }).jinit_Exception_1_Throwable(e));
                 JR_pop(&jtry2);
                 } else {
                 Throwable jcaught2 = jtry2.exception;

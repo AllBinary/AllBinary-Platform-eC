@@ -160,6 +160,9 @@ public:
    }
    AbPath fixPath(AbFile file, AbPath path, AbPath realPath, JString cloud)
    {
+      JString jtemp9;
+      JString jtemp10;
+      JString jtemp11;
       StringUtil jtemp12;
         int beginIndex;
         int endIndex;
@@ -167,17 +170,17 @@ public:
         AbPath fixedPath;
         JString string;
         AbPath outPath;
-        
-        beginIndex = file.getPath().indexOf_1(cloud) + cloud.length();
-        
-        endIndex = file.getPath().indexOf_1(file.getName());
-        
-        fixedPathString = JR_concat(JR_ofString(realPath.toFileSystemString()), JR_ofString(file.getPath().substring_2(beginIndex, endIndex)));
+        jtemp9 = file.getPath();
+        beginIndex = jtemp9.indexOf_1(cloud) + cloud.length();
+        jtemp10 = file.getPath();
+        endIndex = jtemp10.indexOf_1(file.getName());
+        jtemp11 = file.getPath();
+        fixedPathString = JR_concat(JR_ofString(realPath.toFileSystemString()), JR_ofString(jtemp11.substring_2(beginIndex, endIndex)));
         jtemp12 = StringUtil_getInstance();
         fixedPath = (AbPath { }).jinit_AbPath_2(fixedPathString, jtemp12.EMPTY_STRING);
         this.directory.create_1_AbPath(fixedPath);
         string = fixedPath.toFileSystemString();
-        if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+        if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
             this.logUtil.putF(string, this, JR_lit("fixPath"));
         }
         outPath = (AbPath { }).jinit_AbPath_2(string, file.getName());
@@ -204,7 +207,7 @@ public:
             if (!this.copyPrepare(file, outFile, overwriteNewer, overwriteAll)) {
                 JR_pop(&jtry4); return;
             } else {
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                     StringMaker stringBuffer;
                     stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                     stringBuffer.append(JR_lit("Out File: "));
@@ -258,7 +261,7 @@ public:
             if (!this.copyPrepare(file, outFile, overwriteNewer, overwriteAll)) {
                 JR_pop(&jtry5); return;
             } else {
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                     stringBuffer.delete_(0, stringBuffer.length());
                     stringBuffer.append(JR_lit("Out File: "));
                     stringBuffer.append(outFile.getPath());
@@ -299,7 +302,7 @@ public:
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             if (overwriteAll) {
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                     stringBuffer.delete_(0, stringBuffer.length());
                     stringBuffer.append(JR_lit("Overwriting File: "));
                     stringBuffer.append(toFile.getPath());
@@ -308,7 +311,7 @@ public:
                 toFile.delete_();
                 toFile.createNewFile();
             } else if (toFile.lastModified() < fromFile.lastModified() && overwriteNewer) {
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                     stringBuffer.delete_(0, stringBuffer.length());
                     stringBuffer.append(JR_lit("Newer by: "));
                     stringBuffer.appendlong(fromFile.lastModified() - toFile.lastModified());
@@ -320,7 +323,7 @@ public:
                 toFile.delete_();
                 toFile.createNewFile();
             } else {
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                     stringBuffer.delete_(0, stringBuffer.length());
                     stringBuffer.append(JR_lit("File Already Exists"));
                     if (overwriteNewer) {
@@ -354,7 +357,7 @@ public:
             if (setjmp(jtry6.buf) == 0) {
             AbDataOutputStream dataOutputStream;
             AbFileInputStream fileInputStream;
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                 StringMaker stringBuffer;
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Copying "));
@@ -397,6 +400,8 @@ public:
    {
       AbPath jtemp20;
       StringUtil jtemp21;
+      JString jtemp22;
+      JString jtemp23;
       AbPath jtemp24;
       StringUtil jtemp25;
       StringUtil jtemp26;
@@ -410,7 +415,7 @@ public:
         AbFile nextFile;
         file = AbFile_createAbFileFromAbPath(fromDirectoryAbPath);
         if (!file.isDirectory()) {
-            JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Not a directory: ")), JR_ofString(file.getPath()))));
+            JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Not a directory: ")), JR_ofObject(file.getPath()))));
         }
         fileList = this.directory.search_2_AbFileboolean(file, true);
         size = fileList.size();
@@ -429,7 +434,7 @@ public:
         stringBuffer.appendint(start);
         stringBuffer.append(JR_lit(" - "));
         stringBuffer.appendint(end);
-        if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+        if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
             this.logUtil.putF(stringBuffer.toString(), FileUtil_getInstance(), JR_lit("copySomeFilesToDirectory()"));
         }
         nextFile = null;
@@ -444,13 +449,13 @@ public:
                 jtemp21 = StringUtil_getInstance();
                 jtemp20 = (AbPath { }).jinit_AbPath_2(nextFile.getPath(), jtemp21.EMPTY_STRING);
                 path = jtemp20.getPath();
-                
-                beginIndex = fromDirectoryAbPath.getPath().length();
+                jtemp22 = fromDirectoryAbPath.getPath();
+                beginIndex = jtemp22.length();
                 if (path.indexOf_1(URLGLOBALS_getWebappPath()) < 0) {
                     jtemp25 = StringUtil_getInstance();
                     jtemp24 = (AbPath { }).jinit_AbPath_2(URLGLOBALS_getWebappPath(), jtemp25.EMPTY_STRING);
-                    
-                    beginIndex -= jtemp24.getPath().length();
+                    jtemp23 = jtemp24.getPath();
+                    beginIndex -= jtemp23.length();
                 }
                 newPath = JR_concat(JR_ofString(toDirectoryAbPath.toFileSystemString()), JR_ofString(path.substring_1(beginIndex)));
                 jtemp26 = StringUtil_getInstance();
@@ -473,7 +478,7 @@ public:
             AbFile * fileArray;
             int size;
             AbFile file;
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                 StringMaker stringBuffer;
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Copying Directory from: "));
@@ -485,13 +490,13 @@ public:
             newDirectory = FileUtil_getNewDirectory(fromFile);
             jtemp27 = AbPathData_getInstance();
             jtemp28 = StringUtil_getInstance();
-            newDirectoryAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(JR_concat(JR_ofString(to.getPath()), JR_ofString(jtemp27.SEPARATOR))), JR_ofString(newDirectory)), jtemp28.EMPTY_STRING);
+            newDirectoryAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(JR_concat(JR_ofObject(to.getPath()), JR_ofString(jtemp27.SEPARATOR))), JR_ofString(newDirectory)), jtemp28.EMPTY_STRING);
             if (!this.directory.create_1_AbPath(newDirectoryAbPath)) {
                 JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Failed to create directory: ")), JR_ofObject(newDirectoryAbPath))));
             }
             fileArray = FileWrapperUtil_wrapFiles(fromFile.listFiles());
             size = JR_len(fileArray);
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                 StringMaker stringBuffer;
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Copying "));
@@ -536,6 +541,8 @@ public:
    }
    virtual bool copy_2_AbPathAbPath(AbPath fromAbPath, AbPath to)
    {
+      JString jtemp29;
+      JString jtemp30;
         JString COPY;
         COPY = JR_lit("copy");
         {
@@ -545,7 +552,7 @@ public:
             if (setjmp(jtry8.buf) == 0) {
             AbFile fromLocationFile;
             AbFile toLocationFile;
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                 StringMaker stringBuffer;
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Copying AbPaths from: "));
@@ -567,7 +574,7 @@ public:
                     AbFile file;
                     file = AbFile_createAbFileWithChild(toLocationFile, fromLocationFile.getName());
                     this.copyFile_2(fromLocationFile, file);
-                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                         StringMaker stringBuffer;
                         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                         stringBuffer.append(JR_lit("Copied file="));
@@ -580,7 +587,7 @@ public:
                     }
                 } else {
                     this.copyFile_2(fromLocationFile, toLocationFile);
-                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                         StringMaker stringBuffer;
                         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                         stringBuffer.append(JR_lit("Copied file with new name "));
@@ -592,11 +599,11 @@ public:
                     }
                 }
             } else if (fromLocationFile.isDirectory() && toLocationFile.isDirectory()) {
-                
-                
-                if (fromAbPath.toFileSystemString().charAt(fromAbPath.toFileSystemString().length() - 1) == ((uint16)'/')) {
+                jtemp30 = fromAbPath.toFileSystemString();
+                jtemp29 = fromAbPath.toFileSystemString();
+                if (jtemp29.charAt(jtemp30.length() - 1) == ((uint16)'/')) {
                     AbFile * fileArray;
-                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                         this.logUtil.putF(JR_lit("Copying subdirectories"), FileUtil_getInstance(), COPY);
                     }
                     fileArray = FileWrapperUtil_wrapFiles(fromLocationFile.listFiles());
@@ -613,15 +620,15 @@ public:
                             JR_throw((Exception { }).jinit_Exception_1(JR_lit("File Copy Error")));
                         }
                     } }
-                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                         this.logUtil.putF(JR_lit("Copied subdirectories"), FileUtil_getInstance(), COPY);
                     }
                 } else {
-                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                         this.logUtil.putF(JR_lit("Copyinhg directory"), FileUtil_getInstance(), COPY);
                     }
                     this.copyDirectory(fromLocationFile, toLocationFile);
-                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE)) {
+                    if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                         this.logUtil.putF(JR_lit("Copied directory"), FileUtil_getInstance(), COPY);
                     }
                 }
@@ -650,14 +657,15 @@ public:
    }
    virtual bool shouldSkip(AbFile file, JString * skipFiles)
    {
+      JString jtemp31;
         int size;
         JString skipFile;
         size = JR_len(skipFiles);
         skipFile = null;
         { int index; for (index = 0; index < size; index++) {
             skipFile = skipFiles[index];
-            
-            if (file.getPath().compareTo(skipFile) == 0) {
+            jtemp31 = file.getPath();
+            if (jtemp31.compareTo(skipFile) == 0) {
                 return true;
             }
         } }
@@ -691,7 +699,7 @@ public:
             jtemp38 = StringUtil_getInstance();
             fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(jtemp38.EMPTY_STRING, filePath);
             dataOutputStream = (AbDataOutputStream { }).jinit_AbDataOutputStream_1(fileOutputStream);
-            dataOutputStream.write_3(string.getBytes(), 0, string.length());
+            dataOutputStream.write(string.getBytes(), 0, string.length());
             dataOutputStream.flush();
             JR_pop(&jtry9);
             } else {

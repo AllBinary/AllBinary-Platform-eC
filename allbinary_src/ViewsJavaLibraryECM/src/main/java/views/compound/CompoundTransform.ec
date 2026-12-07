@@ -47,6 +47,8 @@ public:
    }
    CompoundTransform jinit_CompoundTransform_1(JObject transformInfoInterface)
    {
+      JObject jtemp1;
+      JObject jtemp2;
       LogConfigTypeFactory jtemp3;
       {
         CompoundContextTransformInfoObjectConfig objectConfig;
@@ -54,9 +56,9 @@ public:
         jinit_AbTransformer_1(transformInfoInterface);
         jfields_CompoundTransform();
         this.setURIResolver(((URIResolver)((StoreUriResolver { }).jinit_StoreUriResolver_2(this.getTransformInfoInterface(), ((BasicUriResolver)(this.getURIResolver()))))));
-        
-        
-        objectConfig = (CompoundContextTransformInfoObjectConfig { }).jinit_CompoundContextTransformInfoObjectConfig_3(this.abeClientInformation, this.getTransformInfoInterface(), ((Document)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getObjectConfigInterface"))(this.getTransformInfoInterface())), "toXmlDoc"))(((JObject)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getObjectConfigInterface"))(this.getTransformInfoInterface())))));
+        jtemp2 = this.getTransformInfoInterface();
+        jtemp1 = ((JObject)((void * (*)(void *))JR_method(jtemp2, "getObjectConfigInterface"))(jtemp2));
+        objectConfig = (CompoundContextTransformInfoObjectConfig { }).jinit_CompoundContextTransformInfoObjectConfig_3(this.abeClientInformation, this.getTransformInfoInterface(), ((Document)((void * (*)(void *))JR_method(jtemp1, "toXmlDoc"))(jtemp1)));
         jtemp3 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.VIEW)) {
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("\nObjectConfig: \n")), JR_ofString(objectConfig.toString())), this, this.commonStrings.CONSTRUCTOR);

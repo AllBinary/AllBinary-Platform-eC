@@ -37,9 +37,10 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
+      ViewPositionBase jtemp1;
         int ax;
-        
-        ax = this.allbinaryLayer.getViewPosition().getX();
+        jtemp1 = this.allbinaryLayer.getViewPosition();
+        ax = jtemp1.getX();
         this.basicSetColorUtil.setBasicColorP3(graphics, this.basicColor, this.colorP);
         graphics.fillRect(ax, this.getY() - 1, this.x2, this.thickness);
    }

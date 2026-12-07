@@ -69,25 +69,23 @@ public:
    }
    void initAnimations()
    {
-      int jtemp2;
-      int jtemp3;
+      NullAnimationFactory jtemp1;
         Animation nullAnimation;
+        jtemp1 = NullAnimationFactory_getFactoryInstance();
+        nullAnimation = jtemp1.getInstance1(0);
         
-        nullAnimation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
-        index--; jtemp2 = index;
-        { int index; for (index = JR_len(this.selectedAnimationArray); jtemp2 >= 0; ) {
+        { int index; for (index = JR_len(this.selectedAnimationArray); --index >= 0; ) {
             this.selectedAnimationArray[index] = nullAnimation;
         } }
-        index--; jtemp3 = index;
-        { int index; for (index = JR_len(this.unSelectedAnimationArray); jtemp3 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.unSelectedAnimationArray); --index >= 0; ) {
             this.unSelectedAnimationArray[index] = nullAnimation;
         } }
    }
    void addAll(ABCustomItem * items)
    {
-      int jtemp4;
-        index--; jtemp4 = index;
-        { int index; for (index = JR_len(items); jtemp4 >= 0; ) {
+        
+        { int index; for (index = JR_len(items); --index >= 0; ) {
             this.addAt(index, items[index]);
         } }
    }
@@ -125,9 +123,8 @@ public:
    }
    void updateAll(Graphics graphics, ABCustomItem * items)
    {
-      int jtemp5;
-        index--; jtemp5 = index;
-        { int index; for (index = JR_len(items); jtemp5 >= 0; ) {
+        
+        { int index; for (index = JR_len(items); --index >= 0; ) {
             items[index].preMeasurement(graphics);
             this.updateAt(index, items[index]);
         } }

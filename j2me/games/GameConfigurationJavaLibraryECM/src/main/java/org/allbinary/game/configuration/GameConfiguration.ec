@@ -56,6 +56,7 @@ public:
    }
    GameConfiguration jinit_GameConfiguration_4(JString name, Integer defaultValue, Integer minValue, Integer maxValue)
    {
+      ABHashtable jtemp4;
       GameConfigurationSingleton jtemp5;
       jinit_JObject_0();
       jfields_GameConfiguration();
@@ -66,8 +67,8 @@ public:
         this.setMinValue(minValue);
         this.setMaxValue(maxValue);
         jtemp5 = GameConfigurationSingleton_getInstance();
-        
-        jtemp5.getHashtable().put_2_ObjectObject(this.getName(), this);
+        jtemp4 = jtemp5.getHashtable();
+        jtemp4.put(this.getName(), this);
       }
       return this;
    }
@@ -87,9 +88,9 @@ public:
             jtemp12 = (StringMaker { }).jinit_StringMaker_0();
             jtemp11 = jtemp12.append(this.name);
             jtemp10 = jtemp11.append(JR_lit(" value: from: "));
-            jtemp9 = jtemp10.appendint(oldValue.intValue());
+            jtemp9 = jtemp10.appendint(((int) oldValue.intValue()));
             jtemp8 = jtemp9.append(JR_lit(" to "));
-            jtemp7 = jtemp8.appendint(this.value.intValue());
+            jtemp7 = jtemp8.appendint(((int) this.value.intValue()));
             jtemp6 = GameFeatureEventHandler_getInstance();
             jtemp6.fireEvent((GameFeatureEvent { }).jinit_GameFeatureEvent_2(this, jtemp7.toString()));
         }
@@ -147,16 +148,16 @@ public:
         stringBuffer.append(this.name);
         stringBuffer.append(JR_lit(" Min: "));
         jtemp13 = this.getMinValue();
-        stringBuffer.appendint(jtemp13.intValue());
+        stringBuffer.appendint(((int) jtemp13.intValue()));
         stringBuffer.append(JR_lit(" Max: "));
         jtemp14 = this.getMaxValue();
-        stringBuffer.appendint(jtemp14.intValue());
+        stringBuffer.appendint(((int) jtemp14.intValue()));
         stringBuffer.append(JR_lit(" Value: "));
         jtemp15 = this.getValue();
-        stringBuffer.appendint(jtemp15.intValue());
+        stringBuffer.appendint(((int) jtemp15.intValue()));
         stringBuffer.append(JR_lit(" Default: "));
         jtemp16 = this.getDefaultValue();
-        stringBuffer.appendint(jtemp16.intValue());
+        stringBuffer.appendint(((int) jtemp16.intValue()));
         stringBuffer.append(JR_lit(" Modifiable: "));
         jtemp17 = this.isModifiable();
         stringBuffer.appendboolean(jtemp17.booleanValue());
@@ -180,7 +181,7 @@ void GameConfiguration_jclinit()
    if (jdone) return;
    jdone = true;
    
-   GameConfiguration_MIN_VALUE = (Integer { }).jinit_Integer_1((Integer_jclinit(), Integer_MIN_VALUE));
+   GameConfiguration_MIN_VALUE = (Integer { }).jinit_Integer_1(Integer_MIN_VALUE);
 }
 
 

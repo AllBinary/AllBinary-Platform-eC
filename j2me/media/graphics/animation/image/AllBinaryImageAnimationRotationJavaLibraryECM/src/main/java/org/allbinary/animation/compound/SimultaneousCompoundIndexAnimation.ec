@@ -41,9 +41,8 @@ public:
    }
    virtual void setFrame(int frameIndex)
    {
-      int jtemp1;
-        index--; jtemp1 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp1 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             this.animationInterfaceArray[index].setFrame(frameIndex);
         } }
    }
@@ -61,17 +60,15 @@ public:
    }
    virtual void previousFrame()
    {
-      int jtemp2;
-        index--; jtemp2 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp2 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             this.animationInterfaceArray[index].previousFrame();
         } }
    }
    virtual void nextFrame()
    {
-      int jtemp3;
-        index--; jtemp3 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp3 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             this.animationInterfaceArray[index].nextFrame();
         } }
    }
@@ -84,25 +81,22 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-      int jtemp4;
-        index--; jtemp4 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp4 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             this.animationInterfaceArray[index].paintXY(graphics, x, y);
         } }
    }
    virtual void paintThreedXYZ(Graphics graphics, int x, int y, int z)
    {
-      int jtemp5;
-        index--; jtemp5 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp5 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             this.animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z);
         } }
    }
    virtual void set_(JObject gl)
    {
-      int jtemp6;
-        index--; jtemp6 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp6 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             this.animationInterfaceArray[index].set_(gl);
         } }
    }

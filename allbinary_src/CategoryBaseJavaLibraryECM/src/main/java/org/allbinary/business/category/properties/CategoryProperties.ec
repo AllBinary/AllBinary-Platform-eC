@@ -104,8 +104,14 @@ public:
    }
    virtual AbPath getPath(JObject categoryHierarchyInterface)
    {
+      JObject jtemp2;
+      JObject jtemp3;
       StringMaker jtemp4;
       StringMaker jtemp5;
+      JObject jtemp6;
+      AbPath jtemp7;
+      JObject jtemp8;
+      JObject jtemp9;
       StringMaker jtemp10;
       LogConfigTypeFactory jtemp11;
       StringUtil jtemp12;
@@ -122,27 +128,27 @@ public:
             int depthIndex;
             depthIndex = 0;
             while (nextParentCategoryInterface != null) {
-                
-                if (((bool (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface)), "isRealRoot"))(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface)))) {
+                jtemp2 = ((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface));
+                if (((bool (*)(void *))JR_method(jtemp2, "isRealRoot"))(jtemp2)) {
                     break;
                 }
-                
-                if (((bool (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface)), "isRoot"))(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface)))) {
-                    
-                    list.addAt(0, ((AbPath)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getPath"))(nextParentCategoryInterface)).toString());
+                jtemp3 = ((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface));
+                if (((bool (*)(void *))JR_method(jtemp3, "isRoot"))(jtemp3)) {
+                    jtemp7 = ((AbPath)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getPath"))(nextParentCategoryInterface));
+                    list.addAt(0, jtemp7.toString());
                 } else {
                     pathStringBuffer.delete_(0, pathStringBuffer.length());
-                    
+                    jtemp6 = ((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface));
                     jtemp5 = pathStringBuffer.append(abPathData.SEPARATOR);
-                    jtemp4 = jtemp5.append(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface)), "getValue"))(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getProperties"))(nextParentCategoryInterface)))));
+                    jtemp4 = jtemp5.append(((JString)((void * (*)(void *))JR_method(jtemp6, "getValue"))(jtemp6)));
                     list.addAt(0, jtemp4.toString());
                 }
-                
-                if (nextParentCategoryInterface == ((JObject)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getHierarchy"))(nextParentCategoryInterface)), "getParent"))(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getHierarchy"))(nextParentCategoryInterface))))) {
+                jtemp8 = ((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getHierarchy"))(nextParentCategoryInterface));
+                if (nextParentCategoryInterface == ((JObject)((void * (*)(void *))JR_method(jtemp8, "getParent"))(jtemp8))) {
                     break;
                 }
-                
-                nextParentCategoryInterface = ((JObject)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getHierarchy"))(nextParentCategoryInterface)), "getParent"))(((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getHierarchy"))(nextParentCategoryInterface))));
+                jtemp9 = ((JObject)((void * (*)(void *))JR_method(nextParentCategoryInterface, "getHierarchy"))(nextParentCategoryInterface));
+                nextParentCategoryInterface = ((JObject)((void * (*)(void *))JR_method(jtemp9, "getParent"))(jtemp9));
                 depthIndex++;
                 if (depthIndex > CategoryProperties_MAXDEPTH) {
                     JR_throw((Exception { }).jinit_Exception_1(JR_lit("Probably Major Error")));

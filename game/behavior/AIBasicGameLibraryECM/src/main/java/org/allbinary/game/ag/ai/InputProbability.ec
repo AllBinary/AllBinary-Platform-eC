@@ -66,7 +66,7 @@ public:
         ABHashtable hashtable;
         jtemp2 = StdUtil_getInstance();
         hashtable = jtemp2.createHashtable();
-        hashtable.put_2_ObjectObject((InputProbability_jclinit(), InputProbability_INPUT_PROBABILITY), this);
+        hashtable.put((InputProbability_jclinit(), InputProbability_INPUT_PROBABILITY), this);
         return hashtable;
    }
 };

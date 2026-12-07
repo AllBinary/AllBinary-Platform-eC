@@ -55,13 +55,13 @@ double GraphicsAnalysisUtil_getNominator(BufferedImage bufferedImage, Integer mi
             JObject automaticCacheInterface;
             ColorCacheable colorCacheable;
             Color color;
-            colorInteger = Integer_valueOf_1(bufferedImage.getRGB(index, y.intValue()));
+            colorInteger = Integer_valueOf(bufferedImage.getRGB(index, y.intValue()));
             automaticCacheInterface = ColorCacheFactory_getInstance();
             colorCacheable = ((ColorCacheable)(((JObject)((void * (*)(void *, void *))JR_method(automaticCacheInterface, "get_"))(automaticCacheInterface, colorInteger))));
             color = colorCacheable.getColor();
             if (color.getRed() < GraphicsAnalysisUtil_MAX && color.getGreen() < GraphicsAnalysisUtil_MAX && color.getBlue() < GraphicsAnalysisUtil_MAX) {
             } else {
-                return ((double) (index - min_x.intValue()));
+                return index - min_x.intValue();
             }
         } }
         return 0.0;

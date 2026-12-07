@@ -93,7 +93,7 @@ public:
    }
    virtual Buffer position(Buffer buffer, int newPosition)
    {
-        return buffer.position(newPosition);
+        return buffer.positionTo(newPosition);
    }
    virtual void rotateUVs(float * uvs, float angleDegrees, float pivotU, float pivotV)
    {

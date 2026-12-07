@@ -152,15 +152,16 @@ public:
    }
    RTSLayer jinit_RTSLayer_16(RemoteInfo remoteInfo, Group * groupInterface, JString rootName, JString name, Health healthInterface, RTSFormInput rtsFormInput, JObject animationInterfaceFactoryInterface, JObject emptyAnimationInterfaceFactoryInterface, JObject baseAnimationInterfaceFactoryInterface, JObject buildAnimationInterfaceFactoryInterface, JObject verticleBuildAnimationInterfaceFactoryInterface, JObject proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y, ViewPositionBase viewPosition)
    {
+      NullAnimationFactory jtemp6;
       {
         Animation animation;
-        jinit_MultiPlayerGameLayer_5_RemoteInfoGroupAStringRectangleViewPositionBase(remoteInfo, groupInterface, name, rectangle, viewPosition);
+        jinit_MultiPlayerGameLayer_5(remoteInfo, groupInterface, name, rectangle, viewPosition);
         jfields_RTSLayer();
         this.initInputProcessors();
         this.rootName = rootName;
         this.healthInterface = healthInterface;
         this.rtsFormInput = rtsFormInput;
-        this.setPosition_3(x, y, this.z);
+        this.setPosition(x, y, this.z);
         this.verticleBuildAnimationInterface = ((IndexedAnimation)(((Animation)((void * (*)(void *, int))JR_method(verticleBuildAnimationInterfaceFactoryInterface, "getInstance1"))(verticleBuildAnimationInterfaceFactoryInterface, 0))));
         this.buildAnimationInterface = ((Animation)((void * (*)(void *, int))JR_method(buildAnimationInterfaceFactoryInterface, "getInstance1"))(buildAnimationInterfaceFactoryInterface, 0));
         this.baseAnimationInterface = ((Animation)((void * (*)(void *, int))JR_method(baseAnimationInterfaceFactoryInterface, "getInstance1"))(baseAnimationInterfaceFactoryInterface, 0));
@@ -168,8 +169,8 @@ public:
         this.indexedButShouldBeRotationAnimationInterface = ((IndexedAnimation)(((Animation)((void * (*)(void *, int))JR_method(animationInterfaceFactoryInterface, "getInstance1"))(animationInterfaceFactoryInterface, 0))));
         this.initAnimationInterface = this.indexedButShouldBeRotationAnimationInterface;
         this.destroyAnimationInterface = ((IndexedAnimation)(((Animation)((void * (*)(void *, void *))JR_method(proceduralAnimationInterfaceFactoryInterface, "getInstanceAnimation"))(proceduralAnimationInterfaceFactoryInterface, this.indexedButShouldBeRotationAnimationInterface))));
-        
-        animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+        jtemp6 = NullAnimationFactory_getFactoryInstance();
+        animation = jtemp6.getInstance1(0);
         this.rangeAnimation = animation;
         this.initRangeAnimation = animation;
         this.sensorRangeAnimation = animation;
@@ -213,9 +214,10 @@ public:
    }
    virtual void deselect()
    {
+      NullAnimationFactory jtemp8;
         Animation animation;
-        
-        animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+        jtemp8 = NullAnimationFactory_getFactoryInstance();
+        animation = jtemp8.getInstance1(0);
         this.rangeAnimation = animation;
         this.sensorRangeAnimation = animation;
         this.setSelected(false);

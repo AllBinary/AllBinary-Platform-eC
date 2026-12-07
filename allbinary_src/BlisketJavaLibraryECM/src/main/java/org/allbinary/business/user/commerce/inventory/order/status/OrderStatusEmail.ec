@@ -102,7 +102,7 @@ public:
                 this.logUtil.putF(JR_lit("Order Email"), this, JR_lit("emailStoreAdmin"));
             }
             adminEmailSubject = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Order ")), JR_ofString(this.orderHistory.getStatus()))), JR_ofString(JR_lit(" Attempt")));
-            adminEmailTextBody = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Order attempt: ")), JR_ofString(this.orderHistory.getId()))), JR_ofString(JR_lit(" Preprocessing by: ")))), JR_ofString(((JString)((void * (*)(void *))JR_method(this.user, "getUserName"))(this.user))));
+            adminEmailTextBody = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Order attempt: ")), JR_ofObject(this.orderHistory.getId()))), JR_ofString(JR_lit(" Preprocessing by: ")))), JR_ofString(((JString)((void * (*)(void *))JR_method(this.user, "getUserName"))(this.user))));
             adminBasicEmailInfo = ((BasicEmailInfo)((AdminEmailInfo { }).jinit_AdminEmailInfo_2(adminEmailSubject, adminEmailTextBody)));
             storeAdminBasicEmailInfo = ((BasicEmailInfo)((StoreEmailInfo { }).jinit_StoreEmailInfo_3(this.storeFrontInterface, adminEmailSubject, adminEmailTextBody)));
             storeAdminEmailInfo = (EmailInfo { }).jinit_EmailInfo_1(storeAdminBasicEmailInfo);
@@ -150,7 +150,7 @@ public:
                 this.logUtil.putF(JR_lit("Email User"), this, JR_lit("notifyUser()"));
             }
             subject = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Order ")), JR_ofString(this.orderHistory.getStatus()))), JR_ofString(JR_lit(" Attempt")));
-            textBody = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Order attempt: ")), JR_ofString(this.orderHistory.getId()))), JR_ofString(JR_lit(" Preprocessing by: ")))), JR_ofString(((JString)((void * (*)(void *))JR_method(this.user, "getUserName"))(this.user))));
+            textBody = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Order attempt: ")), JR_ofObject(this.orderHistory.getId()))), JR_ofString(JR_lit(" Preprocessing by: ")))), JR_ofString(((JString)((void * (*)(void *))JR_method(this.user, "getUserName"))(this.user))));
             basicEmailInfo = ((BasicEmailInfo)((StoreEmailInfo { }).jinit_StoreEmailInfo_3(this.storeFrontInterface, subject, textBody)));
             emailInfo = (EmailInfo { }).jinit_EmailInfo_1(basicEmailInfo);
             userEmailEventNameData = UserEmailEventNameData_getInstance1(this.orderHistory.getStatus());

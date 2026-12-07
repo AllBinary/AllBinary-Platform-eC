@@ -78,6 +78,7 @@ public:
       Replace jtemp2;
       CommonSeps jtemp3;
       StringValidationUtil jtemp4;
+      SearchParams jtemp5;
       AbPathData jtemp6;
       InputOutputTypeData jtemp7;
       Replace jtemp8;
@@ -110,8 +111,8 @@ public:
                 stringBuffer.append(((JString)((void * (*)(void *))JR_method(storeFront, "getCurrentHostNamePath"))(storeFront)));
                 stringBuffer.append(((JString)((void * (*)(void *))JR_method(storeFront, "getStaticPath"))(storeFront)));
                 stringBuffer.append(file);
-                
-                stringBuffer.append(this.searchRequest.getParams().getEndPage());
+                jtemp5 = this.searchRequest.getParams();
+                stringBuffer.append(jtemp5.getEndPage());
                 jtemp6 = AbPathData_getInstance();
                 stringBuffer.append(jtemp6.EXTENSION_SEP);
                 jtemp7 = InputOutputTypeData_getInstance();
@@ -139,6 +140,8 @@ public:
    }
    virtual JString searchSingleDynamicPage()
    {
+      Integer jtemp11;
+      SearchParams jtemp12;
       LogConfigTypeFactory jtemp13;
         {
             JR_Frame jtry2;
@@ -147,9 +150,9 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             JString * str;
             str = this.search();
-            
-            
-            { JString jreturnValue = str[this.searchRequest.getParams().getStartPageInt().intValue()]; JR_pop(&jtry2); return jreturnValue; }
+            jtemp12 = this.searchRequest.getParams();
+            jtemp11 = jtemp12.getStartPageInt();
+            { JString jreturnValue = str[jtemp11.intValue()]; JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

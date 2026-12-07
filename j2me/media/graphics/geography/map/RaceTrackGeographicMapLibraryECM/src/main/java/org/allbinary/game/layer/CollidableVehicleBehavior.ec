@@ -54,16 +54,18 @@ public:
    }
    virtual void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
    {
+      CollidableBaseBehavior jtemp1;
+      PickupBehavior jtemp2;
         CollisionTypeFactory collisionTypeFactory;
         CollisionType collisionType;
         collisionTypeFactory = CollisionTypeFactory_getInstance();
-        
-        collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
+        jtemp1 = collidableInterfaceCompositeInterface.getCollidableInferface();
+        collisionType = jtemp1.getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
             CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer;
             collidableDestroyableDamageableLayer = (((CollidableDestroyableDamageableLayer)(ownerLayer)));
-            
-            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(((JObject)(collidableInterfaceCompositeInterface)));
+            jtemp2 = collidableDestroyableDamageableLayer.getPickupBehavior();
+            jtemp2.doPickupLayer(((JObject)(collidableInterfaceCompositeInterface)));
         } else if (collisionType == collisionTypeFactory.COLLISION) {
             CollidableDestroyableDamageableBehavior::collide(ownerLayer, collidableInterfaceCompositeInterface);
         } else {
@@ -76,6 +78,22 @@ public:
    }
    virtual void collideVehicle(CollidableCompositeLayer ownerLayer, JObject vehiclePropertiesCompositeInterface)
    {
+      BasicDecimal jtemp3;
+      VelocityProperties jtemp4;
+      BasicDecimal jtemp5;
+      VelocityProperties jtemp6;
+      BasicDecimal jtemp7;
+      VelocityProperties jtemp8;
+      BasicDecimal jtemp9;
+      VelocityProperties jtemp10;
+      BasicDecimal jtemp11;
+      VelocityProperties jtemp12;
+      BasicDecimal jtemp13;
+      VelocityProperties jtemp14;
+      BasicDecimal jtemp15;
+      VelocityProperties jtemp16;
+      BasicDecimal jtemp17;
+      VelocityProperties jtemp18;
         JObject ownerVehicleLayerInterface;
         VehicleProperties ownerVehicleProperties;
         VehicleProperties vehicleProperties;
@@ -84,34 +102,34 @@ public:
         ownerVehicleLayerInterface = (((JObject)(ownerLayer)));
         ownerVehicleProperties = ((VehicleProperties)((void * (*)(void *))JR_method(ownerVehicleLayerInterface, "getVehicleProperties"))(ownerVehicleLayerInterface));
         vehicleProperties = ((VehicleProperties)((void * (*)(void *))JR_method(vehiclePropertiesCompositeInterface, "getVehicleProperties"))(vehiclePropertiesCompositeInterface));
-        
-        
-        
-        
-        impactVelocityX = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled();
-        
-        
-        
-        
-        impactVelocityY = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled();
+        jtemp4 = ownerVehicleProperties.getVelocityProperties();
+        jtemp6 = vehicleProperties.getVelocityProperties();
+        jtemp3 = jtemp4.getVelocityXBasicDecimalP();
+        jtemp5 = jtemp6.getVelocityXBasicDecimalP();
+        impactVelocityX = jtemp3.getUnscaled() - jtemp5.getUnscaled();
+        jtemp8 = ownerVehicleProperties.getVelocityProperties();
+        jtemp10 = vehicleProperties.getVelocityProperties();
+        jtemp7 = jtemp8.getVelocityYBasicDecimalP();
+        jtemp9 = jtemp10.getVelocityYBasicDecimalP();
+        impactVelocityY = jtemp7.getUnscaled() - jtemp9.getUnscaled();
         if (impactVelocityX != 0LL) {
             this.halfImpactVelocityX = (impactVelocityX >> 1);
-            
-            
-            ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX);
-            
-            
-            vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX);
+            jtemp12 = ownerVehicleProperties.getVelocityProperties();
+            jtemp11 = jtemp12.getVelocityXBasicDecimalP();
+            jtemp11.addlong(this.halfImpactVelocityX);
+            jtemp14 = vehicleProperties.getVelocityProperties();
+            jtemp13 = jtemp14.getVelocityXBasicDecimalP();
+            jtemp13.addlong(this.halfImpactVelocityX);
         } else {
         }
         if (impactVelocityY != 0LL) {
             this.halfImpactVelocityY = (impactVelocityY >> 1);
-            
-            
-            ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().addlong(this.halfImpactVelocityY);
-            
-            
-            vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityY);
+            jtemp16 = ownerVehicleProperties.getVelocityProperties();
+            jtemp15 = jtemp16.getVelocityYBasicDecimalP();
+            jtemp15.addlong(this.halfImpactVelocityY);
+            jtemp18 = vehicleProperties.getVelocityProperties();
+            jtemp17 = jtemp18.getVelocityXBasicDecimalP();
+            jtemp17.addlong(this.halfImpactVelocityY);
         } else {
         }
         this.collideFriction(ownerVehicleLayerInterface);
@@ -120,13 +138,17 @@ public:
    }
    void collideFriction(JObject vehiclePropertiesCompositeInterface)
    {
+      VehicleProperties jtemp19;
+      VehicleFrictionProperties jtemp20;
+      VehicleProperties jtemp21;
+      VehicleProperties jtemp22;
         VehicleFrictionProperties vehicleFrictionProperties;
-        
-        vehicleFrictionProperties = ((VehicleProperties)((void * (*)(void *))JR_method(vehiclePropertiesCompositeInterface, "getVehicleProperties"))(vehiclePropertiesCompositeInterface)).getVehicleFrictionProperties();
-        
-        
-        
-        ((VehicleProperties)((void * (*)(void *))JR_method(vehiclePropertiesCompositeInterface, "getVehicleProperties"))(vehiclePropertiesCompositeInterface)).getVehicleFrictionProperties().friction(((VehicleProperties)((void * (*)(void *))JR_method(vehiclePropertiesCompositeInterface, "getVehicleProperties"))(vehiclePropertiesCompositeInterface)).getVelocityProperties(), vehicleFrictionProperties.getCrashFrictionNominator());
+        jtemp19 = ((VehicleProperties)((void * (*)(void *))JR_method(vehiclePropertiesCompositeInterface, "getVehicleProperties"))(vehiclePropertiesCompositeInterface));
+        vehicleFrictionProperties = jtemp19.getVehicleFrictionProperties();
+        jtemp22 = ((VehicleProperties)((void * (*)(void *))JR_method(vehiclePropertiesCompositeInterface, "getVehicleProperties"))(vehiclePropertiesCompositeInterface));
+        jtemp21 = ((VehicleProperties)((void * (*)(void *))JR_method(vehiclePropertiesCompositeInterface, "getVehicleProperties"))(vehiclePropertiesCompositeInterface));
+        jtemp20 = jtemp21.getVehicleFrictionProperties();
+        jtemp20.friction(jtemp22.getVelocityProperties(), vehicleFrictionProperties.getCrashFrictionNominator());
    }
 };
 

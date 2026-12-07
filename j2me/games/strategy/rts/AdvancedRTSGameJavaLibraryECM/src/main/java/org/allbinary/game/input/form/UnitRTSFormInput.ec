@@ -63,6 +63,7 @@ public:
       BooleanFactory jtemp3;
       RTSGameStrings jtemp4;
       BooleanFactory jtemp5;
+      ABHashtable jtemp6;
       {
         SmallIntegerSingletonFactory smallIntegerSingletonFactory;
         BasicColorFactory basicColorFactory;
@@ -75,8 +76,8 @@ public:
         jtemp4 = RTSGameStrings_getInstance();
         jtemp5 = BooleanFactory_getInstance();
         this.newUnitGameNotificationEvent = (GameNotificationEvent { }).jinit_GameNotificationEvent_5(this, jtemp4.NEW_UNIT, smallIntegerSingletonFactory.getAt(2), basicColorFactory.WHITE, jtemp5.FALSE);
-        
-        this.getHashtable().put_2_ObjectObject((WorkWaypoint_jclinit(), WorkWaypoint_ID), smallIntegerSingletonFactory.getAt(50));
+        jtemp6 = this.getHashtable();
+        jtemp6.put((WorkWaypoint_jclinit(), WorkWaypoint_ID), smallIntegerSingletonFactory.getAt(50));
       }
       return this;
    }
@@ -92,6 +93,8 @@ public:
    }
    virtual void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, JObject rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int itemIndex)
    {
+      ABHashtable jtemp7;
+      ABHashtable jtemp8;
         RTSLayer associatedRtsLayer2;
         GeographicMapCellPositionAreaBase geographicMapCellPositionArea;
         GeographicMapCellPosition geographicMapCellPosition;
@@ -101,10 +104,10 @@ public:
         associatedRtsLayer2 = ((RTSLayer)(associatedRtsLayer));
         geographicMapCellPositionArea = associatedRtsLayer2.geographicMapCellPositionAreaBase;
         geographicMapCellPosition = geographicMapCellPositionArea.getNextSurroundingGeographicMapCellPosition();
-        
-        this.getHashtable().put_2_ObjectObject((Layer_jclinit(), Layer_ID), associatedRtsLayer);
-        
-        this.getHashtable().put_2_ObjectObject((UnitRTSFormInput_jclinit(), UnitRTSFormInput_DECAL_ID), ((BasicColor)((void * (*)(void *))JR_method((((JObject)(rtsPlayerLayerInterface))), "getDecalBasicColor"))((((JObject)(rtsPlayerLayerInterface))))));
+        jtemp7 = this.getHashtable();
+        jtemp7.put((Layer_jclinit(), Layer_ID), associatedRtsLayer);
+        jtemp8 = this.getHashtable();
+        jtemp8.put((UnitRTSFormInput_jclinit(), UnitRTSFormInput_DECAL_ID), ((BasicColor)((void * (*)(void *))JR_method((((JObject)(rtsPlayerLayerInterface))), "getDecalBasicColor"))((((JObject)(rtsPlayerLayerInterface))))));
         if (this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
             this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance3(layerManager, item, geographicMapCellPosition);
         } else {

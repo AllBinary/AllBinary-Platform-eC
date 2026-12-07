@@ -64,7 +64,10 @@ public:
    }
    virtual Node toXmlNode(Document document)
    {
+      JObject jtemp1;
       EntryData jtemp2;
+      BasicPaymentType jtemp3;
+      PaymentType jtemp4;
       PaymentTypeUtil jtemp5;
       LogConfigTypeFactory jtemp6;
         {
@@ -75,8 +78,8 @@ public:
             JString storeName;
             Node paymentGatewaysNode;
             int size;
-            
-            storeName = ((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getStoreName"))(this.getTransformInfoInterface()));
+            jtemp1 = this.getTransformInfoInterface();
+            storeName = ((JString)((void * (*)(void *))JR_method(jtemp1, "getStoreName"))(jtemp1));
             paymentGatewaysNode = document.createElement((PaymentGatewaysData_jclinit(), PaymentGatewaysData_NAME));
             size = this.paymentGatewayVector.size();
             { int index; for (index = 0; index < size; index++) {
@@ -86,10 +89,10 @@ public:
                 paymentType = ((BasicPaymentType)(this.paymentGatewayVector.get_(index)));
                 hashMap = paymentType.toHashMap();
                 jtemp5 = PaymentTypeUtil_getInstance();
-                
+                jtemp4 = jtemp5.getDefault(storeName);
                 jtemp2 = EntryData_getInstance();
-                
-                hashMap.put(jtemp2.DEFAULT, jtemp5.getDefault(storeName).getBasicPaymentType().getName());
+                jtemp3 = jtemp4.getBasicPaymentType();
+                hashMap.put(jtemp2.DEFAULT, jtemp3.getName());
                 paymentGatewayNode = ModDomHelper_createNodeWithValueNodes_3_DocumentStringHashMap(document, (PaymentGatewayData_jclinit(), PaymentGatewayData_NAME).toString(), hashMap);
                 paymentGatewaysNode.appendChild(paymentGatewayNode);
             } }

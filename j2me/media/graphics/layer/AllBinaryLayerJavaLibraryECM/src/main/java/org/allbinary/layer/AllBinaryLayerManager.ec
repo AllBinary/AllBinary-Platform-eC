@@ -84,32 +84,32 @@ public:
    }
    void appendProcessors(AllBinaryLayer layerInterface)
    {
-      int jtemp2;
+      LayerManager jtemp1;
         LayerProcessor layerProcessorInterface;
         this.createLayerManagerEvent.setLayerInterface(layerInterface);
         this.layerManagerEventHandler.fireEvent(this.createLayerManagerEvent);
         layerProcessorInterface = null;
-        index--; jtemp2 = index;
-        { int index; for (index = JR_len(this.basicLayerProcessorArray); jtemp2 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.basicLayerProcessorArray); --index >= 0; ) {
             layerProcessorInterface = this.basicLayerProcessorArray[index];
             if (layerProcessorInterface.isProcessorLayer(layerInterface)) {
-                
-                layerProcessorInterface.getLayerManager().append(layerInterface);
+                jtemp1 = layerProcessorInterface.getLayerManager();
+                jtemp1.append(layerInterface);
             }
         } }
    }
    virtual void remove(AllBinaryLayer layerInterface)
    {
-      int jtemp4;
+      LayerManager jtemp3;
         LayerProcessor layerProcessorInterface;
         this.deleteLayerManagerEvent.setLayerInterface(layerInterface);
         this.layerManagerEventHandler.fireDeleteEvent(this.deleteLayerManagerEvent);
         layerProcessorInterface = null;
-        index--; jtemp4 = index;
-        { int index; for (index = JR_len(this.basicLayerProcessorArray); jtemp4 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.basicLayerProcessorArray); --index >= 0; ) {
             layerProcessorInterface = this.basicLayerProcessorArray[index];
-            
-            layerProcessorInterface.getLayerManager().remove(layerInterface);
+            jtemp3 = layerProcessorInterface.getLayerManager();
+            jtemp3.remove(layerInterface);
         } }
         LayerManager::remove(layerInterface);
    }
@@ -126,14 +126,15 @@ public:
    }
    virtual void cleanup()
    {
+      LayerManager jtemp5;
         LayerProcessor layerProcessorInterface;
         int size;
         layerProcessorInterface = null;
         size = JR_len(this.basicLayerProcessorArray);
         { int index; for (index = 0; index < size; index++) {
             layerProcessorInterface = this.basicLayerProcessorArray[index];
-            
-            layerProcessorInterface.getLayerManager().cleanup();
+            jtemp5 = layerProcessorInterface.getLayerManager();
+            jtemp5.cleanup();
         } }
         LayerManager::cleanup();
    }

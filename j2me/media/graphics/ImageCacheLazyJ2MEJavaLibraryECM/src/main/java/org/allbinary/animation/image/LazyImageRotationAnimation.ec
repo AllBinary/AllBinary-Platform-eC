@@ -59,6 +59,7 @@ public:
    LazyImageRotationAnimation jinit_LazyImageRotationAnimation_5(int layoutIndex, int instanceId, ScaleProperties scaleProperties, BaseImageAnimationFactory animationInterfaceFactoryInterface, AnimationBehavior animationBehavior)
    {
       AngleFactory jtemp1;
+      NullRotationAnimationFactory jtemp2;
       AngleFactory jtemp3;
       ImageCache jtemp4;
       ImageCache jtemp5;
@@ -73,8 +74,8 @@ public:
         imageCache = ImageCacheFactory_getInstance();
         imageCache.add(this);
         this.scaleProperties = scaleProperties;
-        
-        this.NULL_INDEX_ANIMATION = ((IndexedAnimation)(NullRotationAnimationFactory_getFactoryInstance().getInstance1(0)));
+        jtemp2 = NullRotationAnimationFactory_getFactoryInstance();
+        this.NULL_INDEX_ANIMATION = ((IndexedAnimation)(jtemp2.getInstance1(0)));
         public class LazyImageRotationAnimation_ActualRotationAnimation : RotationAnimation
 {
 public:

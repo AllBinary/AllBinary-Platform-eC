@@ -96,6 +96,7 @@ public:
       BillingAddressesEntity jtemp2;
       ShippingAddressesEntity jtemp3;
       ShippingMethods jtemp4;
+      TaxFactory jtemp5;
       TaxFactory jtemp6;
       StringUtil jtemp7;
       OrderHistoryIdGenerator jtemp8;
@@ -143,8 +144,8 @@ public:
             basketInterface = order.getBasket();
             subTotal = ((Money)((void * (*)(void *))JR_method(basketInterface, "getSubTotal"))(basketInterface));
             jtemp6 = TaxFactory_getInstance();
-            
-            taxRate = jtemp6.getInstance2(abeClientInformation, storeFrontInterface).getTaxRate(shippingAddress, storeFrontInterface);
+            jtemp5 = jtemp6.getInstance2(abeClientInformation, storeFrontInterface);
+            taxRate = jtemp5.getTaxRate(shippingAddress, storeFrontInterface);
             tax = (Money { }).jinit_Money_0();
             total = (Money { }).jinit_Money_0();
             total.add_1_String(shippingCost.toString());
@@ -176,7 +177,7 @@ public:
                 vector.add(((JString)((void * (*)(void *))JR_method(paymentInterface, "getType"))(paymentInterface)));
                 vector.add(((JString)((void * (*)(void *))JR_method(paymentInterface, "getExpiration"))(paymentInterface)));
                 jtemp11 = (Random { }).jinit_Random_0();
-                random = jtemp11.nextInt_1((SuperCrypt_jclinit(), SuperCrypt_KEYMAX));
+                random = jtemp11.nextInt((SuperCrypt_jclinit(), SuperCrypt_KEYMAX));
                 jtemp12 = (SuperCrypt { }).jinit_SuperCrypt_1(random);
                 vector.add(jtemp12.encrypt(((JString)((void * (*)(void *))JR_method(paymentInterface, "getNumber"))(paymentInterface))));
                 jtemp13 = (Integer { }).jinit_Integer_1(random);

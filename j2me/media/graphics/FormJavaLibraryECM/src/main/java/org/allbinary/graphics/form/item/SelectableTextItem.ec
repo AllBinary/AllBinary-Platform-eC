@@ -42,12 +42,13 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
+      BasicColor jtemp1;
         ABStringComponent stringComponent;
         this.myFontProcessor.process(graphics);
         stringComponent = this.getLabelStringComponent();
         if (stringComponent != null) {
-            
-            graphics.setColor_1(stringComponent.getForegroundBasicColor().intValue());
+            jtemp1 = stringComponent.getForegroundBasicColor();
+            graphics.setColor(jtemp1.intValue());
         }
         graphics.drawString(this.getLabel(), x + 2, y, 0);
    }

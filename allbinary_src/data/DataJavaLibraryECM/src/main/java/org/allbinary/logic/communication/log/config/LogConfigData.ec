@@ -27,13 +27,13 @@ public class LogConfigData : JObject
 public:
    JString NAME;
    JString DESCRIPTION;
-   JString FILE;
+   JString FILE_;
 
    void jfields_LogConfigData()
    {
     this.NAME = JR_lit("LOG_CONFIG_NAME");
     this.DESCRIPTION = JR_lit("LOG_CONFIG_DESCRIPTION");
-    this.FILE = JR_lit("LOG_CONFIG_FILE");
+    this.FILE_ = JR_lit("LOG_CONFIG_FILE");
    }
    LogConfigData jinit_LogConfigData_0()
    {

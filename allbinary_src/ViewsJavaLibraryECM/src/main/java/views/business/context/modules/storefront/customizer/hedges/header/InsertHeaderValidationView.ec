@@ -59,6 +59,7 @@ public:
    InsertHeaderValidationView jinit_InsertHeaderValidationView_1(JObject transformInfoInterface)
    {
       MultipartRequestParams jtemp1;
+      WeblisketSession jtemp2;
       LogoData jtemp3;
       {
         HashMap multipartRequestHashMap;
@@ -68,8 +69,8 @@ public:
         jfields_InsertHeaderValidationView();
         jtemp1 = (MultipartRequestParams { }).jinit_MultipartRequestParams_1_PageContext(this.getPageContext());
         multipartRequestHashMap = jtemp1.toHashMap();
-        
-        storeFrontInterface = StoreFrontFactory_getInstance1(this.getWeblisketSession().getStoreName());
+        jtemp2 = this.getWeblisketSession();
+        storeFrontInterface = StoreFrontFactory_getInstance1(jtemp2.getStoreName());
         fullPath = JR_concat(JR_ofString(JR_concat(JR_ofString(URLGLOBALS_getWebappPath()), JR_ofString(((JString)((void * (*)(void *))JR_method(storeFrontInterface, "getCurrentHostNamePath"))(storeFrontInterface))))), JR_ofString(this.LOGOPATH));
         jtemp3 = LogoData_getInstance();
         multipartRequestHashMap.put(jtemp3.IMAGEPATH, fullPath);

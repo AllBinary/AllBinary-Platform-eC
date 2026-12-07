@@ -30,7 +30,7 @@ public:
 
    bool jimplements(const char * jname)
    {
-      return !strcmp(jname, "KeyInputViewCompositeInterface") || !strcmp(jname, "ViewCompositeInterface") || JObject::jimplements(jname);
+      return !strcmp(jname, "KeyInputViewCompositeInterface") || JObject::jimplements(jname);
    }
 
    NullKeyInputViewComposite jinit_NullKeyInputViewComposite_0()

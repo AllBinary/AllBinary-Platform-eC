@@ -82,13 +82,12 @@ public:
    }
    virtual void removeNonAIInputGameKeyEvents()
    {
-      int jtemp3;
         BasicArrayList list;
         GameKeyEvent gameKeyEvent;
         list = this.gameKeyEventList;
         gameKeyEvent = null;
-        index--; jtemp3 = index;
-        { int index; for (index = list.size(); jtemp3 >= 0; ) {
+        
+        { int index; for (index = list.size(); --index >= 0; ) {
             gameKeyEvent = ((GameKeyEvent)(list.objectArray[index]));
             if (gameKeyEvent.getSourceId() != 1) {
                 list.removeAt(index);
@@ -97,7 +96,6 @@ public:
    }
    virtual void update()
    {
-      int jtemp4;
         BasicArrayList removeList;
         BasicArrayList list;
         int size;
@@ -107,8 +105,8 @@ public:
         { int index; for (index = 0; index < size; index++) {
             JObject anyType;
             anyType = removeList.objectArray[index];
-            index2--; jtemp4 = index2;
-            { int index2; for (index2 = list.size(); jtemp4 >= 0; ) {
+            
+            { int index2; for (index2 = list.size(); --index2 >= 0; ) {
                 if (list.objectArray[index2] == anyType) {
                     list.removeAt(index2);
                 }

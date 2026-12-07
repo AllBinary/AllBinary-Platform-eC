@@ -161,6 +161,7 @@ public:
    virtual Image * getImageArray(Image * originalImageArray)
    {
       ImageCreationUtil jtemp3;
+      Graphics jtemp4;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -177,8 +178,8 @@ public:
                 originalImage = originalImageArray[index];
                 jtemp3 = ImageCreationUtil_getInstance();
                 image = jtemp3.createImageWH(originalImage.getWidth(), originalImage.getHeight());
-                
-                image.getGraphics().drawImage(originalImage, 0, 0, (Anchor_jclinit(), Anchor_TOP_LEFT));
+                jtemp4 = image.getGraphics();
+                jtemp4.drawImage(originalImage, 0, 0, (Anchor_jclinit(), Anchor_TOP_LEFT));
                 newImageArray[index] = image;
             } }
             { Image * jreturnValue = newImageArray; JR_pop(&jtry1); return jreturnValue; }

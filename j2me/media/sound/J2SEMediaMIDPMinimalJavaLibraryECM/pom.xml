@@ -142,7 +142,7 @@
         
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-midpEC</artifactId>
+            <artifactId>microemu-midp-for-polyglotEC</artifactId>
             <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
@@ -150,14 +150,14 @@
         Public microemu
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-midpEC</artifactId>
+            <artifactId>microemu-midp-for-polyglotEC</artifactId>
             <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
         Custom microemu
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-midpEC</artifactId>
+            <artifactId>microemu-midp-for-polyglotEC</artifactId>
             <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
@@ -165,7 +165,7 @@
         
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-jsr-135EC</artifactId>
+            <artifactId>microemu-jsr-135-for-polyglotEC</artifactId>
             <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
@@ -173,14 +173,14 @@
         Public microemu
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-jsr-135EC</artifactId>
+            <artifactId>microemu-jsr-135-for-polyglotEC</artifactId>
             <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
         Custom microemu
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-jsr-135EC</artifactId>
+            <artifactId>microemu-jsr-135-for-polyglotEC</artifactId>
             <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>

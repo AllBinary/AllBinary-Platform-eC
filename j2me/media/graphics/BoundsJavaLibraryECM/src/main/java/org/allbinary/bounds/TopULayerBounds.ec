@@ -37,15 +37,17 @@ public:
    }
    virtual void visit(JObject boundsVisitorInterface)
    {
+      GPoint jtemp1;
+      GPoint jtemp2;
         if (((int (*)(void *))JR_method(boundsVisitorInterface, "getX"))(boundsVisitorInterface) > this.rectangle.getMaxX()) {
             ((void (*)(void *))JR_method(boundsVisitorInterface, "maxX"))(boundsVisitorInterface);
         }
-        
-        if (((int (*)(void *))JR_method(boundsVisitorInterface, "getX"))(boundsVisitorInterface) < this.rectangle.getPoint().getX()) {
+        jtemp1 = this.rectangle.getPoint();
+        if (((int (*)(void *))JR_method(boundsVisitorInterface, "getX"))(boundsVisitorInterface) < jtemp1.getX()) {
             ((void (*)(void *))JR_method(boundsVisitorInterface, "minX"))(boundsVisitorInterface);
         }
-        
-        if (((int (*)(void *))JR_method(boundsVisitorInterface, "getY"))(boundsVisitorInterface) < this.rectangle.getPoint().getY()) {
+        jtemp2 = this.rectangle.getPoint();
+        if (((int (*)(void *))JR_method(boundsVisitorInterface, "getY"))(boundsVisitorInterface) < jtemp2.getY()) {
             ((void (*)(void *))JR_method(boundsVisitorInterface, "minY"))(boundsVisitorInterface);
         }
    }

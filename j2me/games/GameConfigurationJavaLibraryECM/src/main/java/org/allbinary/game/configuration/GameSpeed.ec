@@ -36,22 +36,26 @@ public:
    virtual int getSpeed()
    {
       GameConfigurationCentral jtemp1;
+      Integer jtemp2;
+      Integer jtemp3;
         GameConfiguration speedGameConfiguration;
         jtemp1 = GameConfigurationCentral_getInstance();
         speedGameConfiguration = jtemp1.SPEED;
-        
-        
-        return (speedGameConfiguration.getMaxValue().intValue() - speedGameConfiguration.getValue().intValue() + 1);
+        jtemp2 = speedGameConfiguration.getMaxValue();
+        jtemp3 = speedGameConfiguration.getValue();
+        return (jtemp2.intValue() - jtemp3.intValue() + 1);
    }
    virtual int getDelay()
    {
       GameConfigurationCentral jtemp4;
+      Integer jtemp5;
+      Integer jtemp6;
         GameConfiguration speedGameConfiguration;
         jtemp4 = GameConfigurationCentral_getInstance();
         speedGameConfiguration = jtemp4.SPEED;
-        
-        
-        return 19 * (speedGameConfiguration.getMaxValue().intValue() - speedGameConfiguration.getValue().intValue());
+        jtemp5 = speedGameConfiguration.getMaxValue();
+        jtemp6 = speedGameConfiguration.getValue();
+        return 19 * (jtemp5.intValue() - jtemp6.intValue());
    }
 };
 

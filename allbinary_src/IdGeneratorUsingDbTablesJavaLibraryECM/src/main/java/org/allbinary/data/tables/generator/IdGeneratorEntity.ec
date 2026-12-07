@@ -97,7 +97,7 @@ public:
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("results do not match")));
         }
         value = ((JString)(hashMap.get_(this.VALUE)));
-        return Long_parseLong_1(value);
+        return Long_parseLong(value);
    }
    virtual void insert(BasicArrayList values)
    {

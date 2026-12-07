@@ -37,7 +37,7 @@ public:
 
    bool jimplements(const char * jname)
    {
-      return !strcmp(jname, "GL11") || !strcmp(jname, "GL10") || JOGL10::jimplements(jname);
+      return !strcmp(jname, "GL11") || !strcmp(jname, "GL10") || !strcmp(jname, "GL") || JOGL10::jimplements(jname);
    }
    JOGL11 jinit_JOGL11_1(JObject gl)
    {

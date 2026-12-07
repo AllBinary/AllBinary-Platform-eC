@@ -143,8 +143,9 @@ public:
    }
    virtual void showDialog()
    {
-        
-        this.actionScriptOutputJPanel.getCapturedImageActionJDialog().setVisible(true);
+      JDialog jtemp8;
+        jtemp8 = this.actionScriptOutputJPanel.getCapturedImageActionJDialog();
+        jtemp8.setVisible(true);
    }
    virtual bool isSaved()
    {

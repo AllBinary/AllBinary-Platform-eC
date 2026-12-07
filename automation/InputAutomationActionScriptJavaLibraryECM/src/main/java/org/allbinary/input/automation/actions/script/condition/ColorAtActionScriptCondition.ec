@@ -157,8 +157,9 @@ public:
    }
    virtual void showDialog()
    {
-        
-        this.colorAtActionScriptConditionJPanel.getColorAtActionJDialog().setVisible(true);
+      JDialog jtemp15;
+        jtemp15 = this.colorAtActionScriptConditionJPanel.getColorAtActionJDialog();
+        jtemp15.setVisible(true);
    }
    virtual HashMap toHashMap()
    {
@@ -215,7 +216,7 @@ public:
         automaticCacheInterface = ColorCacheFactory_getInstance();
         jtemp25 = this.getPoint();
         jtemp26 = this.getPoint();
-        colorInteger = Integer_valueOf_1(bufferedImage.getRGB(jtemp25.x, jtemp26.y));
+        colorInteger = Integer_valueOf(bufferedImage.getRGB(jtemp25.x, jtemp26.y));
         colorCacheable = ((ColorCacheable)(((JObject)((void * (*)(void *, void *))JR_method(automaticCacheInterface, "get_"))(automaticCacheInterface, colorInteger))));
         color = colorCacheable.getColor();
         if (((bool (*)(void *, void *))JR_method(this.colorRangeInterface, "isInRange"))(this.colorRangeInterface, color)) {

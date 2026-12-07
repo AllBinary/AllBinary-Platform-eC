@@ -62,6 +62,7 @@ public:
    }
    virtual void removeItem(JString id)
    {
+      JString jtemp1;
         JObject * itemArray;
         int size;
         itemArray = this.items.toArray();
@@ -69,14 +70,15 @@ public:
         { int index; for (index = 0; index < size; index++) {
             Item item;
             item = ((Item)(itemArray[index]));
-            
-            if (item.getId().compareTo(id) == 0) {
+            jtemp1 = item.getId();
+            if (jtemp1.compareTo(id) == 0) {
                 this.items.remove(item);
             }
         } }
    }
    virtual void adjustItem(JString id, JString num)
    {
+      JString jtemp2;
         JObject * itemArray;
         int size;
         itemArray = this.items.toArray();
@@ -84,8 +86,8 @@ public:
         { int index; for (index = 0; index < size; index++) {
             Item item;
             item = ((Item)(itemArray[index]));
-            
-            if (item.getId().compareTo(id) == 0) {
+            jtemp2 = item.getId();
+            if (jtemp2.compareTo(id) == 0) {
                 item.setNumber(num);
             }
         } }
@@ -103,10 +105,10 @@ public:
         { int index; for (index = 0; index < size; index++) {
             Item item;
             item = ((Item)(itemArray[index]));
-            jtemp3 = (Float { }).jinit_Float_1_float(item.getWeight());
+            jtemp3 = (Float { }).jinit_Float_1_String(item.getWeight());
             weightFloat += jtemp3.floatValue();
         } }
-        jtemp4 = (Float { }).jinit_Float_1_float(weightFloat);
+        jtemp4 = (Float { }).jinit_Float_1(weightFloat);
         return jtemp4.toString();
    }
    virtual Integer getNumberOfItems()
@@ -130,6 +132,7 @@ public:
    }
    virtual Integer getNumberOf(JString id)
    {
+      JString jtemp5;
         JObject * itemArray;
         int size;
         itemArray = this.items.toArray();
@@ -137,9 +140,9 @@ public:
         { int index; for (index = 0; index < size; index++) {
             Item item;
             item = ((Item)(itemArray[index]));
-            
-            if (item.getId().compareTo(id) == 0) {
-                return (Integer { }).jinit_Integer_1(item.getNumber());
+            jtemp5 = item.getId();
+            if (jtemp5.compareTo(id) == 0) {
+                return (Integer { }).jinit_Integer_1_String(item.getNumber());
             }
         } }
         return (Integer { }).jinit_Integer_1(0);

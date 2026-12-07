@@ -44,13 +44,14 @@ public:
    ReleaseTouchInputToGameKeyEventAction jinit_ReleaseTouchInputToGameKeyEventAction_0()
    {
       TouchMotionGestureFactory jtemp4;
+      PersistentInputMapping jtemp5;
       PlatformInputMappingFactory jtemp6;
       GameKeyEventFactory jtemp7;
       {
         jtemp6 = PlatformInputMappingFactory_getInstance();
         jtemp4 = TouchMotionGestureFactory_getInstance();
-        
-        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Release Action"), jtemp4.RELEASED, jtemp6.getPersistentInputMappingInstance().getInputMapping());
+        jtemp5 = jtemp6.getPersistentInputMappingInstance();
+        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Release Action"), jtemp4.RELEASED, jtemp5.getInputMapping());
         jfields_ReleaseTouchInputToGameKeyEventAction();
         {
             JR_Frame jtry1;

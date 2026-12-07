@@ -161,6 +161,7 @@ public:
    void jfields_StartCanvas()
    {
       GameRunnable jtemp1;
+      PersistentInputMapping jtemp2;
       PlatformInputMappingFactory jtemp3;
       InputFeatureFactory jtemp23;
       GameKeyFactory jtemp24;
@@ -188,8 +189,8 @@ public:
     jtemp1 = NullWaitGameRunnable_getInstance();
     this.tempWait = jtemp1.WAIT;
     jtemp3 = PlatformInputMappingFactory_getInstance();
-    
-    this.inputToGameKeyMapping = jtemp3.getPersistentInputMappingInstance().getInputMapping();
+    jtemp2 = jtemp3.getPersistentInputMappingInstance();
+    this.inputToGameKeyMapping = jtemp2.getInputMapping();
     this.gameRunnable = NullWaitGameRunnable_getInstance();
     this.progressPaintable = ProgressCanvasFactory_getLazyInstance();
     jtemp23 = InputFeatureFactory_getInstance();
@@ -280,6 +281,7 @@ public:
    {
       LockableFeatureFactory jtemp14;
       HighScoreCommands jtemp15;
+      GenericOperatingSystem jtemp16;
       OperatingSystemFactory jtemp17;
       HighScoreCommands jtemp18;
         GameCommandsFactory gameCommandsFactory;
@@ -313,8 +315,8 @@ public:
                 if (setjmp(jtry2.buf) == 0) {
                 bool isOverScan;
                 jtemp17 = OperatingSystemFactory_getInstance();
-                
-                isOverScan = jtemp17.getOperatingSystemInstance().isOverScan();
+                jtemp16 = jtemp17.getOperatingSystemInstance();
+                isOverScan = jtemp16.isOverScan();
                 if ((SWTUtil_jclinit(), SWTUtil_isSWT)) {
                     commandList.add((GameInputMappingCanvas_jclinit(), GameInputMappingCanvas_DISPLAY));
                 } else if (!isOverScan) {
@@ -580,13 +582,14 @@ public:
    }
    virtual void updateDemoState()
    {
+      Integer jtemp39;
       SmallIntegerSingletonFactory jtemp40;
       StatePaintable jtemp41;
       SpecialAnimation jtemp42;
         GameAdState gameAdState;
         jtemp40 = SmallIntegerSingletonFactory_getInstance();
-        
-        PreLogUtil_put(jtemp40.createInstance(this.state).toString(), this, this.SET_STATE);
+        jtemp39 = jtemp40.createInstance(this.state);
+        PreLogUtil_put(jtemp39.toString(), this, this.SET_STATE);
         jtemp41 = this.getBasicGameDemoPaintable();
         jtemp41.setState(this.state);
         if (this.state == 0) {

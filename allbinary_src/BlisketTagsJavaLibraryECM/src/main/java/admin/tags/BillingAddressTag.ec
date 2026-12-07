@@ -140,6 +140,8 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp5;
+      JString jtemp6;
         {
             JR_Frame jtry3;
             Throwable jrethrow3 = null;
@@ -147,11 +149,11 @@ public:
             if (setjmp(jtry3.buf) == 0) {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    
-                    if (this.getCommand().compareTo((BillingAddressData_jclinit(), BillingAddressData_SELECT)) == 0) {
+                    jtemp5 = this.getCommand();
+                    if (jtemp5.compareTo((BillingAddressData_jclinit(), BillingAddressData_SELECT)) == 0) {
                         this.set_();
                         { int jreturnValue = this.EVAL_BODY_INCLUDE; JR_pop(&jtry3); return jreturnValue; }
-                    } else if (this.getCommand().compareTo((BillingAddressData_jclinit(), BillingAddressData_SETTOSHIPPINGADDRESS)) == 0) {
+                    } else if (jtemp6.compareTo((BillingAddressData_jclinit(), BillingAddressData_SETTOSHIPPINGADDRESS)) == 0) {
                         this.setToShippingAddress();
                     } else {
                         { int jreturnValue = TableTag::doStartTag(); JR_pop(&jtry3); return jreturnValue; }

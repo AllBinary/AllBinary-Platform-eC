@@ -64,6 +64,8 @@ public:
    }
    GameOptionsForm jinit_GameOptionsForm_4(JObject commandListener, JString title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor)
    {
+      GameFeatureChoiceGroups jtemp1;
+      GameFeatureChoiceGroups jtemp2;
       {
         GameFeatureFormUtil gameFeatureFormUtil;
         jinit_CommandForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor);
@@ -71,10 +73,10 @@ public:
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.addConfiguration();
         gameFeatureFormUtil = GameFeatureFormUtil_getInstance();
-        
-        gameFeatureFormUtil.addChoiceGroup(this, GameFeatureChoiceGroups_getExclusiveInstance().get_(), (Choice_jclinit(), Choice_EXCLUSIVE));
-        
-        gameFeatureFormUtil.addChoiceGroup(this, GameFeatureChoiceGroups_getMultipleInstance().get_(), (Choice_jclinit(), Choice_MULTIPLE));
+        jtemp1 = GameFeatureChoiceGroups_getExclusiveInstance();
+        gameFeatureFormUtil.addChoiceGroup(this, jtemp1.get_(), (Choice_jclinit(), Choice_EXCLUSIVE));
+        jtemp2 = GameFeatureChoiceGroups_getMultipleInstance();
+        gameFeatureFormUtil.addChoiceGroup(this, jtemp2.get_(), (Choice_jclinit(), Choice_MULTIPLE));
         this.initCommands(commandListener);
         this.setItemStateListener((GameFeatureItemStateListener { }).jinit_GameFeatureItemStateListener_1(this));
         this.addTextFieldsIfSimulated();
@@ -89,13 +91,14 @@ public:
    void addTextFieldsIfSimulated()
    {
       OrientationData jtemp3;
+      GameFeatureChoiceGroups jtemp4;
       SensorFeatureFactory jtemp5;
         JString key;
         ABHashtable hashtable;
         jtemp3 = OrientationData_getInstance();
         key = jtemp3.ORIENTATION_SENSOR_INPUT;
-        
-        hashtable = GameFeatureChoiceGroups_getExclusiveInstance().get_();
+        jtemp4 = GameFeatureChoiceGroups_getExclusiveInstance();
+        hashtable = jtemp4.get_();
         if (hashtable != null) {
             JObject listCanBeNull;
             listCanBeNull = hashtable.get_(key);
@@ -180,6 +183,7 @@ public:
       GameConfigurationUtil jtemp12;
       StdUtil jtemp13;
       GameConfigurationCentral jtemp14;
+      Integer jtemp15;
         int size;
         LcduiItem item;
         ABHashtable hashtable;
@@ -205,18 +209,18 @@ public:
         hashtable = jtemp13.createHashtable();
         jtemp14 = GameConfigurationCentral_getInstance();
         SCALE = jtemp14.SCALE;
-        
-        hashtable.put_2_ObjectObject(SCALE.getName(), JR_ofInt(SCALE.getValue().intValue()));
+        jtemp15 = SCALE.getValue();
+        hashtable.put(SCALE.getName(), JR_ofInt(jtemp15.intValue()));
         keyValuePersistance = GameConfigurationPersistanceSingleton_getInstance();
         keyValuePersistance.clear();
-        keyValuePersistance.loadAll_1_AbeClientInformationInterface(abeClientInformation);
+        keyValuePersistance.loadAll(abeClientInformation);
         list = keyValuePersistance.getIds();
-        keyValuePersistance.save_2(abeClientInformation, hashtable);
+        keyValuePersistance.save(abeClientInformation, hashtable);
         size2 = list.size();
         integer = null;
         { int index; for (index = 0; index < size2; index++) {
             integer = ((Integer)(list.objectArray[index]));
-            keyValuePersistance.delete__2(abeClientInformation, integer.intValue());
+            keyValuePersistance.delete_(abeClientInformation, integer.intValue());
         } }
    }
 };

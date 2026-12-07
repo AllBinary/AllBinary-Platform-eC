@@ -37,9 +37,10 @@ public:
    Image image;
    HackRotationSpriteIndexedAnimation jinit_HackRotationSpriteIndexedAnimation_4(Sprite sprite, Image image, AngleInfo angleInfo, AnimationBehavior animationBehavior)
    {
+      AngleIncrementInfo jtemp1;
       {
-        
-        jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(360 / ((int) angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior);
+        jtemp1 = angleInfo.getAngleIncrementInfo();
+        jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(360 / ((int) jtemp1.getAngleIncrement())), animationBehavior);
         this.sprite = sprite;
         this.image = image;
       }

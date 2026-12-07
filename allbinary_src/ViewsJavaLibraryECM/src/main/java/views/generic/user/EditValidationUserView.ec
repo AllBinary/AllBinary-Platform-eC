@@ -97,6 +97,7 @@ public:
    }
    virtual JString validationInfo()
    {
+      Boolean jtemp5;
       UserName jtemp6;
       LogConfigTypeFactory jtemp7;
       UserEntity jtemp8;
@@ -110,8 +111,8 @@ public:
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             jtemp6 = UserName_getInstance();
-            
-            if (jtemp6.isValid_1(this.userName).booleanValue()) {
+            jtemp5 = jtemp6.isValid_1(this.userName);
+            if (jtemp5.booleanValue()) {
                 jtemp7 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.VIEW)) {
                     this.logUtil.putF(JR_lit("User Name is valid"), this, JR_lit("validationInfo()"));

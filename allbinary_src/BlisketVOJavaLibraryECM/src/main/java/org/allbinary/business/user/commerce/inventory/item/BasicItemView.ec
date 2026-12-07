@@ -70,6 +70,7 @@ public:
    {
       LogConfigTypeFactory jtemp1;
       StringUtil jtemp2;
+      Money jtemp3;
         HashMap hashMap;
         JString EMPTY_STRING;
         StringUtil stringUtil;
@@ -90,7 +91,7 @@ public:
         stringUtil = StringUtil_getInstance();
         keySet = hashMap.keySet();
         node = document.createElement(this.basicItemData.ITEM);
-        nameArray = ((void (*)(void *))JR_method(keySet, "toArray"))(keySet);
+        nameArray = ((JObject *)((void * (*)(void *))JR_method(keySet, "toArray"))(keySet));
         size2 = JR_len(nameArray);
         { int index; for (index = 0; index < size2; index++) {
             JString name;
@@ -100,8 +101,8 @@ public:
             value = stringUtil.getNonNull(value);
             node.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, name, value));
         } }
-        
-        totalNode = ModDomHelper_createNameValueNodes_3_DocumentStringString(document, this.basicItemData.TOTAL, ((Money)((void * (*)(void *))JR_method(this.itemInterface, "getTotal"))(this.itemInterface)).toString());
+        jtemp3 = ((Money)((void * (*)(void *))JR_method(this.itemInterface, "getTotal"))(this.itemInterface));
+        totalNode = ModDomHelper_createNameValueNodes_3_DocumentStringString(document, this.basicItemData.TOTAL, jtemp3.toString());
         node.appendChild(totalNode);
         size = this.vector.size();
         { int index; for (index = 0; index < size; index++) {

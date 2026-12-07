@@ -48,7 +48,7 @@ public class OpenGLConfiguration : JObject
 {
 public:
    LogUtil logUtil;
-   JString FILE;
+   JString FILE_;
    CommonStrings commonStrings;
    TsUtil tsUtil;
    bool opengl;
@@ -64,7 +64,7 @@ public:
       OpenGLFeatureFactory jtemp5;
       OpenGLFeatureFactory jtemp6;
     this.logUtil = LogUtil_getInstance();
-    this.FILE = JR_lit("OpenGLConfiguration.dat");
+    this.FILE_ = JR_lit("OpenGLConfiguration.dat");
     this.commonStrings = CommonStrings_getInstance();
     this.tsUtil = TsUtil_getInstance();
     this.opengl = false;
@@ -89,7 +89,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             jtemp7 = FileFactory_getInstance();
-            if (jtemp7.isFile(this.FILE)) {
+            if (jtemp7.isFile(this.FILE_)) {
                 this.read();
             } else {
                 this.write();
@@ -123,7 +123,7 @@ public:
         openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
         fileInputStreamFactory = FileStreamFactory_getInstance();
         jtemp8 = StringUtil_getInstance();
-        fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(jtemp8.EMPTY_STRING, this.FILE);
+        fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(jtemp8.EMPTY_STRING, this.FILE_);
         dataInputStream = (DataInputStream { }).jinit_DataInputStream_1(fileInputStream);
         openGLValue = dataInputStream.readInt();
         if (openGLValue == 0) {
@@ -192,7 +192,7 @@ public:
             PreLogUtil_put(JR_concat(JR_ofString(JR_lit("Write Configuration: ")), JR_ofString(this.toString())), this, JR_lit("write"));
             fileInputStreamFactory = FileStreamFactory_getInstance();
             jtemp10 = StringUtil_getInstance();
-            fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(jtemp10.EMPTY_STRING, this.FILE);
+            fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(jtemp10.EMPTY_STRING, this.FILE_);
             dataOutputStream = (AbDataOutputStream { }).jinit_AbDataOutputStream_1(fileOutputStream);
             closeable = dataOutputStream;
             if (this.isOpenGL()) {

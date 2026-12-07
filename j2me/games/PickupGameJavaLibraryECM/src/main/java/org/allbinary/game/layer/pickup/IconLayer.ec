@@ -65,11 +65,12 @@ IconLayer IconLayer_NULL_ICON_LAYER;
 void IconLayer_jclinit()
 {
    static bool jdone = false;
+      NullAnimationFactory jtemp1;
    if (jdone) return;
    jdone = true;
-   
+   jtemp1 = NullAnimationFactory_getFactoryInstance();
     
-   IconLayer_NULL_ICON_LAYER = (IconLayer { }).jinit_IconLayer_3(NullAnimationFactory_getFactoryInstance().getInstance1(0), 0, 0);
+   IconLayer_NULL_ICON_LAYER = (IconLayer { }).jinit_IconLayer_3(jtemp1.getInstance1(0), 0, 0);
 }
 
 

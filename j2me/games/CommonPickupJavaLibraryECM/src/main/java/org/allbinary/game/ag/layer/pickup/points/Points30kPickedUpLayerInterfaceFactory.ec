@@ -53,19 +53,21 @@ public:
    Points30kPickedUpLayerInterfaceFactory jinit_Points30kPickedUpLayerInterfaceFactory_0()
    {
       PickedUpLayerTypeFactory jtemp2;
+      JObject jtemp3;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp4;
       PointsResources jtemp5;
+      JObject jtemp6;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp7;
       PointsResources jtemp8;
       {
         jtemp5 = PointsResources_getInstance();
         jtemp4 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         jtemp8 = PointsResources_getInstance();
-        
+        jtemp3 = jtemp4.get_(jtemp5.RESOURCE_3);
         jtemp7 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         jtemp2 = PickedUpLayerTypeFactory_getInstance();
-        
-        jinit_PickedUpLayerInterfaceFactory_3(jtemp2.POINTS, IconLayerFactory_getInstance3(((Animation)((void * (*)(void *, int))JR_method(jtemp4.get_(jtemp5.RESOURCE_3), "getInstance1"))(jtemp4.get_(jtemp5.RESOURCE_3), 0)), 10, 10), ((Animation)((void * (*)(void *, int))JR_method(jtemp7.get_(jtemp8.RESOURCE_3), "getInstance1"))(jtemp7.get_(jtemp8.RESOURCE_3), 0)));
+        jtemp6 = jtemp7.get_(jtemp8.RESOURCE_3);
+        jinit_PickedUpLayerInterfaceFactory_3(jtemp2.POINTS, IconLayerFactory_getInstance3(((Animation)((void * (*)(void *, int))JR_method(jtemp3, "getInstance1"))(jtemp3, 0)), 10, 10), ((Animation)((void * (*)(void *, int))JR_method(jtemp6, "getInstance1"))(jtemp6, 0)));
         jfields_Points30kPickedUpLayerInterfaceFactory();
       }
       return this;

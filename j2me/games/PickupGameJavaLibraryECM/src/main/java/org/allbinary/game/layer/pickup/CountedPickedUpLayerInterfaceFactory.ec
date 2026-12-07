@@ -78,12 +78,13 @@ void CountedPickedUpLayerInterfaceFactory_jclinit()
 {
    static bool jdone = false;
       PickedUpLayerTypeFactory jtemp1;
+      NullAnimationFactory jtemp2;
    if (jdone) return;
    jdone = true;
    jtemp1 = PickedUpLayerTypeFactory_getInstance();
+    jtemp2 = NullAnimationFactory_getFactoryInstance();
     
-    
-   CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY = (CountedPickedUpLayerInterfaceFactory { }).jinit_CountedPickedUpLayerInterfaceFactory_3(jtemp1.NONE, (IconLayer_jclinit(), IconLayer_NULL_ICON_LAYER), NullAnimationFactory_getFactoryInstance().getInstance1(0));
+   CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY = (CountedPickedUpLayerInterfaceFactory { }).jinit_CountedPickedUpLayerInterfaceFactory_3(jtemp1.NONE, (IconLayer_jclinit(), IconLayer_NULL_ICON_LAYER), jtemp2.getInstance1(0));
 }
 
 

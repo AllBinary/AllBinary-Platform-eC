@@ -300,7 +300,7 @@ public:
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.SQLLOGGING)) {
                     this.logUtil.putF(JR_concat(JR_ofString(this.APPENDING), JR_ofString(sqlStatementLine)), this, this.METHOD_BACKUP_TABLE);
                 }
-                outputStream.write_1_byteA(sqlStatementLine.getBytes());
+                outputStream.writeBytes(sqlStatementLine.getBytes(), 0, JR_len(sqlStatementLine.getBytes()));
             }
             jtemp14 = StreamUtil_getInstance();
             jtemp14.close(outputStream);
@@ -324,7 +324,9 @@ public:
    virtual JString restoreTable(AbSqlTable abSqlTable, Portion portion)
    {
       PATH_GLOBALS jtemp16;
+      Integer jtemp17;
       LogConfigTypeFactory jtemp18;
+      Integer jtemp19;
       LogConfigTypeFactory jtemp20;
       LogConfigTypeFactory jtemp21;
         JString tableName;
@@ -346,8 +348,8 @@ public:
             JString line;
             jtemp16 = PATH_GLOBALS_getInstance();
             path = JR_concat(JR_ofString(URLGLOBALS_getMainPath()), JR_ofString(jtemp16.BACKUP_PATH));
-            
-            current = portion.getCurrent().intValue();
+            jtemp17 = portion.getCurrent();
+            current = jtemp17.intValue();
             if (current == 0) {
                 if (Directory_create_1_AbPath((AbPath { }).jinit_AbPath_1(path))) {
                     jtemp18 = LogConfigTypeFactory_getInstance();
@@ -359,8 +361,8 @@ public:
             backupFile = AbFile_createAbFile(path, JR_concat(JR_ofString(tableName), JR_ofString(this.EXTENSION)));
             bufferedLineReader = (BufferedLineReader { }).jinit_BufferedLineReader_1(backupFile);
             size = bufferedLineReader.getSize();
-            
-            section = size / ((int64) portion.getTotal().intValue()) + 1LL;
+            jtemp19 = portion.getTotal();
+            section = size / jtemp19.intValue() + 1;
             start = section * ((int64) current);
             end = start + section;
             if (end > size) {

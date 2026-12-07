@@ -47,6 +47,7 @@ public:
    }
    virtual JString translate_2_StringString(JString xsltFilePath, JString xmlFilePath)
    {
+      OutputStream jtemp1;
       XslHelper jtemp2;
         {
             JR_Frame jtry1;
@@ -56,8 +57,8 @@ public:
             ByteArrayOutputStream outputStream;
             outputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
             jtemp2 = XslHelper_getInstance();
-            
-            { JString jreturnValue = jtemp2.translate_3_StreamSourceStreamSourceStreamResult((StreamSource { }).jinit_StreamSource_1(xsltFilePath), (StreamSource { }).jinit_StreamSource_1(xmlFilePath), (StreamResult { }).jinit_StreamResult_1(outputStream)).toString(); JR_pop(&jtry1); return jreturnValue; }
+            jtemp1 = jtemp2.translate_3_StreamSourceStreamSourceStreamResult((StreamSource { }).jinit_StreamSource_1(xsltFilePath), (StreamSource { }).jinit_StreamSource_1(xmlFilePath), (StreamResult { }).jinit_StreamResult_1(outputStream));
+            { JString jreturnValue = jtemp1.toString(); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

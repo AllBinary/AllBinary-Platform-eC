@@ -67,6 +67,8 @@ public:
    virtual void process(RemoteHighScores remoteHighScores, JObject abeClientInformation, GameInfo gameInfo)
    {
       HashtableUtil jtemp1;
+      SoftwareInformation jtemp2;
+      Boolean jtemp3;
       BooleanFactory jtemp4;
       RemoteHighScoresData jtemp5;
       GameConfigurationCentral jtemp6;
@@ -79,16 +81,16 @@ public:
         hashtable = ((ABHashtable)((void * (*)(void *))JR_method(abeClientInformation, "toHashtable"))(abeClientInformation));
         jtemp1 = HashtableUtil_getInstance();
         jtemp1.putAll(gameInfo.toHashtable(), hashtable);
-        
-        hashtable.put_2_ObjectObject(gameInfoData.SOFTWARE_INFORMATION, remoteHighScores.getSoftwareInformation().toString());
-        
-        hashtable.put_2_ObjectObject(remoteHighScores.ASCENDING, remoteHighScores.getAscending().toString());
+        jtemp2 = remoteHighScores.getSoftwareInformation();
+        hashtable.put(gameInfoData.SOFTWARE_INFORMATION, jtemp2.toString());
+        jtemp3 = remoteHighScores.getAscending();
+        hashtable.put(remoteHighScores.ASCENDING, jtemp3.toString());
         displayInfoSingleton = DisplayInfoSingleton_getInstance();
         jtemp4 = BooleanFactory_getInstance();
-        hashtable.put_2_ObjectObject(displayInfoSingleton.ORIENTATION, jtemp4.toStringb(displayInfoSingleton.isPortrait()));
+        hashtable.put(displayInfoSingleton.ORIENTATION, jtemp4.toStringb(displayInfoSingleton.isPortrait()));
         jtemp5 = RemoteHighScoresData_getInstance();
         jtemp6 = GameConfigurationCentral_getInstance();
-        hashtable.put_2_ObjectObject(jtemp5.GAME_CONFIGURATION, jtemp6.toString());
+        hashtable.put(jtemp5.GAME_CONFIGURATION, jtemp6.toString());
         if ((XmlRpcAbeClient_jclinit(), XmlRpcAbeClient_isOnline)) {
             ABHashtable resultHashtable;
             jtemp7 = (XmlRpcRemoteHighScoresClient { }).jinit_XmlRpcRemoteHighScoresClient_3(abeClientInformation, JR_lit("highscoresservicessl.php"), JR_lit("HighScoresService.process"));

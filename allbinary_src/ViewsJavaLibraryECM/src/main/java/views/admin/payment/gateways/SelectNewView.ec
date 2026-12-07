@@ -51,6 +51,7 @@ public:
    }
    virtual JString view()
    {
+      PaymentGatewayPrimaryKey jtemp1;
       BasicPaymentTypeUtil jtemp2;
       PaymentGatewaysView jtemp3;
       LogConfigTypeFactory jtemp4;
@@ -63,8 +64,8 @@ public:
             BasicArrayList existingGateways;
             BasicArrayList allGatewaysLessExisting;
             paymentGatewayEntityInterface = PaymentGatewayEntityFactory_getInstance();
-            
-            existingGateways = ((BasicArrayList)((void * (*)(void *, void *))JR_method(paymentGatewayEntityInterface, "findPaymentTypeVectorByStore"))(paymentGatewayEntityInterface, this.getPaymentGatewayPrimaryKey().getStoreName()));
+            jtemp1 = this.getPaymentGatewayPrimaryKey();
+            existingGateways = ((BasicArrayList)((void * (*)(void *, void *))JR_method(paymentGatewayEntityInterface, "findPaymentTypeVectorByStore"))(paymentGatewayEntityInterface, jtemp1.getStoreName()));
             jtemp2 = BasicPaymentTypeUtil_getInstance();
             allGatewaysLessExisting = jtemp2.difference(existingGateways);
             jtemp3 = (PaymentGatewaysView { }).jinit_PaymentGatewaysView_2(this.getTransformInfoInterface(), allGatewaysLessExisting);

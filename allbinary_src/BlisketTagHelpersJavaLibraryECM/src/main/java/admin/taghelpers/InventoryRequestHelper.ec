@@ -67,6 +67,7 @@ public:
    }
    virtual JString insert()
    {
+      InventoryEntity jtemp2;
       InventoryEntityFactory jtemp3;
       LogConfigTypeFactory jtemp4;
       LogConfigTypeFactory jtemp5;
@@ -81,8 +82,8 @@ public:
             dataMappingInterface = ((JObject)(this.getItemInterface()));
             values = ((BasicArrayList)((void * (*)(void *))JR_method(dataMappingInterface, "toVector"))(dataMappingInterface));
             jtemp3 = InventoryEntityFactory_getInstance();
-            
-            jtemp3.getInventoryEntityInstance().insert(values);
+            jtemp2 = jtemp3.getInventoryEntityInstance();
+            jtemp2.insert(values);
             success = JR_lit("Successfully Added Product");
             jtemp4 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp4.SQLTAGS)) {
@@ -109,6 +110,7 @@ public:
    }
    virtual JString delete_()
    {
+      InventoryEntity jtemp6;
       InventoryEntityFactory jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
@@ -124,8 +126,8 @@ public:
             dataMappingInterface = ((JObject)(this.getItemInterface()));
             id = ((JString)(((JObject)((void * (*)(void *))JR_method(dataMappingInterface, "getKey"))(dataMappingInterface))));
             jtemp7 = InventoryEntityFactory_getInstance();
-            
-            jtemp7.getInventoryEntityInstance().deleteWhere_2(this.basicItemData.ID, id);
+            jtemp6 = jtemp7.getInventoryEntityInstance();
+            jtemp6.deleteWhere_2(this.basicItemData.ID, id);
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             stringBuffer.append(JR_lit("Successfully Removed the item with "));
             stringBuffer.append(this.basicItemData.ID);

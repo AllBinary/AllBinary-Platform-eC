@@ -127,9 +127,8 @@ public:
    }
    virtual void set_(JObject gl)
    {
-      int jtemp1;
-        index--; jtemp1 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp1 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             this.animationInterfaceArray[index].set_(gl);
         } }
    }

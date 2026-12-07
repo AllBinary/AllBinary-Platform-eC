@@ -63,20 +63,27 @@ public:
    }
    ShippingMethodsView jinit_ShippingMethodsView_1(JObject transformInfoInterface)
    {
+      JObject jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_ShippingMethodsView();
-        
-        this.storeFrontInterface = StoreFrontFactory_getInstance1(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getStoreName"))(this.getTransformInfoInterface())));
+        jtemp1 = this.getTransformInfoInterface();
+        this.storeFrontInterface = StoreFrontFactory_getInstance1(((JString)((void * (*)(void *))JR_method(jtemp1, "getStoreName"))(jtemp1)));
         this.shippingMethods = (ShippingMethods { }).jinit_ShippingMethods_2(this.abeClientInformation, this.storeFrontInterface);
       }
       return this;
    }
    virtual Node toXmlNode(Document document)
    {
+      WeblisketSession jtemp2;
+      JObject jtemp3;
+      WeblisketSession jtemp4;
       ShippingAddressesEntityFactory jtemp5;
+      WeblisketSession jtemp6;
+      TaxFactory jtemp7;
       TaxFactory jtemp8;
       EntryData jtemp9;
+      JObject jtemp10;
       LogConfigTypeFactory jtemp11;
         {
             JR_Frame jtry1;
@@ -91,14 +98,14 @@ public:
             BasicArrayList shippingVector;
             int size;
             shippingMethodsNode = document.createElement((ShippingMethodsData_jclinit(), ShippingMethodsData_SHIPPINGMETHODSORDERSUMMARIES));
-            
-            order = this.getWeblisketSession().getOrder();
-            
-            
-            basket = ((JObject)((void * (*)(void *))JR_method(this.getWeblisketSession().getOrder(), "getBasket"))(this.getWeblisketSession().getOrder()));
-            
+            jtemp2 = this.getWeblisketSession();
+            order = jtemp2.getOrder();
+            jtemp4 = this.getWeblisketSession();
+            jtemp3 = jtemp4.getOrder();
+            basket = ((JObject)((void * (*)(void *))JR_method(jtemp3, "getBasket"))(jtemp3));
+            jtemp6 = this.getWeblisketSession();
             jtemp5 = ShippingAddressesEntityFactory_getInstance();
-            shippingAddressesEntityInterface = jtemp5.getInstance1(this.getWeblisketSession().getUserName());
+            shippingAddressesEntityInterface = jtemp5.getInstance1(jtemp6.getUserName());
             streetAddress = ((StreetAddress)((void * (*)(void *))JR_method(shippingAddressesEntityInterface, "getDefault"))(shippingAddressesEntityInterface));
             shippingVector = this.shippingMethods.get_();
             size = shippingVector.size();
@@ -118,8 +125,8 @@ public:
                 shippingCost = ((Money)((void * (*)(void *, void *))JR_method(shipping, "getCost"))(shipping, order));
                 subTotal = ((Money)((void * (*)(void *))JR_method(basket, "getSubTotal"))(basket));
                 jtemp8 = TaxFactory_getInstance();
-                
-                taxRate = jtemp8.getInstance2(this.abeClientInformation, this.storeFrontInterface).getTaxRate(streetAddress, this.storeFrontInterface);
+                jtemp7 = jtemp8.getInstance2(this.abeClientInformation, this.storeFrontInterface);
+                taxRate = jtemp7.getTaxRate(streetAddress, this.storeFrontInterface);
                 tax = (Money { }).jinit_Money_0();
                 total = (Money { }).jinit_Money_0();
                 total.add_1_String(shippingCost.toString());
@@ -133,8 +140,8 @@ public:
                 shippingMethodNode.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, (ShippingMethodsData_jclinit(), ShippingMethodsData_TAX), tax.toString()));
                 shippingMethodNode.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, (ShippingMethodsData_jclinit(), ShippingMethodsData_TOTAL), total.toString()));
                 jtemp9 = EntryData_getInstance();
-                
-                shippingMethodNode.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, jtemp9.DEFAULT, ((JString)((void * (*)(void *))JR_method(this.shippingMethods.getDefault(), "getName"))(this.shippingMethods.getDefault()))));
+                jtemp10 = this.shippingMethods.getDefault();
+                shippingMethodNode.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, jtemp9.DEFAULT, ((JString)((void * (*)(void *))JR_method(jtemp10, "getName"))(jtemp10))));
                 shippingMethodsNode.appendChild(shippingMethodNode);
             } }
             { Node jreturnValue = shippingMethodsNode; JR_pop(&jtry1); return jreturnValue; }

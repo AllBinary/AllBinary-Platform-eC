@@ -174,11 +174,13 @@ public:
    }
    virtual bool isExclusive(JString itemLabel)
    {
+      ABHashtable jtemp1;
+      GameFeatureChoiceGroups jtemp2;
         JObject enumeration;
         JString name;
-        
-        
-        enumeration = GameFeatureChoiceGroups_getExclusiveInstance().get_().keys();
+        jtemp2 = GameFeatureChoiceGroups_getExclusiveInstance();
+        jtemp1 = jtemp2.get_();
+        enumeration = jtemp1.keys();
         name = null;
         while (this.enumerationUtil.hasMoreElements(enumeration)) {
             name = ((JString)(this.enumerationUtil.nextElement(enumeration)));
@@ -194,6 +196,7 @@ public:
       StringMaker jtemp4;
       StringMaker jtemp5;
       CommonLabels jtemp6;
+      GameFeatureChoiceGroups jtemp7;
       HashtableUtil jtemp8;
         Feature gameFeature;
         ABHashtable hashtable;
@@ -207,8 +210,8 @@ public:
         jtemp3 = jtemp4.append(selectedChoiceLabel);
         this.logUtil.putF(jtemp3.toString(), this, JR_lit("updateExclusive"));
         gameFeature = Feature_getInstance1(selectedChoiceLabel);
-        
-        hashtable = GameFeatureChoiceGroups_getExclusiveInstance().get_();
+        jtemp7 = GameFeatureChoiceGroups_getExclusiveInstance();
+        hashtable = jtemp7.get_();
         jtemp8 = HashtableUtil_getInstance();
         objectArray = jtemp8.getKeysAsArray(hashtable);
         basicArrayList = null;

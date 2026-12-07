@@ -44,28 +44,36 @@ public:
    }
    virtual void process(AllBinaryGameLayer layer)
    {
+      BasicDecimal jtemp1;
+      BasicVelocityProperties jtemp2;
+      BasicDecimal jtemp3;
+      BasicVelocityProperties jtemp4;
+      BasicDecimal jtemp5;
+      BasicVelocityProperties jtemp6;
+      BasicDecimal jtemp7;
+      BasicVelocityProperties jtemp8;
         BasicConstantVelocityMovement::process(layer);
         if (this.oscillate < this.oscillateMin) {
             this.oscillatePositive = true;
-            
-            
-            this.getVelocityProperties().getVelocityYBasicDecimalP().addint(3000);
+            jtemp4 = this.getVelocityProperties();
+            jtemp3 = jtemp4.getVelocityYBasicDecimalP();
+            jtemp3.addint(3000);
         } else if (this.oscillate > this.oscillateMax) {
             this.oscillatePositive = false;
-            
-            
-            this.getVelocityProperties().getVelocityYBasicDecimalP().subtractint(3000);
+            jtemp2 = this.getVelocityProperties();
+            jtemp1 = jtemp2.getVelocityYBasicDecimalP();
+            jtemp1.subtractint(3000);
         }
         if (this.oscillatePositive) {
             this.oscillate++;
-            
-            
-            this.getVelocityProperties().getVelocityXBasicDecimalP().addint(5000);
+            jtemp8 = this.getVelocityProperties();
+            jtemp7 = jtemp8.getVelocityXBasicDecimalP();
+            jtemp7.addint(5000);
         } else {
             this.oscillate--;
-            
-            
-            this.getVelocityProperties().getVelocityXBasicDecimalP().subtractint(5000);
+            jtemp6 = this.getVelocityProperties();
+            jtemp5 = jtemp6.getVelocityXBasicDecimalP();
+            jtemp5.subtractint(5000);
         }
    }
 };

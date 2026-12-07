@@ -39,20 +39,22 @@ public:
    virtual int getWidth()
    {
       Integer jtemp1;
+      Integer jtemp2;
       ImageUnifierCell jtemp3;
         jtemp3 = this.getImageUnifierCell();
         jtemp1 = this.getColumns();
-        
-        return jtemp1.intValue() * jtemp3.getWidth().intValue();
+        jtemp2 = jtemp3.getWidth();
+        return jtemp1.intValue() * jtemp2.intValue();
    }
    virtual int getHeight()
    {
       Integer jtemp4;
+      Integer jtemp5;
       ImageUnifierCell jtemp6;
         jtemp6 = this.getImageUnifierCell();
         jtemp4 = this.getRows();
-        
-        return jtemp4.intValue() * jtemp6.getHeight().intValue();
+        jtemp5 = jtemp6.getHeight();
+        return jtemp4.intValue() * jtemp5.intValue();
    }
    virtual Integer getRows()
    {

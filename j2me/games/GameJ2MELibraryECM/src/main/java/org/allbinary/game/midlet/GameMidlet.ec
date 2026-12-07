@@ -228,11 +228,12 @@ public:
    }
    virtual void pauseApp()
    {
+      Advertisements jtemp7;
         GameAdState gameAdState;
         this.pauseAppBackground(true);
         gameAdState = this.gameAdStateFactory.getCurrentInstance();
-        
-        gameAdState.getAdvertisements().stopAll();
+        jtemp7 = gameAdState.getAdvertisements();
+        jtemp7.stopAll();
    }
    virtual void pauseAppBackground(bool background)
    {
@@ -248,11 +249,12 @@ public:
    }
    virtual void unPauseApp()
    {
+      Advertisements jtemp9;
         GameAdState gameAdState;
         this.unPauseAppBackground(true);
         gameAdState = this.gameAdStateFactory.getCurrentInstance();
-        
-        gameAdState.getAdvertisements().startAll();
+        jtemp9 = gameAdState.getAdvertisements();
+        jtemp9.startAll();
    }
    virtual void unPauseAppBackground(bool background)
    {
@@ -283,7 +285,8 @@ public:
    }
    virtual void destroyApp(bool unconditional)
    {
-      AndroidGameStatistics jtemp11;
+      GameStatisticsFactory jtemp11;
+      Advertisements jtemp12;
         JString METHOD_NAME;
         METHOD_NAME = JR_lit("GameMidlet::destroyApp");
         {
@@ -295,8 +298,8 @@ public:
             jtemp11 = GameStatisticsFactory_getInstance();
             PreLogUtil_put(jtemp11.toString(), this, METHOD_NAME);
             gameAdState = this.gameAdStateFactory.getCurrentInstance();
-            
-            gameAdState.getAdvertisements().stopAll();
+            jtemp12 = gameAdState.getAdvertisements();
+            jtemp12.stopAll();
             if (!this.isDestroyed()) {
                 this.stopGameCanvasRunnableInterface();
                 this.setGameCanvasRunnableInterface((NullGameCanvasRunnable_jclinit(), NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE));
@@ -321,6 +324,7 @@ public:
    }
    virtual void startApp()
    {
+      Advertisements jtemp13;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -330,8 +334,8 @@ public:
             JString START_APP;
             JObject gameCanvasRunnableInterface;
             gameAdState = this.gameAdStateFactory.getCurrentInstance();
-            
-            gameAdState.getAdvertisements().startAll();
+            jtemp13 = gameAdState.getAdvertisements();
+            jtemp13.startAll();
             START_APP = JR_lit("startApp");
             this.logUtil.putF(this.commonStrings.START, this, START_APP);
             gameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface;
@@ -380,9 +384,11 @@ public:
       GameFeatureFormUtil jtemp29;
       LockableFeatureFactory jtemp30;
       TextNotificationUtil jtemp31;
+      BasicArrayList jtemp32;
       GameMidletEventHandler jtemp33;
       GameMidletEventHandler jtemp34;
       DemoGameMidletStateFactory jtemp35;
+      Display jtemp36;
       StringMaker jtemp37;
       StringMaker jtemp38;
       StringMaker jtemp39;
@@ -415,8 +421,8 @@ public:
             allbinaryGameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface;
             gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface;
             if (command == gameCommandsFactory.SHOW_GAME_CANVAS) {
-                
-                if (this.getDisplay().getCurrent() != gameCanvasRunnableInterface && ((int (*)(void *))JR_method(allbinaryGameCanvasRunnableInterface, "getType"))(allbinaryGameCanvasRunnableInterface) != (NullGameCanvasRunnable_jclinit(), NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE).getType()) {
+                jtemp36 = this.getDisplay();
+                if (jtemp36.getCurrent() != gameCanvasRunnableInterface && ((int (*)(void *))JR_method(allbinaryGameCanvasRunnableInterface, "getType"))(allbinaryGameCanvasRunnableInterface) != (NullGameCanvasRunnable_jclinit(), NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE).getType()) {
                     this.setDisplay(((Displayable)(gameCanvasRunnableInterface)));
                 }
                 this.unPauseAppBackground(false);
@@ -428,8 +434,8 @@ public:
                 this.unPauseAppBackground(false);
             } else if (command == gameCommandsFactory.EXIT_COMMAND) {
                 jtemp33 = GameMidletEventHandler_getInstance();
-                
-                if (jtemp33.getEventListenerInterfaceListP().size() == 0) {
+                jtemp32 = jtemp33.getEventListenerInterfaceListP();
+                if (jtemp32.size() == 0) {
                     this.exitProgress(true);
                 }
                 jtemp35 = DemoGameMidletStateFactory_getInstance();
@@ -600,7 +606,7 @@ public:
                 this.pauseAppBackground(false);
                 keyValuePersistance = GamePersistanceSingleton_getInstance();
                 keyValuePersistance.clear();
-                keyValuePersistance.loadAll_1_AbeClientInformationInterface(this.abeClientInformation);
+                keyValuePersistance.loadAll(this.abeClientInformation);
                 if (this.getLoadGameForm() == CommandForm_getNullCommandForm()) {
                     AllBinaryGameLayerManager layerManager;
                     layerManager = this.createGameLayerManager();
@@ -636,7 +642,7 @@ public:
                 if (index != -1) {
                     KeyValuePersistance keyValuePersistance;
                     keyValuePersistance = GamePersistanceSingleton_getInstance();
-                    keyValuePersistance.delete__2(this.abeClientInformation, index);
+                    keyValuePersistance.delete_(this.abeClientInformation, index);
                     keyValuePersistance.clear();
                     keyValuePersistance.loadAllSize(this.abeClientInformation, 1);
                     jtemp21 = this.getLoadGameForm();
@@ -646,7 +652,7 @@ public:
                 KeyValuePersistance keyValuePersistance;
                 keyValuePersistance = GamePersistanceSingleton_getInstance();
                 this.pauseAppBackground(false);
-                keyValuePersistance.save_2(this.abeClientInformation, this.getCurrentStateHashtable());
+                keyValuePersistance.save(this.abeClientInformation, this.getCurrentStateHashtable());
                 this.unPauseAppBackground(false);
             } else if (command == (HighScoreUtil_jclinit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND)) {
                 this.logUtil.putF(JR_lit("Submitted Score"), this, this.COMMAND_ACTION);
@@ -698,13 +704,14 @@ public:
    }
    void updateFullScreen()
    {
+      Display jtemp41;
         MainFeatureFactory mainFeatureFactory;
         bool isFullScreen;
         Displayable displayable;
         mainFeatureFactory = MainFeatureFactory_getInstance();
         isFullScreen = this.features.isFeature(mainFeatureFactory.FULL_SCREEN);
-        
-        displayable = this.getDisplay().getCurrent();
+        jtemp41 = this.getDisplay();
+        displayable = jtemp41.getCurrent();
         if (JR_isA(displayable, class(Canvas))) {
             Canvas canvas;
             canvas = ((Canvas)(displayable));
@@ -827,7 +834,7 @@ public:
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.SAVE);
         hashtable = this.getCurrentStateHashtable();
         jtemp58 = GamePersistanceSingleton_getInstance();
-        jtemp58.save_2(this.abeClientInformation, hashtable);
+        jtemp58.save(this.abeClientInformation, hashtable);
    }
    virtual ABHashtable getCurrentStateHashtable()
    {
@@ -845,7 +852,7 @@ public:
             key = null;
             while (this.enumerationUtil.hasMoreElements(enumeration)) {
                 key = this.enumerationUtil.nextElement(enumeration);
-                hashtable.put_2_ObjectObject(key, currentHashtable.get_(key));
+                hashtable.put(key, currentHashtable.get_(key));
             }
         }
         return hashtable;
@@ -868,12 +875,13 @@ public:
    }
    virtual bool isDemoLoading()
    {
+      Display jtemp60;
         Displayable displayable;
         if (this.startedBefore) {
             return false;
         }
-        
-        displayable = this.getDisplay().getCurrent();
+        jtemp60 = this.getDisplay();
+        displayable = jtemp60.getCurrent();
         if (JR_isA(displayable, class(DemoCanvas))) {
             DemoCanvas demoCanvas;
             demoCanvas = ((DemoCanvas)(displayable));

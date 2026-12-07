@@ -48,13 +48,14 @@ public:
    }
    virtual BasicPaymentType get_(JString paymentTypeString)
    {
+      JString jtemp1;
         int size;
         size = this.paymentTypeVector.size();
         { int i; for (i = 0; i < size; i++) {
             BasicPaymentType paymentType;
             paymentType = ((BasicPaymentType)(this.paymentTypeVector.get_(i)));
-            
-            if (paymentType.getName().compareTo(paymentTypeString) == 0) {
+            jtemp1 = paymentType.getName();
+            if (jtemp1.compareTo(paymentTypeString) == 0) {
                 return paymentType;
             }
         } }

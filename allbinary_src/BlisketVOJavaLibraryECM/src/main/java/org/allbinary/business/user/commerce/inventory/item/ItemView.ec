@@ -49,6 +49,7 @@ public:
    }
    virtual Node toXmlNode(Document document)
    {
+      StreetAddress jtemp1;
         HashMap hashMap;
         JObject keySet;
         Node node;
@@ -63,7 +64,7 @@ public:
         basicItemView = (BasicItemView { }).jinit_BasicItemView_2(this.itemInterface, this.vector);
         node.appendChild(basicItemView.toXmlNode(document));
         stringUtil = StringUtil_getInstance();
-        nameArray = ((void (*)(void *))JR_method(keySet, "toArray"))(keySet);
+        nameArray = ((JObject *)((void * (*)(void *))JR_method(keySet, "toArray"))(keySet));
         size = JR_len(nameArray);
         { int index; for (index = 0; index < size; index++) {
             JString name;
@@ -74,8 +75,8 @@ public:
             node.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, name, value));
         } }
         shippingAddressNode = document.createElement((StreetAddressData_jclinit(), StreetAddressData_NAME));
-        
-        shippingAddressNode.appendChild(((StreetAddress)((void * (*)(void *))JR_method(this.itemInterface, "getShippingAddress"))(this.itemInterface)).toXmlNode(document));
+        jtemp1 = ((StreetAddress)((void * (*)(void *))JR_method(this.itemInterface, "getShippingAddress"))(this.itemInterface));
+        shippingAddressNode.appendChild(jtemp1.toXmlNode(document));
         return node;
    }
 };

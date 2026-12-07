@@ -69,6 +69,7 @@ public:
    virtual Boolean isValid()
    {
       StringValidationUtil jtemp3;
+      InventoryEntity jtemp4;
       InventoryEntityFactory jtemp5;
       DownloadItemsEntityFactory jtemp6;
         int downloadable;
@@ -77,12 +78,12 @@ public:
             return false;
         }
         jtemp5 = InventoryEntityFactory_getInstance();
-        
-        this.itemInterface = jtemp5.getInventoryEntityInstance().getItem(this.id);
+        jtemp4 = jtemp5.getInventoryEntityInstance();
+        this.itemInterface = jtemp4.getItem(this.id);
         if (this.itemInterface == null) {
             return false;
         }
-        downloadable = Integer_parseInt_1(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getDownloads"))(this.itemInterface)));
+        downloadable = Integer_parseInt(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getDownloads"))(this.itemInterface)));
         if (downloadable != 0) {
             DownloadItemsEntity downloadItemsEntity;
             jtemp6 = DownloadItemsEntityFactory_getInstance();
@@ -102,6 +103,7 @@ public:
    virtual JString validationInfo()
    {
       StringValidationUtil jtemp7;
+      InventoryEntity jtemp8;
       InventoryEntityFactory jtemp9;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -110,8 +112,8 @@ public:
             stringBuffer.append(JR_lit("Id is not valid.<br />"));
         }
         jtemp9 = InventoryEntityFactory_getInstance();
-        
-        if (jtemp9.getInventoryEntityInstance().getItem(this.id) == null) {
+        jtemp8 = jtemp9.getInventoryEntityInstance();
+        if (jtemp8.getItem(this.id) == null) {
             stringBuffer.append(JR_lit("Item does not exist.<br />"));
         }
         return stringBuffer.toString();

@@ -93,6 +93,7 @@ public:
    }
    virtual void turnTo(JObject associatedAdvancedRTSGameLayer, int dx, int dy, AngleInfo angleInfo, int angle, NamedAngle movementAngle, bool evading, int targetAngle)
    {
+      AngleIncrementInfo jtemp4;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(associatedAdvancedRTSGameLayer, "getName"))(associatedAdvancedRTSGameLayer)));
@@ -110,8 +111,8 @@ public:
         stringBuffer.appendshort(movementAngle.getValue());
         if (angleInfo != null) {
             short angleIncrement;
-            
-            angleIncrement = angleInfo.getAngleIncrementInfo().getAngleIncrement();
+            jtemp4 = angleInfo.getAngleIncrementInfo();
+            angleIncrement = jtemp4.getAngleIncrement();
             stringBuffer.append(JR_lit(" angleIncrement: "));
             stringBuffer.appendshort(angleIncrement);
         }

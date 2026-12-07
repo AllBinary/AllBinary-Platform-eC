@@ -52,7 +52,10 @@ public:
    virtual Boolean isValid()
    {
       JObject jtemp1;
+      TaxFactory jtemp2;
       TaxFactory jtemp3;
+      WeblisketSession jtemp4;
+      JString jtemp5;
         JObject storeFrontInterface;
         ShippingAddressesEntity billingAddressesEntity;
         BasicArrayList streetAddressList;
@@ -62,12 +65,12 @@ public:
         jtemp1 = this.getTransformInfoInterface();
         storeFrontInterface = StoreFrontFactory_getInstance1(((JString)((void * (*)(void *))JR_method(jtemp1, "getStoreName"))(jtemp1)));
         jtemp3 = TaxFactory_getInstance();
-        
-        if (jtemp3.getInstance2(this.abeClientInformation, storeFrontInterface).isValid(this.streetAddress, storeFrontInterface) == false) {
+        jtemp2 = jtemp3.getInstance2(this.abeClientInformation, storeFrontInterface);
+        if (jtemp2.isValid(this.streetAddress, storeFrontInterface) == false) {
             return false;
         }
-        
-        billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(this.getWeblisketSession().getUserName());
+        jtemp4 = this.getWeblisketSession();
+        billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(jtemp4.getUserName());
         streetAddressList = billingAddressesEntity.get__0();
         if (streetAddressList == null) {
             return false;
@@ -77,8 +80,8 @@ public:
         { int index; for (index = 0; index < size; index++) {
             StreetAddress aStreetAddress;
             aStreetAddress = ((StreetAddress)(streetAddressList.get_(index)));
-            
-            if (aStreetAddress.getName().compareTo((ShippingAddressData_jclinit(), ShippingAddressData_TAX)) == 0) {
+            jtemp5 = aStreetAddress.getName();
+            if (jtemp5.compareTo((ShippingAddressData_jclinit(), ShippingAddressData_TAX)) == 0) {
                 count++;
             }
         } }

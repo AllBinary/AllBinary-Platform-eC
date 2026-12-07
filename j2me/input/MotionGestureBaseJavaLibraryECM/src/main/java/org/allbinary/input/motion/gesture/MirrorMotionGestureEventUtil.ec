@@ -34,12 +34,16 @@ public:
    {
       jinit_JObject_0();
       {
-        this.motionEventCircularPool = MotionEventCircularPool_createPool((Integer_jclinit(), Integer_MAX_VALUE));
+        this.motionEventCircularPool = MotionEventCircularPool_createPool(Integer_MAX_VALUE);
       }
       return this;
    }
    virtual MotionGestureEvent mirrorVerticle(MotionGestureEvent motionGestureEvent, int halfWidth)
    {
+      GPoint jtemp1;
+      GPoint jtemp2;
+      GPoint jtemp3;
+      GPoint jtemp4;
         MotionGestureEvent event;
         int previousNewX;
         int currentNewX;
@@ -47,15 +51,15 @@ public:
         GPoint mirroredPreviousPoint;
         GPoint mirroredCurrentPoint;
         event = this.motionEventCircularPool.getInstance1(motionGestureEvent.getMotionGesture());
-        
-        previousNewX = this.getNewX(motionGestureEvent.getPreviousPoint().getX(), halfWidth);
-        
-        currentNewX = this.getNewX(motionGestureEvent.getCurrentPoint().getX(), halfWidth);
+        jtemp1 = motionGestureEvent.getPreviousPoint();
+        previousNewX = this.getNewX(jtemp1.getX(), halfWidth);
+        jtemp2 = motionGestureEvent.getCurrentPoint();
+        currentNewX = this.getNewX(jtemp2.getX(), halfWidth);
         pointFactory = PointFactory_getInstance();
-        
-        mirroredPreviousPoint = pointFactory.createXY(previousNewX, motionGestureEvent.getPreviousPoint().getY());
-        
-        mirroredCurrentPoint = pointFactory.createXY(currentNewX, motionGestureEvent.getCurrentPoint().getY());
+        jtemp3 = motionGestureEvent.getPreviousPoint();
+        mirroredPreviousPoint = pointFactory.createXY(previousNewX, jtemp3.getY());
+        jtemp4 = motionGestureEvent.getCurrentPoint();
+        mirroredCurrentPoint = pointFactory.createXY(currentNewX, jtemp4.getY());
         event.setPreviousPoint(mirroredPreviousPoint);
         event.setCurrentPoint(mirroredCurrentPoint);
         return event;

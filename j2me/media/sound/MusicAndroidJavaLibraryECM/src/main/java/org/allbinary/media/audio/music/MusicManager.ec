@@ -115,9 +115,8 @@ public:
       StringMaker jtemp3;
       StringMaker jtemp4;
       StringMaker jtemp5;
-      int jtemp6;
-        index--; jtemp6 = index;
-        { int index; for (index = this.songList.size(); jtemp6 >= 0; ) {
+        
+        { int index; for (index = this.songList.size(); --index >= 0; ) {
             Sound sound;
             int64 duration;
             sound = ((Sound)(this.songList.get_(index)));

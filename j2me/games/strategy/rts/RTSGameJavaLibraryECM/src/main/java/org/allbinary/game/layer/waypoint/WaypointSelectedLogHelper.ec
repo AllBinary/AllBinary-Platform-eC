@@ -55,6 +55,7 @@ public:
    }
    virtual void onWaypointEvent(JObject associatedAdvancedRTSGameLayer, JObject advancedRTSGameLayer)
    {
+      JObject jtemp1;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(associatedAdvancedRTSGameLayer, "getName"))(associatedAdvancedRTSGameLayer)));
@@ -62,13 +63,14 @@ public:
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getName"))(advancedRTSGameLayer)));
         if (((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)) != null) {
             stringBuffer.append(JR_lit(" With Parent: "));
-            
-            stringBuffer.append(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)), "getName"))(((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)))));
+            jtemp1 = ((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer));
+            stringBuffer.append(((JString)((void * (*)(void *))JR_method(jtemp1, "getName"))(jtemp1)));
         }
         this.logUtil.putF(stringBuffer.toString(), this, JR_lit("onWaypointEvent"));
    }
    virtual void addWaypointFromBuilding(JObject associatedAdvancedRTSGameLayer, JObject advancedRTSGameLayer)
    {
+      JObject jtemp2;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(associatedAdvancedRTSGameLayer, "getName"))(associatedAdvancedRTSGameLayer)));
@@ -76,8 +78,8 @@ public:
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getName"))(advancedRTSGameLayer)));
         if (((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)) != null) {
             stringBuffer.append(JR_lit(" With Parent: "));
-            
-            stringBuffer.append(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)), "getName"))(((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)))));
+            jtemp2 = ((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer));
+            stringBuffer.append(((JString)((void * (*)(void *))JR_method(jtemp2, "getName"))(jtemp2)));
         }
         this.logUtil.putF(stringBuffer.toString(), this, JR_lit("selected: onWaypointEvent"));
    }

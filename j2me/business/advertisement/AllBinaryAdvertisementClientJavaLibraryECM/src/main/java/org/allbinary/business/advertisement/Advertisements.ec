@@ -83,9 +83,8 @@ public:
    }
    virtual void stopAllPage()
    {
-      int jtemp2;
-        index--; jtemp2 = index;
-        { int index; for (index = this.pageList.size(); jtemp2 >= 0; ) {
+        
+        { int index; for (index = this.pageList.size(); --index >= 0; ) {
             AdvertisementProcessorInterface advertisementProcessorInterface;
             advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.pageList.objectArray[index]));
             advertisementProcessorInterface.stop();
@@ -99,9 +98,8 @@ public:
    }
    virtual void startAll()
    {
-      int jtemp3;
-        index--; jtemp3 = index;
-        { int index; for (index = this.bannerList.size(); jtemp3 >= 0; ) {
+        
+        { int index; for (index = this.bannerList.size(); --index >= 0; ) {
             AdvertisementProcessorInterface advertisementProcessorInterface;
             advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.bannerList.objectArray[index]));
             advertisementProcessorInterface.start();
@@ -109,9 +107,8 @@ public:
    }
    virtual void stopAllBanner()
    {
-      int jtemp4;
-        index--; jtemp4 = index;
-        { int index; for (index = this.bannerList.size(); jtemp4 >= 0; ) {
+        
+        { int index; for (index = this.bannerList.size(); --index >= 0; ) {
             AdvertisementProcessorInterface advertisementProcessorInterface;
             advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.bannerList.objectArray[index]));
             advertisementProcessorInterface.stop();

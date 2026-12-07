@@ -94,6 +94,7 @@ public:
    {
       BasicArrayList jtemp2;
       InputRobotFactory jtemp3;
+      JString jtemp5;
       BasicArrayList jtemp6;
       CommonLabels jtemp7;
         {
@@ -128,31 +129,31 @@ public:
                     inputTypeNameString = ((JString)(inputTypeNameArray[index]));
                     inputRobotInterface = ((JObject)(robotHashtable.get_(inputTypeNameString)));
                     ((void (*)(void *, void *))JR_method(inputRobotInterface, "mouseMoveToTarget_1"))(inputRobotInterface, rectangle);
-                    
-                    if (((JString)((void * (*)(void *))JR_method(inputRobotInterface, "getName"))(inputRobotInterface)).compareTo((TempInputRobotNames_jclinit(), TempInputRobotNames_DX_NAME)) == 0) {
+                    jtemp5 = ((JString)((void * (*)(void *))JR_method(inputRobotInterface, "getName"))(inputRobotInterface));
+                    if (jtemp5.compareTo((TempInputRobotNames_jclinit(), TempInputRobotNames_DX_NAME)) == 0) {
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "mousePress"))(inputRobotInterface, InputEvent_BUTTON1_MASK);
-                        Thread_sleep_1(300);
+                        Thread_sleep(300);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "mouseRelease"))(inputRobotInterface, InputEvent_BUTTON1_MASK);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "mousePress"))(inputRobotInterface, InputEvent_BUTTON2_MASK);
-                        Thread_sleep_1(300);
+                        Thread_sleep(300);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "mouseRelease"))(inputRobotInterface, InputEvent_BUTTON2_MASK);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "mousePress"))(inputRobotInterface, InputEvent_BUTTON3_MASK);
-                        Thread_sleep_1(300);
+                        Thread_sleep(300);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "mouseRelease"))(inputRobotInterface, InputEvent_BUTTON3_MASK);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyPress"))(inputRobotInterface, KeyEvent_VK_1);
-                        Thread_sleep_1(300);
+                        Thread_sleep(300);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyRelease"))(inputRobotInterface, KeyEvent_VK_1);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyPress"))(inputRobotInterface, KeyEvent_VK_2);
-                        Thread_sleep_1(300);
+                        Thread_sleep(300);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyRelease"))(inputRobotInterface, KeyEvent_VK_2);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyPress"))(inputRobotInterface, KeyEvent_VK_3);
-                        Thread_sleep_1(300);
+                        Thread_sleep(300);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyRelease"))(inputRobotInterface, KeyEvent_VK_3);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyPress"))(inputRobotInterface, KeyEvent_VK_4);
-                        Thread_sleep_1(300);
+                        Thread_sleep(300);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyRelease"))(inputRobotInterface, KeyEvent_VK_4);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyPress"))(inputRobotInterface, KeyEvent_VK_F1);
-                        Thread_sleep_1(300);
+                        Thread_sleep(300);
                         ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyRelease"))(inputRobotInterface, KeyEvent_VK_F1);
                     }
                 } }

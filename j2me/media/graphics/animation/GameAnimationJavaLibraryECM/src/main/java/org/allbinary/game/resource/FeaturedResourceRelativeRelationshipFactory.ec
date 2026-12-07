@@ -51,14 +51,15 @@ public:
    }
    virtual BasicArrayList getRelativeRelationshipList(JString resource, AllBinaryLayer layer)
    {
+      BasicArrayList jtemp1;
       StringMaker jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
         BasicArrayList featureReleaseList;
         int size;
         featureReleaseList = this.getList();
-        
-        size = this.getList().size();
+        jtemp1 = this.getList();
+        size = jtemp1.size();
         { int index; for (index = 0; index < size; index++) {
             JObject featureInterface;
             featureInterface = ((JObject)(featureReleaseList.objectArray[index]));

@@ -29,7 +29,7 @@ public:
    TimeLastModified jinit_TimeLastModified_1_String(JString time)
    {
       {
-        jinit_Time_1_long(Long_parseLong_1(time));
+        jinit_Time_1_String(Long_parseLong(time));
       }
       return this;
    }

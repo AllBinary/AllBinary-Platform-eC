@@ -62,12 +62,13 @@ public:
    }
    void updateTotalDistance()
    {
+      BasicDecimal jtemp5;
         JObject velocityInterfaceCompositeInterface;
         BasicVelocityProperties velocityProperties;
         velocityInterfaceCompositeInterface = ((JObject)(this.getOwnerLayerInterface()));
         velocityProperties = ((BasicVelocityProperties)((void * (*)(void *))JR_method(velocityInterfaceCompositeInterface, "getVelocityProperties"))(velocityInterfaceCompositeInterface));
-        
-        this.xTotalDistance += velocityProperties.getVelocityXBasicDecimalP().getScaled();
+        jtemp5 = velocityProperties.getVelocityXBasicDecimalP();
+        this.xTotalDistance += jtemp5.getScaled();
    }
    void changeDirectionIfReachedPacingAreaMax()
    {

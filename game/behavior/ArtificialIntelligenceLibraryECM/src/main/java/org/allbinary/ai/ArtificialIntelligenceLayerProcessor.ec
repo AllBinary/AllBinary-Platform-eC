@@ -39,10 +39,11 @@ public:
    }
    virtual void processAt(AllBinaryLayerManager allBinaryLayerManager, AllBinaryLayer layerInterface, int index)
    {
+      JObject jtemp1;
         JObject artificialIntelligenceCompositeInterface;
         artificialIntelligenceCompositeInterface = ((JObject)(layerInterface));
-        
-        ((void (*)(void *, void *))JR_method(((JObject)((void * (*)(void *))JR_method(artificialIntelligenceCompositeInterface, "getArtificialIntelligenceInterface"))(artificialIntelligenceCompositeInterface)), "processAI"))(((JObject)((void * (*)(void *))JR_method(artificialIntelligenceCompositeInterface, "getArtificialIntelligenceInterface"))(artificialIntelligenceCompositeInterface)), allBinaryLayerManager);
+        jtemp1 = ((JObject)((void * (*)(void *))JR_method(artificialIntelligenceCompositeInterface, "getArtificialIntelligenceInterface"))(artificialIntelligenceCompositeInterface));
+        ((void (*)(void *, void *))JR_method(jtemp1, "processAI"))(jtemp1, allBinaryLayerManager);
    }
    virtual bool isProcessorLayer(AllBinaryLayer layerInterface)
    {

@@ -31,9 +31,10 @@ public class AbFileLocalInputStream : AbFileInputStream
 public:
    AbFileLocalInputStream jinit_AbFileLocalInputStream_1(AbFile file)
    {
+      File jtemp1;
       {
-        
-        jinit_AbFileInputStream_1_String(AbFileNativeUtil_get_(file).getPath());
+        jtemp1 = AbFileNativeUtil_get_(file);
+        jinit_AbFileInputStream_1(jtemp1.getPath());
       }
       return this;
    }

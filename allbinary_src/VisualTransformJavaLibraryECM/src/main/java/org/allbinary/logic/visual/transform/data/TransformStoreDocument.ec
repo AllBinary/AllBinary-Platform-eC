@@ -44,7 +44,9 @@ public:
    TransformStoreDocument jinit_TransformStoreDocument_2(PageContext pageContext, WeblisketSession weblisketSession)
    {
       LogConfigTypeFactory jtemp1;
+      Node jtemp2;
       JObject jtemp3;
+      Node jtemp4;
       RequestParams jtemp5;
       LogConfigTypeFactory jtemp6;
       {
@@ -62,11 +64,11 @@ public:
                 this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Using Session StoreName: ")), JR_ofString(storeName)), this, this.commonStrings.CONSTRUCTOR);
             }
             jtemp3 = StoreFrontViewFactory_getInstance1(storeName);
-            
-            this.getBaseNode().appendChild(((Node)((void * (*)(void *, void *))JR_method(jtemp3, "toXmlNode"))(jtemp3, this.getDoc())));
+            jtemp2 = this.getBaseNode();
+            jtemp2.appendChild(((Node)((void * (*)(void *, void *))JR_method(jtemp3, "toXmlNode"))(jtemp3, this.getDoc())));
             jtemp5 = (RequestParams { }).jinit_RequestParams_1_HttpServletRequest(((HttpServletRequest)(pageContext.getRequest())));
-            
-            this.getBaseNode().appendChild(jtemp5.toXmlNode(this.getDoc()));
+            jtemp4 = this.getBaseNode();
+            jtemp4.appendChild(jtemp5.toXmlNode(this.getDoc()));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -87,7 +89,11 @@ public:
    }
    TransformStoreDocument jinit_TransformStoreDocument_1(SearchRequest searchRequest)
    {
+      Node jtemp7;
       JObject jtemp8;
+      JObject jtemp9;
+      Node jtemp10;
+      SearchParams jtemp11;
       LogConfigTypeFactory jtemp12;
       {
         jinit_TransformHttpRequestDocument_1(searchRequest);
@@ -97,13 +103,13 @@ public:
             Throwable jrethrow2 = null;
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
-            
-            jtemp8 = StoreFrontViewFactory_getInstance1(((JString)((void * (*)(void *))JR_method(searchRequest.getStoreFront(), "getName"))(searchRequest.getStoreFront())));
-            
-            this.getBaseNode().appendChild(((Node)((void * (*)(void *, void *))JR_method(jtemp8, "toXmlNode"))(jtemp8, this.getDoc())));
-            
-            
-            this.getBaseNode().appendChild(searchRequest.getParams().getParamsNode(this.getDoc()));
+            jtemp9 = searchRequest.getStoreFront();
+            jtemp8 = StoreFrontViewFactory_getInstance1(((JString)((void * (*)(void *))JR_method(jtemp9, "getName"))(jtemp9)));
+            jtemp7 = this.getBaseNode();
+            jtemp7.appendChild(((Node)((void * (*)(void *, void *))JR_method(jtemp8, "toXmlNode"))(jtemp8, this.getDoc())));
+            jtemp11 = searchRequest.getParams();
+            jtemp10 = this.getBaseNode();
+            jtemp10.appendChild(jtemp11.getParamsNode(this.getDoc()));
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

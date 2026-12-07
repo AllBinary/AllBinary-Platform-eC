@@ -55,7 +55,7 @@ public:
    }
    virtual int64 getBestScore()
    {
-        return (this.isHighestBest ? (Long_jclinit(), Long_MAX_VALUE) : 0);
+        return (this.isHighestBest ? Long_MAX_VALUE : 0);
    }
    virtual int compare(char * recordOne, char * recordTwo)
    {

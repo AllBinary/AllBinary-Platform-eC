@@ -70,7 +70,7 @@ public:
         this.map = request.getParameterMap();
         jtemp2 = this.getMap();
         
-        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("RequestParams Size: ")), JR_ofInt(((int (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(jtemp2, "keySet"))(jtemp2)), "size"))(((JObject)((void * (*)(void *))JR_method(jtemp2, "keySet"))(jtemp2))))), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("RequestParams Size: ")), JR_ofInt(((JObject)((void * (*)(void *))JR_method(jtemp2, "keySet"))(jtemp2)).size())), this, this.commonStrings.CONSTRUCTOR);
       }
       return this;
    }
@@ -84,7 +84,7 @@ public:
         this.map = pageContext.getRequest().getParameterMap();
         jtemp5 = this.getMap();
         
-        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Request Params Size: ")), JR_ofInt(((int (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(jtemp5, "keySet"))(jtemp5)), "size"))(((JObject)((void * (*)(void *))JR_method(jtemp5, "keySet"))(jtemp5))))), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Request Params Size: ")), JR_ofInt(((JObject)((void * (*)(void *))JR_method(jtemp5, "keySet"))(jtemp5)).size())), this, this.commonStrings.CONSTRUCTOR);
       }
       return this;
    }
@@ -111,13 +111,13 @@ public:
             node = document.createElement((RequestData_jclinit(), RequestData_REQUEST));
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             keys = ((JObject)((void * (*)(void *))JR_method(this.map, "keySet"))(this.map));
-            keyArray = ((void (*)(void *))JR_method(keys, "toArray"))(keys);
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(keys, "toArray"))(keys));
             size = JR_len(keyArray);
             { int i; for (i = 0; i < size; i++) {
                 JString key;
                 JString * values;
                 key = ((JString)(keyArray[i]));
-                values = ((JString *)(((V)((void * (*)(void *, void *))JR_method(this.map, "get_"))(this.map, key))));
+                values = ((JString *)(((JObject)((void * (*)(void *, int))JR_method(this.map, "get_"))(this.map, key))));
                 stringBuffer.delete_(0, stringBuffer.length());
                 stringBuffer.append(this.KEY);
                 stringBuffer.append(key);
@@ -151,14 +151,14 @@ public:
         jtemp6 = StdUtil_getInstance();
         hashMap = jtemp6.createHashMap();
         keys = ((JObject)((void * (*)(void *))JR_method(this.map, "keySet"))(this.map));
-        keyArray = ((void (*)(void *))JR_method(keys, "toArray"))(keys);
+        keyArray = ((JObject *)((void * (*)(void *))JR_method(keys, "toArray"))(keys));
         size = JR_len(keyArray);
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         { int i; for (i = 0; i < size; i++) {
             JString key;
             JString * values;
             key = ((JString)(keyArray[i]));
-            values = ((JString *)(((V)((void * (*)(void *, void *))JR_method(this.map, "get_"))(this.map, key))));
+            values = ((JString *)(((JObject)((void * (*)(void *, int))JR_method(this.map, "get_"))(this.map, key))));
             hashMap.put(JString_copy(key), JString_copy(values[0]));
         } }
         stringBuffer.delete_(0, stringBuffer.length());

@@ -36,11 +36,11 @@ public:
    }
    virtual void setBasicColorP(Graphics graphics, BasicColor basicColor)
    {
-        graphics.setColor_1(basicColor.intValue());
+        graphics.setColor(basicColor.intValue());
    }
    virtual void setBasicColorP3(Graphics graphics, BasicColor basicColor, int value)
    {
-        graphics.setColor_1(value);
+        graphics.setColor(value);
    }
 };
 

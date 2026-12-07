@@ -97,7 +97,7 @@ public:
         }
         CustomTextBox::open();
         this.paintable = NullPaintable_getInstance();
-        this.repaint_0();
+        this.repaint();
    }
    virtual void close()
    {
@@ -121,7 +121,7 @@ public:
             if (jrethrow2 != null) JR_throw(jrethrow2);
         }
         this.paintable = this.pleaseWaitPaintable;
-        this.repaint_0();
+        this.repaint();
         CustomTextBox::close();
    }
    virtual void paint(Graphics graphics)

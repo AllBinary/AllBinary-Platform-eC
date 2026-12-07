@@ -43,7 +43,7 @@ void LongData_jclinit()
       Long jtemp2;
    if (jdone) return;
    jdone = true;
-   jtemp2 = (Long { }).jinit_Long_1((Long_jclinit(), Long_MAX_VALUE));
+   jtemp2 = (Long { }).jinit_Long_1(Long_MAX_VALUE);
     jtemp1 = jtemp2.toString();
     
    LongData_MAX_LONG_LENGTH = jtemp1.length();

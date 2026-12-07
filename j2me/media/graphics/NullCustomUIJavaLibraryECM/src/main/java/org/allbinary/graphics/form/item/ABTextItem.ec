@@ -19,7 +19,7 @@ public:
 
    bool jimplements(const char * jname)
    {
-      return !strcmp(jname, "ABCustomItemInterface") || !strcmp(jname, "CustomItemInterface") || AllBinaryCustomCustomItem::jimplements(jname);
+      return !strcmp(jname, "ABCustomItemInterface") || AllBinaryCustomCustomItem::jimplements(jname);
    }
    ABTextItem jinit_ABTextItem_5(JString label, int layout, JString altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {

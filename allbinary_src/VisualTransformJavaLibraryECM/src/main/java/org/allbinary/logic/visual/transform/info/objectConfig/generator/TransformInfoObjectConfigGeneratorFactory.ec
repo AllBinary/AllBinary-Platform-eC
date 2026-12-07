@@ -56,12 +56,13 @@ public:
    }
    virtual TransformInfoObjectConfigGenerator getInstance1(JObject transformInfoInterface)
    {
+      JObject jtemp1;
       LogConfigTypeFactory jtemp2;
       InputOutputTypeData jtemp3;
       InputOutputTypeData jtemp4;
         JString type;
-        
-        type = ((JString)(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(transformInfoInterface, "getObjectConfigInterface"))(transformInfoInterface)), "getOutputTypeName"))(((JObject)((void * (*)(void *))JR_method(transformInfoInterface, "getObjectConfigInterface"))(transformInfoInterface))))));
+        jtemp1 = ((JObject)((void * (*)(void *))JR_method(transformInfoInterface, "getObjectConfigInterface"))(transformInfoInterface));
+        type = ((JString)(((JString)((void * (*)(void *))JR_method(jtemp1, "getOutputTypeName"))(jtemp1))));
         jtemp2 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.VIEW)) {
             CommonStrings commonStrings;
@@ -71,7 +72,7 @@ public:
         jtemp3 = InputOutputTypeData_getInstance();
         if (type == null || type.compareTo(jtemp3.RESPONSE) == 0 || ((bool (*)(void *))JR_method(transformInfoInterface, "isChild"))(transformInfoInterface)) {
             return (BasicGenerator { }).jinit_BasicGenerator_0();
-        } else if (type.compareTo(jtemp4.FILE) == 0) {
+        } else if (type.compareTo(jtemp4.FILE_) == 0) {
             return (StoreFileGenerator { }).jinit_StoreFileGenerator_1(transformInfoInterface);
         } else {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("No Such TransformInfoObjectConfigGenerator Type")));

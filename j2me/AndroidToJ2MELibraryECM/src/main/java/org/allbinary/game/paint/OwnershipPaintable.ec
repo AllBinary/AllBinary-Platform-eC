@@ -94,7 +94,7 @@ public:
         int halfWidth;
         int height;
         this.myFontProcessor.process(graphics);
-        graphics.setColor_1(this.color);
+        graphics.setColor(this.color);
         halfWidth = this.displayInfo.getLastHalfWidth();
         height = this.displayInfo.getLastHeight();
         graphics.drawString(this.COPYRIGHT, halfWidth - this.beginWidth, height - this.COPYRIGHT_Y, this.anchor);

@@ -44,10 +44,11 @@ public:
    }
    virtual JString getStoreName()
    {
+      HashMap jtemp1;
       StoreFrontData jtemp2;
         jtemp2 = StoreFrontData_getInstance();
-        
-        return ((JString)(this.getPropertiesHashMap().get_(jtemp2.NAME)));
+        jtemp1 = this.getPropertiesHashMap();
+        return ((JString)(jtemp1.get_(jtemp2.NAME)));
    }
 };
 

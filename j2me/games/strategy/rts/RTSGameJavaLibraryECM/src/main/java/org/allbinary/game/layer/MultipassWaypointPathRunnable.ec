@@ -132,6 +132,11 @@ public:
    }
    void processFirstRunnable()
    {
+      WaypointRunnableLogHelper jtemp3;
+      WaypointBase jtemp4;
+      WaypointBehaviorBase jtemp5;
+      WaypointBase jtemp6;
+      WaypointBehaviorBase jtemp7;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -139,20 +144,20 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             GeographicMapCellPosition geographicMapCellPosition;
             PathFindingInfo localPathFindingInfo;
-            
-            ((WaypointRunnableLogHelper)((void * (*)(void *))JR_method(this.pathFindingLayer, "getWaypointRunnableLogHelper"))(this.pathFindingLayer)).start(this.pathFindingLayer);
+            jtemp3 = ((WaypointRunnableLogHelper)((void * (*)(void *))JR_method(this.pathFindingLayer, "getWaypointRunnableLogHelper"))(this.pathFindingLayer));
+            jtemp3.start(this.pathFindingLayer);
             this.reset2();
             geographicMapCellPosition = ((GeographicMapCellPosition)((void * (*)(void *))JR_method(this.pathFindingLayer, "getCurrentGeographicMapCellPosition"))(this.pathFindingLayer));
             if (geographicMapCellPosition == null) {
                 JR_throw((Exception { }).jinit_Exception_1(JR_lit("Should never be running here")));
             }
-            
-            
-            this.pathFindingInfo = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(this.targetPathFindingLayer, "getWaypointBehavior"))(this.targetPathFindingLayer)).getWaypoint().getPathFindingInfo(geographicMapCellPosition);
+            jtemp5 = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(this.targetPathFindingLayer, "getWaypointBehavior"))(this.targetPathFindingLayer));
+            jtemp4 = jtemp5.getWaypoint();
+            this.pathFindingInfo = jtemp4.getPathFindingInfo(geographicMapCellPosition);
             localPathFindingInfo = ((PathFindingInfo)(this.pathFindingInfo));
-            
-            
-            this.list = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(this.targetPathFindingLayer, "getWaypointBehavior"))(this.targetPathFindingLayer)).getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
+            jtemp7 = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(this.targetPathFindingLayer, "getWaypointBehavior"))(this.targetPathFindingLayer));
+            jtemp6 = jtemp7.getWaypoint();
+            this.list = jtemp6.getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
             if (this.list != this.basicArrayListUtil.getImmutableInstance()) {
                 ((void (*)(void *))JR_method(this.END_RUNNABLE, "run"))(this.END_RUNNABLE);
             } else {
@@ -176,6 +181,8 @@ public:
    }
    void processSecondRunnable()
    {
+      WaypointBase jtemp8;
+      WaypointBehaviorBase jtemp9;
         {
             JR_Frame jtry3;
             Throwable jrethrow3 = null;
@@ -185,9 +192,9 @@ public:
             PathFindingInfo localPathFindingInfo;
             geographicMapCellPosition = ((GeographicMapCellPosition)((void * (*)(void *))JR_method(this.pathFindingLayer, "getCurrentGeographicMapCellPosition"))(this.pathFindingLayer));
             localPathFindingInfo = ((PathFindingInfo)(this.pathFindingInfo));
-            
-            
-            this.list = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(this.targetPathFindingLayer, "getWaypointBehavior"))(this.targetPathFindingLayer)).getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
+            jtemp9 = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(this.targetPathFindingLayer, "getWaypointBehavior"))(this.targetPathFindingLayer));
+            jtemp8 = jtemp9.getWaypoint();
+            this.list = jtemp8.getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
             if (this.list != this.basicArrayListUtil.getImmutableInstance()) {
                 ((void (*)(void *))JR_method(this.END_RUNNABLE, "run"))(this.END_RUNNABLE);
             }
@@ -209,6 +216,7 @@ public:
    }
    void processEndRunnable()
    {
+      WaypointRunnableLogHelper jtemp10;
         {
             JR_Frame jtry4;
             Throwable jrethrow4 = null;
@@ -217,8 +225,8 @@ public:
             WaypointBehaviorBase waypointBehavior;
             waypointBehavior = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(this.pathFindingLayer, "getWaypointBehavior"))(this.pathFindingLayer));
             waypointBehavior.setWaypointPathsList(this.list);
-            
-            ((WaypointRunnableLogHelper)((void * (*)(void *))JR_method(this.pathFindingLayer, "getWaypointRunnableLogHelper"))(this.pathFindingLayer)).end(this.pathFindingLayer);
+            jtemp10 = ((WaypointRunnableLogHelper)((void * (*)(void *))JR_method(this.pathFindingLayer, "getWaypointRunnableLogHelper"))(this.pathFindingLayer));
+            jtemp10.end(this.pathFindingLayer);
             JR_pop(&jtry4);
             } else {
             Throwable jcaught4 = jtry4.exception;

@@ -39,6 +39,7 @@ public:
    }
    virtual void release(TouchButtonInput touchButtonInput, int deviceId)
    {
+      UpGameKeyEventHandlerBase jtemp1;
         TouchButtonInput nextTouchButtonInput;
         GameKeyEvent gameKeyEvent;
         nextTouchButtonInput = null;
@@ -47,8 +48,8 @@ public:
             nextTouchButtonInput = this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.get_(index);
             gameKeyEvent = nextTouchButtonInput.getGameKeyEvent();
             this.touchButtonRecognizer.upGameKeyEventHandler.fireEvent(gameKeyEvent);
-            
-            this.touchButtonRecognizer.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
+            jtemp1 = this.touchButtonRecognizer.upGameKeyEventHandler.getInstanceForDevice(deviceId);
+            jtemp1.fireEvent(gameKeyEvent);
             this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.removeAt(index);
         } }
    }

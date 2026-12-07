@@ -71,7 +71,7 @@ public:
         RegistrationConfiguration registrationConfiguration;
         hashtable = AbeClientInformation::toHashtable();
         registrationConfiguration = RegistrationConfiguration_getInstance();
-        hashtable.put_2_ObjectObject(registrationConfiguration.NAME, registrationConfiguration.getRegistrationCode());
+        hashtable.put(registrationConfiguration.NAME, registrationConfiguration.getRegistrationCode());
         return hashtable;
    }
 };

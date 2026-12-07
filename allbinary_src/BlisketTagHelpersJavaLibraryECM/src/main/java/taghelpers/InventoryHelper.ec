@@ -132,6 +132,8 @@ public:
    }
    virtual JString search()
    {
+      HashMap jtemp6;
+      SearchParams jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
         {
@@ -144,9 +146,9 @@ public:
             JObject inventoryViewSearchInterface;
             JString result;
             stringUtil = StringUtil_getInstance();
-            
-            
-            keywords = ((JString)(this.searchRequest.getParams().get_().get_(this.basicItemData.KEYWORDS)));
+            jtemp7 = this.searchRequest.getParams();
+            jtemp6 = jtemp7.get_();
+            keywords = ((JString)(jtemp6.get_(this.basicItemData.KEYWORDS)));
             if (keywords == null || keywords.compareTo(stringUtil.EMPTY_STRING) == 0) {
                 { JString jreturnValue = JR_lit("Please enter a keyword in the search field above the Search button."); JR_pop(&jtry2); return jreturnValue; }
             }

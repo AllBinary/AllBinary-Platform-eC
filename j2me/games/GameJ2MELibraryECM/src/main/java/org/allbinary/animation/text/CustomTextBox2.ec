@@ -31,10 +31,11 @@ public class CustomTextBox2 : CustomTextBox
 public:
    CustomTextBox2 jinit_CustomTextBox2_8(JObject cmdListener, JString label, JString text, int maxSize, int constraints, Font font, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
+      ABTextFieldItem jtemp1;
       {
         jinit_CustomTextBox_8(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor);
-        
-        this.getTextFieldItem().setFocus(true);
+        jtemp1 = this.getTextFieldItem();
+        jtemp1.setFocus(true);
       }
       return this;
    }

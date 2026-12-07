@@ -99,6 +99,8 @@ public:
    }
    virtual void updateInfo()
    {
+      PrimitiveLongUtil jtemp2;
+      PrimitiveLongUtil jtemp3;
         RTSLayer rtsLayer;
         rtsLayer = ((RTSLayer)(this.getRtsLayer()));
         this.percentComplete = rtsLayer.getPercentComplete();
@@ -109,19 +111,20 @@ public:
         } else {
             this.percentCompleteX = 16;
         }
-        
-        this.percentCompleteArray = this.getPrimitiveLongUtil().getCharArray(this.percentComplete);
-        
-        this.currentTotalDigits = this.getPrimitiveLongUtil().getCurrentTotalDigits();
+        jtemp2 = this.getPrimitiveLongUtil();
+        this.percentCompleteArray = jtemp2.getCharArray(this.percentComplete);
+        jtemp3 = this.getPrimitiveLongUtil();
+        this.currentTotalDigits = jtemp3.getCurrentTotalDigits();
    }
    virtual void paint(Graphics graphics)
    {
+      Animation jtemp4;
         SelectionHudPaintable::paint(graphics);
         this.rtsLayerCompositePaintableLateInit.paint(graphics);
         graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0);
         graphics.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0);
-        
-        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
+        jtemp4 = this.getAnimationInterface();
+        jtemp4.paintXY(graphics, this.imageX, this.y);
    }
    virtual void setRtsLayer(RTSLayer rtsLayer)
    {

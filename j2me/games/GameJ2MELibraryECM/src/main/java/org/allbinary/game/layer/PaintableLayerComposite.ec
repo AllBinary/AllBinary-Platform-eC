@@ -40,19 +40,17 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-      int jtemp1;
-        index--; jtemp1 = index;
-        { int index; for (index = JR_len(this.paintableArray); jtemp1 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.paintableArray); --index >= 0; ) {
             this.paintableArray[index].paint(graphics);
         } }
    }
    virtual void paintThreed(Graphics graphics)
    {
-      int jtemp2;
         JObject paintableInterface;
         paintableInterface = null;
-        index--; jtemp2 = index;
-        { int index; for (index = JR_len(this.paintableArray); jtemp2 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.paintableArray); --index >= 0; ) {
             paintableInterface = ((JObject)(this.paintableArray[index]));
             ((void (*)(void *, void *))JR_method(paintableInterface, "paintThreed"))(paintableInterface, graphics);
         } }

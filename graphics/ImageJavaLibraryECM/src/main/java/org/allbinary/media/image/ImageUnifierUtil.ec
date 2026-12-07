@@ -60,7 +60,16 @@ public:
    }
    virtual BufferedImage getImage(BufferedImage * bufferedImageArray, ImageUnifierProperties imageUnifierProperties)
    {
+      Integer jtemp1;
+      ImageUnifierCell jtemp2;
       int jtemp3;
+      Integer jtemp4;
+      ImageUnifierCell jtemp5;
+      Integer jtemp6;
+      ImageUnifierCell jtemp7;
+      Integer jtemp8;
+      ImageUnifierCell jtemp9;
+      Integer jtemp10;
         BufferedImage newBufferedImage;
         CommonLabels commonLabels;
         Graphics2D g;
@@ -76,21 +85,21 @@ public:
             int x;
             int y;
             int totalColumnsMinusOne;
-            
-            
+            jtemp2 = imageUnifierProperties.getImageUnifierCell();
+            jtemp1 = jtemp2.getWidth();
             jtemp3 = columnIndex; columnIndex++;
-            x = imageUnifierProperties.getImageUnifierCell().getWidth().intValue() * jtemp3;
-            
-            
-            y = imageUnifierProperties.getImageUnifierCell().getHeight().intValue() * rowIndex;
+            x = jtemp1.intValue() * jtemp3;
+            jtemp5 = imageUnifierProperties.getImageUnifierCell();
+            jtemp4 = jtemp5.getHeight();
+            y = jtemp4.intValue() * rowIndex;
             this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Adding Image: ")), JR_ofInt(index))), JR_ofString(JR_lit(" x: ")))), JR_ofInt(x))), JR_ofString(JR_lit(" y: ")))), JR_ofInt(y)), this, JR_lit("getImage"));
-            
-            
-            
-            
-            g.drawImage(bufferedImageArray[index], x, y, imageUnifierProperties.getImageUnifierCell().getWidth().intValue(), imageUnifierProperties.getImageUnifierCell().getHeight().intValue(), null);
-            
-            totalColumnsMinusOne = (imageUnifierProperties.getColumns().intValue() - 1);
+            jtemp7 = imageUnifierProperties.getImageUnifierCell();
+            jtemp9 = imageUnifierProperties.getImageUnifierCell();
+            jtemp6 = jtemp7.getWidth();
+            jtemp8 = jtemp9.getHeight();
+            g.drawImage(bufferedImageArray[index], x, y, jtemp6.intValue(), jtemp8.intValue(), null);
+            jtemp10 = imageUnifierProperties.getColumns();
+            totalColumnsMinusOne = (jtemp10.intValue() - 1);
             if (columnIndex > totalColumnsMinusOne) {
                 rowIndex++;
                 columnIndex = 0;

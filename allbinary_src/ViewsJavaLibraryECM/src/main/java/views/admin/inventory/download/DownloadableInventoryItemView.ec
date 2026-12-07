@@ -71,22 +71,24 @@ public:
    }
    DownloadableInventoryItemView jinit_DownloadableInventoryItemView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_DownloadableInventoryItemView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp1 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp1.getRequest()));
         this.getFormData();
       }
       return this;
    }
    DownloadableInventoryItemView jinit_DownloadableInventoryItemView_2(JObject transformInfoInterface, JString empty)
    {
+      PageContext jtemp2;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_DownloadableInventoryItemView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp2 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp2.getRequest()));
       }
       return this;
    }
@@ -182,11 +184,12 @@ public:
    }
    JString getItemFilePath()
    {
+      WeblisketSession jtemp8;
         JObject storeFrontInterface;
         FilePathData filePathData;
         StringMaker stringBuffer;
-        
-        storeFrontInterface = StoreFrontFactory_getInstance1(this.getWeblisketSession().getStoreName());
+        jtemp8 = this.getWeblisketSession();
+        storeFrontInterface = StoreFrontFactory_getInstance1(jtemp8.getStoreName());
         filePathData = FilePathData_getInstance();
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(URLGLOBALS_getWebappPath());

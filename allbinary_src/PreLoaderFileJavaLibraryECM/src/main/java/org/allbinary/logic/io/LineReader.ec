@@ -57,8 +57,8 @@ public:
             char * bytes;
             bytes = ((char *) JR_newArray(sizeof(char), 100000));
             this.fileName = fileName;
-            this.idFile = (AbFileInputStream { }).jinit_AbFileInputStream_1_String(fileName);
-            this.idFile.read_1(bytes);
+            this.idFile = (AbFileInputStream { }).jinit_AbFileInputStream_1(fileName);
+            this.idFile.read(bytes);
             this.string = JString_fromBytes(bytes, 0, JR_len(bytes));
             JR_pop(&jtry1);
             } else {

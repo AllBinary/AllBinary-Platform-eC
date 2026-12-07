@@ -130,7 +130,7 @@ public:
                     
                     symbolicName = manifest.getMainAttributes().getValue((Constants_jclinit(), Constants_BUNDLE_SYMBOLICNAME));
                     if (symbolicName != null) {
-                        hashMap.put(symbolicName, (URL { }).jinit_URL_1(JR_concat(JR_ofString((InputAutomationNewBundleRunnable_jclinit(), InputAutomationNewBundleRunnable_FILE)), JR_ofString(file.getAbsolutePath()))));
+                        hashMap.put(symbolicName, (URL { }).jinit_URL_1(JR_concat(JR_ofString((InputAutomationNewBundleRunnable_jclinit(), InputAutomationNewBundleRunnable_FILE_)), JR_ofString(file.getAbsolutePath()))));
                     }
                 }
             }
@@ -146,8 +146,8 @@ public:
         File file;
         this.logUtil.putF(this.commonStrings.START, this, JR_lit("getJarModuleFileBasicArrayList"));
         baseJarPath = JR_getProperty((InputAutomationNewBundleRunnable_jclinit(), InputAutomationNewBundleRunnable_JAR_DIR_PROP));
-        if (baseJarPath.startsWith_1((InputAutomationNewBundleRunnable_jclinit(), InputAutomationNewBundleRunnable_FILE))) {
-            baseJarPath = baseJarPath.substring_1((InputAutomationNewBundleRunnable_jclinit(), InputAutomationNewBundleRunnable_FILE).length());
+        if (baseJarPath.startsWith_1((InputAutomationNewBundleRunnable_jclinit(), InputAutomationNewBundleRunnable_FILE_))) {
+            baseJarPath = baseJarPath.substring_1((InputAutomationNewBundleRunnable_jclinit(), InputAutomationNewBundleRunnable_FILE_).length());
         }
         jarFileFilter = BasicFileFilterUtil_getInstance1(JR_lit(".jar"));
         path = JR_concat(JR_ofString(baseJarPath), JR_ofString((InputAutomationNewBundleRunnable_jclinit(), InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH)));
@@ -207,7 +207,7 @@ public:
         hashMap = this.getAllJarSymbolicNameHashMap();
         this.logUtil.putF(JR_concat(JR_ofString(JR_lit("All: ")), JR_ofObject(hashMap)), this, JR_lit("findNewModules"));
         set_ = hashMap.keySet();
-        symbolicNameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        symbolicNameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(symbolicNameArray);
         { int index; for (index = 0; index < size; index++) {
             JString symbolicName;
@@ -261,7 +261,7 @@ public:
    }
 };
 
-JString InputAutomationNewBundleRunnable_FILE;
+JString InputAutomationNewBundleRunnable_FILE_;
 JString InputAutomationNewBundleRunnable_JAR_DIR_PROP;
 JString InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH;
 int InputAutomationNewBundleRunnable_MODULES_START_LEVEL = 8;
@@ -272,7 +272,7 @@ void InputAutomationNewBundleRunnable_jclinit()
    if (jdone) return;
    jdone = true;
    
-   InputAutomationNewBundleRunnable_FILE = JR_lit("file:");
+   InputAutomationNewBundleRunnable_FILE_ = JR_lit("file:");
    
    InputAutomationNewBundleRunnable_JAR_DIR_PROP = JR_lit("org.knopflerfish.gosg.jars");
    

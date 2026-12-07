@@ -51,13 +51,15 @@ public:
    }
    void update()
    {
+      AngleInfo jtemp1;
+      AngleInfo jtemp2;
         if (this.currentRelativeAngle == 0) {
             JObject rotationAnimationInterface;
             AngleIncrementInfo angleIncrementInfo;
             JObject rotationAnimationInterfaceCompositeInterface;
             rotationAnimationInterface = ((JObject)(this.rotationAnimationInterface));
-            
-            angleIncrementInfo = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface)).getAngleIncrementInfo();
+            jtemp2 = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface));
+            angleIncrementInfo = jtemp2.getAngleIncrementInfo();
             rotationAnimationInterfaceCompositeInterface = ((JObject)(this.getOwnerLayerInterface()));
             ((void (*)(void *, int))JR_method(rotationAnimationInterfaceCompositeInterface, "setFrame"))(rotationAnimationInterfaceCompositeInterface, angleIncrementInfo.RIGHT_FRAME.intValue());
         } else if (this.currentRelativeAngle == 180) {
@@ -65,8 +67,8 @@ public:
             AngleIncrementInfo angleIncrementInfo;
             JObject rotationAnimationInterfaceCompositeInterface;
             rotationAnimationInterface = ((JObject)(this.rotationAnimationInterface));
-            
-            angleIncrementInfo = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface)).getAngleIncrementInfo();
+            jtemp1 = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface));
+            angleIncrementInfo = jtemp1.getAngleIncrementInfo();
             rotationAnimationInterfaceCompositeInterface = ((JObject)(this.getOwnerLayerInterface()));
             ((void (*)(void *, int))JR_method(rotationAnimationInterfaceCompositeInterface, "setFrame"))(rotationAnimationInterfaceCompositeInterface, angleIncrementInfo.LEFT_FRAME.intValue());
         }

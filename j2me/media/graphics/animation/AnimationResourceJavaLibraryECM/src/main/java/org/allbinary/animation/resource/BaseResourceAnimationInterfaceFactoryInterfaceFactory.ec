@@ -98,7 +98,7 @@ public:
             jtemp4 = jtemp5.append(resource);
             JR_throw((Exception { }).jinit_Exception_1(jtemp4.toString()));
         }
-        this.hashtable.put_2_ObjectObject(resource, animationInterfaceFactoryInterface);
+        this.hashtable.put(resource, animationInterfaceFactoryInterface);
    }
    virtual JObject getBasicAnimationInterfaceFactoryInstance(JString resource)
    {
@@ -120,7 +120,7 @@ public:
    }
    virtual void addRectangle(JString resource, Rectangle rectangle)
    {
-        this.rectangleHashtable.put_2_ObjectObject(resource, rectangle);
+        this.rectangleHashtable.put(resource, rectangle);
    }
    virtual Rectangle * * getRectangleArrayOfArrays(JString resource)
    {
@@ -136,7 +136,7 @@ public:
    }
    virtual void addRectangleArrayOfArrays(JString resource, Rectangle * * rectangleArrayOfArrays)
    {
-        this.rectangleArrayOfArraysHashtable.put_2_ObjectObject(resource, rectangleArrayOfArrays);
+        this.rectangleArrayOfArraysHashtable.put(resource, rectangleArrayOfArrays);
    }
    virtual bool isFeature()
    {

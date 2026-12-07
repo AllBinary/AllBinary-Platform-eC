@@ -48,11 +48,12 @@ public:
    }
    GlobalsView jinit_GlobalsView_1(JObject transformInfoInterface)
    {
+      WeblisketSession jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_GlobalsView();
-        
-        this.globalsValidation = (GlobalsValidation { }).jinit_GlobalsValidation_1_String(this.getWeblisketSession().getStoreName());
+        jtemp1 = this.getWeblisketSession();
+        this.globalsValidation = (GlobalsValidation { }).jinit_GlobalsValidation_1_String(jtemp1.getStoreName());
       }
       return this;
    }

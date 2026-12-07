@@ -57,6 +57,7 @@ public:
    }
    virtual void process(JObject midletCommandListener, Command command, Canvas canvas)
    {
+      ClassLoader jtemp1;
       TsUtil jtemp2;
         {
             JR_Frame jtry1;
@@ -67,8 +68,8 @@ public:
             Intent intent;
             context = ((Context)(this.aboutCommandProcessor.getContext()));
             jtemp2 = TsUtil_getInstance();
-            
-            intent = (Intent { }).jinit_Intent_2(context, jtemp2.getClassClassLoader(this).loadClass(this.WEB_VIEW_ACTIVITY));
+            jtemp1 = jtemp2.getClassClassLoader(this);
+            intent = (Intent { }).jinit_Intent_2(context, jtemp1.loadClass(this.WEB_VIEW_ACTIVITY));
             intent.putExtra(this.aboutCommandProcessor.URL, ((JString)(this.list.removeAt(0))));
             intent.setFlags(Intent_FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);

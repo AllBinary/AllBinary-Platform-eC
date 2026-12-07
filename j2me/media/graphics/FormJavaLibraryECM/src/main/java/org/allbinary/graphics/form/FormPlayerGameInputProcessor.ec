@@ -38,8 +38,9 @@ public:
    }
    virtual void process()
    {
-        
-        ((PlayerGameInput)((void * (*)(void *))JR_method(this.playerGameInputCompositeInterface, "getPlayerGameInput"))(this.playerGameInputCompositeInterface)).update();
+      PlayerGameInput jtemp1;
+        jtemp1 = ((PlayerGameInput)((void * (*)(void *))JR_method(this.playerGameInputCompositeInterface, "getPlayerGameInput"))(this.playerGameInputCompositeInterface));
+        jtemp1.update();
    }
 };
 

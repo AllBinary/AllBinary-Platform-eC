@@ -55,7 +55,6 @@ public:
    }
    virtual void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface)
    {
-      int jtemp2;
         BasicGeographicMapCellPositionFactory basicGeographicMapCellPositionFactory;
         MyRandomFactory randomFactory;
         AllBinaryTiledLayer tiledLayer;
@@ -71,8 +70,8 @@ public:
         randomColumn = 0;
         randomRow = 0;
         geographicMapCellPosition = null;
-        index--; jtemp2 = index;
-        { int index; for (index = total; jtemp2 >= 0; ) {
+        
+        { int index; for (index = total; --index >= 0; ) {
             randomColumn = randomFactory.getAbsoluteNextInt(tiledLayer.getColumns());
             randomRow = randomFactory.getAbsoluteNextInt(tiledLayer.getRows());
             geographicMapCellPosition = basicGeographicMapCellPositionFactory.getAt(randomColumn, randomRow);

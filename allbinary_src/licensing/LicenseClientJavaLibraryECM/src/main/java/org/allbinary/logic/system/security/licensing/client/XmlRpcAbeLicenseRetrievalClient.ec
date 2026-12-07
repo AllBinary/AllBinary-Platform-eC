@@ -57,9 +57,11 @@ public:
    }
    virtual JObject get_(JObject anyType, JObject cryptInterface)
    {
+      JObject jtemp1;
       CommonLabels jtemp2;
       StringUtil jtemp3;
       StringUtil jtemp4;
+      JObject jtemp5;
       ExceptionUtil jtemp6;
         {
             JR_Frame jtry1;
@@ -74,8 +76,8 @@ public:
             JObject result;
             ABHashtable resultHashtable;
             JObject abeLicenseInterface;
-            
-            server = ((JString)((void * (*)(void *, int))JR_method(this.getClientInfo(), "getLicenseServer"))(this.getClientInfo(), this.getServer()));
+            jtemp1 = this.getClientInfo();
+            server = ((JString)((void * (*)(void *, int))JR_method(jtemp1, "getLicenseServer"))(jtemp1, this.getServer()));
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             stringBuffer.append(this.TRYING);
             stringBuffer.appendint(this.getServer());
@@ -89,8 +91,8 @@ public:
             jtemp3 = StringUtil_getInstance();
             jtemp4 = StringUtil_getInstance();
             xmlRpcClient.setBasicAuthentication(jtemp3.EMPTY_STRING, jtemp4.EMPTY_STRING);
-            
-            hashtable = ((ABHashtable)((void * (*)(void *))JR_method(this.getClientInfo(), "toHashtable"))(this.getClientInfo()));
+            jtemp5 = this.getClientInfo();
+            hashtable = ((ABHashtable)((void * (*)(void *))JR_method(jtemp5, "toHashtable"))(jtemp5));
             this.logUtil.putF(JR_concat(JR_ofObject(this.CLIENT_INFO), JR_ofString(hashtable.toString())), this, this.commonStrings.GET);
             param.add(hashtable);
             result = xmlRpcClient.executeWithCrypt(this.getRemoteMethod(), param, cryptInterface);
@@ -117,7 +119,7 @@ public:
                 return this.tryAnother(anyType);
             } else {
                 XmlRpcAbeClient_isOnline = false;
-                JR_throw((Exception { }).jinit_Exception_1(this.HOST_NOT_RESOLVED_MSG));
+                JR_throw((Exception { }).jinit_Exception_1_Throwable(this.HOST_NOT_RESOLVED_MSG));
             }
             }
             else if (JR_isA(jcaught1, class(XmlRpcException))) {

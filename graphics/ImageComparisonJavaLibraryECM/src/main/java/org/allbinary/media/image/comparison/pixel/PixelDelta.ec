@@ -103,13 +103,14 @@ JObject PixelDelta_getKey_2(GPoint point, ColorDelta colorDelta)
       StringMaker jtemp4;
       TsUtil jtemp5;
       CommonSeps jtemp6;
+      JObject jtemp7;
         jtemp5 = TsUtil_getInstance();
         jtemp6 = CommonSeps_getInstance();
         jtemp4 = (StringMaker { }).jinit_StringMaker_0();
-        
+        jtemp7 = colorDelta.getKey();
         jtemp3 = jtemp4.appendint(jtemp5.hashCode1(point));
         jtemp2 = jtemp3.append(jtemp6.UNDERSCORE);
-        jtemp1 = jtemp2.append(colorDelta.getKey().toString());
+        jtemp1 = jtemp2.append(jtemp7.toString());
         return jtemp1.toString();
 }
 

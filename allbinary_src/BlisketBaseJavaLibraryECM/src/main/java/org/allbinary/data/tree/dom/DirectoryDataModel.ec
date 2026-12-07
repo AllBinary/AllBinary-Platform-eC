@@ -106,14 +106,15 @@ public:
    virtual JString view()
    {
       JObject jtemp4;
+      Node jtemp5;
       JObject jtemp6;
       JObject jtemp7;
         Node node;
         jtemp4 = this.getTransformDocumentInterface();
         node = this.toXmlNode(((Document)((void * (*)(void *))JR_method(jtemp4, "getDoc"))(jtemp4)));
         jtemp6 = this.getTransformDocumentInterface();
-        
-        ((Node)((void * (*)(void *))JR_method(jtemp6, "getBaseNode"))(jtemp6)).appendChild(node);
+        jtemp5 = ((Node)((void * (*)(void *))JR_method(jtemp6, "getBaseNode"))(jtemp6));
+        jtemp5.appendChild(node);
         jtemp7 = this.getTransformDocumentInterface();
         return XmlDocumentHelper_toString1(((Document)((void * (*)(void *))JR_method(jtemp7, "getDoc"))(jtemp7)));
    }

@@ -42,13 +42,15 @@ public:
    }
    BasicEmail jinit_BasicEmail_2(EmailInfo emailInfo, JString to)
    {
+      JObject jtemp1;
+      JObject jtemp2;
       jinit_JObject_0();
       {
         BasicEmailInfo basicEmailInfo;
         basicEmailInfo = emailInfo.getBasicEmailInfo();
-        
-        
-        this.email = (AbEmail { }).jinit_AbEmail_7(((JString)((void * (*)(void *))JR_method(basicEmailInfo.getEmailServerConfigurationInterface(), "getSmtpServer"))(basicEmailInfo.getEmailServerConfigurationInterface())), ((JString)((void * (*)(void *))JR_method(basicEmailInfo.getEmailServerConfigurationInterface(), "getAccountName"))(basicEmailInfo.getEmailServerConfigurationInterface())), to, basicEmailInfo.getSubject(), basicEmailInfo.getTextBody(), emailInfo.getHtmlAttachment(), emailInfo.getContentBase());
+        jtemp1 = basicEmailInfo.getEmailServerConfigurationInterface();
+        jtemp2 = basicEmailInfo.getEmailServerConfigurationInterface();
+        this.email = (AbEmail { }).jinit_AbEmail_7(((JString)((void * (*)(void *))JR_method(jtemp1, "getSmtpServer"))(jtemp1)), ((JString)((void * (*)(void *))JR_method(jtemp2, "getAccountName"))(jtemp2)), to, basicEmailInfo.getSubject(), basicEmailInfo.getTextBody(), emailInfo.getHtmlAttachment(), emailInfo.getContentBase());
       }
       return this;
    }

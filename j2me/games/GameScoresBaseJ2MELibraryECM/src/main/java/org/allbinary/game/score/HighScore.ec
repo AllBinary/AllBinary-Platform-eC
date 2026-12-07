@@ -64,7 +64,7 @@ public:
         ByteArrayOutputStream byteArrayOutputStream;
         DataOutputStream outputStream;
         byteArrayOutputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
-        outputStream = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(byteArrayOutputStream);
+        outputStream = (DataOutputStream { }).jinit_DataOutputStream_1(byteArrayOutputStream);
         outputStream.writeUTF(this.getName());
         outputStream.writeLong(this.getScore());
         return byteArrayOutputStream.toByteArray();

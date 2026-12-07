@@ -49,11 +49,13 @@ public:
    }
    virtual Boolean isValid()
    {
+      WeblisketSession jtemp1;
+      JString jtemp2;
         ShippingAddressesEntity billingAddressesEntity;
         BasicArrayList streetAddressList;
         int size;
-        
-        billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(this.getWeblisketSession().getUserName());
+        jtemp1 = this.getWeblisketSession();
+        billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(jtemp1.getUserName());
         streetAddressList = billingAddressesEntity.get__0();
         if (streetAddressList == null) {
             return false;
@@ -62,8 +64,8 @@ public:
         { int index; for (index = 0; index < size; index++) {
             StreetAddress aStreetAddress;
             aStreetAddress = ((StreetAddress)(streetAddressList.get_(index)));
-            
-            if (aStreetAddress.getName().compareTo((ShippingAddressData_jclinit(), ShippingAddressData_TAX)) == 0) {
+            jtemp2 = aStreetAddress.getName();
+            if (jtemp2.compareTo((ShippingAddressData_jclinit(), ShippingAddressData_TAX)) == 0) {
                 this.streetAddress = aStreetAddress;
                 return true;
             }

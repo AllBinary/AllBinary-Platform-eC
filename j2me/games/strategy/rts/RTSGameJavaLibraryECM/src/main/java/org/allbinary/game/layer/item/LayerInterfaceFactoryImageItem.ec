@@ -48,10 +48,9 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-      int jtemp1;
         ABCustomImageItem::paintXY(graphics, x, y);
-        index--; jtemp1 = index;
-        { int index; for (index = JR_len(this.animationArray); jtemp1 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationArray); --index >= 0; ) {
             this.animationArray[index].paintXY(graphics, x, y);
         } }
    }

@@ -42,15 +42,15 @@ public:
         int month;
         int day;
         int hour;
-        jtemp1 = (Integer { }).jinit_Integer_1(yearString);
+        jtemp1 = (Integer { }).jinit_Integer_1_String(yearString);
         year = jtemp1.intValue();
-        jtemp2 = (Integer { }).jinit_Integer_1(monthString);
+        jtemp2 = (Integer { }).jinit_Integer_1_String(monthString);
         month = jtemp2.intValue();
-        jtemp3 = (Integer { }).jinit_Integer_1(dayString);
+        jtemp3 = (Integer { }).jinit_Integer_1_String(dayString);
         day = jtemp3.intValue();
-        jtemp4 = (Integer { }).jinit_Integer_1(hourString);
+        jtemp4 = (Integer { }).jinit_Integer_1_String(hourString);
         hour = jtemp4.intValue();
-        calendar.set_(year, month, day, hour, 0);
+        calendar.set_5(year, month, day, hour, 0);
    }
    virtual void setCalendarWithTime(Calendar calendar, JString yearString, JString monthString, JString dayString, JString hourString, JString minuteString, JString secondString)
    {
@@ -66,19 +66,19 @@ public:
         int hour;
         int minute;
         int second;
-        jtemp5 = (Integer { }).jinit_Integer_1(yearString);
+        jtemp5 = (Integer { }).jinit_Integer_1_String(yearString);
         year = jtemp5.intValue();
-        jtemp6 = (Integer { }).jinit_Integer_1(monthString);
+        jtemp6 = (Integer { }).jinit_Integer_1_String(monthString);
         month = jtemp6.intValue();
-        jtemp7 = (Integer { }).jinit_Integer_1(dayString);
+        jtemp7 = (Integer { }).jinit_Integer_1_String(dayString);
         day = jtemp7.intValue();
-        jtemp8 = (Integer { }).jinit_Integer_1(hourString);
+        jtemp8 = (Integer { }).jinit_Integer_1_String(hourString);
         hour = jtemp8.intValue();
-        jtemp9 = (Integer { }).jinit_Integer_1(minuteString);
+        jtemp9 = (Integer { }).jinit_Integer_1_String(minuteString);
         minute = jtemp9.intValue();
-        jtemp10 = (Integer { }).jinit_Integer_1(secondString);
+        jtemp10 = (Integer { }).jinit_Integer_1_String(secondString);
         second = jtemp10.intValue();
-        calendar.set_(year, month, day, hour, minute, second);
+        calendar.set_6(year, month, day, hour, minute, second);
    }
    virtual void setExpirationCalendar(Calendar calendar, JString yearsString, JString monthsString, JString daysString, JString hoursString, JString minutesString, JString secondsString)
    {
@@ -94,19 +94,19 @@ public:
         int hour;
         int minute;
         int second;
-        jtemp11 = (Integer { }).jinit_Integer_1(yearsString);
-        year = calendar.get_((Calendar_jclinit(), Calendar_YEAR)) + jtemp11.intValue();
-        jtemp12 = (Integer { }).jinit_Integer_1(monthsString);
-        month = calendar.get_((Calendar_jclinit(), Calendar_MONTH)) + jtemp12.intValue();
-        jtemp13 = (Integer { }).jinit_Integer_1(daysString);
-        day = calendar.get_((Calendar_jclinit(), Calendar_DAY_OF_MONTH)) + jtemp13.intValue();
-        jtemp14 = (Integer { }).jinit_Integer_1(hoursString);
-        hour = calendar.get_((Calendar_jclinit(), Calendar_HOUR)) + jtemp14.intValue();
-        jtemp15 = (Integer { }).jinit_Integer_1(minutesString);
-        minute = calendar.get_((Calendar_jclinit(), Calendar_MINUTE)) + jtemp15.intValue();
-        jtemp16 = (Integer { }).jinit_Integer_1(secondsString);
-        second = calendar.get_((Calendar_jclinit(), Calendar_SECOND)) + jtemp16.intValue();
-        calendar.set_(year, month, day, hour, minute, second);
+        jtemp11 = (Integer { }).jinit_Integer_1_String(yearsString);
+        year = calendar.get_(Calendar_YEAR) + jtemp11.intValue();
+        jtemp12 = (Integer { }).jinit_Integer_1_String(monthsString);
+        month = calendar.get_(Calendar_MONTH) + jtemp12.intValue();
+        jtemp13 = (Integer { }).jinit_Integer_1_String(daysString);
+        day = calendar.get_(Calendar_DAY_OF_MONTH) + jtemp13.intValue();
+        jtemp14 = (Integer { }).jinit_Integer_1_String(hoursString);
+        hour = calendar.get_(Calendar_HOUR) + jtemp14.intValue();
+        jtemp15 = (Integer { }).jinit_Integer_1_String(minutesString);
+        minute = calendar.get_(Calendar_MINUTE) + jtemp15.intValue();
+        jtemp16 = (Integer { }).jinit_Integer_1_String(secondsString);
+        second = calendar.get_(Calendar_SECOND) + jtemp16.intValue();
+        calendar.set_6(year, month, day, hour, minute, second);
    }
    virtual int64 getTotalTime(JString yearString, JString monthString, JString dayString, JString hourString, JString minuteString, JString secondString)
    {

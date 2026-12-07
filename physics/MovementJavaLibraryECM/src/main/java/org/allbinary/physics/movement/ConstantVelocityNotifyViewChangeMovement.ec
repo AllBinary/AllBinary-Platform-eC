@@ -71,15 +71,18 @@ public:
    }
    virtual void process(AllBinaryGameLayer layer)
    {
+      BasicDecimal jtemp1;
+      BasicDecimal jtemp2;
+      BasicDecimal jtemp3;
         int x;
         int y;
         int z;
-        
-        x = this.basicVelocityProperties.getVelocityXBasicDecimalP().getScaled();
-        
-        y = this.basicVelocityProperties.getVelocityYBasicDecimalP().getScaled();
-        
-        z = this.basicVelocityProperties.getVelocityZBasicDecimalP().getScaled();
+        jtemp1 = this.basicVelocityProperties.getVelocityXBasicDecimalP();
+        x = jtemp1.getScaled();
+        jtemp2 = this.basicVelocityProperties.getVelocityYBasicDecimalP();
+        y = jtemp2.getScaled();
+        jtemp3 = this.basicVelocityProperties.getVelocityZBasicDecimalP();
+        z = jtemp3.getScaled();
         layer.moveDXYZ(x, y, z);
         if (x != 0 || y != 0 || z != 0) {
             layer.onViewPositionChangeEvent();

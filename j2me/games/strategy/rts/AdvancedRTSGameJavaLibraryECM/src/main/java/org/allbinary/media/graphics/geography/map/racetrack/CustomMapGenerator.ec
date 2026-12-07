@@ -45,6 +45,7 @@ public:
    }
    CustomMapGenerator jinit_CustomMapGenerator_1(RaceTrackGeographicMap raceTrackGeographicMap)
    {
+      RaceTrackData jtemp1;
       jinit_CustomMapGeneratorBase_0();
       jfields_CustomMapGenerator();
       {
@@ -52,8 +53,8 @@ public:
         int size2;
         this.raceTrackGeographicMap = raceTrackGeographicMap;
         this.geographicMapCellTypeFactory = this.raceTrackGeographicMap.getGeographicMapCellTypeFactory();
-        
-        mapArray = raceTrackGeographicMap.getRaceTrackData().getMapArray();
+        jtemp1 = raceTrackGeographicMap.getRaceTrackData();
+        mapArray = jtemp1.getMapArray();
         size2 = JR_len(mapArray[0]);
         this.customMapArray = ((int * *) JR_newArray2(sizeof(int), 2, JR_len(mapArray), size2));
         if (JR_len(mapArray) != JR_len(this.customMapArray) || JR_len(mapArray[0]) != JR_len(this.customMapArray[0])) {
@@ -64,10 +65,11 @@ public:
    }
    virtual void copyMapIntoCustomMap()
    {
+      RaceTrackData jtemp2;
         int * * mapArray;
         int startIndex2;
-        
-        mapArray = this.raceTrackGeographicMap.getRaceTrackData().getMapArray();
+        jtemp2 = this.raceTrackGeographicMap.getRaceTrackData();
+        mapArray = jtemp2.getMapArray();
         startIndex2 = JR_len(mapArray[0]) - 1;
         { int index; for (index = JR_len(mapArray) - 1; index >= 0; index--) {
             { int index2; for (index2 = startIndex2; index2 >= 0; index2--) {

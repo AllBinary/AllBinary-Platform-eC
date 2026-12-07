@@ -38,14 +38,16 @@ public:
    int * sequenceArray;
    ImageSegmentAnimation jinit_ImageSegmentAnimation_3(Image image, int * sequenceArray, AnimationBehavior animationBehavior)
    {
+      Image jtemp1;
+      Image jtemp2;
       {
         jinit_ImageAnimation_2(image, animationBehavior);
         this.startX = 0;
         this.startY = 0;
-        
-        this.drawWidth = this.getImage().getWidth();
-        
-        this.drawHeight = this.getImage().getHeight();
+        jtemp1 = this.getImage();
+        this.drawWidth = jtemp1.getWidth();
+        jtemp2 = this.getImage();
+        this.drawHeight = jtemp2.getHeight();
         this.circularIndexUtil = CircularIndexUtil_createInstance(this.drawHeight);
         this.sequenceArray = sequenceArray;
       }

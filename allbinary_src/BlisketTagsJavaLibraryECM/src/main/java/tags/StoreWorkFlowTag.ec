@@ -59,15 +59,17 @@ public:
    }
    virtual void setName(JString value)
    {
+      HashMap jtemp2;
       TransformInfoData jtemp3;
         this.viewName = value;
         jtemp3 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp3.NAME, this.viewName);
+        jtemp2 = this.getPropertiesHashMap();
+        jtemp2.put(jtemp3.NAME, this.viewName);
    }
    int process()
    {
       LogConfigTypeFactory jtemp4;
+      JObject jtemp5;
       LogConfigTypeFactory jtemp6;
         {
             JR_Frame jtry1;
@@ -81,8 +83,8 @@ public:
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp4.JSPTAG)) {
                 this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);
             }
-            
-            helperClass = JR_getClass(this.getHelper());
+            jtemp5 = this.getHelper();
+            helperClass = JR_getClass(jtemp5);
             method = helperClass.getMethod(this.commonStrings.PROCESS, null);
             result = ((Integer)(method.invoke(this.getHelper(), null)));
             { int jreturnValue = result.intValue(); JR_pop(&jtry1); return jreturnValue; }

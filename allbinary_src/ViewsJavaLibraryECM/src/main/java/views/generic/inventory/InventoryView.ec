@@ -66,6 +66,7 @@ public:
    {
       LogConfigTypeFactory jtemp1;
       InventoryEntityFactory jtemp2;
+      JObject jtemp3;
       Integer jtemp4;
       BasicItemView jtemp5;
       LogConfigTypeFactory jtemp6;
@@ -85,8 +86,8 @@ public:
             jtemp2 = InventoryEntityFactory_getInstance();
             inventoryEntityInterface = jtemp2.getInventoryEntityInstance();
             inventoryNode = document.createElement((InventoryData_jclinit(), InventoryData_INVENTORY));
-            
-            itemVector = inventoryEntityInterface.getItems(StoreFrontFactory_getInstance1(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getStoreName"))(this.getTransformInfoInterface()))));
+            jtemp3 = this.getTransformInfoInterface();
+            itemVector = inventoryEntityInterface.getItems(StoreFrontFactory_getInstance1(((JString)((void * (*)(void *))JR_method(jtemp3, "getStoreName"))(jtemp3))));
             jtemp4 = (Integer { }).jinit_Integer_1(itemVector.size());
             inventoryNode.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, (SearchData_jclinit(), SearchData_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE), jtemp4.toString()));
             size = itemVector.size();

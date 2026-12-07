@@ -41,8 +41,9 @@ public:
    }
    void initImageArray(Image * imageArray, AngleInfo angleInfo, int totalAngle)
    {
-        
-        this.expectedTotalFrames = totalAngle / ((int) this.angleInfo.getAngleIncrementInfo().getAngleIncrement());
+      AngleIncrementInfo jtemp1;
+        jtemp1 = this.angleInfo.getAngleIncrementInfo();
+        this.expectedTotalFrames = totalAngle / ((int) jtemp1.getAngleIncrement());
         this.angleInfo.adjustAngle(0);
         if (this.expectedTotalFrames != this.getSize()) {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Wrong Number of Frames")));

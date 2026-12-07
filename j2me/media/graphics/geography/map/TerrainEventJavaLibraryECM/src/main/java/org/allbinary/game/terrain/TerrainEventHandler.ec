@@ -69,9 +69,8 @@ public:
    virtual void fireEvent(AllBinaryEventObject eventObject)
    {
       EventStrings jtemp3;
-      int jtemp4;
-        index--; jtemp4 = index;
-        { int index; for (index = this.list.size(); jtemp4 >= 0; ) {
+        
+        { int index; for (index = this.list.size(); --index >= 0; ) {
             {
                 JR_Frame jtry1;
                 Throwable jrethrow1 = null;
@@ -129,7 +128,7 @@ TerrainEventHandler TerrainEventHandler_getInstance1(JObject anyType)
         eventHandlerCanBeNull = (TerrainEventHandler_jclinit(), TerrainEventHandler_hashtable).get_(anyType);
         if (eventHandlerCanBeNull == null) {
             eventHandlerCanBeNull = (TerrainEventHandler { }).jinit_TerrainEventHandler_0();
-            (TerrainEventHandler_jclinit(), TerrainEventHandler_hashtable).put_2_ObjectObject(anyType, eventHandlerCanBeNull);
+            (TerrainEventHandler_jclinit(), TerrainEventHandler_hashtable).put(anyType, eventHandlerCanBeNull);
         }
         return ((TerrainEventHandler)(eventHandlerCanBeNull));
 }

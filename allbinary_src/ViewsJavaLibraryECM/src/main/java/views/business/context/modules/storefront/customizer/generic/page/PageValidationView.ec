@@ -81,12 +81,15 @@ public:
       LogConfigTypeFactory jtemp7;
       JObject jtemp8;
       StdUtil jtemp9;
+      JString jtemp10;
+      JString jtemp11;
       JObject jtemp12;
       TitleData jtemp13;
       JObject jtemp14;
       TitleData jtemp15;
       JObject jtemp16;
       LogConfigTypeFactory jtemp17;
+      AbPath jtemp18;
       CustomizerUtil jtemp19;
       LogConfigTypeFactory jtemp20;
         {
@@ -148,9 +151,9 @@ public:
                 jtemp9 = StdUtil_getInstance();
                 hashMap = jtemp9.createHashMap();
                 jtemp12 = this.getTransformInfoInterface();
-                
-                
-                title = ((JString)((void * (*)(void *))JR_method(specifiedTransformInfoInterface, "getName"))(specifiedTransformInfoInterface)).substring_1(((JString)((void * (*)(void *))JR_method(jtemp12, "getStoreName"))(jtemp12)).length());
+                jtemp11 = ((JString)((void * (*)(void *))JR_method(jtemp12, "getStoreName"))(jtemp12));
+                jtemp10 = ((JString)((void * (*)(void *))JR_method(specifiedTransformInfoInterface, "getName"))(specifiedTransformInfoInterface));
+                title = jtemp10.substring_1(jtemp11.length());
                 if (title.compareTo(JR_lit("index")) == 0) {
                     jtemp16 = this.getTransformInfoInterface();
                     jtemp15 = TitleData_getInstance();
@@ -176,8 +179,8 @@ public:
                         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                         stringBuffer.append(viewNameOfViewToBeModified);
                         stringBuffer.append(JR_lit(" is changing data in "));
-                        
-                        stringBuffer.append(((AbPath)((void * (*)(void *))JR_method(specifiedTransformInfoInterface, "getDataFilePath"))(specifiedTransformInfoInterface)).toString());
+                        jtemp18 = ((AbPath)((void * (*)(void *))JR_method(specifiedTransformInfoInterface, "getDataFilePath"))(specifiedTransformInfoInterface));
+                        stringBuffer.append(jtemp18.toString());
                         stringBuffer.append(JR_lit(" to the following data:\n"));
                         stringBuffer.append(documentString);
                         this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID);
@@ -207,6 +210,8 @@ public:
    {
       JObject jtemp21;
       StdUtil jtemp22;
+      JString jtemp23;
+      JString jtemp24;
       JObject jtemp25;
       TitleData jtemp26;
       JObject jtemp27;
@@ -244,9 +249,9 @@ public:
                 jtemp22 = StdUtil_getInstance();
                 hashMap = jtemp22.createHashMap();
                 jtemp25 = this.getTransformInfoInterface();
-                
-                
-                title = ((JString)((void * (*)(void *))JR_method(specifiedTransformInfoInterface, "getName"))(specifiedTransformInfoInterface)).substring_1(((JString)((void * (*)(void *))JR_method(jtemp25, "getStoreName"))(jtemp25)).length());
+                jtemp24 = ((JString)((void * (*)(void *))JR_method(jtemp25, "getStoreName"))(jtemp25));
+                jtemp23 = ((JString)((void * (*)(void *))JR_method(specifiedTransformInfoInterface, "getName"))(specifiedTransformInfoInterface));
+                title = jtemp23.substring_1(jtemp24.length());
                 if (title.compareTo(JR_lit("index")) == 0) {
                     jtemp29 = this.getTransformInfoInterface();
                     jtemp28 = TitleData_getInstance();

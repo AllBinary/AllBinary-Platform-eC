@@ -148,11 +148,11 @@ public:
         jtemp13 = StdUtil_getInstance();
         hashtable = jtemp13.createHashtable();
         jtemp14 = this.getGameType();
-        hashtable.put_2_ObjectObject(this.gameInfoData.GAME_TYPE, jtemp14.toString());
-        hashtable.put_2_ObjectObject(this.gameInfoData.GAME_MODE, this.gameMode.toString());
-        hashtable.put_2_ObjectObject(this.gameInfoData.PLAYER_TYPE, this.playerType.toString());
-        hashtable.put_2_ObjectObject(this.gameInfoData.HIGHEST_LEVEL, JR_ofInt(this.getHighestLevel()));
-        hashtable.put_2_ObjectObject(this.gameInfoData.CURRENT_LEVEL, JR_ofInt(this.currentLevel));
+        hashtable.put(this.gameInfoData.GAME_TYPE, jtemp14.toString());
+        hashtable.put(this.gameInfoData.GAME_MODE, this.gameMode.toString());
+        hashtable.put(this.gameInfoData.PLAYER_TYPE, this.playerType.toString());
+        hashtable.put(this.gameInfoData.HIGHEST_LEVEL, JR_ofInt(this.getHighestLevel()));
+        hashtable.put(this.gameInfoData.CURRENT_LEVEL, JR_ofInt(this.currentLevel));
         return hashtable;
    }
    virtual JString toString()

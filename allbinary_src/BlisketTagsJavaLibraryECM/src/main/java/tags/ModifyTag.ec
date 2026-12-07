@@ -58,6 +58,7 @@ public:
    }
    virtual JString insert()
    {
+      JObject jtemp2;
       LogConfigTypeFactory jtemp3;
         {
             JR_Frame jtry1;
@@ -67,8 +68,8 @@ public:
             JClass helperClass;
             Method method;
             JString result;
-            
-            helperClass = JR_getClass(this.getHelper());
+            jtemp2 = this.getHelper();
+            helperClass = JR_getClass(jtemp2);
             method = helperClass.getMethod(JR_lit("insert"), null);
             result = ((JString)(method.invoke(this.getHelper(), null)));
             { JString jreturnValue = result; JR_pop(&jtry1); return jreturnValue; }
@@ -92,6 +93,7 @@ public:
    }
    virtual JString delete_()
    {
+      JObject jtemp4;
       LogConfigTypeFactory jtemp5;
         {
             JR_Frame jtry2;
@@ -101,8 +103,8 @@ public:
             JClass helperClass;
             Method method;
             JString result;
-            
-            helperClass = JR_getClass(this.getHelper());
+            jtemp4 = this.getHelper();
+            helperClass = JR_getClass(jtemp4);
             method = helperClass.getMethod(this.commonStrings.delete_, null);
             result = ((JString)(method.invoke(this.getHelper(), null)));
             { JString jreturnValue = result; JR_pop(&jtry2); return jreturnValue; }
@@ -126,6 +128,7 @@ public:
    }
    virtual JString update()
    {
+      JObject jtemp6;
       LogConfigTypeFactory jtemp7;
         {
             JR_Frame jtry3;
@@ -135,8 +138,8 @@ public:
             JClass helperClass;
             Method method;
             JString result;
-            
-            helperClass = JR_getClass(this.getHelper());
+            jtemp6 = this.getHelper();
+            helperClass = JR_getClass(jtemp6);
             method = helperClass.getMethod(JR_lit("update"), null);
             result = ((JString)(method.invoke(this.getHelper(), null)));
             { JString jreturnValue = result; JR_pop(&jtry3); return jreturnValue; }
@@ -162,6 +165,9 @@ public:
    {
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
+      JString jtemp10;
+      JString jtemp11;
+      JString jtemp12;
       LogConfigTypeFactory jtemp13;
       LogConfigTypeFactory jtemp15;
       LogConfigTypeFactory jtemp17;
@@ -189,8 +195,8 @@ public:
                 CommonStrings commonStrings;
                 this.setHelper();
                 commonStrings = CommonStrings_getInstance();
-                
-                if (this.getCommand().compareTo(commonStrings.INSERT) == 0) {
+                jtemp10 = this.getCommand();
+                if (jtemp10.compareTo(commonStrings.INSERT) == 0) {
                     JString output;
                     output = this.insert();
                     jtemp17 = LogConfigTypeFactory_getInstance();
@@ -198,7 +204,7 @@ public:
                         
                         this.pageContext.getOut().print(JR_concat(JR_ofString(output), JR_ofString(JR_lit("<br />"))));
                     }
-                } else if (this.getCommand().compareTo(commonStrings.DELETE) == 0) {
+                } else if (jtemp11.compareTo(commonStrings.DELETE) == 0) {
                     JString output;
                     output = this.delete_();
                     jtemp15 = LogConfigTypeFactory_getInstance();
@@ -206,7 +212,7 @@ public:
                         
                         this.pageContext.getOut().print(JR_concat(JR_ofString(output), JR_ofString(JR_lit("<br />"))));
                     }
-                } else if (this.getCommand().compareTo(commonStrings.UPDATE) == 0) {
+                } else if (jtemp12.compareTo(commonStrings.UPDATE) == 0) {
                     JString output;
                     output = this.update();
                     jtemp13 = LogConfigTypeFactory_getInstance();

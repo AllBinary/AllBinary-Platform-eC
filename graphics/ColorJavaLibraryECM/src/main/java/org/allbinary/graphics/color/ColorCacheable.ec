@@ -39,7 +39,7 @@ public:
       jinit_JObject_0();
       {
         this.key = key;
-        this.color = (Color { }).jinit_Color_1_int((((Integer)(key))).intValue());
+        this.color = (Color { }).jinit_Color_1_Device((((Integer)(key))).intValue());
       }
       return this;
    }

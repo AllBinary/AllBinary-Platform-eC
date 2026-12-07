@@ -34,7 +34,7 @@ public:
    void jfields_BasicColorUtil()
    {
     this.ZERO_ARRAY = ((BasicColor *) JR_newArray(sizeof(BasicColor), 0));
-    this.ALPHA = 0xFF000000;
+    this.ALPHA = ((int32_t) 0xFF000000u);
     this.isAlpha = true;
     this.ffOpaque = true;
    }

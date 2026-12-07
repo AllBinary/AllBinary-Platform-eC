@@ -94,7 +94,7 @@ public:
                 this.logUtil.putF(JR_lit("Unable to save image to jpeg file type."), this, this.commonStrings.SAVE);
                 JR_pop(&jtry2); return;
             }
-            writer = ((ImageWriter)(((E)((void * (*)(void *))JR_method(iter, "next"))(iter))));
+            writer = ((ImageWriter)(((JObject)((void * (*)(void *))JR_method(iter, "next"))(iter))));
             ios = ImageIO_createImageOutputStream(file);
             writer.setOutput(ios);
             iwp = writer.getDefaultWriteParam();

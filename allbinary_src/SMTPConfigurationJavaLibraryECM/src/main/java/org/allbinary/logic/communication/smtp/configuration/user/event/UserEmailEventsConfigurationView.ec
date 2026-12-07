@@ -112,7 +112,7 @@ public:
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.EMAILLOGGING)) {
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Number Of Email Events Specified in file: ")), JR_ofInt(((int (*)(void *))JR_method(set_, "size"))(set_))), this, this.commonStrings.CONSTRUCTOR);
         }
-        eventNameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        eventNameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(eventNameArray);
         { int index; for (index = 0; index < size; index++) {
             JString eventName;

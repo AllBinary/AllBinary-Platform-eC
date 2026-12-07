@@ -118,10 +118,11 @@ public:
    }
    void set_()
    {
+      JObject jtemp1;
         ComboBoxModel inputTypeComboBoxModel;
         inputTypeComboBoxModel = this.inputAutomationTypeJComboBox.getModel();
-        
-        inputTypeComboBoxModel.setSelectedItem(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(this.keyActionScriptInputInterface, "getInputRobotInterface"))(this.keyActionScriptInputInterface)), "getName"))(((JObject)((void * (*)(void *))JR_method(this.keyActionScriptInputInterface, "getInputRobotInterface"))(this.keyActionScriptInputInterface)))));
+        jtemp1 = ((JObject)((void * (*)(void *))JR_method(this.keyActionScriptInputInterface, "getInputRobotInterface"))(this.keyActionScriptInputInterface));
+        inputTypeComboBoxModel.setSelectedItem(((JString)((void * (*)(void *))JR_method(jtemp1, "getName"))(jtemp1)));
         this.textJTextField.setText(((JString)((void * (*)(void *))JR_method(this.keyActionScriptInputInterface, "getText"))(this.keyActionScriptInputInterface)));
         this.delayJTextField.setText(JR_ofInt(((int (*)(void *))JR_method(this.keyActionScriptInputInterface, "getDelayBetweenKeys"))(this.keyActionScriptInputInterface)));
         this.timeJTextField.setText(JR_ofInt(((int (*)(void *))JR_method(this.keyActionScriptInputInterface, "getTime"))(this.keyActionScriptInputInterface)));
@@ -144,14 +145,15 @@ public:
    Integer getSelectedKey()
    {
       StringValidationUtil jtemp4;
+      ABHashtable jtemp5;
         ComboBoxModel comboBoxModel;
         JString selectedItem;
         comboBoxModel = this.keyNameJComboBox.getModel();
         selectedItem = ((JString)(comboBoxModel.getSelectedItem()));
         jtemp4 = StringValidationUtil_getInstance();
         if (!jtemp4.isEmpty(selectedItem)) {
-            
-            return ((Integer)(KeySingletonFactory_getHashtable().get_(selectedItem)));
+            jtemp5 = KeySingletonFactory_getHashtable();
+            return ((Integer)(jtemp5.get_(selectedItem)));
         }
         return null;
    }
@@ -289,7 +291,7 @@ public:
         
         
         
-        keyActionJDialogLayout.setHorizontalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING, false).addComponent(this.addKeyJLabel, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.inputTypeJLabel, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE))).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.TRAILING).addComponent(this.inputAutomationTypeJComboBox, 0, 148, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.textJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 148, (Short_jclinit(), Short_MAX_VALUE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(this.keyNameJComboBox, 0, 101, (Short_jclinit(), Short_MAX_VALUE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.keyIntegerJComboBox, GroupLayout_PREFERRED_SIZE, 41, GroupLayout_PREFERRED_SIZE)))).addComponent(this.testJLabel, GroupLayout_PREFERRED_SIZE, 60, GroupLayout_PREFERRED_SIZE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(this.normalJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.pressJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.releaseJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 48, GroupLayout_PREFERRED_SIZE)).addGroup(GroupLayout_Alignment.TRAILING, keyActionJDialogLayout.createSequentialGroup().addComponent(this.holdTimeJLabel).addGap(22, 22, 22).addComponent(this.timeJTextField, GroupLayout_DEFAULT_SIZE, 113, (Short_jclinit(), Short_MAX_VALUE))).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(this.delayBetweenJLabel).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 15, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.delayJTextField, GroupLayout_PREFERRED_SIZE, 68, GroupLayout_PREFERRED_SIZE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(this.simultaneousJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.sequenceJRadioButton))).addContainerGap()).addComponent(this.titleJLabel, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 229, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, 229, (Short_jclinit(), Short_MAX_VALUE)));
+        keyActionJDialogLayout.setHorizontalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING, false).addComponent(this.addKeyJLabel, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE).addComponent(this.inputTypeJLabel, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.TRAILING).addComponent(this.inputAutomationTypeJComboBox, 0, 148, Short_MAX_VALUE).addComponent(this.textJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 148, Short_MAX_VALUE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(this.keyNameJComboBox, 0, 101, Short_MAX_VALUE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.keyIntegerJComboBox, GroupLayout_PREFERRED_SIZE, 41, GroupLayout_PREFERRED_SIZE)))).addComponent(this.testJLabel, GroupLayout_PREFERRED_SIZE, 60, GroupLayout_PREFERRED_SIZE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(this.normalJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.pressJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.releaseJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 48, GroupLayout_PREFERRED_SIZE)).addGroup(GroupLayout_Alignment.TRAILING, keyActionJDialogLayout.createSequentialGroup().addComponent(this.holdTimeJLabel).addGap(22, 22, 22).addComponent(this.timeJTextField, GroupLayout_DEFAULT_SIZE, 113, Short_MAX_VALUE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(this.delayBetweenJLabel).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 15, Short_MAX_VALUE).addComponent(this.delayJTextField, GroupLayout_PREFERRED_SIZE, 68, GroupLayout_PREFERRED_SIZE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(this.simultaneousJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.sequenceJRadioButton))).addContainerGap()).addComponent(this.titleJLabel, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 229, Short_MAX_VALUE).addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, 229, Short_MAX_VALUE));
         
         
         
@@ -336,7 +338,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 49, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.keyActionJButton)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 49, Short_MAX_VALUE).addComponent(this.keyActionJButton)));
         
         
         

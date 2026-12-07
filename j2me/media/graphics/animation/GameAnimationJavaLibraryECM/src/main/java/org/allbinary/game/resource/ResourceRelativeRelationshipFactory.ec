@@ -76,7 +76,7 @@ public:
             list = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         }
         list.add(hardPoint);
-        this.hashtable.put_2_ObjectObject(resource, list);
+        this.hashtable.put(resource, list);
    }
    virtual bool isLoadingLevel(int level)
    {

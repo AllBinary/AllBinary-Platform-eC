@@ -52,6 +52,7 @@ public:
    }
    virtual BasicArrayList getList()
    {
+      NullAnimationFactory jtemp1;
       BasicTouchInputFactory jtemp2;
       BasicTouchInputFactory jtemp3;
       BasicTouchInputFactory jtemp4;
@@ -76,8 +77,8 @@ public:
             touchButtonLocationHelper = (TouchButtonLocationHelper { }).jinit_TouchButtonLocationHelper_0();
             basicTouchButtonCellPositionFactory = (BasicTouchButtonCellPositionFactory { }).jinit_BasicTouchButtonCellPositionFactory_0();
             commonButtons = CommonButtons_getInstance();
-            
-            animationInterface = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+            jtemp1 = NullAnimationFactory_getFactoryInstance();
+            animationInterface = jtemp1.getInstance1(0);
             jtemp2 = BasicTouchInputFactory_getInstance();
             UP = (TouchButton { }).jinit_TouchButton_7(jtemp2.UP, animationInterface, animationInterface, commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.SECOND_FROM_BOTTOM_LEFT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf());
             jtemp3 = BasicTouchInputFactory_getInstance();

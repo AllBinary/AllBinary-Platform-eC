@@ -51,13 +51,14 @@ public:
    }
    virtual void run()
    {
+      TimeDelayHelper jtemp1;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            
-            this.demoCanvas.getLoopTimeHelperP().setStartTime(this.gameTickTimeDelayHelper.setStartTime());
+            jtemp1 = this.demoCanvas.getLoopTimeHelperP();
+            jtemp1.setStartTime(this.gameTickTimeDelayHelper.setStartTime());
             this.demoCanvas.processGame();
             JR_pop(&jtry1);
             } else {

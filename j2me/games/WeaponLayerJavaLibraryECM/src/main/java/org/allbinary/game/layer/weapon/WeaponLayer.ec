@@ -66,8 +66,9 @@ public:
 
    void jfields_WeaponLayer()
    {
-    
-    this.animationInterface = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+      NullAnimationFactory jtemp1;
+    jtemp1 = NullAnimationFactory_getFactoryInstance();
+    this.animationInterface = jtemp1.getInstance1(0);
     this.sourceLayerInterface = (AllBinaryLayer_jclinit(), AllBinaryLayer_NULL_ALLBINARY_LAYER);
     this.destroyed = true;
     this.scoreableInterface = NoScoreable_getInstance();
@@ -79,7 +80,7 @@ public:
       BasicGroupFactory jtemp2;
       {
         jtemp2 = BasicGroupFactory_getInstance();
-        jinit_MultiPlayerGameLayer_5_RemoteInfoGroupAStringRectangleViewPositionBase(remoteInfo, jtemp2.NONE_ARRAY, name, rectangle, viewPosition);
+        jinit_MultiPlayerGameLayer_5(remoteInfo, jtemp2.NONE_ARRAY, name, rectangle, viewPosition);
         jfields_WeaponLayer();
         this.initAnimationInterface = animationInterface;
         this.setAnimationInterface(animationInterface);

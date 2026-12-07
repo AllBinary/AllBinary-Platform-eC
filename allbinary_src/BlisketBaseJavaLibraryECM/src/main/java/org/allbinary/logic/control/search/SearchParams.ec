@@ -112,7 +112,7 @@ public:
    virtual Integer getLengthInt()
    {
         if (this.listLength != null) {
-            return (Integer { }).jinit_Integer_1(this.listLength);
+            return (Integer { }).jinit_Integer_1_String(this.listLength);
         } else {
             return (Integer { }).jinit_Integer_1(0);
         }
@@ -128,7 +128,7 @@ public:
    virtual Integer getStartPageInt()
    {
         if (this.startPage != null) {
-            return (Integer { }).jinit_Integer_1(this.startPage);
+            return (Integer { }).jinit_Integer_1_String(this.startPage);
         } else {
             return (Integer { }).jinit_Integer_1(0);
         }
@@ -136,7 +136,7 @@ public:
    virtual Integer getEndPageInt()
    {
         if (this.endPage != null) {
-            return (Integer { }).jinit_Integer_1(this.endPage);
+            return (Integer { }).jinit_Integer_1_String(this.endPage);
         } else {
             return (Integer { }).jinit_Integer_1(0);
         }
@@ -161,7 +161,7 @@ public:
         jtemp2 = (Integer { }).jinit_Integer_1(this.columnsAndSearchValues.size());
         fieldsNode = ModDomHelper_createNameValueNodes_3_DocumentStringString(document, (SearchData_jclinit(), SearchData_FIELDS), jtemp2.toString());
         set_ = this.columnsAndSearchValues.keySet();
-        searchValueArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        searchValueArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(searchValueArray);
         { int index; for (index = 0; index < size; index++) {
             JString key;

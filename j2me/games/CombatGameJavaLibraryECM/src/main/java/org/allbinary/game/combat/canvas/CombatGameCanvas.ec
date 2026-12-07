@@ -82,22 +82,20 @@ public:
    }
    virtual void processPlayingGame()
    {
-      int jtemp4;
         AllBinaryGameCanvas::processPlayingGame();
-        index--; jtemp4 = index;
-        { int index; for (index = JR_len((CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)); jtemp4 >= 0; ) {
+        
+        { int index; for (index = JR_len((CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)); --index >= 0; ) {
             (CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)[index].process(this.gameLayerManager);
         } }
    }
    virtual void cleanupGame()
    {
-      int jtemp6;
       GroupLayerManagerListener jtemp7;
       GroupLayerManagerListener jtemp8;
       DestroyedEventHandler jtemp9;
         AllBinaryGameCanvas::cleanupGame();
-        index--; jtemp6 = index;
-        { int index; for (index = JR_len((CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)); jtemp6 >= 0; ) {
+        
+        { int index; for (index = JR_len((CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)); --index >= 0; ) {
             
             (CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)[index].getList().clear();
         } }

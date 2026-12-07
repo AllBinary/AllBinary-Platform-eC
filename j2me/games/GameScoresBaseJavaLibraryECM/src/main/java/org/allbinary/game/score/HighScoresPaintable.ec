@@ -88,6 +88,9 @@ public:
    virtual void paint(Graphics graphics)
    {
       BasicColor jtemp2;
+      Font jtemp3;
+      Font jtemp4;
+      Font jtemp5;
         int width;
         int height;
         JString heading;
@@ -105,16 +108,16 @@ public:
         width = this.displayInfoSingleton.getLastWidth();
         height = this.displayInfoSingleton.getLastHeight();
         jtemp2 = this.getBasicColorP();
-        graphics.setColor_1(jtemp2.intValue());
+        graphics.setColor(jtemp2.intValue());
         heading = this.highScores.getHeading();
-        
-        topScoresWidth = (graphics.getFont().stringWidth(heading) >> 1);
+        jtemp3 = graphics.getFont();
+        topScoresWidth = (jtemp3.stringWidth(heading) >> 1);
         charHeight = this.charHeight;
         graphics.drawString(heading, (width >> 1) - topScoresWidth, charHeight, this.anchor);
         graphics.drawString(this.highScores.getColumnOneHeading(), 10, charHeight * 3, this.anchor);
         columnTwoHeading = this.highScores.getColumnTwoHeading();
-        
-        columnTwoHeadingWidth = graphics.getFont().stringWidth(columnTwoHeading);
+        jtemp4 = graphics.getFont();
+        columnTwoHeadingWidth = jtemp4.stringWidth(columnTwoHeading);
         graphics.drawString(columnTwoHeading, width - 10 - columnTwoHeadingWidth, charHeight * 3, this.anchor);
         index = 4;
         largestSecondColumnWidth = columnTwoHeadingWidth;
@@ -125,8 +128,8 @@ public:
         while (vectorIndex < size && charHeight * index < height - (charHeight * 2)) {
             int nextScoreWidth;
             highScore = ((HighScore)(list.objectArray[vectorIndex]));
-            
-            nextScoreWidth = graphics.getFont().stringWidth(highScore.getScoreString());
+            jtemp5 = graphics.getFont();
+            nextScoreWidth = jtemp5.stringWidth(highScore.getScoreString());
             if (nextScoreWidth > largestSecondColumnWidth) {
                 largestSecondColumnWidth = nextScoreWidth;
             }

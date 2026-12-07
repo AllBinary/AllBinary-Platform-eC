@@ -38,7 +38,7 @@ public:
 
    void jfields_AndroidDebug()
    {
-    this.startTime = (Long_jclinit(), Long_MAX_VALUE);
+    this.startTime = Long_MAX_VALUE;
     this.running = false;
     this.bufferSize = 32 * 1024 * 1024;
    }
@@ -57,7 +57,7 @@ public:
    }
    virtual void stop()
    {
-        this.startTime = (Long_jclinit(), Long_MAX_VALUE);
+        this.startTime = Long_MAX_VALUE;
         Debug_stopMethodTracing();
         this.setRunning(false);
    }

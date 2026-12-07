@@ -60,6 +60,7 @@ public:
    }
    virtual JString drop()
    {
+      StoreFrontsEntity jtemp1;
       StoreFrontsEntityFactory jtemp2;
       LogConfigTypeFactory jtemp3;
       LogConfigTypeFactory jtemp4;
@@ -70,8 +71,8 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             JString success;
             jtemp2 = StoreFrontsEntityFactory_getInstance();
-            
-            success = jtemp2.getStoreFrontsEntityInstance().dropTable();
+            jtemp1 = jtemp2.getStoreFrontsEntityInstance();
+            success = jtemp1.dropTable();
             jtemp3 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP);
@@ -97,6 +98,7 @@ public:
    }
    virtual JString create()
    {
+      StoreFrontsEntity jtemp5;
       StoreFrontsEntityFactory jtemp6;
       LogConfigTypeFactory jtemp7;
       LogConfigTypeFactory jtemp8;
@@ -107,8 +109,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             JString success;
             jtemp6 = StoreFrontsEntityFactory_getInstance();
-            
-            success = jtemp6.getStoreFrontsEntityInstance().createTable();
+            jtemp5 = jtemp6.getStoreFrontsEntityInstance();
+            success = jtemp5.createTable();
             jtemp7 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("create()"));
@@ -215,6 +217,7 @@ public:
    virtual JString generateSelect()
    {
       CommonSeps jtemp17;
+      StoreFrontsEntity jtemp18;
       StoreFrontsEntityFactory jtemp19;
       StringUtil jtemp20;
       StoreFrontData jtemp21;
@@ -233,8 +236,8 @@ public:
             jtemp17 = CommonSeps_getInstance();
             success = jtemp17.SPACE;
             jtemp19 = StoreFrontsEntityFactory_getInstance();
-            
-            storeNamesVector = jtemp19.getStoreFrontsEntityInstance().getStoreFrontNames();
+            jtemp18 = jtemp19.getStoreFrontsEntityInstance();
+            storeNamesVector = jtemp18.getStoreFrontNames();
             jtemp20 = StringUtil_getInstance();
             jtemp21 = StoreFrontData_getInstance();
             jtemp22 = StringUtil_getInstance();

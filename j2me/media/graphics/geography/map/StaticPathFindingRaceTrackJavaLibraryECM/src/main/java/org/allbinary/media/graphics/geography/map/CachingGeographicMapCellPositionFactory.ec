@@ -49,7 +49,7 @@ public:
         if (cellPositionCanBeNull == null) {
             cellPositionCanBeNull = ((GeographicMapCellPosition)((void * (*)(void *, void *, int, int, int, int, int, int))JR_method(this.geographicMapCellPositionFactoryInterface, "getInstance7"))(this.geographicMapCellPositionFactoryInterface, this.geographicMapInterface, i_column, i_row, this.getColumns(), this.getRows(), width, height));
             this.geographicMapCellPositionArray[i_row][i_column] = ((GeographicMapCellPosition)(cellPositionCanBeNull));
-            hashtable.put_2_ObjectObject(cellPositionKey, cellPositionCanBeNull);
+            hashtable.put(cellPositionKey, cellPositionCanBeNull);
         }
         return ((GeographicMapCellPosition)(cellPositionCanBeNull));
    }

@@ -74,6 +74,7 @@ public:
    {
       MyRandomFactory jtemp2;
       MyRandomFactory jtemp3;
+      GameInfo jtemp4;
         BasicAI::processKeyAI(this.keyDirection);
         if (this.timeDelayHelper.isTimeTNT()) {
             AllBinaryLayer layerInterface;
@@ -84,7 +85,7 @@ public:
                 int y;
                 jtemp2 = MyRandomFactory_getInstance();
                 y = jtemp2.getAbsoluteNextIntAllowZero(50);
-                layerInterface.setPosition_3(this.displayInfoSingleton.getLastWidth() + layerInterface.getWidth() + 50, y, layerInterface.getZP());
+                layerInterface.setPosition(this.displayInfoSingleton.getLastWidth() + layerInterface.getWidth() + 50, y, layerInterface.getZP());
                 this.firedIndex = 0;
                 jtemp3 = MyRandomFactory_getInstance();
                 this.firingX = this.displayInfoSingleton.getLastHalfWidth() + jtemp3.getNextInt(this.displayInfoSingleton.getLastHalfWidth());
@@ -95,14 +96,14 @@ public:
                 int FIRE;
                 BasicAI::processKeyAI((Canvas_jclinit(), Canvas_KEY_NUM1));
                 gameLayerManager = ((AllBinaryGameLayerManager)(allBinaryLayerManager));
-                
-                FIRE = (gameLayerManager.getGameInfo().getCurrentLevel() + 12) >> 2;
+                jtemp4 = gameLayerManager.getGameInfo();
+                FIRE = (jtemp4.getCurrentLevel() + 12) >> 2;
                 if (FIRE > this.MAX_FIRE) {
                     FIRE = this.MAX_FIRE;
                 }
                 if (this.firedIndex > FIRE) {
                     this.firedIndex = 0;
-                    this.firingX = (Integer_jclinit(), Integer_MIN_VALUE);
+                    this.firingX = Integer_MIN_VALUE;
                 }
                 this.firedIndex++;
             }

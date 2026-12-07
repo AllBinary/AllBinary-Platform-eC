@@ -45,9 +45,10 @@ public:
    }
    virtual Boolean isValid()
    {
+      WeblisketSession jtemp1;
         BillingAddressesEntity billingAddressesEntity;
-        
-        billingAddressesEntity = (BillingAddressesEntity { }).jinit_BillingAddressesEntity_1(this.getWeblisketSession().getUserName());
+        jtemp1 = this.getWeblisketSession();
+        billingAddressesEntity = (BillingAddressesEntity { }).jinit_BillingAddressesEntity_1(jtemp1.getUserName());
         this.streetAddresses = billingAddressesEntity.get__0();
         if (this.streetAddresses == null) {
             return false;

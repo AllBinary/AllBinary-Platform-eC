@@ -83,14 +83,14 @@ public:
             this.logUtil.putF(commonStrings.START, this, ON_GAME_INITIALIZED);
             while (!this.swtJOGLProcessor.isHolderCreated()) {
                 this.logUtil.putF(commonStrings.UPDATE, this, ON_GAME_INITIALIZED);
-                Thread_sleep_1(20);
+                Thread_sleep(20);
             }
             jtemp2 = FeatureResourceInitializationUtil_getInstance();
             jtemp2.init(gameInitializedEvent.getLevel());
             if (this.firstTime) {
                 this.firstTime = false;
             } else {
-                this.swtJOGLProcessor.onSurfaceChanged_0();
+                this.swtJOGLProcessor.onSurfaceChanged();
             }
             JR_pop(&jtry1);
             } else {

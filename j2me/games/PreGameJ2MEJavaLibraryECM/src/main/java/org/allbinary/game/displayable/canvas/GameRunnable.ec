@@ -57,7 +57,7 @@ public:
    }
    virtual void processLoopSleep()
    {
-        Thread_sleep_1(this.waitInMillis);
+        Thread_sleep(this.waitInMillis);
    }
 };
 

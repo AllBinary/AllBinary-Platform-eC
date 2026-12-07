@@ -156,6 +156,7 @@ public:
    virtual JString createTableStatement()
    {
       EntryData jtemp11;
+      EntryData jtemp12;
       EntryData jtemp13;
         StoreFrontData storeFrontData;
         StringMaker stringBuffer;
@@ -218,8 +219,8 @@ public:
         stringBuffer.append(jtemp11.TIMECREATED);
         stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);
         jtemp13 = EntryData_getInstance();
-        
-        stringBuffer.append(jtemp13.getInstance().LASTMODIFIED);
+        jtemp12 = jtemp13.getInstance();
+        stringBuffer.append(jtemp12.LASTMODIFIED);
         stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);
         stringBuffer.append(this.sqlStrings.PRIMARY_KEY);
         stringBuffer.append(storeFrontData.NAME);

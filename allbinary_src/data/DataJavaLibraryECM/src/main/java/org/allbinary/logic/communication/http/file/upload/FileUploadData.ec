@@ -25,13 +25,13 @@ import "allbinary_java"
 public class FileUploadData : JObject
 {
 public:
-   JString FILE;
+   JString FILE_;
    JString UPLOAD_TO_FILE_PATH;
    JString FILE_DATA;
 
    void jfields_FileUploadData()
    {
-    this.FILE = JR_lit("download_file_permissions.xml");
+    this.FILE_ = JR_lit("download_file_permissions.xml");
     this.UPLOAD_TO_FILE_PATH = JR_lit("FILE_UPLOAD_UPLOAD_TO_FILE_PATH");
     this.FILE_DATA = JR_lit("FILE_UPLOAD_FILE_DATA");
    }

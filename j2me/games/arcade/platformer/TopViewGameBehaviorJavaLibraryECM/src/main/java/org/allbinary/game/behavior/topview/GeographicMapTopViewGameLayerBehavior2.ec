@@ -198,13 +198,15 @@ public:
    }
    virtual void left(BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer)
    {
+      BasicGeographicMapCellPositionFactory jtemp1;
+      BasicDecimal jtemp2;
         GeographicMapCellPosition geographicMapCellPosition;
         geographicMapCellPosition = this.getLeftPosition(geographicMapInterfaceArray, layer);
         if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             GeographicMapCellPosition possibleStepGeographicMapCellPosition;
             bool hasSolidBlock;
-            
-            possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1);
+            jtemp1 = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory();
+            possibleStepGeographicMapCellPosition = jtemp1.getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1);
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
             hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
             if (hasSolidBlock) {
@@ -213,8 +215,8 @@ public:
                     topViewCharacterInterface = (((JObject)(layer)));
                     ((void (*)(void *))JR_method(topViewCharacterInterface, "leftp"))(topViewCharacterInterface);
                 } else {
-                    
-                    velocityProperties.getVelocityXBasicDecimalP().setint(0);
+                    jtemp2 = velocityProperties.getVelocityXBasicDecimalP();
+                    jtemp2.setint(0);
                 }
             } else {
                 JObject topViewCharacterInterface;
@@ -225,13 +227,15 @@ public:
    }
    virtual void right(BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer)
    {
+      BasicGeographicMapCellPositionFactory jtemp3;
+      BasicDecimal jtemp4;
         GeographicMapCellPosition geographicMapCellPosition;
         geographicMapCellPosition = this.getRightPosition(geographicMapInterfaceArray, layer);
         if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             GeographicMapCellPosition possibleStepGeographicMapCellPosition;
             bool hasSolidBlock;
-            
-            possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1);
+            jtemp3 = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory();
+            possibleStepGeographicMapCellPosition = jtemp3.getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1);
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
             hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
             if (hasSolidBlock) {
@@ -240,8 +244,8 @@ public:
                     topViewCharacterInterface = (((JObject)(layer)));
                     ((void (*)(void *))JR_method(topViewCharacterInterface, "rightp"))(topViewCharacterInterface);
                 } else {
-                    
-                    velocityProperties.getVelocityXBasicDecimalP().setint(0);
+                    jtemp4 = velocityProperties.getVelocityXBasicDecimalP();
+                    jtemp4.setint(0);
                 }
             } else {
                 JObject topViewCharacterInterface;

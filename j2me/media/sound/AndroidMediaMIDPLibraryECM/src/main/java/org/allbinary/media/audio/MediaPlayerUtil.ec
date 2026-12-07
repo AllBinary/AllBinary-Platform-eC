@@ -50,7 +50,7 @@ public:
         index = 0;
         while (mediaPlayer.isPlaying() && index < 50) {
             this.logUtil.putF(MESSAGE, this, METHOD_NAME);
-            Thread_sleep_1(100);
+            Thread_sleep(100);
             index++;
         }
    }

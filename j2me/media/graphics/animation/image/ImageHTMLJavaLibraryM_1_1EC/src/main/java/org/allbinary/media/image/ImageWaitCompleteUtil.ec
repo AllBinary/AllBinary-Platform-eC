@@ -75,7 +75,7 @@ public:
             }
         }
         if (!image.isReady()) {
-            image.init_1_Object(image.getImage());
+            image.init(image.getImage());
         }
    }
    virtual void waitForAll()

@@ -48,7 +48,7 @@ void GameEventHandlerUtil_removeAllListeners()
 {
       BasicMotionGesturesHandler jtemp1;
       GameKeyEventHandler jtemp2;
-      BaseGameInputMotionEventProcessor jtemp3;
+      GameInputMotionEventProcessorFactory jtemp3;
         jtemp1 = BasicMotionGesturesHandler_getInstance();
         jtemp1.removeAllListeners();
         jtemp2 = GameKeyEventHandler_getInstance();

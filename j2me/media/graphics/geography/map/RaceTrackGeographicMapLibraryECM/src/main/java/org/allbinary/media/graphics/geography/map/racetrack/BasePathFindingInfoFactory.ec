@@ -52,6 +52,7 @@ public:
    }
    virtual void init(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int * * mapArray)
    {
+      JObject jtemp1;
       GeographicMapCellHistory jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
@@ -65,6 +66,7 @@ public:
       StringMaker jtemp12;
       StringMaker jtemp13;
       StringMaker jtemp14;
+      BasicGeographicMapCellPositionFactory jtemp15;
         public class BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor : JObject
 {
 public:
@@ -96,6 +98,7 @@ public:
    }
    virtual void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition)
    {
+      JObject jtemp1;
       GeographicMapCellHistory jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
@@ -129,8 +132,8 @@ public:
                     }
                     if (geographicCellType == this.finishLineId) {
                         if (geographicCellType == this.startLineId) {
-                            
-                            this.pathFindingInfoFactory.addEndPathFindingNode(this.pathFindingInfo, ((GeographicMapCellPosition)((void * (*)(void *, void *, int, int, int, int, int, int))JR_method(this.geographicMapInterface.getGeographicMapCellPositionFactoryInterface(), "getInstance7"))(this.geographicMapInterface.getGeographicMapCellPositionFactoryInterface(), this.geographicMapInterface, cellPosition.getColumn(), cellPosition.getRow(), tiledLayer.getColumns(), tiledLayer.getRows(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight())));
+                            jtemp1 = this.geographicMapInterface.getGeographicMapCellPositionFactoryInterface();
+                            this.pathFindingInfoFactory.addEndPathFindingNode(this.pathFindingInfo, ((GeographicMapCellPosition)((void * (*)(void *, void *, int, int, int, int, int, int))JR_method(jtemp1, "getInstance7"))(jtemp1, this.geographicMapInterface, cellPosition.getColumn(), cellPosition.getRow(), tiledLayer.getColumns(), tiledLayer.getRows(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight())));
                         } else {
                             this.pathFindingInfoFactory.addEndPathFindingNode(this.pathFindingInfo, cellPosition);
                         }
@@ -179,8 +182,8 @@ void BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVis
    jdone = true;
 }
 
-        
-        geographicMapInterface.getGeographicMapCellPositionFactory().visit((BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor { }).jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray));
+        jtemp15 = geographicMapInterface.getGeographicMapCellPositionFactory();
+        jtemp15.visit((BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor { }).jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray));
    }
    void addStartPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition startGeographicMapCellPosition)
    {

@@ -190,6 +190,7 @@ public:
    }
    void gameActionCrud(GameKey gameKey, Input input)
    {
+      InputToGameKeyMapping jtemp13;
       StringMaker jtemp14;
       StringMaker jtemp15;
       StringMaker jtemp16;
@@ -203,8 +204,8 @@ public:
         if (this.selectedInput == this.NONE) {
             BasicArrayList list;
             bool isInputAlreadyMappedToSelectedAction;
-            
-            list = this.inputMapping.getInputMapping().getMappedInput(this.selectedGameKey);
+            jtemp13 = this.inputMapping.getInputMapping();
+            list = jtemp13.getMappedInput(this.selectedGameKey);
             isInputAlreadyMappedToSelectedAction = list.contains(input);
             if (isInputAlreadyMappedToSelectedAction) {
                 jtemp16 = (StringMaker { }).jinit_StringMaker_0();
@@ -225,12 +226,14 @@ public:
    }
    void addNewMapping(GameKey gameKey, Input input)
    {
+      InputToGameKeyMapping jtemp17;
+      InputToGameKeyMapping jtemp18;
         JString METHOD_NAME;
         bool isInputAlreadyMapped;
         METHOD_NAME = JR_lit("addNewMapping");
         this.logUtil.putF(this.commonStrings.START, this, METHOD_NAME);
-        
-        isInputAlreadyMapped = this.inputMapping.getInputMapping().isMapped(input);
+        jtemp17 = this.inputMapping.getInputMapping();
+        isInputAlreadyMapped = jtemp17.isMapped(input);
         if (!isInputAlreadyMapped && !this.inputMapping.isSystemInput(input)) {
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -239,8 +242,8 @@ public:
             stringBuffer.append(JR_lit(" Input: "));
             stringBuffer.append(this.stringUtil.toString1(this.selectedInput));
             this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
-            
-            this.inputMapping.getInputMapping().add(this.selectedGameKey, input);
+            jtemp18 = this.inputMapping.getInputMapping();
+            jtemp18.add(this.selectedGameKey, input);
             this.selectedInput = input;
             this.update();
         } else {
@@ -250,11 +253,13 @@ public:
    }
    void deleteCurrentMapping()
    {
+      InputToGameKeyMapping jtemp19;
+      InputToGameKeyMapping jtemp20;
         JString METHOD_NAME;
         BasicArrayList list;
         METHOD_NAME = JR_lit("deleteCurrentMapping");
-        
-        list = this.inputMapping.getInputMapping().getMappedInput(this.selectedGameKey);
+        jtemp19 = this.inputMapping.getInputMapping();
+        list = jtemp19.getMappedInput(this.selectedGameKey);
         if (list.size() > 1) {
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -264,8 +269,8 @@ public:
             stringBuffer.append(JR_lit(" Input: "));
             stringBuffer.append(this.stringUtil.toString1(this.selectedInput));
             this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
-            
-            this.inputMapping.getInputMapping().remove(this.selectedGameKey, this.selectedInput);
+            jtemp20 = this.inputMapping.getInputMapping();
+            jtemp20.remove(this.selectedGameKey, this.selectedInput);
             this.selectedInput = this.NONE;
             this.update();
         } else {

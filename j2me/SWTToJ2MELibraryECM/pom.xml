@@ -155,12 +155,23 @@
             <optional>true</optional>
         </dependency>
                 
+        <!-- The SWT jar has no EC sources so the NoSWT org.eclipse.swt.widgets.Display stub is used like Lua and Go (PlannedLanguageSwtPomFixer) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSWTJavaLibraryEC</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+<!-- PlannedLanguageSwtPomFixer: the SWT jar has no planned language version
         <dependency>
             <groupId>org.eclipse.swt</groupId>
             <artifactId>org.eclipse.swt.win32.win32.x86_64EC</artifactId>
             <version>4.4.2.0</version>
             <optional>true</optional>
         </dependency>
+        -->
 
 <!--
         <dependency>
@@ -171,7 +182,7 @@
         </dependency>
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-midpEC</artifactId>
+            <artifactId>microemu-midp-for-polyglotEC</artifactId>
             <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
@@ -185,7 +196,7 @@
 
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-midpEC</artifactId>
+            <artifactId>microemu-midp-for-polyglotEC</artifactId>
             <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>

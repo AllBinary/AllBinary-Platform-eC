@@ -109,7 +109,7 @@ public:
         FileOutputStream idFile;
         DataOutputStream idOutData;
         idFile = (FileOutputStream { }).jinit_FileOutputStream_1(JR_concat(JR_ofString(JR_concat(JR_ofString((GenericProfileActions_jclinit(), GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH)), JR_ofString(this.getName()))), JR_ofString(this.commonFileStrings._XML_)));
-        idOutData = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(idFile);
+        idOutData = (DataOutputStream { }).jinit_DataOutputStream_1(idFile);
         idOutData.writeBytes(XmlDocumentHelper_toString1(this.toXmlDoc()));
    }
    virtual File getFile(JString name)
@@ -241,7 +241,7 @@ public:
         node = document.createElement((GenericProfileActionsData_jclinit(), GenericProfileActionsData_NAME));
         jtemp14 = this.getHashMap();
         set_ = jtemp14.keySet();
-        actionNameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        actionNameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(actionNameArray);
         { int index; for (index = 0; index < size; index++) {
             JString nextActionName;

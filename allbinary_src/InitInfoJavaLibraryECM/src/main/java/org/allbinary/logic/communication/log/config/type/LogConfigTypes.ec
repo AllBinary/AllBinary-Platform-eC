@@ -98,6 +98,7 @@ LogConfigType LogConfigTypes_getInstance1(Node node)
 {
       LogConfigTypeData jtemp2;
       LogConfigTypeData jtemp3;
+      JString jtemp4;
         Node nameValueNode;
         JString name;
         Node descriptionValueNode;
@@ -118,8 +119,8 @@ LogConfigType LogConfigTypes_getInstance1(Node node)
         logConfigType = null;
         { int index; for (index = 0; index < size; index++) {
             logConfigType = ((LogConfigType)(availableLogConfigTypes.get_(index)));
-            
-            if (logConfigType.getName().compareTo(name) == 0) {
+            jtemp4 = logConfigType.getName();
+            if (jtemp4.compareTo(name) == 0) {
                 return logConfigType;
             }
         } }

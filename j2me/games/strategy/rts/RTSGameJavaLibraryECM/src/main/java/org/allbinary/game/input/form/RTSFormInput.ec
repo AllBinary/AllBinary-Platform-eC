@@ -81,9 +81,9 @@ public:
         this.groupInterfaceArray = groupInterfaceArray;
         jtemp2 = DirectionFactory_getInstance();
         jtemp3 = DirectionFactory_getInstance();
-        this.hashtable.put_2_ObjectObject(jtemp2.NAME, jtemp3.DOWN);
+        this.hashtable.put(jtemp2.NAME, jtemp3.DOWN);
         if (groupInterfaceArray != null) {
-            this.hashtable.put_2_ObjectObject(this.groupCommonFactory.ID, groupInterfaceArray);
+            this.hashtable.put(this.groupCommonFactory.ID, groupInterfaceArray);
         }
       }
       return this;
@@ -173,7 +173,7 @@ public:
         layerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface();
         cellPoint = geographicMapCellPosition.getPoint();
         if (layerInterfaceFactoryInterface != null) {
-            this.hashtable.put_2_ObjectObject((AllBinaryGameLayerManager_jclinit(), AllBinaryGameLayerManager_ID), layerManager);
+            this.hashtable.put((AllBinaryGameLayerManager_jclinit(), AllBinaryGameLayerManager_ID), layerManager);
             return ((RTSLayer)(((AllBinaryLayer)((void * (*)(void *, void *, int, int, int))JR_method(layerInterfaceFactoryInterface, "getNextInstance"))(layerInterfaceFactoryInterface, this.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ()))));
         }
         return CollidableDestroyableDamageableLayer_getNullInstance();

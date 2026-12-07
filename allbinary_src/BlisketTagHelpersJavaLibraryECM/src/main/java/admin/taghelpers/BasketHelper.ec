@@ -68,6 +68,8 @@ public:
    }
    virtual Boolean isBasketEmpty()
    {
+      JObject jtemp2;
+      Integer jtemp3;
       LogConfigTypeFactory jtemp4;
         {
             JR_Frame jtry1;
@@ -75,10 +77,10 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             JObject basket;
-            
-            basket = ((JObject)((void * (*)(void *))JR_method(this.weblisketSession.getOrder(), "getBasket"))(this.weblisketSession.getOrder()));
-            
-            if (((Integer)((void * (*)(void *))JR_method(basket, "getNumberOfItems"))(basket)).intValue() <= 0) {
+            jtemp2 = this.weblisketSession.getOrder();
+            basket = ((JObject)((void * (*)(void *))JR_method(jtemp2, "getBasket"))(jtemp2));
+            jtemp3 = ((Integer)((void * (*)(void *))JR_method(basket, "getNumberOfItems"))(basket));
+            if (jtemp3.intValue() <= 0) {
                 { Boolean jreturnValue = true; JR_pop(&jtry1); return jreturnValue; }
             } else {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }

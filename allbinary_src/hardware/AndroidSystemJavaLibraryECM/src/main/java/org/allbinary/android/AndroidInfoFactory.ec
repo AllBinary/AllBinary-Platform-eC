@@ -30,7 +30,7 @@ public:
 
    void jfields_AndroidInfoFactory()
    {
-    this.version = Integer_parseInt_1(Build_VERSION.SDK);
+    this.version = Integer_parseInt(Build_VERSION.SDK);
    }
 
    AndroidInfoFactory jinit_AndroidInfoFactory_0()

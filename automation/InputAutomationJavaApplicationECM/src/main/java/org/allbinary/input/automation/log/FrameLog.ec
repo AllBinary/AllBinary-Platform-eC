@@ -118,13 +118,13 @@ void FrameLog_jclinit()
    jdone = true;
    jtemp1 = JString_copy(JR_lit("Frame: "));
     
-   FrameLog_frameBytes = jtemp1.getBytes_0();
+   FrameLog_frameBytes = jtemp1.getBytes();
    jtemp2 = JString_copy(JR_lit("Info: \n"));
     
-   FrameLog_info = jtemp2.getBytes_0();
+   FrameLog_info = jtemp2.getBytes();
    jtemp3 = JString_copy(JR_lit("Actions: \n"));
     
-   FrameLog_actions = jtemp3.getBytes_0();
+   FrameLog_actions = jtemp3.getBytes();
 }
 
 

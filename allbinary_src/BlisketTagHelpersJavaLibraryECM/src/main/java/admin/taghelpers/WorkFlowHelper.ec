@@ -56,6 +56,7 @@ public:
    }
    virtual JString drop()
    {
+      WorkFlowEntity jtemp1;
       WorkFlowEntityFactory jtemp2;
       LogConfigTypeFactory jtemp3;
         {
@@ -64,8 +65,8 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             jtemp2 = WorkFlowEntityFactory_getInstance();
-            
-            { JString jreturnValue = jtemp2.create2().dropTable(); JR_pop(&jtry1); return jreturnValue; }
+            jtemp1 = jtemp2.create2();
+            { JString jreturnValue = jtemp1.dropTable(); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -86,6 +87,7 @@ public:
    }
    virtual JString create()
    {
+      WorkFlowEntity jtemp4;
       WorkFlowEntityFactory jtemp5;
       LogConfigTypeFactory jtemp6;
         {
@@ -94,8 +96,8 @@ public:
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
             jtemp5 = WorkFlowEntityFactory_getInstance();
-            
-            { JString jreturnValue = jtemp5.create2().createTable(); JR_pop(&jtry2); return jreturnValue; }
+            jtemp4 = jtemp5.create2();
+            { JString jreturnValue = jtemp4.createTable(); JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

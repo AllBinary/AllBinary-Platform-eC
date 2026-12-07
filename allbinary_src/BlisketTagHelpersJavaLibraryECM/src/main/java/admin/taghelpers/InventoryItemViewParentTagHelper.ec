@@ -40,6 +40,7 @@ public:
    }
    virtual InventoryItemView getInventoryItemView(HelperTag inventoryTag)
    {
+      JObject jtemp2;
         if (inventoryTag != null) {
             ValidationViewHelper validationViewHelper;
             JObject viewObject;
@@ -51,9 +52,9 @@ public:
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Must have "));
                 stringBuffer.append(JR_lit("InventoryItemView and not: "));
+                jtemp2 = inventoryTag.getHelper();
                 
-                
-                stringBuffer.append(JR_getClass(inventoryTag.getHelper()).getName());
+                stringBuffer.append(JR_getClass(jtemp2).getName());
                 JR_throw((Exception { }).jinit_Exception_1(stringBuffer.toString()));
             }
             return ((InventoryItemView)(viewObject));
@@ -63,6 +64,7 @@ public:
    }
    virtual DownloadableInventoryItemView getDownloadableInventoryItemView(HelperTag inventoryTag)
    {
+      JObject jtemp4;
         if (inventoryTag != null) {
             ValidationViewHelper validationViewHelper;
             JObject viewObject;
@@ -74,9 +76,9 @@ public:
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Must have "));
                 stringBuffer.append(JR_lit("DownloadableInventoryItemView and not: "));
+                jtemp4 = inventoryTag.getHelper();
                 
-                
-                stringBuffer.append(JR_getClass(inventoryTag.getHelper()).getName());
+                stringBuffer.append(JR_getClass(jtemp4).getName());
                 JR_throw((Exception { }).jinit_Exception_1(stringBuffer.toString()));
             }
             return ((DownloadableInventoryItemView)(viewObject));
@@ -86,6 +88,7 @@ public:
    }
    virtual JObject getRequestMapInterface(HelperTag inventoryTag)
    {
+      JObject jtemp6;
         if (inventoryTag != null) {
             ValidationViewHelper validationViewHelper;
             JObject viewObject;
@@ -97,9 +100,9 @@ public:
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Must have "));
                 stringBuffer.append(JR_lit("specific TYPE_ID and not: "));
+                jtemp6 = inventoryTag.getHelper();
                 
-                
-                stringBuffer.append(JR_getClass(inventoryTag.getHelper()).getName());
+                stringBuffer.append(JR_getClass(jtemp6).getName());
                 JR_throw((Exception { }).jinit_Exception_1(stringBuffer.toString()));
             }
             return ((JObject)(viewObject));

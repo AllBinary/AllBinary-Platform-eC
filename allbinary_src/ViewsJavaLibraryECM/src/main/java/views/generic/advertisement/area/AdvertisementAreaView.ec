@@ -51,18 +51,20 @@ public:
    }
    AdvertisementAreaView jinit_AdvertisementAreaView_1(JObject transformInfoInterface)
    {
+      HashMap jtemp1;
       AdvertisementAreaData jtemp2;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_AdvertisementAreaView();
         jtemp2 = AdvertisementAreaData_getInstance();
-        
-        this.advertisementAreaName = ((JString)(this.getPropertiesHashMap().get_(jtemp2.NAME)));
+        jtemp1 = this.getPropertiesHashMap();
+        this.advertisementAreaName = ((JString)(jtemp1.get_(jtemp2.NAME)));
       }
       return this;
    }
    virtual Node toXmlNode(Document document)
    {
+      JObject jtemp3;
       LogConfigTypeFactory jtemp4;
         {
             JR_Frame jtry1;
@@ -72,8 +74,8 @@ public:
             JObject advertisementAreasEntityInterface;
             JObject advertisementAreaInterface;
             advertisementAreasEntityInterface = AdvertisementAreasEntityFactory_getInstance();
-            
-            advertisementAreaInterface = ((JObject)((void * (*)(void *, void *, void *))JR_method(advertisementAreasEntityInterface, "get__2"))(advertisementAreasEntityInterface, ((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getStoreName"))(this.getTransformInfoInterface())), this.advertisementAreaName));
+            jtemp3 = this.getTransformInfoInterface();
+            advertisementAreaInterface = ((JObject)((void * (*)(void *, void *, void *))JR_method(advertisementAreasEntityInterface, "get__2"))(advertisementAreasEntityInterface, ((JString)((void * (*)(void *))JR_method(jtemp3, "getStoreName"))(jtemp3)), this.advertisementAreaName));
             { Node jreturnValue = null; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {

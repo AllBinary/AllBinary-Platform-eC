@@ -190,6 +190,7 @@ public:
    {
       FullScreenPaintableFactory jtemp1;
       GameRunnable jtemp2;
+      PersistentInputMapping jtemp3;
       PlatformInputMappingFactory jtemp4;
       Features jtemp34;
       InputFeatureFactory jtemp35;
@@ -223,8 +224,8 @@ public:
     jtemp2 = NullWaitGameRunnable_getInstance();
     this.tempWait = jtemp2.WAIT;
     jtemp4 = PlatformInputMappingFactory_getInstance();
-    
-    this.inputToGameKeyMapping = jtemp4.getPersistentInputMappingInstance().getInputMapping();
+    jtemp3 = jtemp4.getPersistentInputMappingInstance();
+    this.inputToGameKeyMapping = jtemp3.getInputMapping();
     this.gameRunnable = NullWaitGameRunnable_getInstance();
     jtemp35 = InputFeatureFactory_getInstance();
     jtemp34 = Features_getInstance();
@@ -325,6 +326,7 @@ public:
    {
       LockableFeatureFactory jtemp18;
       HighScoreCommands jtemp19;
+      GenericOperatingSystem jtemp20;
       OperatingSystemFactory jtemp21;
       HighScoreCommands jtemp22;
         GameCommandsFactory gameCommandsFactory;
@@ -358,8 +360,8 @@ public:
                 if (setjmp(jtry2.buf) == 0) {
                 bool isOverScan;
                 jtemp21 = OperatingSystemFactory_getInstance();
-                
-                isOverScan = jtemp21.getOperatingSystemInstance().isOverScan();
+                jtemp20 = jtemp21.getOperatingSystemInstance();
+                isOverScan = jtemp20.isOverScan();
                 if ((SWTUtil_jclinit(), SWTUtil_isSWT)) {
                     commandList.add((GameInputMappingCanvas_jclinit(), GameInputMappingCanvas_DISPLAY));
                 } else if (!isOverScan) {
@@ -667,13 +669,14 @@ public:
    }
    virtual void updateDemoState()
    {
+      Integer jtemp51;
       SmallIntegerSingletonFactory jtemp52;
       StatePaintable jtemp53;
       SpecialAnimation jtemp54;
         GameAdState gameAdState;
         jtemp52 = SmallIntegerSingletonFactory_getInstance();
-        
-        PreLogUtil_put(jtemp52.createInstance(this.state).toString(), this, this.SET_STATE);
+        jtemp51 = jtemp52.createInstance(this.state);
+        PreLogUtil_put(jtemp51.toString(), this, this.SET_STATE);
         jtemp53 = this.getBasicGameDemoPaintable();
         jtemp53.setState(this.state);
         if (this.state == 0) {
@@ -705,7 +708,9 @@ public:
    }
    virtual void create()
    {
+      AllBinaryGameLayerManager jtemp55;
       HighScoresPaintable jtemp56;
+      AllBinaryGameLayerManager jtemp57;
       JObject jtemp58;
         int randomLevel;
         GameInfo gameInfo;
@@ -713,13 +718,13 @@ public:
         this.highScoresPaintable = NullPaintable_getInstance();
         randomLevel = this.getNextRandom();
         this.gameCanvas = ((AllBinaryGameCanvas)(this.createRunnable(randomLevel)));
-        
-        this.basicColor = this.gameCanvas.getLayerManager().getForegroundBasicColor();
+        jtemp55 = this.gameCanvas.getLayerManager();
+        this.basicColor = jtemp55.getForegroundBasicColor();
         jtemp56 = this.getRealHighScoresPaintable();
         jtemp56.setBasicColorP(this.basicColor);
         this.gameCanvas.setGameCanvasStartListener(this);
-        
-        gameInfo = this.gameCanvas.getLayerManager().getGameInfo();
+        jtemp57 = this.gameCanvas.getLayerManager();
+        gameInfo = jtemp57.getGameInfo();
         jtemp58 = this.getHighScoresFactoryInterface();
         ((void (*)(void *, void *, void *))JR_method(jtemp58, "fetchHighScores"))(jtemp58, gameInfo, this.highScoresHelper);
    }
@@ -762,6 +767,7 @@ public:
    {
       BasicMenuInputProcessor jtemp65;
       SpecialAnimation jtemp66;
+      AllBinaryGameLayerManager jtemp67;
         RunnableCanvas::process();
         jtemp65 = this.getMenuInputProcessor();
         jtemp65.processInputList();
@@ -780,8 +786,8 @@ public:
                 GameInfo gameInfo;
                 this.stopGameDemo();
                 randomLevel = this.getNextRandom();
-                
-                gameInfo = this.gameCanvas.getLayerManager().getGameInfo();
+                jtemp67 = this.gameCanvas.getLayerManager();
+                gameInfo = jtemp67.getGameInfo();
                 gameInfo.setCurrentLevel(randomLevel);
                 this.gameCanvas.setGameOver(false);
                 this.start();

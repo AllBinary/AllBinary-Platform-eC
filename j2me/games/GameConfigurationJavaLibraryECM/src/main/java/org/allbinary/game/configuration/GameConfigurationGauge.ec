@@ -29,13 +29,18 @@ public class GameConfigurationGauge : Gauge
 public:
    GameConfigurationGauge jinit_GameConfigurationGauge_1(GameConfiguration gameConfiguration)
    {
+      Boolean jtemp1;
+      Integer jtemp2;
+      Integer jtemp3;
+      Integer jtemp4;
+      Integer jtemp5;
       {
-        
-        
-        
-        
-        
-        jinit_Gauge_4(gameConfiguration.getName(), gameConfiguration.isModifiable().booleanValue(), gameConfiguration.getMaxValue().intValue() - gameConfiguration.getMinValue().intValue(), gameConfiguration.getValue().intValue() - gameConfiguration.getMinValue().intValue());
+        jtemp2 = gameConfiguration.getMaxValue();
+        jtemp3 = gameConfiguration.getMinValue();
+        jtemp4 = gameConfiguration.getValue();
+        jtemp5 = gameConfiguration.getMinValue();
+        jtemp1 = gameConfiguration.isModifiable();
+        jinit_Gauge_4(gameConfiguration.getName(), jtemp1.booleanValue(), jtemp2.intValue() - jtemp3.intValue(), jtemp4.intValue() - jtemp5.intValue());
       }
       return this;
    }

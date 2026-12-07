@@ -26,7 +26,7 @@ public class InputOutputTypeData : JObject
 {
 public:
    JString NAME;
-   JString FILE;
+   JString FILE_;
    JString RESPONSE;
    JString DB;
    JString JSP;
@@ -40,7 +40,7 @@ public:
    void jfields_InputOutputTypeData()
    {
     this.NAME = JR_lit("INPUT_OUTPUT_TYPE_NAME");
-    this.FILE = JR_lit("INPUT_OUTPUT_TYPE_FILE");
+    this.FILE_ = JR_lit("INPUT_OUTPUT_TYPE_FILE");
     this.RESPONSE = JR_lit("INPUT_OUTPUT_TYPE_RESPONSE");
     this.DB = JR_lit("INPUT_OUTPUT_TYPE_DB");
     this.JSP = JR_lit("jsp");

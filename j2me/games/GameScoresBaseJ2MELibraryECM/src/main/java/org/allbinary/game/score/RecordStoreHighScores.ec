@@ -120,7 +120,7 @@ public:
                 this.logUtil.putF(JR_lit("Removing Lowest Score"), this, this.commonStrings.ADD);
                 this.removeLowestHighScore();
             }
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(this.abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(this.abeClientInformation), true);
             highScoreBytes = newHighScore.getAsBytes();
             recordId = recordStore.addRecord(highScoreBytes, 0, JR_len(highScoreBytes));
             this.load();
@@ -182,7 +182,7 @@ public:
             char * recordAsBytes;
             ByteArrayInputStream byteArrayInputStream;
             DataInputStream inputStream;
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(this.abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(this.abeClientInformation), true);
             recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             scoreComparator = (((ScoreComparator)(this.recordComparatorInterface)));
             bestHighScore = (HighScore { }).jinit_HighScore_4(-1, JR_lit("none"), (GameInfo_jclinit(), GameInfo_NONE), scoreComparator.getBestScore());
@@ -263,7 +263,7 @@ public:
             char * recordAsBytes;
             ByteArrayInputStream byteArrayInputStream;
             DataInputStream inputStream;
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(this.abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(this.abeClientInformation), true);
             this.setList((BasicArrayListD { }).jinit_BasicArrayListD_0());
             recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             recordAsBytes = null;
@@ -362,11 +362,12 @@ public:
    }
    bool isTooManyHighScores()
    {
+      BasicArrayList jtemp13;
       StringMaker jtemp14;
       StringMaker jtemp15;
       StringMaker jtemp16;
-        
-        if (this.getList() != null && this.getList().size() < this.MAXHIGHSCORES) {
+        jtemp13 = this.getList();
+        if (this.getList() != null && jtemp13.size() < this.MAXHIGHSCORES) {
             return false;
         } else {
             jtemp16 = (StringMaker { }).jinit_StringMaker_0();
@@ -457,7 +458,7 @@ HighScores RecordStoreHighScores_getInstance6(JObject abeClientInformation, Game
         if (highScoresCanBeNull == null) {
             HighScores highScores;
             highScores = (RecordStoreHighScores { }).jinit_RecordStoreHighScores_6(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface);
-            (RecordStoreHighScores_jclinit(), RecordStoreHighScores_hashTable).put_2_ObjectObject(highScores.getName(), highScores);
+            (RecordStoreHighScores_jclinit(), RecordStoreHighScores_hashTable).put(highScores.getName(), highScores);
             return highScores;
         }
         return ((HighScores)(highScoresCanBeNull));

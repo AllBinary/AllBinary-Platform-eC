@@ -64,6 +64,7 @@ public:
    virtual JString view()
    {
       LogConfigTypeFactory jtemp2;
+      JObject jtemp3;
       TransformFactory jtemp4;
       LogConfigTypeFactory jtemp5;
         {
@@ -75,8 +76,8 @@ public:
             JObject componentInterface;
             jtemp2 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.VIEW)) {
-                
-                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("View Name: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getName"))(this.getTransformInfoInterface())))), this, JR_lit("view()"));
+                jtemp3 = this.getTransformInfoInterface();
+                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("View Name: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(jtemp3, "getName"))(jtemp3)))), this, JR_lit("view()"));
             }
             viewName = this.getName();
             jtemp4 = TransformFactory_getInstance();
@@ -100,6 +101,8 @@ public:
    }
    virtual JString getName()
    {
+      JObject jtemp6;
+      JObject jtemp7;
       LogConfigTypeFactory jtemp8;
       StringValidationUtil jtemp9;
       LogConfigTypeFactory jtemp10;
@@ -112,9 +115,9 @@ public:
             BasicArrayList componentsVector;
             TransformInfo transformInfoInterface;
             JString viewName;
-            
-            
-            objectConfig = (NoTemplateTransformInfoObjectConfig { }).jinit_NoTemplateTransformInfoObjectConfig_2(this.getTransformInfoInterface(), ((Document)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getObjectConfigInterface"))(this.getTransformInfoInterface())), "toXmlDoc"))(((JObject)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getObjectConfigInterface"))(this.getTransformInfoInterface())))));
+            jtemp7 = this.getTransformInfoInterface();
+            jtemp6 = ((JObject)((void * (*)(void *))JR_method(jtemp7, "getObjectConfigInterface"))(jtemp7));
+            objectConfig = (NoTemplateTransformInfoObjectConfig { }).jinit_NoTemplateTransformInfoObjectConfig_2(this.getTransformInfoInterface(), ((Document)((void * (*)(void *))JR_method(jtemp6, "toXmlDoc"))(jtemp6)));
             componentsVector = objectConfig.getTransforms();
             if (componentsVector.size() == 0) {
                 JR_throw((Exception { }).jinit_Exception_1(JR_lit("Template View Not Set - No Components")));

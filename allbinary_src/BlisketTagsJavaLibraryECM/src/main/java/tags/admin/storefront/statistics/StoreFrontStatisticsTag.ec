@@ -39,14 +39,15 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp1;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             if (this.getCommand() != null) {
-                
-                if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
+                jtemp1 = this.getCommand();
+                if (jtemp1.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
                     this.setName(JR_lit("Validation StoreFrontStatistics View"));
                     this.setObjectFile(JR_lit("views.admin.storefront.statistics.ValidationStoreFrontStatisticsView"));
                 } else {

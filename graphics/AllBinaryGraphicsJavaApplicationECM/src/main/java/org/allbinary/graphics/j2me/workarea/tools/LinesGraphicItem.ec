@@ -177,11 +177,11 @@ public:
    }
    virtual void setRotate(double theta)
    {
-        while (theta > 2.0 * (Math_jclinit(), Math_PI)) {
-            theta -= 2.0 * (Math_jclinit(), Math_PI);
+        while (theta > 2 * Math_PI) {
+            theta -= 2 * Math_PI;
         }
         while (theta < 0.0) {
-            theta += 2.0 * (Math_jclinit(), Math_PI);
+            theta += 2 * Math_PI;
         }
         this.theta = theta;
    }
@@ -239,22 +239,24 @@ public:
    }
    virtual void addPoint(GPoint point)
    {
-        
-        this.points.getPoints().add(point);
+      BasicArrayList jtemp17;
+        jtemp17 = this.points.getPoints();
+        jtemp17.add(point);
         this.logUtil.putF(point.toString(), this, JR_lit("addPoint"));
         this.pointTreeNodeVector.add((DefaultMutableTreeNode { }).jinit_DefaultMutableTreeNode_1(point.toString()));
         this.treeNode.add(((DefaultMutableTreeNode)(this.pointTreeNodeVector.get_(this.pointTreeNodeVector.size() - 1))));
    }
    virtual GPoint removePoint()
    {
+      BasicArrayList jtemp18;
         GPoint point;
         point = null;
         if (this.points.getSize() > 0) {
             int lastPoint;
             int index;
             lastPoint = this.points.getSize() - 1;
-            
-            point = ((GPoint)(this.points.getPoints().removeAt(lastPoint)));
+            jtemp18 = this.points.getPoints();
+            point = ((GPoint)(jtemp18.removeAt(lastPoint)));
             index = this.pointTreeNodeVector.size() - 1;
             if (index > 0) {
                 this.treeNode.remove(((DefaultMutableTreeNode)(this.pointTreeNodeVector.get_(index))));
@@ -277,6 +279,7 @@ public:
    }
    virtual void duplicatePoints(BasicArrayList list)
    {
+      BasicArrayList jtemp19;
       PointFactory jtemp20;
         int size;
         size = list.size();
@@ -285,8 +288,8 @@ public:
             point = ((GPoint)(list.get_(index)));
             if (point != null) {
                 jtemp20 = PointFactory_getInstance();
-                
-                this.points.getPoints().add(jtemp20.createXY(point.getX(), point.getY()));
+                jtemp19 = this.points.getPoints();
+                jtemp19.add(jtemp20.createXY(point.getX(), point.getY()));
                 this.pointTreeNodeVector.add((DefaultMutableTreeNode { }).jinit_DefaultMutableTreeNode_1(point.toString()));
                 this.treeNode.add(((DefaultMutableTreeNode)(this.pointTreeNodeVector.get_(this.pointTreeNodeVector.size() - 1))));
             }
@@ -310,8 +313,10 @@ public:
    }
    virtual void paint(Graphics g, Double canvasAngle, IntegerDimension dimension, int x, int y)
    {
+      BasicArrayList jtemp21;
       PointsUtil jtemp22;
       PointFactory jtemp23;
+      BasicArrayList jtemp24;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -325,15 +330,15 @@ public:
             graphics.setColor(this.getColor());
             graphics.setStroke((BasicStroke { }).jinit_BasicStroke_1(x));
             if (this.isActive() && this.currentMousePoint != null) {
-                
-                this.points.getPoints().add(this.currentMousePoint);
+                jtemp21 = this.points.getPoints();
+                jtemp21.add(this.currentMousePoint);
             }
             jtemp23 = PointFactory_getInstance();
             jtemp22 = PointsUtil_getInstance();
             tempPointVector = jtemp22.doTransforms(this.points.getPoints(), canvasAngle, jtemp23.createXY(dimension.getWidth(), dimension.getHeight()));
             if (this.isActive() && this.currentMousePoint != null) {
-                
-                this.currentMousePoint = ((GPoint)(this.points.getPoints().removeAt(this.points.getSize() - 1)));
+                jtemp24 = this.points.getPoints();
+                this.currentMousePoint = ((GPoint)(jtemp24.removeAt(this.points.getSize() - 1)));
             }
             size = tempPointVector.size();
             firstPoint = null;

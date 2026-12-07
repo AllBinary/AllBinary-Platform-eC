@@ -47,7 +47,7 @@ public:
     this.layerDistanceUtil = LayerDistanceUtil_getInstance();
     this.pathFindingLayer = (NullPathFindingLayer_jclinit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER);
     this.targetPathFindingLayer = (NullPathFindingLayer_jclinit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER);
-    this.priorityP = (Integer_jclinit(), Integer_MAX_VALUE);
+    this.priorityP = Integer_MAX_VALUE;
    }
 
    WaypointPathRunnableBase jinit_WaypointPathRunnableBase_0()

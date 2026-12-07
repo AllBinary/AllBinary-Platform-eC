@@ -51,13 +51,15 @@ public:
    }
    virtual BasicArrayList getAll(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition topLeftGeographicMapCellPosition, AllBinaryLayer layerInterface, BasicArrayList reusableList)
    {
+      AllBinaryTiledLayer jtemp1;
+      AllBinaryTiledLayer jtemp2;
         int columns;
         int rows;
         reusableList.clear();
-        
-        columns = layerInterface.getWidth() / geographicMapInterface.getAllBinaryTiledLayer().getCellWidth();
-        
-        rows = layerInterface.getHeight() / geographicMapInterface.getAllBinaryTiledLayer().getCellHeight();
+        jtemp1 = geographicMapInterface.getAllBinaryTiledLayer();
+        columns = layerInterface.getWidth() / jtemp1.getCellWidth();
+        jtemp2 = geographicMapInterface.getAllBinaryTiledLayer();
+        rows = layerInterface.getHeight() / jtemp2.getCellHeight();
         if (columns == 0) {
             columns = 1;
         }

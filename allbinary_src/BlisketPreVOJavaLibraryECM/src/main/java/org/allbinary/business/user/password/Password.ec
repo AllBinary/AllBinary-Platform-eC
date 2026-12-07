@@ -129,7 +129,7 @@ public:
         jtemp6 = StringUtil_getInstance();
         this.password = jtemp6.getNonNull(this.password);
         jtemp7 = (Random { }).jinit_Random_0();
-        random = jtemp7.nextInt_1((SuperCrypt_jclinit(), SuperCrypt_KEYMAX));
+        random = jtemp7.nextInt((SuperCrypt_jclinit(), SuperCrypt_KEYMAX));
         vector = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         jtemp8 = (Integer { }).jinit_Integer_1(random);
         vector.add(jtemp8.toString());
@@ -153,7 +153,7 @@ public:
         jtemp11 = StdUtil_getInstance();
         values = jtemp11.createHashMap();
         jtemp12 = (Random { }).jinit_Random_0();
-        random = jtemp12.nextInt_1((SuperCrypt_jclinit(), SuperCrypt_KEYMAX));
+        random = jtemp12.nextInt((SuperCrypt_jclinit(), SuperCrypt_KEYMAX));
         jtemp13 = EntryData_getInstance();
         jtemp14 = (Integer { }).jinit_Integer_1(random);
         values.put(jtemp13.ENCRYPTION, jtemp14.toString());

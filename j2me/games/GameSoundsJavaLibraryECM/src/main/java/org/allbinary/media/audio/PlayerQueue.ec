@@ -75,6 +75,7 @@ public:
    }
    virtual bool process()
    {
+      JObject jtemp1;
       StringUtil jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
@@ -91,8 +92,8 @@ public:
             if (this.list.size() > 0) {
                 sound = ((Sound)(this.list.removeAt(0)));
                 if (sound != null) {
-                    
-                    ((void (*)(void *))JR_method(sound.getPlayerP(), "start"))(sound.getPlayerP());
+                    jtemp1 = sound.getPlayerP();
+                    ((void (*)(void *))JR_method(jtemp1, "start"))(jtemp1);
                 }
                 while (this.list.size() > this.max) {
                     this.list.removeAt(0);

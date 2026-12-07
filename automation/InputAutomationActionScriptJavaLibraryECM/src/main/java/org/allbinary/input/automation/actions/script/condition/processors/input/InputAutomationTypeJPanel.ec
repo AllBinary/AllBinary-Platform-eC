@@ -62,7 +62,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.inputAutomationTypeJComboBox, 0, 98, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.inputAutomationTypeJComboBox, 0, 98, Short_MAX_VALUE)));
         
         
         

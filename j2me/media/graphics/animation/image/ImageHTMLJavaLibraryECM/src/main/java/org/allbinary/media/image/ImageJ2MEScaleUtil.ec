@@ -35,11 +35,10 @@ public:
    }
    virtual Image * scaleArray(Image * images, int width, int height)
    {
-      int jtemp1;
         Image * scaledImages;
         scaledImages = ((Image *) JR_newArray(sizeof(Image), JR_len(images)));
-        index--; jtemp1 = index;
-        { int index; for (index = JR_len(images); jtemp1 >= 0; ) {
+        
+        { int index; for (index = JR_len(images); --index >= 0; ) {
             scaledImages[index] = this.scale(images[index], width, height);
         } }
         return scaledImages;

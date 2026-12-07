@@ -87,6 +87,8 @@ public:
    }
    virtual Boolean addItemToBasket()
    {
+      JObject jtemp2;
+      InventoryEntity jtemp3;
       InventoryEntityFactory jtemp4;
       LogConfigTypeFactory jtemp5;
       LogConfigTypeFactory jtemp6;
@@ -97,11 +99,11 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             if (this.id != null && this.num != null) {
                 JObject basket;
-                
-                basket = ((JObject)((void * (*)(void *))JR_method(this.weblisketSession.getOrder(), "getBasket"))(this.weblisketSession.getOrder()));
+                jtemp2 = this.weblisketSession.getOrder();
+                basket = ((JObject)((void * (*)(void *))JR_method(jtemp2, "getBasket"))(jtemp2));
                 jtemp4 = InventoryEntityFactory_getInstance();
-                
-                if (jtemp4.getInventoryEntityInstance().getItem(this.id) == null) {
+                jtemp3 = jtemp4.getInventoryEntityInstance();
+                if (jtemp3.getItem(this.id) == null) {
                     { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
                 }
                 ((void (*)(void *, void *, void *))JR_method(basket, "addItem"))(basket, this.id, this.num);
@@ -129,6 +131,7 @@ public:
    }
    virtual Boolean removeItemFromBasket()
    {
+      JObject jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
         {
@@ -138,8 +141,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             if (this.id != null) {
                 JObject basket;
-                
-                basket = ((JObject)((void * (*)(void *))JR_method(this.weblisketSession.getOrder(), "getBasket"))(this.weblisketSession.getOrder()));
+                jtemp7 = this.weblisketSession.getOrder();
+                basket = ((JObject)((void * (*)(void *))JR_method(jtemp7, "getBasket"))(jtemp7));
                 ((void (*)(void *, void *))JR_method(basket, "removeItem"))(basket, this.id);
             }
             jtemp8 = LogConfigTypeFactory_getInstance();
@@ -165,6 +168,7 @@ public:
    }
    virtual Boolean adjustBasket()
    {
+      JObject jtemp10;
       LogConfigTypeFactory jtemp11;
       LogConfigTypeFactory jtemp12;
         {
@@ -173,8 +177,8 @@ public:
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
             JObject basket;
-            
-            basket = ((JObject)((void * (*)(void *))JR_method(this.weblisketSession.getOrder(), "getBasket"))(this.weblisketSession.getOrder()));
+            jtemp10 = this.weblisketSession.getOrder();
+            basket = ((JObject)((void * (*)(void *))JR_method(jtemp10, "getBasket"))(jtemp10));
             if (this.id != null && this.num != null) {
                 ((void (*)(void *, void *, void *))JR_method(basket, "adjustItem"))(basket, this.id, this.num);
             }

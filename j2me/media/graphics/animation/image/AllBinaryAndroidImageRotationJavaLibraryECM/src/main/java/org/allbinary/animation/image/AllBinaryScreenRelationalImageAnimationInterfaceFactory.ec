@@ -51,10 +51,10 @@ public:
         jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory);
         jfields_AllBinaryScreenRelationalImageAnimationInterfaceFactory();
         if (this.lastImage != (NullImage_jclinit(), NullImage_NULL_IMAGE)) {
-            JObject androidImageInterface;
-            androidImageInterface = ((JObject)(this.lastImage));
+            AndroidImageInterface androidImageInterface;
+            androidImageInterface = ((AndroidImageInterface)(this.lastImage));
             
-            ((Bitmap)((void * (*)(void *))JR_method(androidImageInterface, "getBitmap"))(androidImageInterface)).recycle();
+            androidImageInterface.getBitmap().recycle();
         }
         jtemp2 = ScreenRelationalUtil_getInstance();
         scale = jtemp2.getScaleImage(image);

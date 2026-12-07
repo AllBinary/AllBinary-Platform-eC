@@ -73,9 +73,9 @@ void LicenseRegistrationUtil_process(JObject abeClientInformation, JString regis
             registrationConfiguration.write();
             hashtable = ((ABHashtable)((void * (*)(void *))JR_method(abeClientInformation, "toHashtable"))(abeClientInformation));
             jtemp2 = RegistrationConfiguration_getInstance();
-            hashtable.put_2_ObjectObject(jtemp2.NAME, registrationId);
+            hashtable.put(jtemp2.NAME, registrationId);
             jtemp3 = SpecialMessageUtil_getInstance();
-            hashtable.put_2_ObjectObject(JR_lit("message"), jtemp3.get_());
+            hashtable.put(JR_lit("message"), jtemp3.get_());
             jtemp4 = (XmlRpcRemoteLicenseRegistrationClient { }).jinit_XmlRpcRemoteLicenseRegistrationClient_1(abeClientInformation);
             jtemp4.get_(hashtable);
             JR_pop(&jtry1);

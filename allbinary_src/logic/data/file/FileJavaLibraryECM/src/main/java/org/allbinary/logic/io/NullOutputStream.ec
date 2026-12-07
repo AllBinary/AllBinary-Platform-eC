@@ -33,7 +33,7 @@ public:
       jinit_OutputStream_0();
       return this;
    }
-   virtual void write_1_int(int b)
+   virtual void write_1(int b)
    {
    }
    virtual void write_3(char * b, int off, int len)

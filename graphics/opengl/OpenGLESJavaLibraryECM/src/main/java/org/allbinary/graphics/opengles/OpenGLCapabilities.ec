@@ -163,7 +163,7 @@ public:
                     }
                     jtemp1 = CommonSeps_getInstance();
                     jtemp2 = StringUtil_getInstance();
-                    this.shaderVersion = Integer_parseInt_1(this.glShaderVersionString.replace(jtemp1.PERIOD, jtemp2.EMPTY_STRING));
+                    this.shaderVersion = Integer_parseInt(this.glShaderVersionString.replace(jtemp1.PERIOD, jtemp2.EMPTY_STRING));
                 }
                 JR_pop(&jtry2);
                 } else {

@@ -86,13 +86,18 @@ public:
    {
       LogConfigTypeFactory jtemp4;
       StringValidationUtil jtemp5;
+      JObject jtemp6;
       JObject jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
       TransformFactory jtemp10;
+      JObject jtemp11;
+      JObject jtemp12;
       JObject jtemp13;
       LogConfigTypeFactory jtemp14;
       LogConfigTypeFactory jtemp15;
+      JObject jtemp16;
+      JObject jtemp17;
       TransformInfoEntity jtemp18;
       LogConfigTypeFactory jtemp19;
         {
@@ -114,8 +119,8 @@ public:
                 BasicArrayList componentVector;
                 int size;
                 jtemp7 = this.getTransformInfoInterface();
-                
-                objectConfig = (NoTemplateTransformInfoObjectConfig { }).jinit_NoTemplateTransformInfoObjectConfig_2(this.getTransformInfoInterface(), ((Document)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(jtemp7, "getObjectConfigInterface"))(jtemp7)), "toXmlDoc"))(((JObject)((void * (*)(void *))JR_method(jtemp7, "getObjectConfigInterface"))(jtemp7)))));
+                jtemp6 = ((JObject)((void * (*)(void *))JR_method(jtemp7, "getObjectConfigInterface"))(jtemp7));
+                objectConfig = (NoTemplateTransformInfoObjectConfig { }).jinit_NoTemplateTransformInfoObjectConfig_2(this.getTransformInfoInterface(), ((Document)((void * (*)(void *))JR_method(jtemp6, "toXmlDoc"))(jtemp6)));
                 componentVector = objectConfig.getGroupTransforms();
                 size = componentVector.size();
                 jtemp8 = LogConfigTypeFactory_getInstance();
@@ -149,9 +154,9 @@ public:
                     }
                     jtemp10 = TransformFactory_getInstance();
                     componentInterface = jtemp10.getInstance3(this.abeClientInformation, transformInfoName, this.getTransformInfoInterface());
-                    
-                    
-                    templateViewObjectConfig = (InsertTemplateCustomizerTransformInfoObjectConfig { }).jinit_InsertTemplateCustomizerTransformInfoObjectConfig_2(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)), ((Document)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)), "getObjectConfigInterface"))(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)))), "toXmlDoc"))(((JObject)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)), "getObjectConfigInterface"))(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)))))));
+                    jtemp12 = ((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface));
+                    jtemp11 = ((JObject)((void * (*)(void *))JR_method(jtemp12, "getObjectConfigInterface"))(jtemp12));
+                    templateViewObjectConfig = (InsertTemplateCustomizerTransformInfoObjectConfig { }).jinit_InsertTemplateCustomizerTransformInfoObjectConfig_2(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)), ((Document)((void * (*)(void *))JR_method(jtemp11, "toXmlDoc"))(jtemp11)));
                     jtemp13 = this.getTransformInfoInterface();
                     storeName = ((JString)((void * (*)(void *))JR_method(jtemp13, "getStoreName"))(jtemp13));
                     endIndex = this.viewName.indexOf_1(storeName) + storeName.length();
@@ -196,10 +201,10 @@ public:
                         stringBuffer.append(templateViewObjectConfig.toString());
                         this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID);
                     }
-                    
-                    ((void (*)(void *, void *))JR_method(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)), "setObjectConfigInterface"))(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)), templateViewObjectConfig);
-                    
-                    updatedTransformInfoHashMap = ((HashMap)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)), "toHashMap"))(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface))));
+                    jtemp16 = ((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface));
+                    ((void (*)(void *, void *))JR_method(jtemp16, "setObjectConfigInterface"))(jtemp16, templateViewObjectConfig);
+                    jtemp17 = ((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface));
+                    updatedTransformInfoHashMap = ((HashMap)((void * (*)(void *))JR_method(jtemp17, "toHashMap"))(jtemp17));
                     jtemp18 = TransformInfoEntityBuilder_getInstance();
                     jtemp18.update(updatedTransformInfoHashMap);
                 } }

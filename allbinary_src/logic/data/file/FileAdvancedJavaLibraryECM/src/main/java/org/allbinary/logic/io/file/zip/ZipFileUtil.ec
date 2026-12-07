@@ -106,7 +106,7 @@ public:
                         Throwable jcaught2 = jtry2.exception;
                         if (JR_isA(jcaught2, class(Exception))) {
                         Exception e = (Exception)jcaught2;
-                        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Skipping File (Probably Local): ")), JR_ofString(file.getPath())), this, JR_lit("create()"));
+                        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Skipping File (Probably Local): ")), JR_ofObject(file.getPath())), this, JR_lit("create()"));
                         }
                         else jrethrow2 = jcaught2;
                         }

@@ -46,7 +46,7 @@ public:
       }
       return this;
    }
-   virtual void visit_3_ObjectBasicArrayListBasicArrayList(JObject graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
+   virtual void visit(JObject graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
    {
    }
    virtual void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList)
@@ -59,11 +59,11 @@ public:
             pathList.addAt(0, startPathFindingNode.geographicMapCellPosition);
         } }
    }
-   virtual bool isValid_1_Object(JObject graphPath)
+   virtual bool isValid(JObject graphPath)
    {
         return false;
    }
-   virtual JString getInvalidReason_1_Object(JObject graphPath)
+   virtual JString getInvalidReason(JObject graphPath)
    {
       StringUtil jtemp1;
         jtemp1 = StringUtil_getInstance();

@@ -133,6 +133,7 @@ public:
    }
    void makeSelection()
    {
+      Points jtemp2;
         int xRect;
         int xRect2;
         int yRect;
@@ -152,8 +153,8 @@ public:
             JObject item;
             item = ((JObject)(hashMap.get_(graphicItemArray[index])));
             if (((JString)((void * (*)(void *))JR_method(item, "getName"))(item)) == LinesGraphicItem_getStaticName()) {
-                
-                if (RectangleCollisionPointUtil_allPointsInsideCell(xRect, yRect, xRect2, yRect2, ((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item)).getPoints(), this.canvasJPanel.getXPixelsPerWorkAreaPixel(), this.canvasJPanel.getYPixelsPerWorkAreaPixel())) {
+                jtemp2 = ((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item));
+                if (RectangleCollisionPointUtil_allPointsInsideCell(xRect, yRect, xRect2, yRect2, jtemp2.getPoints(), this.canvasJPanel.getXPixelsPerWorkAreaPixel(), this.canvasJPanel.getYPixelsPerWorkAreaPixel())) {
                     ((void (*)(void *, void *))JR_method(item, "setColor"))(item, Color_YELLOW);
                     ((void (*)(void *))JR_method(item, "activate"))(item);
                 } else if (!this.controlIdDown) {
@@ -191,7 +192,7 @@ public:
         int width;
         int yRect;
         int height;
-        g.setColor_1(this.rectColor);
+        g.setColor(this.rectColor);
         xRect = this.getXRect();
         width = ((this.endPoint.getX() - this.startPoint.getX()) < 0 ? -(this.endPoint.getX() - this.startPoint.getX()) : (this.endPoint.getX() - this.startPoint.getX()));
         yRect = this.getYRect();

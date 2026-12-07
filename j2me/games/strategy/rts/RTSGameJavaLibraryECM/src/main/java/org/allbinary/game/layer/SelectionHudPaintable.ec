@@ -65,6 +65,7 @@ public:
       CommonButtons jtemp1;
       BasicColorFactory jtemp2;
       StringUtil jtemp3;
+      NullAnimationFactory jtemp4;
       BasicColorFactory jtemp5;
     jtemp1 = CommonButtons_getInstance();
     this.y = jtemp1.STANDARD_BUTTON_SIZE + 17;
@@ -74,8 +75,8 @@ public:
     this.basicColor = jtemp2.BLACK;
     jtemp3 = StringUtil_getInstance();
     this.name = jtemp3.EMPTY_STRING;
-    
-    this.animationInterface = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+    jtemp4 = NullAnimationFactory_getFactoryInstance();
+    this.animationInterface = jtemp4.getInstance1(0);
     jtemp5 = BasicColorFactory_getInstance();
     this.backgroundColor = jtemp5.GREY.intValue();
    }
@@ -174,9 +175,9 @@ public:
    virtual void paint(Graphics graphics)
    {
         this.myFontProcessor.process(graphics);
-        graphics.setColor_1(this.backgroundColor);
+        graphics.setColor(this.backgroundColor);
         graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());
-        graphics.setColor_1(this.getColor());
+        graphics.setColor(this.getColor());
         graphics.drawString(this.getName(), this.textX, this.y, 0);
    }
 };

@@ -67,6 +67,7 @@ public:
    virtual void run()
    {
       MyCommandsFactory jtemp2;
+      JObject jtemp3;
       DemoGameMidletEventHandler jtemp4;
         {
             JR_Frame jtry1;
@@ -80,8 +81,8 @@ public:
             this.demoGameMidlet.commandAction(jtemp2.SET_DISPLAYABLE, progressCanvas);
             this.demoGameMidlet.stopGameCanvasRunnableInterface();
             this.demoGameMidlet.setGameCanvasRunnableInterface(this.demoGameMidlet.createGameCanvasRunnableInterface());
-            
-            ((void (*)(void *, void *))JR_method(this.demoGameMidlet.getGameCanvasRunnableInterface(), "setLoadStateHashtable"))(this.demoGameMidlet.getGameCanvasRunnableInterface(), this.hashtable);
+            jtemp3 = this.demoGameMidlet.getGameCanvasRunnableInterface();
+            ((void (*)(void *, void *))JR_method(jtemp3, "setLoadStateHashtable"))(jtemp3, this.hashtable);
             this.demoGameMidlet.startGameCanvasRunnableInterface();
             jtemp4 = DemoGameMidletEventHandler_getInstance();
             jtemp4.fireEvent(this.startGameMidletEvent);

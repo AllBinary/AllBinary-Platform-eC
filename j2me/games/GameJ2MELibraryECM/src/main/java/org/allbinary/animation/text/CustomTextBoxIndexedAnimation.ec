@@ -65,13 +65,15 @@ public:
    }
    virtual void setBasicColorP(BasicColor basicColor)
    {
-        
-        this.customTextBox.getTextFieldItem().setForegroundBasicColorP(basicColor);
+      ABTextFieldItem jtemp2;
+        jtemp2 = this.customTextBox.getTextFieldItem();
+        jtemp2.setForegroundBasicColorP(basicColor);
    }
    virtual void setBackgroundBasicColorP(BasicColor basicColor)
    {
-        
-        this.customTextBox.getTextFieldItem().setBackgroundBasicColorP(basicColor);
+      ABTextFieldItem jtemp3;
+        jtemp3 = this.customTextBox.getTextFieldItem();
+        jtemp3.setBackgroundBasicColorP(basicColor);
    }
    virtual void setTextWithOnMeasure(JString text, TextChangeListener textChangeListener)
    {
@@ -87,17 +89,19 @@ public:
    }
    virtual void setText(JString text)
    {
+      ABTextFieldItem jtemp4;
         if (this.lastText != text) {
             this.hasChanged = true;
             this.lastText = text;
-            
-            this.customTextBox.getTextFieldItem().setString(text);
+            jtemp4 = this.customTextBox.getTextFieldItem();
+            jtemp4.setString(text);
         }
    }
    virtual JString getText()
    {
-        
-        return this.customTextBox.getTextFieldItem().getString();
+      ABTextFieldItem jtemp5;
+        jtemp5 = this.customTextBox.getTextFieldItem();
+        return jtemp5.getString();
    }
    virtual void onEventRaw(int keyCode, int deviceId, bool repeated)
    {
@@ -105,8 +109,9 @@ public:
    }
    virtual int getFontHeight()
    {
-        
-        return this.customTextBox.getTextFieldItem().getFontHeight();
+      ABTextFieldItem jtemp6;
+        jtemp6 = this.customTextBox.getTextFieldItem();
+        return jtemp6.getFontHeight();
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {

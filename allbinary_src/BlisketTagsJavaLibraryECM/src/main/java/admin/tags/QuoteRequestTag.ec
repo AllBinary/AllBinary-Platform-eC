@@ -100,7 +100,9 @@ public:
    }
    virtual int doStartTag()
    {
+      HashMap jtemp3;
       StoreFrontData jtemp4;
+      JString jtemp5;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -108,10 +110,10 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             if (this.getCommand() != null) {
                 jtemp4 = StoreFrontData_getInstance();
-                
-                this.getPropertiesHashMap().put(jtemp4.NAME, this.storeName);
-                
-                if (this.getCommand().compareTo(JR_lit("EMAIL")) == 0) {
+                jtemp3 = this.getPropertiesHashMap();
+                jtemp3.put(jtemp4.NAME, this.storeName);
+                jtemp5 = this.getCommand();
+                if (jtemp5.compareTo(JR_lit("EMAIL")) == 0) {
                     this.email();
                     { int jreturnValue = this.EVAL_BODY_INCLUDE; JR_pop(&jtry2); return jreturnValue; }
                 } else {

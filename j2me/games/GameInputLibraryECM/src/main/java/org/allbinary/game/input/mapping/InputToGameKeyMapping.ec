@@ -174,13 +174,12 @@ public:
    }
    int getSmallestCanvasGameKeyCode(Canvas canvas)
    {
-      int jtemp17;
         int nextKey;
         int smallestKey;
         nextKey = 0;
         smallestKey = 0;
-        index--; jtemp17 = index;
-        { int index; for (index = JR_len(this.mappedGameKeys); jtemp17 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.mappedGameKeys); --index >= 0; ) {
             nextKey = canvas.getKeyCode(this.mappedGameKeys[index].getId());
             if (nextKey < smallestKey) {
                 smallestKey = nextKey;
@@ -190,8 +189,6 @@ public:
    }
    virtual void init(Canvas canvas)
    {
-      int jtemp18;
-      int jtemp19;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -207,14 +204,14 @@ public:
                     smallestKey = -256;
                 }
                 negativePlatformToGameKeyMapping = ((GameKey *) JR_newArray(sizeof(GameKey), -smallestKey));
-                index--; jtemp18 = index;
-                { int index; for (index = JR_len(negativePlatformToGameKeyMapping); jtemp18 >= 0; ) {
+                
+                { int index; for (index = JR_len(negativePlatformToGameKeyMapping); --index >= 0; ) {
                     negativePlatformToGameKeyMapping[index] = this.gameKeyFactory.NONE;
                 } }
                 this.negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping;
             }
-            index--; jtemp19 = index;
-            { int index; for (index = JR_len(this.mappedGameKeys); jtemp19 >= 0; ) {
+            
+            { int index; for (index = JR_len(this.mappedGameKeys); --index >= 0; ) {
                 this.initGameKey(canvas, this.mappedGameKeys[index]);
             } }
             JR_pop(&jtry1);

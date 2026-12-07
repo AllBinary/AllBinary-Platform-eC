@@ -75,7 +75,7 @@ void KeySingletonFactory_jclinit()
             { int index; for (index = 0; index < JR_len((KeySingletonFactory_jclinit(), KeySingletonFactory_keyArray)); index++) {
                 JString keyAsString;
                 keyAsString = KeyEvent_getKeyText((KeySingletonFactory_jclinit(), KeySingletonFactory_keyArray)[index]);
-                (KeySingletonFactory_jclinit(), KeySingletonFactory_keyStringHashtable).put_2_ObjectObject(keyAsString, (KeySingletonFactory_jclinit(), KeySingletonFactory_keyArray)[index]);
+                (KeySingletonFactory_jclinit(), KeySingletonFactory_keyStringHashtable).put(keyAsString, (KeySingletonFactory_jclinit(), KeySingletonFactory_keyArray)[index]);
             } }
             JR_pop(&jtry1);
             } else {
@@ -98,7 +98,7 @@ ABHashtable KeySingletonFactory_getHashtable()
 
 Integer KeySingletonFactory_getInstance1(int index)
 {
-        return Integer_valueOf_1(index);
+        return Integer_valueOf(index);
 }
 
 Integer * KeySingletonFactory_getArray()

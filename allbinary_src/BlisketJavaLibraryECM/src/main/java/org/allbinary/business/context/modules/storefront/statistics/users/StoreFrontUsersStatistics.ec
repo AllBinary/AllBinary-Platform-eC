@@ -76,7 +76,7 @@ public:
         if (numberOfUsersForRoleLong == null) {
             numberOfUsersForRoleLong = (Long { }).jinit_Long_1(0);
         }
-        return (Long { }).jinit_Long_1(numberOfUsersForRoleLong.longValue() + 1LL);
+        return (Long { }).jinit_Long_1(numberOfUsersForRoleLong.longValue() + 1);
    }
    virtual Long getNumberOfUsers()
    {
@@ -105,7 +105,7 @@ public:
         hashMap.put(jtemp3.NUMBEROFUSERS, jtemp4.toString());
         setOfUserRoles = this.totalUsersByRoleHashMap.keySet();
         nextUserRole = null;
-        userRoleArray = ((void (*)(void *))JR_method(setOfUserRoles, "toArray"))(setOfUserRoles);
+        userRoleArray = ((JObject *)((void * (*)(void *))JR_method(setOfUserRoles, "toArray"))(setOfUserRoles));
         size = JR_len(userRoleArray);
         { int index; for (index = 0; index < size; index++) {
             Long totalForRole;

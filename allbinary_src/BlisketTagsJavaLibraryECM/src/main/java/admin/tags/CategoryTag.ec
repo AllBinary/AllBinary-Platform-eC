@@ -142,8 +142,11 @@ public:
    }
    virtual int doStartTag()
    {
+      HashMap jtemp5;
       TransformInfoData jtemp6;
+      JString jtemp7;
       CategoryData jtemp8;
+      JString jtemp9;
       CategoryData jtemp10;
       LogConfigTypeFactory jtemp11;
       LogConfigTypeFactory jtemp13;
@@ -155,11 +158,11 @@ public:
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
                     jtemp6 = TransformInfoData_getInstance();
-                    
-                    this.getPropertiesHashMap().put(jtemp6.TEMPLATEFILENAME, this.xsl);
+                    jtemp5 = this.getPropertiesHashMap();
+                    jtemp5.put(jtemp6.TEMPLATEFILENAME, this.xsl);
                     jtemp8 = CategoryData_getInstance();
-                    
-                    if (this.getCommand().compareTo(jtemp8.VIEW) == 0) {
+                    jtemp7 = this.getCommand();
+                    if (jtemp7.compareTo(jtemp8.VIEW) == 0) {
                         JString output;
                         output = this.viewCategory();
                         jtemp13 = LogConfigTypeFactory_getInstance();
@@ -167,7 +170,7 @@ public:
                             
                             this.pageContext.getOut().print(output);
                         }
-                    } else if (this.getCommand().compareTo(jtemp10.VIEW) == 0) {
+                    } else if (jtemp9.compareTo(jtemp10.VIEW) == 0) {
                         JString output;
                         output = this.viewCategories();
                         jtemp11 = LogConfigTypeFactory_getInstance();

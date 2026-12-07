@@ -257,14 +257,16 @@ public:
    }
    virtual void changeZoom(int factor)
    {
+      Grid jtemp2;
+      Grid jtemp3;
         int size;
         size = this.canvasJPanelList.size();
         { int index; for (index = 0; index < size; index++) {
             CanvasJPanel canvasJPanel;
             canvasJPanel = ((CanvasJPanel)(this.canvasJPanelList.get_(index)));
-            
-            
-            canvasJPanel.getGrid().setZoom(canvasJPanel.getGrid().getZoom() + factor);
+            jtemp3 = canvasJPanel.getGrid();
+            jtemp2 = canvasJPanel.getGrid();
+            jtemp2.setZoom(jtemp3.getZoom() + factor);
         } }
    }
    virtual CanvasJPanel getCurrentFrame()
@@ -492,12 +494,12 @@ public:
                             break;
                         }
                         this.select_1_int(index);
-                        Thread_sleep_1(100);
+                        Thread_sleep(100);
                     } }
                 } else {
-                    Thread_sleep_1(500);
+                    Thread_sleep(500);
                 }
-                Thread_sleep_1(250);
+                Thread_sleep(250);
             }
             JR_pop(&jtry3);
             } else {

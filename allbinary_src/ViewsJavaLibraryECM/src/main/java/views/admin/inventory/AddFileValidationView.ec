@@ -74,16 +74,20 @@ public:
    }
    virtual Boolean isValid()
    {
+      HashMap jtemp2;
       StringValidationUtil jtemp3;
       LogConfigTypeFactory jtemp4;
       LogConfigTypeFactory jtemp5;
+      WeblisketSession jtemp6;
       StringMaker jtemp7;
       StringMaker jtemp8;
       StringMaker jtemp9;
       StringMaker jtemp10;
       LogConfigTypeFactory jtemp11;
+      InventoryEntity jtemp12;
       InventoryEntityFactory jtemp13;
       LogConfigTypeFactory jtemp14;
+      HashMap jtemp15;
       HttpFileUploadUtil jtemp16;
       LogConfigTypeFactory jtemp17;
         {
@@ -97,8 +101,8 @@ public:
             JString fullCategory;
             AbFile categoryFile;
             JObject imageFileItemObject;
-            
-            command = ((JString)(this.getRequestHashMap().get_((GLOBALS2_jclinit(), GLOBALS2_ADMINCOMMAND))));
+            jtemp2 = this.getRequestHashMap();
+            command = ((JString)(jtemp2.get_((GLOBALS2_jclinit(), GLOBALS2_ADMINCOMMAND))));
             jtemp3 = StringValidationUtil_getInstance();
             if (jtemp3.isEmpty(command) || (command.compareTo((AddFileValidationView_jclinit(), AddFileValidationView_ADDPRODUCT)) != 0 && command.compareTo((AddFileValidationView_jclinit(), AddFileValidationView_NEXTSTEP)) != 0)) {
                 jtemp4 = LogConfigTypeFactory_getInstance();
@@ -123,8 +127,8 @@ public:
                 }
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            storeFrontInterface = StoreFrontFactory_getInstance1(this.getWeblisketSession().getStoreName());
+            jtemp6 = this.getWeblisketSession();
+            storeFrontInterface = StoreFrontFactory_getInstance1(jtemp6.getStoreName());
             ((void (*)(void *, void *))JR_method(this.itemInterface, "setCategory"))(this.itemInterface, JR_concat(JR_ofString(((JString)((void * (*)(void *))JR_method(storeFrontInterface, "getCategoryPath"))(storeFrontInterface))), JR_ofString(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getCategory"))(this.itemInterface)))));
             jtemp10 = (StringMaker { }).jinit_StringMaker_0();
             jtemp9 = jtemp10.append(URLGLOBALS_getWebappPath());
@@ -140,16 +144,16 @@ public:
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
             jtemp13 = InventoryEntityFactory_getInstance();
-            
-            if (jtemp13.getInventoryEntityInstance().getItem(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getId"))(this.itemInterface))) != null) {
+            jtemp12 = jtemp13.getInventoryEntityInstance();
+            if (jtemp12.getItem(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getId"))(this.itemInterface))) != null) {
                 jtemp14 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp14.VIEW)) {
                     this.logUtil.putF(JR_lit("Item Already Exists"), this, this.commonStrings.IS_VALID);
                 }
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            imageFileItemObject = this.getRequestHashMap().get_(this.basicItemData.IMAGE);
+            jtemp15 = this.getRequestHashMap();
+            imageFileItemObject = jtemp15.get_(this.basicItemData.IMAGE);
             jtemp16 = HttpFileUploadUtil_getInstance();
             if (jtemp16.isValid(imageFileItemObject)) {
                 FileItem fileItem;
@@ -190,15 +194,19 @@ public:
    }
    virtual JString validationInfo()
    {
+      HashMap jtemp18;
       StringValidationUtil jtemp19;
       StringUtil jtemp20;
+      WeblisketSession jtemp21;
       StringMaker jtemp22;
       StringMaker jtemp23;
       StringMaker jtemp24;
       StringMaker jtemp25;
       LogConfigTypeFactory jtemp26;
+      InventoryEntity jtemp27;
       InventoryEntityFactory jtemp28;
       LogConfigTypeFactory jtemp29;
+      HashMap jtemp30;
       HttpFileUploadUtil jtemp31;
       LogConfigTypeFactory jtemp32;
         {
@@ -214,8 +222,8 @@ public:
             AbFile categoryFile;
             JObject anyType;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-            
-            command = ((JString)(this.getRequestHashMap().get_((GLOBALS2_jclinit(), GLOBALS2_ADMINCOMMAND))));
+            jtemp18 = this.getRequestHashMap();
+            command = ((JString)(jtemp18.get_((GLOBALS2_jclinit(), GLOBALS2_ADMINCOMMAND))));
             jtemp19 = StringValidationUtil_getInstance();
             if (jtemp19.isEmpty(command) || (command.compareTo((AddFileValidationView_jclinit(), AddFileValidationView_ADDPRODUCT)) != 0 && command.compareTo((AddFileValidationView_jclinit(), AddFileValidationView_NEXTSTEP)) != 0)) {
                 jtemp20 = StringUtil_getInstance();
@@ -226,8 +234,8 @@ public:
                 stringBuffer.append(basicItemValidation.validationInfo());
                 stringBuffer.append(JR_lit("<br/>"));
             }
-            
-            storeFrontInterface = StoreFrontFactory_getInstance1(this.getWeblisketSession().getStoreName());
+            jtemp21 = this.getWeblisketSession();
+            storeFrontInterface = StoreFrontFactory_getInstance1(jtemp21.getStoreName());
             jtemp25 = (StringMaker { }).jinit_StringMaker_0();
             jtemp24 = jtemp25.append(URLGLOBALS_getWebappPath());
             jtemp23 = jtemp24.append(((JString)((void * (*)(void *))JR_method(storeFrontInterface, "getCurrentHostNamePath"))(storeFrontInterface)));
@@ -249,8 +257,8 @@ public:
                 JR_push(&jtry3);
                 if (setjmp(jtry3.buf) == 0) {
                 jtemp28 = InventoryEntityFactory_getInstance();
-                
-                if (jtemp28.getInventoryEntityInstance().getItem(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getId"))(this.itemInterface))) != null) {
+                jtemp27 = jtemp28.getInventoryEntityInstance();
+                if (jtemp27.getItem(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getId"))(this.itemInterface))) != null) {
                     stringBuffer.append(JR_lit("Id is already in use. Refresh the page for a valid id.<br/>"));
                 }
                 JR_pop(&jtry3);
@@ -267,8 +275,8 @@ public:
                 }
                 if (jrethrow3 != null) JR_throw(jrethrow3);
             }
-            
-            anyType = this.getRequestHashMap().get_(this.basicItemData.IMAGE);
+            jtemp30 = this.getRequestHashMap();
+            anyType = jtemp30.get_(this.basicItemData.IMAGE);
             jtemp31 = HttpFileUploadUtil_getInstance();
             if (jtemp31.isValid(anyType)) {
                 FileItem fileItem;

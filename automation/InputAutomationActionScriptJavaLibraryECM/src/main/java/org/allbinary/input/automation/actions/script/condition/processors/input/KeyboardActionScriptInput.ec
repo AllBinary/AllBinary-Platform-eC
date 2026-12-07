@@ -175,8 +175,9 @@ public:
    }
    virtual void showDialog()
    {
-        
-        this.keyboardActionScriptInputJPanel.getKeyActionJDialog().setVisible(true);
+      JDialog jtemp7;
+        jtemp7 = this.keyboardActionScriptInputJPanel.getKeyActionJDialog();
+        jtemp7.setVisible(true);
    }
    virtual JString getText()
    {
@@ -195,6 +196,7 @@ public:
    {
       CommonLabels jtemp9;
       CommonLabels jtemp10;
+      ABHashtable jtemp11;
         BasicArrayList vector;
         int index;
         Integer * integerArray;
@@ -220,8 +222,8 @@ public:
                     }
                 }
             }
-            
-            vector.add(KeySingletonFactory_getHashtable().get_(JR_ofChar(aChar)));
+            jtemp11 = KeySingletonFactory_getHashtable();
+            vector.add(jtemp11.get_(JR_ofChar(aChar)));
             index++;
         }
         integerArray = ((Integer *)(vector.toArrayType(((Integer *) JR_newArray(sizeof(Integer), vector.size())))));

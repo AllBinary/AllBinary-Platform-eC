@@ -102,7 +102,7 @@ public:
         int size;
         node = document.createElement(packageName);
         propertyKeySet = packagePropertiesHashMap.keySet();
-        propertyKeySetArray = ((void (*)(void *))JR_method(propertyKeySet, "toArray"))(propertyKeySet);
+        propertyKeySetArray = ((JObject *)((void * (*)(void *))JR_method(propertyKeySet, "toArray"))(propertyKeySet));
         size = JR_len(propertyKeySetArray);
         { int index; for (index = 0; index < size; index++) {
             JString propertyName;
@@ -195,7 +195,7 @@ public:
             this.logUtil.putF(jtemp9.toString(), this, JR_lit("addNewProperties"));
         }
         propertyNameSet = nextPackagePropertiesHashMap.keySet();
-        propertyNameSetArray = ((void (*)(void *))JR_method(propertyNameSet, "toArray"))(propertyNameSet);
+        propertyNameSetArray = ((JObject *)((void * (*)(void *))JR_method(propertyNameSet, "toArray"))(propertyNameSet));
         size = JR_len(propertyNameSetArray);
         { int index; for (index = 0; index < size; index++) {
             JString nextPropertyName;
@@ -399,11 +399,18 @@ public:
    virtual HashMap toHashMap()
    {
       StdUtil jtemp41;
+      JObject jtemp42;
       LogConfigTypeFactory jtemp43;
+      JObject jtemp44;
       LogConfigTypeFactory jtemp46;
+      JObject jtemp47;
+      JObject jtemp48;
+      JObject jtemp49;
       LogConfigTypeFactory jtemp50;
+      JObject jtemp51;
       LogConfigTypeFactory jtemp52;
       LogConfigTypeFactory jtemp53;
+      JObject jtemp54;
         Document document;
         HashMap hashMap;
         JObject keys;
@@ -412,9 +419,9 @@ public:
         document = DomDocumentHelper_create_0();
         jtemp41 = StdUtil_getInstance();
         hashMap = jtemp41.createHashMap();
-        
-        keys = ((JObject)((void * (*)(void *))JR_method(this.getMap(), "keySet"))(this.getMap()));
-        keyArray = ((void (*)(void *))JR_method(keys, "toArray"))(keys);
+        jtemp42 = this.getMap();
+        keys = ((JObject)((void * (*)(void *))JR_method(jtemp42, "keySet"))(jtemp42));
+        keyArray = ((JObject *)((void * (*)(void *))JR_method(keys, "toArray"))(keys));
         keySize = JR_len(keyArray);
         jtemp43 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp43.HTTPREQUEST)) {
@@ -425,19 +432,19 @@ public:
             JObject anyType;
             JString className;
             key = ((JString)(keyArray[i]));
-            
-            anyType = ((V)((void * (*)(void *, void *))JR_method(this.getMap(), "get_"))(this.getMap(), key));
+            jtemp44 = this.getMap();
+            anyType = ((JObject)((void * (*)(void *, int))JR_method(jtemp44, "get_"))(jtemp44, key));
             
             className = ((JString)(JR_getClass(anyType).getName()));
             jtemp46 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp46.HTTPREQUEST)) {
                 this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Request Param Class: ")), JR_ofString(className)), this, JR_lit("toHashMap"));
             }
-            
-            if (JR_isA(((V)((void * (*)(void *, void *))JR_method(this.getMap(), "get_"))(this.getMap(), key)), class(JString))) {
+            jtemp47 = this.getMap();
+            if (JR_isA(((JObject)((void * (*)(void *, int))JR_method(jtemp47, "get_"))(jtemp47, key)), class(JString))) {
                 JString value;
-                
-                value = ((JString)(((V)((void * (*)(void *, void *))JR_method(this.getMap(), "get_"))(this.getMap(), key))));
+                jtemp51 = this.getMap();
+                value = ((JString)(((JObject)((void * (*)(void *, int))JR_method(jtemp51, "get_"))(jtemp51, key))));
                 if (key.indexOf_1((NameSpaceRequestParamData_jclinit(), NameSpaceRequestParamData_NAME)) < 0) {
                     jtemp52 = LogConfigTypeFactory_getInstance();
                     if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp52.HTTPREQUEST)) {
@@ -447,10 +454,10 @@ public:
                 } else {
                     document = this.addNameSpace(JString_copy(key), JString_copy(value), document);
                 }
-            } else if (JR_isA(((V)((void * (*)(void *, void *))JR_method(this.getMap(), "get_"))(this.getMap(), key)), class())) {
+            } else if (JR_isA(((JObject)((void * (*)(void *, int))JR_method(jtemp48, "get_"))(jtemp48, key)), class())) {
                 JString * values;
-                
-                values = ((JString *)(((V)((void * (*)(void *, void *))JR_method(this.getMap(), "get_"))(this.getMap(), key))));
+                jtemp49 = this.getMap();
+                values = ((JString *)(((JObject)((void * (*)(void *, int))JR_method(jtemp49, "get_"))(jtemp49, key))));
                 if (key.indexOf_1((NameSpaceRequestParamData_jclinit(), NameSpaceRequestParamData_NAME)) < 0) {
                     jtemp50 = LogConfigTypeFactory_getInstance();
                     if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp50.HTTPREQUEST)) {
@@ -464,8 +471,8 @@ public:
         } }
         jtemp53 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp53.HTTPREQUEST)) {
-            
-            this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("NameSpaceRequestParams: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(this.getMap(), "toString"))(this.getMap()))))), JR_ofString(JR_lit("\ntoHashMap(): ")))), JR_ofString(hashMap.toString()))), JR_ofString(JR_lit("\nDocument Created: ")))), JR_ofString(XmlDocumentHelper_toString1(document))), this, JR_lit("toHashMap()"));
+            jtemp54 = this.getMap();
+            this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("NameSpaceRequestParams: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(jtemp54, "toString"))(jtemp54))))), JR_ofString(JR_lit("\ntoHashMap(): ")))), JR_ofString(hashMap.toString()))), JR_ofString(JR_lit("\nDocument Created: ")))), JR_ofString(XmlDocumentHelper_toString1(document))), this, JR_lit("toHashMap()"));
         }
         hashMap.put((NameSpaceRequestParamData_jclinit(), NameSpaceRequestParamData_DOCUMENT), document);
         return hashMap;

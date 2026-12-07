@@ -67,7 +67,7 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START);
             InputAutomationBundleActivator_bundleContext = bundleContext;
-            InputAutomationBundleActivator_moduleManagementThread = (Thread { }).jinit_Thread_1_Runnable((InputAutomationNewBundleRunnable { }).jinit_InputAutomationNewBundleRunnable_1(this));
+            InputAutomationBundleActivator_moduleManagementThread = (Thread { }).jinit_Thread_1((InputAutomationNewBundleRunnable { }).jinit_InputAutomationNewBundleRunnable_1(this));
             InputAutomationBundleActivator_moduleManagementThread.start();
             InputAutomationJFrame_create(this);
             JR_pop(&jtry1);

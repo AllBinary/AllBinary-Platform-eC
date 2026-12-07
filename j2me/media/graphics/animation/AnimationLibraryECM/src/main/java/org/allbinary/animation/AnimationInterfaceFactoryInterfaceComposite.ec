@@ -45,8 +45,9 @@ public:
    }
    virtual Animation getInstance1(int instanceId)
    {
-        
-        return NullAnimationFactory_getFactoryInstance().getInstance1(0);
+      NullAnimationFactory jtemp1;
+        jtemp1 = NullAnimationFactory_getFactoryInstance();
+        return jtemp1.getInstance1(0);
    }
    virtual JObject * getAnimationInterfaceFactoryInterfaceArray()
    {

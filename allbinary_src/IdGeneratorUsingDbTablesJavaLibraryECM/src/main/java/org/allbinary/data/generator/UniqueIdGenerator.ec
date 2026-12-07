@@ -103,7 +103,7 @@ public:
             Long idLong;
             Long newValue;
             idLong = this.idGeneratorEntity.get_(this.name);
-            newValue = Long_valueOf(idLong.longValue() + 1LL);
+            newValue = Long_valueOf(idLong.longValue() + 1);
             this.idGeneratorEntity.update_2(this.name, newValue);
             { JString jreturnValue = idLong.toString(); JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);

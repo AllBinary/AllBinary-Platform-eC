@@ -80,7 +80,7 @@ public:
             this.areChoices = true;
         } else {
             jtemp2 = StringUtil_getInstance();
-            this.meUtil.appendItem(this, (StringItem { }).jinit_StringItem_3(JR_lit("No Saved Games"), jtemp2.EMPTY_STRING, LcduiItem_PLAIN));
+            this.meUtil.appendItem(this, (StringItem { }).jinit_StringItem_3(JR_lit("No Saved Games"), jtemp2.EMPTY_STRING, (LcduiItem_jclinit(), LcduiItem_PLAIN)));
             this.areChoices = false;
         }
         CommandForm::update();

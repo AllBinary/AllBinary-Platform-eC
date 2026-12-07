@@ -106,14 +106,15 @@ public:
    }
    virtual Document toXmlDoc()
    {
+      JObject jtemp4;
       LogConfigTypeFactory jtemp6;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
-            
-            JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Hmm: ")), JR_ofObject(((Document)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(this.componentInterface, "getTransformDocumentInterface"))(this.componentInterface)), "getDoc"))(((JObject)((void * (*)(void *))JR_method(this.componentInterface, "getTransformDocumentInterface"))(this.componentInterface))))))));
+            jtemp4 = ((JObject)((void * (*)(void *))JR_method(this.componentInterface, "getTransformDocumentInterface"))(this.componentInterface));
+            JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Hmm: ")), JR_ofObject(((Document)((void * (*)(void *))JR_method(jtemp4, "getDoc"))(jtemp4))))));
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

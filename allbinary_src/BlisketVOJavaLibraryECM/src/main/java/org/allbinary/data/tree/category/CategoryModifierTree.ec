@@ -67,6 +67,9 @@ public:
    virtual void insert(JObject parentCategoryInterface, JObject newChildCategoryInterface)
    {
       LogConfigTypeFactory jtemp2;
+      Boolean jtemp3;
+      AbPath jtemp4;
+      AbPath jtemp5;
       StringUtil jtemp6;
       LogConfigTypeFactory jtemp7;
       LogConfigTypeFactory jtemp8;
@@ -79,14 +82,14 @@ public:
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.CATEGORY)) {
                 this.logUtil.putF(JR_lit("Inserting"), this, JR_lit("insert()"));
             }
-            
-            if (((Boolean)((void * (*)(void *))JR_method(parentCategoryInterface, "isValid"))(parentCategoryInterface)).booleanValue()) {
+            jtemp3 = ((Boolean)((void * (*)(void *))JR_method(parentCategoryInterface, "isValid"))(parentCategoryInterface));
+            if (jtemp3.booleanValue()) {
                 AbPath directoryToBeCreatedAbPath;
                 ((bool (*)(void *, void *))JR_method(parentCategoryInterface, "addChild"))(parentCategoryInterface, newChildCategoryInterface);
-                
-                
+                jtemp4 = ((AbPath)((void * (*)(void *))JR_method(newChildCategoryInterface, "getRootFilePath"))(newChildCategoryInterface));
+                jtemp5 = ((AbPath)((void * (*)(void *))JR_method(newChildCategoryInterface, "getPath"))(newChildCategoryInterface));
                 jtemp6 = StringUtil_getInstance();
-                directoryToBeCreatedAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(((AbPath)((void * (*)(void *))JR_method(newChildCategoryInterface, "getRootFilePath"))(newChildCategoryInterface)).toString()), JR_ofString(((AbPath)((void * (*)(void *))JR_method(newChildCategoryInterface, "getPath"))(newChildCategoryInterface)).toString())), jtemp6.EMPTY_STRING);
+                directoryToBeCreatedAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(jtemp4.toString()), JR_ofString(jtemp5.toString())), jtemp6.EMPTY_STRING);
                 this.directory.create_1_AbPath(directoryToBeCreatedAbPath);
                 jtemp7 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.CATEGORY)) {
@@ -114,6 +117,9 @@ public:
    }
    virtual void delete_(JObject parentCategoryInterface, JObject existingChildCategoryInterface)
    {
+      Boolean jtemp9;
+      AbPath jtemp10;
+      AbPath jtemp11;
       StringUtil jtemp12;
       LogConfigTypeFactory jtemp13;
         {
@@ -121,14 +127,14 @@ public:
             Throwable jrethrow2 = null;
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
-            
-            if (((Boolean)((void * (*)(void *))JR_method(parentCategoryInterface, "isValid"))(parentCategoryInterface)).booleanValue()) {
+            jtemp9 = ((Boolean)((void * (*)(void *))JR_method(parentCategoryInterface, "isValid"))(parentCategoryInterface));
+            if (jtemp9.booleanValue()) {
                 AbPath directoryToBeDeletedAbPath;
                 ((bool (*)(void *, void *))JR_method(parentCategoryInterface, "addChild"))(parentCategoryInterface, existingChildCategoryInterface);
-                
-                
+                jtemp10 = ((AbPath)((void * (*)(void *))JR_method(existingChildCategoryInterface, "getRootFilePath"))(existingChildCategoryInterface));
+                jtemp11 = ((AbPath)((void * (*)(void *))JR_method(existingChildCategoryInterface, "getPath"))(existingChildCategoryInterface));
                 jtemp12 = StringUtil_getInstance();
-                directoryToBeDeletedAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(((AbPath)((void * (*)(void *))JR_method(existingChildCategoryInterface, "getRootFilePath"))(existingChildCategoryInterface)).toString()), JR_ofString(((AbPath)((void * (*)(void *))JR_method(existingChildCategoryInterface, "getPath"))(existingChildCategoryInterface)).toString())), jtemp12.EMPTY_STRING);
+                directoryToBeDeletedAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(jtemp10.toString()), JR_ofString(jtemp11.toString())), jtemp12.EMPTY_STRING);
                 this.delete_(existingChildCategoryInterface);
                 ((bool (*)(void *, void *))JR_method(parentCategoryInterface, "removeChild"))(parentCategoryInterface, existingChildCategoryInterface);
                 this.save(parentCategoryInterface);

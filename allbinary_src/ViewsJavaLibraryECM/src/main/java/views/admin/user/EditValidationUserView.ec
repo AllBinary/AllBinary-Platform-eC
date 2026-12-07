@@ -53,6 +53,7 @@ public:
    }
    EditValidationUserView jinit_EditValidationUserView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       RequestParams jtemp2;
       UserName jtemp3;
       {
@@ -60,8 +61,8 @@ public:
         HashMap hashMap;
         jinit_UserView_1(transformInfoInterface);
         jfields_EditValidationUserView();
-        
-        httpServletRequest = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp1 = this.getPageContext();
+        httpServletRequest = ((HttpServletRequest)(jtemp1.getRequest()));
         jtemp2 = (RequestParams { }).jinit_RequestParams_1_HttpServletRequest(httpServletRequest);
         hashMap = jtemp2.toHashMap();
         jtemp3 = (UserName { }).jinit_UserName_1(hashMap);

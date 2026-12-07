@@ -61,7 +61,7 @@ public:
             return false;
         }
         if (!image.isReady()) {
-            image.init_1_Object(image.getImage());
+            image.init(image.getImage());
             if (!image.isReady()) {
                 PreLogUtil_put(JR_concat(JR_ofString(JR_lit("Waiting for Not Ready Image: ")), JR_ofString(image.getName())), this, this.ISREADY);
             }

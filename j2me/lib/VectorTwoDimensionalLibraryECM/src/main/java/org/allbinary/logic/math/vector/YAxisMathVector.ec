@@ -42,9 +42,10 @@ public:
    }
    void calculate()
    {
+      BasicDecimal jtemp1;
         int64 result;
-        
-        result = YAxisMathVectorUtil_calculate(this.getMagnitude().getUnscaled(), this.getDirection());
+        jtemp1 = this.getMagnitude();
+        result = YAxisMathVectorUtil_calculate(jtemp1.getUnscaled(), this.getDirection());
         this.resultBasicDecimal = (BasicDecimal { }).jinit_BasicDecimal_1(result);
    }
 };

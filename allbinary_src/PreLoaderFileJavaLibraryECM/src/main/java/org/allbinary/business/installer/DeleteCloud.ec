@@ -54,6 +54,7 @@ public:
       AbIOSystem jtemp1;
       StringUtil jtemp2;
       Directory jtemp3;
+      JString jtemp4;
       FileUploadData jtemp5;
         {
             JR_Frame jtry1;
@@ -105,8 +106,8 @@ public:
                         JR_push(&jtry2);
                         if (setjmp(jtry2.buf) == 0) {
                         jtemp5 = FileUploadData_getInstance();
-                        
-                        if (nextFile.getPath().indexOf_1(jtemp5.FILE) < 0) {
+                        jtemp4 = nextFile.getPath();
+                        if (jtemp4.indexOf_1(jtemp5.FILE_) < 0) {
                             nextFile.delete_();
                         }
                         JR_pop(&jtry2);

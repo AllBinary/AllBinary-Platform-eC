@@ -62,6 +62,7 @@ public:
    virtual AllBinaryTiledLayer getMiniInstance(RaceTrackData raceTrackData)
    {
       TiledLayerFactory jtemp3;
+      Integer jtemp4;
       BasicColorFactory jtemp5;
         SmallIntegerSingletonFactory smallIntegerSingletonFactory;
         TiledLayer tiledLayer;
@@ -69,9 +70,9 @@ public:
         smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
         jtemp3 = (TiledLayerFactory { }).jinit_TiledLayerFactory_0();
         tiledLayer = jtemp3.getMiniInstance(raceTrackData);
-        
+        jtemp4 = raceTrackData.getId();
         jtemp5 = BasicColorFactory_getInstance();
-        allbinaryTiledLayer = (AllBinaryJ2METiledLayer { }).jinit_AllBinaryJ2METiledLayer_4(smallIntegerSingletonFactory.getAt(raceTrackData.getId().intValue() + 100 + 1), tiledLayer, raceTrackData.getMapArray(), jtemp5.RED.intValue());
+        allbinaryTiledLayer = (AllBinaryJ2METiledLayer { }).jinit_AllBinaryJ2METiledLayer_4(smallIntegerSingletonFactory.getAt(jtemp4.intValue() + 100 + 1), tiledLayer, raceTrackData.getMapArray(), jtemp5.RED.intValue());
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray());
         return allbinaryTiledLayer;
    }

@@ -86,10 +86,11 @@ public:
    }
    virtual void updateMeasurement(Graphics graphics)
    {
+      Font jtemp3;
         Font font;
         font = graphics.getFont();
-        
-        this.beginWidth = (graphics.getFont().stringWidth(this.startString) >> 1);
+        jtemp3 = graphics.getFont();
+        this.beginWidth = (jtemp3.stringWidth(this.startString) >> 1);
         this.line = (4 * MyFontProcessor_defaultCharWidth(font)) + (font.getHeight() >> 1);
         this.myFontProcessor = MyFontProcessor_getInstance();
    }

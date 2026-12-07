@@ -48,28 +48,28 @@ public:
    }
    virtual void paint(Image image, Image originalImage, Paint paint)
    {
-        JObject androidImage;
+        AndroidImageInterface androidImage;
         Canvas canvas;
-        JObject originalAndroidImage;
-        androidImage = ((JObject)(image));
+        AndroidImageInterface originalAndroidImage;
+        androidImage = ((AndroidImageInterface)(image));
         
-        ((Bitmap)((void * (*)(void *))JR_method(androidImage, "getBitmap"))(androidImage)).eraseColor(Color_TRANSPARENT);
-        canvas = ((Canvas)((void * (*)(void *))JR_method(androidImage, "getCanvas"))(androidImage));
-        originalAndroidImage = ((JObject)(originalImage));
-        canvas.drawBitmap(((Bitmap)((void * (*)(void *))JR_method(originalAndroidImage, "getBitmap"))(originalAndroidImage)), 0.0f, 0.0f, paint);
+        androidImage.getBitmap().eraseColor(Color_TRANSPARENT);
+        canvas = androidImage.getCanvas();
+        originalAndroidImage = ((AndroidImageInterface)(originalImage));
+        canvas.drawBitmap(originalAndroidImage.getBitmap(), 0.0f, 0.0f, paint);
    }
    virtual void rotate(Image image, Image originalImage, Matrix matrix, Paint paint)
    {
-        JObject androidImage;
+        AndroidImageInterface androidImage;
         Canvas canvas;
-        JObject originalAndroidImage;
-        androidImage = ((JObject)(image));
+        AndroidImageInterface originalAndroidImage;
+        androidImage = ((AndroidImageInterface)(image));
         
-        ((Bitmap)((void * (*)(void *))JR_method(androidImage, "getBitmap"))(androidImage)).eraseColor(Color_TRANSPARENT);
-        canvas = ((Canvas)((void * (*)(void *))JR_method(androidImage, "getCanvas"))(androidImage));
+        androidImage.getBitmap().eraseColor(Color_TRANSPARENT);
+        canvas = androidImage.getCanvas();
         canvas.concat(matrix);
-        originalAndroidImage = ((JObject)(originalImage));
-        canvas.drawBitmap(((Bitmap)((void * (*)(void *))JR_method(originalAndroidImage, "getBitmap"))(originalAndroidImage)), 0.0f, 0.0f, paint);
+        originalAndroidImage = ((AndroidImageInterface)(originalImage));
+        canvas.drawBitmap(originalAndroidImage.getBitmap(), 0.0f, 0.0f, paint);
    }
 };
 

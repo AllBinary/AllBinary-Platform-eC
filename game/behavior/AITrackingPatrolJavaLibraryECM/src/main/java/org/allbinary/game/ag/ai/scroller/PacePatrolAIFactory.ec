@@ -48,7 +48,7 @@ public:
    {
       SmallIntegerSingletonFactory jtemp1;
         jtemp1 = SmallIntegerSingletonFactory_getInstance();
-        hashtable.put_2_ObjectObject((BasePatrolAI_jclinit(), BasePatrolAI_MAX_DISTANCE), jtemp1.getAt(220));
+        hashtable.put((BasePatrolAI_jclinit(), BasePatrolAI_MAX_DISTANCE), jtemp1.getAt(220));
         return (PacePatrolAI { }).jinit_PacePatrolAI_3(hashtable, ownerLayerInterface, gameInput);
    }
 };

@@ -66,6 +66,7 @@ public:
    virtual Boolean isValid()
    {
       StringValidationUtil jtemp3;
+      InventoryEntity jtemp4;
       InventoryEntityFactory jtemp5;
         {
             JR_Frame jtry1;
@@ -77,8 +78,8 @@ public:
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
             jtemp5 = InventoryEntityFactory_getInstance();
-            
-            this.itemInterface = jtemp5.getInventoryEntityInstance().getItem(this.id);
+            jtemp4 = jtemp5.getInventoryEntityInstance();
+            this.itemInterface = jtemp4.getItem(this.id);
             if (this.itemInterface == null) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
@@ -106,6 +107,7 @@ public:
    virtual JString validationInfo()
    {
       StringValidationUtil jtemp6;
+      InventoryEntity jtemp7;
       InventoryEntityFactory jtemp8;
         {
             JR_Frame jtry2;
@@ -119,8 +121,8 @@ public:
                 stringBuffer.append(JR_lit("Id is not valid.<br />"));
             }
             jtemp8 = InventoryEntityFactory_getInstance();
-            
-            if (jtemp8.getInventoryEntityInstance().getItem(this.id) == null) {
+            jtemp7 = jtemp8.getInventoryEntityInstance();
+            if (jtemp7.getItem(this.id) == null) {
                 stringBuffer.append(JR_lit("Item does not exist.<br />"));
             }
             { JString jreturnValue = stringBuffer.toString(); JR_pop(&jtry2); return jreturnValue; }

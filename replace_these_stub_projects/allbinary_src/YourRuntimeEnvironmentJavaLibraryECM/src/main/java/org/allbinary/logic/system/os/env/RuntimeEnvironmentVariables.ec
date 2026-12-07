@@ -46,7 +46,7 @@ public:
    {
         Properties environmentVariables;
         environmentVariables = this.get_();
-        return environmentVariables.getProperty_1(var);
+        return environmentVariables.getProperty(var);
    }
    virtual Properties get_()
    {

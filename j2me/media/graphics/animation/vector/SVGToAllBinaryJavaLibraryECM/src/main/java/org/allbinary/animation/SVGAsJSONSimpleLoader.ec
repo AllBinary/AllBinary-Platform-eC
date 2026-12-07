@@ -182,7 +182,7 @@ public:
             double angle;
             int x;
             int y;
-            angle = ((Math_jclinit(), Math_PI) * 2.0 * ((double) index)) / ((double) this.CIRCLE_SEGMENTS);
+            angle = (Math_PI * 2.0 * index) / this.CIRCLE_SEGMENTS;
             x = ((int) ((int64) floor((((double) cx) + (cos(angle) * ((double) radius))) + 0.5)));
             y = ((int) ((int64) floor((((double) cy) + (sin(angle) * ((double) radius))) + 0.5)));
             this.addPoint(pointVector, x, y);

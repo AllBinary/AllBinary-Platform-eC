@@ -181,24 +181,27 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp13;
+      JString jtemp14;
+      JString jtemp15;
         {
             JR_Frame jtry5;
             Throwable jrethrow5 = null;
             JR_push(&jtry5);
             if (setjmp(jtry5.buf) == 0) {
             if (this.getCommand() != null) {
-                
-                if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_SEARCH)) == 0) {
+                jtemp13 = this.getCommand();
+                if (jtemp13.compareTo((GLOBALS2_jclinit(), GLOBALS2_SEARCH)) == 0) {
                     this.setName(JR_lit("Basic Search Inventory View"));
                     this.setObjectFile(JR_lit("views.generic.inventory.AutoSearchValidationInventoryView"));
                     this.search();
                     { int jreturnValue = (StoreValidationTransformTag_jclinit(), StoreValidationTransformTag_EVAL_BODY_INCLUDE); JR_pop(&jtry5); return jreturnValue; }
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEWSUMMARY)) == 0) {
+                } else if (jtemp14.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEWSUMMARY)) == 0) {
                     this.setName(JR_lit("Basic Inventory View"));
                     this.setObjectFile(JR_lit("views.generic.inventory.AutoValidationInventoryView"));
                     this.viewSummary();
                     { int jreturnValue = (StoreValidationTransformTag_jclinit(), StoreValidationTransformTag_EVAL_BODY_INCLUDE); JR_pop(&jtry5); return jreturnValue; }
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
+                } else if (jtemp15.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
                     this.setName(JR_lit("Basic Inventory View"));
                     this.setObjectFile(JR_lit("views.generic.inventory.AutoValidationInventoryView"));
                     { int jreturnValue = StoreValidationTransformTag::doStartTag(); JR_pop(&jtry5); return jreturnValue; }

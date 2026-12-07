@@ -38,11 +38,12 @@ public:
    }
    virtual bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
    {
+      CollidableBaseBehavior jtemp1;
         CollisionTypeFactory collisionTypeFactory;
         CollisionType collisionType;
         collisionTypeFactory = CollisionTypeFactory_getInstance();
-        
-        collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
+        jtemp1 = collidableInterfaceCompositeInterface.getCollidableInferface();
+        collisionType = jtemp1.getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
         } else if (collisionType == collisionTypeFactory.COLLISION) {
             return CollidableDestroyableDamageableBehavior::isCollision(ownerLayer, collidableInterfaceCompositeInterface);
@@ -57,11 +58,12 @@ public:
    }
    virtual void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
    {
+      CollidableBaseBehavior jtemp2;
         CollisionTypeFactory collisionTypeFactory;
         CollisionType collisionType;
         collisionTypeFactory = CollisionTypeFactory_getInstance();
-        
-        collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
+        jtemp2 = collidableInterfaceCompositeInterface.getCollidableInferface();
+        collisionType = jtemp2.getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
         } else if (collisionType == collisionTypeFactory.COLLISION) {
             CollidableDestroyableDamageableBehavior::collide(ownerLayer, collidableInterfaceCompositeInterface);

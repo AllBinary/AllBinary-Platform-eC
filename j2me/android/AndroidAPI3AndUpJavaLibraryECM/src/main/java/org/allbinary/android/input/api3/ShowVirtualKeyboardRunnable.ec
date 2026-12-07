@@ -62,14 +62,14 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             InputMethodManager inputMethodManager;
-            JObject viewCompositeInterface;
+            ViewCompositeInterface viewCompositeInterface;
             View view;
             inputMethodManager = ((InputMethodManager)(this.activity.getSystemService(Context_INPUT_METHOD_SERVICE)));
-            viewCompositeInterface = ((JObject)(this.activity));
+            viewCompositeInterface = ((ViewCompositeInterface)(this.activity));
             if (viewCompositeInterface == null) {
                 ForcedLogUtil_log(JR_lit("Activity Null"), this);
             }
-            view = ((View)((void * (*)(void *))JR_method(viewCompositeInterface, "getView"))(viewCompositeInterface));
+            view = viewCompositeInterface.getView();
             inputMethodManager.toggleSoftInputFromWindow(view.getWindowToken(), InputMethodManager_SHOW_FORCED, 0);
             JR_pop(&jtry1);
             } else {

@@ -129,17 +129,16 @@ public:
                 ForcedLogUtil_log(jtemp15.toString(), this);
             }
         }
-        this.hashMap.put_2_ObjectObject(resource, value);
+        this.hashMap.put(resource, value);
    }
    bool containsDuplicate(JString resource, Integer value)
    {
       HashtableUtil jtemp18;
-      int jtemp19;
         JObject * objectArray;
         jtemp18 = HashtableUtil_getInstance();
         objectArray = jtemp18.getKeysAsArray(this.hashMap);
-        index--; jtemp19 = index;
-        { int index; for (index = JR_len(objectArray); jtemp19 >= 0; ) {
+        
+        { int index; for (index = JR_len(objectArray); --index >= 0; ) {
             Integer integer;
             integer = ((Integer)(this.hashMap.get_(((JObject)(objectArray[index])))));
             if (resource != objectArray[index]) {

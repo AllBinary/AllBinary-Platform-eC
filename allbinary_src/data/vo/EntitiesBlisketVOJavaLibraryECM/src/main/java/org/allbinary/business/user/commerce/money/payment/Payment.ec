@@ -81,7 +81,7 @@ public:
         this.expiration = ((JString)(payment.get_((PaymentData_jclinit(), PaymentData_EXPIRATION))));
         jtemp1 = EntryData_getInstance();
         this.encryption = ((JString)(payment.get_(jtemp1.ENCRYPTION)));
-        jtemp3 = (Integer { }).jinit_Integer_1(this.encryption);
+        jtemp3 = (Integer { }).jinit_Integer_1_String(this.encryption);
         jtemp2 = (SuperCrypt { }).jinit_SuperCrypt_1(jtemp3.intValue());
         this.number = ((JString)(jtemp2.decrypt(((JString)(payment.get_((PaymentData_jclinit(), PaymentData_NUMBER)))))));
         this.id = ((JString)(payment.get_((PaymentData_jclinit(), PaymentData_ID))));

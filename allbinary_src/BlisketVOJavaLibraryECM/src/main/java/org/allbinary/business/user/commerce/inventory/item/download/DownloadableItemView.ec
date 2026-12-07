@@ -65,6 +65,7 @@ public:
    virtual Node toXmlNode(Document document)
    {
       LogConfigTypeFactory jtemp1;
+      Long jtemp2;
         HashMap hashMap;
         int64 totalTime;
         Calendar calendar;
@@ -90,32 +91,32 @@ public:
             this.logUtil.putF(this.commonStrings.START, this, JR_lit("toXmlNode"));
         }
         hashMap = this.downloadableItem.toHashMap();
-        
-        totalTime = this.downloadableItem.getValidTime().longValue();
+        jtemp2 = this.downloadableItem.getValidTime();
+        totalTime = jtemp2.longValue();
         calendar = Calendar_getInstance();
-        year = calendar.get_((Calendar_jclinit(), Calendar_YEAR));
-        month = calendar.get_((Calendar_jclinit(), Calendar_MONTH));
-        day = calendar.get_((Calendar_jclinit(), Calendar_DAY_OF_MONTH));
-        hour = calendar.get_((Calendar_jclinit(), Calendar_HOUR));
-        minute = calendar.get_((Calendar_jclinit(), Calendar_MINUTE));
-        second = calendar.get_((Calendar_jclinit(), Calendar_SECOND));
+        year = calendar.get_(Calendar_YEAR);
+        month = calendar.get_(Calendar_MONTH);
+        day = calendar.get_(Calendar_DAY_OF_MONTH);
+        hour = calendar.get_(Calendar_HOUR);
+        minute = calendar.get_(Calendar_MINUTE);
+        second = calendar.get_(Calendar_SECOND);
         calendar.setTimeInMillis(calendar.getTimeInMillis() + totalTime);
-        yearDelta = calendar.get_((Calendar_jclinit(), Calendar_YEAR));
-        monthDelta = calendar.get_((Calendar_jclinit(), Calendar_MONTH));
-        dayDelta = calendar.get_((Calendar_jclinit(), Calendar_DAY_OF_MONTH));
-        hourDelta = calendar.get_((Calendar_jclinit(), Calendar_HOUR));
-        minuteDelta = calendar.get_((Calendar_jclinit(), Calendar_MINUTE));
-        secondDelta = calendar.get_((Calendar_jclinit(), Calendar_SECOND));
-        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_YEARS), Integer_valueOf_1(yearDelta - year));
-        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_MONTHS), Integer_valueOf_1(monthDelta - month));
-        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_DAYS), Integer_valueOf_1(dayDelta - day));
-        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_HOURS), Integer_valueOf_1(hourDelta - hour));
-        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_MINUTES), Integer_valueOf_1(minuteDelta - minute));
-        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_SECONDS), Integer_valueOf_1(secondDelta - second));
+        yearDelta = calendar.get_(Calendar_YEAR);
+        monthDelta = calendar.get_(Calendar_MONTH);
+        dayDelta = calendar.get_(Calendar_DAY_OF_MONTH);
+        hourDelta = calendar.get_(Calendar_HOUR);
+        minuteDelta = calendar.get_(Calendar_MINUTE);
+        secondDelta = calendar.get_(Calendar_SECOND);
+        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_YEARS), Integer_valueOf(yearDelta - year));
+        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_MONTHS), Integer_valueOf(monthDelta - month));
+        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_DAYS), Integer_valueOf(dayDelta - day));
+        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_HOURS), Integer_valueOf(hourDelta - hour));
+        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_MINUTES), Integer_valueOf(minuteDelta - minute));
+        hashMap.put((DownloadItemData_jclinit(), DownloadItemData_VALID_TIME_SECONDS), Integer_valueOf(secondDelta - second));
         keySet = hashMap.keySet();
         node = document.createElement((DownloadItemData_jclinit(), DownloadItemData_NAME));
         stringUtil = StringUtil_getInstance();
-        nameArray = ((void (*)(void *))JR_method(keySet, "toArray"))(keySet);
+        nameArray = ((JObject *)((void * (*)(void *))JR_method(keySet, "toArray"))(keySet));
         size = JR_len(nameArray);
         { int index; for (index = 0; index < size; index++) {
             JString name;

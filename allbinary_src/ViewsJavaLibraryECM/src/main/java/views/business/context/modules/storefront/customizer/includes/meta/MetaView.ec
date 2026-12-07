@@ -48,11 +48,12 @@ public:
    }
    MetaView jinit_MetaView_1(JObject transformInfoInterface)
    {
+      WeblisketSession jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_MetaView();
-        
-        this.metasValidation = (MetasValidation { }).jinit_MetasValidation_1_String(this.getWeblisketSession().getStoreName());
+        jtemp1 = this.getWeblisketSession();
+        this.metasValidation = (MetasValidation { }).jinit_MetasValidation_1_String(jtemp1.getStoreName());
       }
       return this;
    }

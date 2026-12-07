@@ -37,7 +37,7 @@ public:
    {
         Calendar calendar;
         calendar = Calendar_getInstance();
-        return calendar.get_((Calendar_jclinit(), Calendar_HOUR_OF_DAY));
+        return calendar.get_(Calendar_HOUR_OF_DAY);
    }
    virtual JString getNightOrDay_0()
    {
@@ -48,7 +48,7 @@ public:
         Calendar calendar;
         calendar = Calendar_getInstance();
         calendar.setTimeInMillis(timeInMillis);
-        return calendar.get_((Calendar_jclinit(), Calendar_HOUR_OF_DAY));
+        return calendar.get_(Calendar_HOUR_OF_DAY);
    }
    virtual bool isNight_1(int64 timeInMillis)
    {

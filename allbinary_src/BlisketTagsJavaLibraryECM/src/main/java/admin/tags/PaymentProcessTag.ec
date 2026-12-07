@@ -95,19 +95,23 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp4;
+      JString jtemp5;
+      JString jtemp6;
+      JString jtemp8;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
-            
-            
-            
-            if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_AUTHORIZEORDEREVALBODYONERROR)) == 0 || this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_AUTHORIZEORDERANDEVALBODY)) == 0 || this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_AUTHORIZEFORMEVALBODYONERROR)) == 0) {
+            jtemp4 = this.getCommand();
+            jtemp5 = this.getCommand();
+            jtemp6 = this.getCommand();
+            if (jtemp4.compareTo((GLOBALS2_jclinit(), GLOBALS2_AUTHORIZEORDEREVALBODYONERROR)) == 0 || jtemp5.compareTo((GLOBALS2_jclinit(), GLOBALS2_AUTHORIZEORDERANDEVALBODY)) == 0 || jtemp6.compareTo((GLOBALS2_jclinit(), GLOBALS2_AUTHORIZEFORMEVALBODYONERROR)) == 0) {
                 
                 this.pageContext.getOut().print(JR_concat(JR_ofObject(this.process()), JR_ofString(JR_lit("<br />"))));
-                
-                if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_AUTHORIZEORDEREVALBODYONERROR)) == 0) {
+                jtemp8 = this.getCommand();
+                if (jtemp8.compareTo((GLOBALS2_jclinit(), GLOBALS2_AUTHORIZEORDEREVALBODYONERROR)) == 0) {
                     { int jreturnValue = this.SKIP_BODY; JR_pop(&jtry2); return jreturnValue; }
                 } else {
                     { int jreturnValue = this.EVAL_BODY_INCLUDE; JR_pop(&jtry2); return jreturnValue; }

@@ -98,12 +98,13 @@ public:
    }
    BuildingLayer jinit_BuildingLayer_17(RemoteInfo remoteInfo, BuildingPropertiesFactory buildingPropertiesFactory, AdvancedRTSProperties advancedRTSProperties, Group * groupInterface, JString rootName, JString name, Health healthInterface, RTSFormInput rtsFormInput, JObject animationInterfaceFactoryInterface, JObject emptyAnimationInterfaceFactoryInterface, JObject baseAnimationInterfaceFactoryInterface, JObject buildAnimationInterfaceFactoryInterface, JObject verticleBuildAnimationInterfaceFactoryInterface, JObject proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y)
    {
+      WaypointBehaviorBase jtemp4;
       {
         jinit_AdvancedRTSGameLayer_18(remoteInfo, (NullPathFindingLayer_jclinit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER), advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, (TileLayerPositionIntoViewPosition { }).jinit_TileLayerPositionIntoViewPosition_0());
         jfields_BuildingLayer();
         this.setCollidableInferface((CollidableRTSBehavior { }).jinit_CollidableRTSBehavior_1(true));
-        
-        this.getWaypointBehavior().setWaypoint((Waypoint { }).jinit_Waypoint_2(this, SelectSound_getInstance()));
+        jtemp4 = this.getWaypointBehavior();
+        jtemp4.setWaypoint((Waypoint { }).jinit_Waypoint_2(this, SelectSound_getInstance()));
         this.damageFloaters = buildingPropertiesFactory.getDamageFloaters(this);
         this.damageFloatersPaintableInterface = buildingPropertiesFactory.damageFloatersPaintableInterface;
         this.healthBar = buildingPropertiesFactory.getHealthBar(this);
@@ -163,21 +164,24 @@ public:
    }
    virtual void processBuiltTick(AllBinaryLayerManager allBinaryLayerManager)
    {
+      Health jtemp6;
+      Health jtemp7;
       PlayerQueue jtemp8;
-        
-        if (this.getHealthInterface().isDamaged()) {
+      Health jtemp9;
+        jtemp6 = this.getHealthInterface();
+        if (jtemp6.isDamaged()) {
             this.setAnimationInterface(this.destroyAnimationInterface);
         }
-        
-        if (!this.getHealthInterface().isAlive()) {
+        jtemp7 = this.getHealthInterface();
+        if (!jtemp7.isAlive()) {
             if (this.isReadyForExplosion()) {
                 int currentFrame;
                 int size;
                 currentFrame = this.destroyAnimationInterface.getFrame();
                 size = this.destroyAnimationInterface.getSize() - 1;
                 if (currentFrame == size && !this.timeDelayHelper.isTimeTNT()) {
-                    
-                    if (!this.getHealthInterface().isAlive()) {
+                    jtemp9 = this.getHealthInterface();
+                    if (!jtemp9.isAlive()) {
                         this.setDestroyed(true);
                     }
                 } else {
@@ -228,21 +232,25 @@ public:
    }
    virtual void downgrade()
    {
+      Health jtemp13;
+      Health jtemp14;
         AdvancedRTSGameLayer::downgrade();
         this.setProductivity(this.getProductivity() - 1);
         this.setEfficiency(this.getEfficiency() - this.calculateEfficiency());
-        
-        
-        this.getHealthInterface().setMaxHealth(this.getHealthInterface().getMaxHealth() - ((this.getLevel() + 1) * 100));
+        jtemp14 = this.getHealthInterface();
+        jtemp13 = this.getHealthInterface();
+        jtemp13.setMaxHealth(jtemp14.getMaxHealth() - ((this.getLevel() + 1) * 100));
    }
    virtual void upgrade()
    {
+      Health jtemp15;
+      Health jtemp16;
         AdvancedRTSGameLayer::upgrade();
         this.setProductivity(this.getProductivity() + 1);
         this.setEfficiency(this.getEfficiency() + this.calculateEfficiency());
-        
-        
-        this.getHealthInterface().setMaxHealth(this.getHealthInterface().getMaxHealth() + (this.getLevel() * 100));
+        jtemp16 = this.getHealthInterface();
+        jtemp15 = this.getHealthInterface();
+        jtemp15.setMaxHealth(jtemp16.getMaxHealth() + (this.getLevel() * 100));
    }
    int getBuildingLevelCost()
    {
@@ -299,7 +307,7 @@ public:
                     pathsList.add(list);
                 }
             } }
-            this.pathsHashtable.put_2_ObjectObject(occupyGeographicMapCellPosition, pathsList);
+            this.pathsHashtable.put(occupyGeographicMapCellPosition, pathsList);
         } }
    }
    virtual BasicArrayList getMoveOutOfBuildAreaPath(GeographicMapCellPosition geographicMapCellPosition)
@@ -326,11 +334,12 @@ public:
    }
    virtual void damage(int damage, int damageType)
    {
+      Health jtemp18;
         AdvancedRTSGameLayer::damage(damage, damageType);
         this.damageFloaters.add(damage);
         if (damage > 0) {
-            
-        this.getHealthInterface().damage(damage);
+            jtemp18 = this.getHealthInterface();
+        jtemp18.damage(damage);
         }
    }
    virtual int getDamage(int damageType)
@@ -369,6 +378,8 @@ public:
    {
       DropCellPositionHistory jtemp23;
       TrackingEventHandler jtemp24;
+      Health jtemp25;
+      Health jtemp26;
       PlayerQueue jtemp27;
         AdvancedRTSGameLayer::setDestroyed(destroyed);
         if (this.isDestroyed()) {
@@ -379,11 +390,11 @@ public:
             if (this.local) {
                 this.removeVisibility();
             }
-            
-            if (!this.getHealthInterface().isAlive()) {
+            jtemp25 = this.getHealthInterface();
+            if (!jtemp25.isAlive()) {
                 int damage;
-                
-                damage = this.getHealthInterface().getMaxHealth();
+                jtemp26 = this.getHealthInterface();
+                damage = jtemp26.getMaxHealth();
                 if (damage > 10) {
                     jtemp27 = SecondaryPlayerQueueFactory_getInstance();
                     jtemp27.add(ExplosionBasicSound_getInstance());

@@ -145,7 +145,7 @@ public:
             Throwable jrethrow2 = null;
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
-            Integer_parseInt_1(subCleaningString);
+            Integer_parseInt(subCleaningString);
             { bool jreturnValue = true; JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {

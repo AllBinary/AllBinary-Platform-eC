@@ -77,7 +77,7 @@ public:
    }
    virtual void update()
    {
-      AndroidGameStatistics jtemp2;
+      GameStatisticsFactory jtemp2;
         jtemp2 = GameStatisticsFactory_getInstance();
         this.baseRefreshHelperCharArray = jtemp2.to2DCharArray();
    }
@@ -89,7 +89,7 @@ public:
         int size3;
         int size;
         this.myFontProcessor.process(graphics);
-        graphics.setColor_1(this.RED);
+        graphics.setColor(this.RED);
         charArray = null;
         charArray2 = null;
         size2 = 0;

@@ -124,7 +124,7 @@ public:
             string = ((JString)(stringVector.objectArray[index]));
             end = string.indexOf_1(this.sep);
             if (end >= 0) {
-                tokenHashtable.put_2_ObjectObject(string.substring_2(0, end), string.substring_2(end + 1, string.length()));
+                tokenHashtable.put(string.substring_2(0, end), string.substring_2(end + 1, string.length()));
             }
         } }
         return tokenHashtable;

@@ -67,7 +67,7 @@ public:
    }
    virtual JClass findLoadedClass1(JString name)
    {
-        return ((JClass)(((V)((void * (*)(void *, void *))JR_method((AbeClassLoader_jclinit(), AbeClassLoader_classes), "get_"))((AbeClassLoader_jclinit(), AbeClassLoader_classes), name))));
+        return ((JClass)(((JObject)((void * (*)(void *, int))JR_method((AbeClassLoader_jclinit(), AbeClassLoader_classes), "get_"))((AbeClassLoader_jclinit(), AbeClassLoader_classes), name))));
    }
    virtual JClass loadClass_1(JString name)
    {
@@ -127,7 +127,7 @@ public:
                 if (myClass == null) {
                     JR_throw((ClassNotFoundException { }).jinit_ClassNotFoundException_1(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("My Class Not Defineable for: ")), JR_ofString(name))), JR_ofString(JR_lit("\nwith: ")))), JR_ofString(JR_lit("loadClassBytes")))));
                 }
-                ((V)((void * (*)(void *, void *, void *))JR_method((AbeClassLoader_jclinit(), AbeClassLoader_classes), "put"))((AbeClassLoader_jclinit(), AbeClassLoader_classes), name, myClass));
+                ((JObject)((void * (*)(void *, void *, void *))JR_method((AbeClassLoader_jclinit(), AbeClassLoader_classes), "put"))((AbeClassLoader_jclinit(), AbeClassLoader_classes), name, myClass));
             } else {
                 logBuffer.add(LogFactory_getInstanceF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Already Loaded: ")), JR_ofString(name))), JR_ofString(JR_lit("\nwith: ")))), JR_ofString(loadedWith)), this, this.LOAD_CLASS));
             }
@@ -276,7 +276,7 @@ public:
                 if (myClass == null) {
                     JR_throw((ClassNotFoundException { }).jinit_ClassNotFoundException_1(JR_concat(JR_ofString(JR_lit("Class Not Defineable for: ")), JR_ofString(name))));
                 }
-                ((V)((void * (*)(void *, void *, void *))JR_method((AbeClassLoader_jclinit(), AbeClassLoader_classes), "put"))((AbeClassLoader_jclinit(), AbeClassLoader_classes), name, myClass));
+                ((JObject)((void * (*)(void *, void *, void *))JR_method((AbeClassLoader_jclinit(), AbeClassLoader_classes), "put"))((AbeClassLoader_jclinit(), AbeClassLoader_classes), name, myClass));
             } else {
                 jtemp10 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp10.LOADER)) {

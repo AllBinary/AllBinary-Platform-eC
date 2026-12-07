@@ -54,31 +54,34 @@ void MouseInputAutomationProcessor_process(JObject mouseActionScriptInputInterfa
       StringMaker jtemp3;
       StringMaker jtemp4;
       StringMaker jtemp5;
+      Point jtemp6;
+      Point jtemp7;
+      Point jtemp8;
         LogUtil logUtil;
         CommonStrings commonStrings;
         JObject inputRobotInterface;
         logUtil = LogUtil_getInstance();
         commonStrings = CommonStrings_getInstance();
-        
+        jtemp6 = ((Point)((void * (*)(void *))JR_method(mouseActionScriptInputInterface, "getPoint"))(mouseActionScriptInputInterface));
         jtemp5 = (StringMaker { }).jinit_StringMaker_0();
         jtemp4 = jtemp5.append(JR_lit("Start - Processing Mouse Input at: "));
-        jtemp3 = jtemp4.append(((Point)((void * (*)(void *))JR_method(mouseActionScriptInputInterface, "getPoint"))(mouseActionScriptInputInterface)).toString());
+        jtemp3 = jtemp4.append(jtemp6.toString());
         jtemp2 = jtemp3.append(JR_lit(" clicks: "));
         jtemp1 = jtemp2.appendint(((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getButtonClicks"))(mouseActionScriptInputInterface));
         logUtil.putF(jtemp1.toString(), JR_lit("MouseInputAutomationProcessor"), commonStrings.PROCESS);
         inputRobotInterface = ((JObject)((void * (*)(void *))JR_method(mouseActionScriptInputInterface, "getInputRobotInterface"))(mouseActionScriptInputInterface));
-        
-        
-        if (((Point)((void * (*)(void *))JR_method(mouseActionScriptInputInterface, "getPoint"))(mouseActionScriptInputInterface)).x != -1 && ((Point)((void * (*)(void *))JR_method(mouseActionScriptInputInterface, "getPoint"))(mouseActionScriptInputInterface)).y != -1) {
+        jtemp7 = ((Point)((void * (*)(void *))JR_method(mouseActionScriptInputInterface, "getPoint"))(mouseActionScriptInputInterface));
+        jtemp8 = ((Point)((void * (*)(void *))JR_method(mouseActionScriptInputInterface, "getPoint"))(mouseActionScriptInputInterface));
+        if (jtemp7.x != -1 && jtemp8.y != -1) {
             ((void (*)(void *, void *))JR_method(inputRobotInterface, "mouseMove_1"))(inputRobotInterface, ((Point)((void * (*)(void *))JR_method(mouseActionScriptInputInterface, "getPoint"))(mouseActionScriptInputInterface)));
         }
-        Thread_sleep_1(((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getTime"))(mouseActionScriptInputInterface));
+        Thread_sleep(((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getTime"))(mouseActionScriptInputInterface));
         if (((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getButtonClicks"))(mouseActionScriptInputInterface) != 0) {
             ((void (*)(void *, void *))JR_method(inputRobotInterface, "mousePress"))(inputRobotInterface, ((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getButtonClicks"))(mouseActionScriptInputInterface));
-            Thread_sleep_1(((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getTime"))(mouseActionScriptInputInterface));
+            Thread_sleep(((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getTime"))(mouseActionScriptInputInterface));
             ((void (*)(void *, void *))JR_method(inputRobotInterface, "mouseRelease"))(inputRobotInterface, ((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getButtonClicks"))(mouseActionScriptInputInterface));
         }
-        Thread_sleep_1(((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getTime"))(mouseActionScriptInputInterface));
+        Thread_sleep(((int (*)(void *))JR_method(mouseActionScriptInputInterface, "getTime"))(mouseActionScriptInputInterface));
 }
 
 

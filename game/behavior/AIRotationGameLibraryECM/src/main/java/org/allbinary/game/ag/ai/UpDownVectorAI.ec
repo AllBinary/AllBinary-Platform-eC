@@ -41,22 +41,24 @@ public:
    }
    UpDownVectorAI jinit_UpDownVectorAI_2(AllBinaryLayer ownerLayerInterface, GameInput gameInput)
    {
+      BasicDecimal jtemp1;
       {
         JObject velocityInterfaceCompositeInterface;
         jinit_BasicAI_2(ownerLayerInterface, gameInput);
         jfields_UpDownVectorAI();
         velocityInterfaceCompositeInterface = ((JObject)(this.getOwnerLayerInterface()));
         this.velocityInterface = ((BasicVelocityProperties)((void * (*)(void *))JR_method(velocityInterfaceCompositeInterface, "getVelocityProperties"))(velocityInterfaceCompositeInterface));
-        
-        this.velocityInterface.getVelocityYBasicDecimalP().setint(0);
+        jtemp1 = this.velocityInterface.getVelocityYBasicDecimalP();
+        jtemp1.setint(0);
       }
       return this;
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
+      AllBinaryLayer jtemp2;
         int y;
-        
-        y = this.getOwnerLayerInterface().getHeight() * 270;
+        jtemp2 = this.getOwnerLayerInterface();
+        y = jtemp2.getHeight() * 270;
         if (this.index < 5) {
             BasicDecimal basicDecimal;
             basicDecimal = this.velocityInterface.getVelocityYBasicDecimalP();

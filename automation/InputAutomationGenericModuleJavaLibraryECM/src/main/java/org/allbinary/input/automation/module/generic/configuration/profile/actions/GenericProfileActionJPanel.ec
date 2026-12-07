@@ -86,10 +86,10 @@ public:
         layout = ((GroupLayout)(this.blankProfileActionScriptJPanel.getLayout()));
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 395, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 395, Short_MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
         
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 256, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 256, Short_MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
         this.logUtil.putF(JR_lit("Updated UI"), this, JR_lit("updateUI"));
    }
    virtual GenericProfileAction getGenericProfileAction()
@@ -125,9 +125,9 @@ public:
         blankProfileActionScriptJPanelLayout = (GroupLayout { }).jinit_GroupLayout_1(this.blankProfileActionScriptJPanel);
         this.blankProfileActionScriptJPanel.setLayout(blankProfileActionScriptJPanelLayout);
         
-        blankProfileActionScriptJPanelLayout.setHorizontalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 9996, (Short_jclinit(), Short_MAX_VALUE)));
+        blankProfileActionScriptJPanelLayout.setHorizontalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 9996, Short_MAX_VALUE));
         
-        blankProfileActionScriptJPanelLayout.setVerticalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 9967, (Short_jclinit(), Short_MAX_VALUE)));
+        blankProfileActionScriptJPanelLayout.setVerticalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 9967, Short_MAX_VALUE));
         this.genericProfileActionScriptJScrollPane.setViewportView(this.blankProfileActionScriptJPanel);
         this.ifJLabel.setText(JR_lit("Conditions:"));
         this.newColorAtJButton.setText(JR_lit("Color Range At"));
@@ -148,7 +148,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.ifJLabel).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newColorAtJButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newTimeIntervalJButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newAlwaysJButton).addContainerGap(61, (Short_jclinit(), Short_MAX_VALUE))).addComponent(this.genericProfileActionScriptJScrollPane, GroupLayout_DEFAULT_SIZE, 440, (Short_jclinit(), Short_MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.ifJLabel).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newColorAtJButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newTimeIntervalJButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newAlwaysJButton).addContainerGap(61, Short_MAX_VALUE)).addComponent(this.genericProfileActionScriptJScrollPane, GroupLayout_DEFAULT_SIZE, 440, Short_MAX_VALUE));
         
         
         
@@ -157,33 +157,36 @@ public:
         
         
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.ifJLabel, GroupLayout_PREFERRED_SIZE, 14, GroupLayout_PREFERRED_SIZE).addComponent(this.newColorAtJButton).addComponent(this.newTimeIntervalJButton).addComponent(this.newAlwaysJButton)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.genericProfileActionScriptJScrollPane, GroupLayout_DEFAULT_SIZE, 246, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.ifJLabel, GroupLayout_PREFERRED_SIZE, 14, GroupLayout_PREFERRED_SIZE).addComponent(this.newColorAtJButton).addComponent(this.newTimeIntervalJButton).addComponent(this.newAlwaysJButton)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.genericProfileActionScriptJScrollPane, GroupLayout_DEFAULT_SIZE, 246, Short_MAX_VALUE)));
    }
    void newTimeIntervalJButtonActionPerformed(ActionEvent evt)
    {
+      GenericProfileActionScript jtemp29;
       GenericProfileAction jtemp30;
         this.logUtil.putF(JR_lit("New Time Interval Action Condition"), this, JR_lit("newTimeIntervalJButtonActionPerformed"));
         jtemp30 = this.getGenericProfileAction();
-        
-        jtemp30.getGenericProfileActionScript().addCondition(((JObject)((TimeIntervalActionScriptCondition { }).jinit_TimeIntervalActionScriptCondition_0())));
+        jtemp29 = jtemp30.getGenericProfileActionScript();
+        jtemp29.addCondition(((JObject)((TimeIntervalActionScriptCondition { }).jinit_TimeIntervalActionScriptCondition_0())));
         this.updateProfileActionUI();
    }
    void newAlwaysJButtonActionPerformed(ActionEvent evt)
    {
+      GenericProfileActionScript jtemp31;
       GenericProfileAction jtemp32;
         this.logUtil.putF(JR_lit("New EveryTime Action Condition"), this, JR_lit("newEveryTimeJButtonActionPerformed"));
         jtemp32 = this.getGenericProfileAction();
-        
-        jtemp32.getGenericProfileActionScript().addCondition(((JObject)((AlwaysActionScriptCondition { }).jinit_AlwaysActionScriptCondition_0())));
+        jtemp31 = jtemp32.getGenericProfileActionScript();
+        jtemp31.addCondition(((JObject)((AlwaysActionScriptCondition { }).jinit_AlwaysActionScriptCondition_0())));
         this.updateProfileActionUI();
    }
    void newColorAtJButtonActionPerformed(ActionEvent evt)
    {
+      GenericProfileActionScript jtemp33;
       GenericProfileAction jtemp34;
         this.logUtil.putF(JR_lit("New Color At Action Condition"), this, JR_lit("newColorAtJButtonActionPerformed"));
         jtemp34 = this.getGenericProfileAction();
-        
-        jtemp34.getGenericProfileActionScript().addCondition(((JObject)((ColorAtActionScriptCondition { }).jinit_ColorAtActionScriptCondition_0())));
+        jtemp33 = jtemp34.getGenericProfileActionScript();
+        jtemp33.addCondition(((JObject)((ColorAtActionScriptCondition { }).jinit_ColorAtActionScriptCondition_0())));
         this.updateProfileActionUI();
    }
 };

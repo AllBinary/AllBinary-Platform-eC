@@ -129,12 +129,19 @@ public:
    virtual JString * search(JObject abeClientInformation, SearchRequest searchRequest, BasicArrayList column)
    {
       InventoryEntityFactory jtemp5;
+      Integer jtemp6;
+      Integer jtemp7;
+      Integer jtemp8;
       Replace jtemp9;
       CommonSeps jtemp10;
       StringValidationUtil jtemp11;
+      Document jtemp12;
+      Node jtemp13;
       Integer jtemp14;
       BasicItemView jtemp15;
       Integer jtemp16;
+      Document jtemp17;
+      Node jtemp18;
       Integer jtemp19;
       Integer jtemp20;
       Integer jtemp21;
@@ -159,12 +166,12 @@ public:
             jtemp5 = InventoryEntityFactory_getInstance();
             inventoryEntityInterface = jtemp5.getInventoryEntityInstance();
             searchParams = searchRequest.getParams();
-            
-            startPage = searchParams.getStartPageInt().intValue();
-            
-            endPage = searchParams.getEndPageInt().intValue();
-            
-            pageLength = searchParams.getLengthInt().intValue();
+            jtemp6 = searchParams.getStartPageInt();
+            startPage = jtemp6.intValue();
+            jtemp7 = searchParams.getEndPageInt();
+            endPage = jtemp7.intValue();
+            jtemp8 = searchParams.getLengthInt();
+            pageLength = jtemp8.intValue();
             savedPagesInRange = 0;
             columnValueHashMap = searchParams.get_();
             jtemp10 = CommonSeps_getInstance();
@@ -199,10 +206,10 @@ public:
                 numberOfResultsOnCurrentPage = 0;
                 numberOfResults = 0;
                 viewDocumentInterface = TransformStoreDocumentFactory_getInstance1(searchRequest);
-                
-                inventoryNode = ((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface)).createElement((InventoryData_jclinit(), InventoryData_INVENTORY));
-                
-                ((Node)((void * (*)(void *))JR_method(viewDocumentInterface, "getBaseNode"))(viewDocumentInterface)).appendChild(inventoryNode);
+                jtemp12 = ((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface));
+                inventoryNode = jtemp12.createElement((InventoryData_jclinit(), InventoryData_INVENTORY));
+                jtemp13 = ((Node)((void * (*)(void *))JR_method(viewDocumentInterface, "getBaseNode"))(viewDocumentInterface));
+                jtemp13.appendChild(inventoryNode);
                 jtemp14 = (Integer { }).jinit_Integer_1(startPage);
                 inventoryNode.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface)), (SearchData_jclinit(), SearchData_PAGE), jtemp14.toString()));
                 if (searchRequest.getFileBaseName() != null) {
@@ -236,10 +243,10 @@ public:
                                 inventoryNodes[currentPage] = inventoryNode;
                                 savedPagesInRange++;
                                 viewDocumentInterface = TransformStoreDocumentFactory_getInstance1(searchRequest);
-                                
-                                inventoryNode = ((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface)).createElement((InventoryData_jclinit(), InventoryData_INVENTORY));
-                                
-                                ((Node)((void * (*)(void *))JR_method(viewDocumentInterface, "getBaseNode"))(viewDocumentInterface)).appendChild(inventoryNode);
+                                jtemp17 = ((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface));
+                                inventoryNode = jtemp17.createElement((InventoryData_jclinit(), InventoryData_INVENTORY));
+                                jtemp18 = ((Node)((void * (*)(void *))JR_method(viewDocumentInterface, "getBaseNode"))(viewDocumentInterface));
+                                jtemp18.appendChild(inventoryNode);
                                 jtemp19 = (Integer { }).jinit_Integer_1(currentPage + 1);
                                 inventoryNode.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface)), (SearchData_jclinit(), SearchData_PAGE), jtemp19.toString()));
                                 if (searchRequest.getFileBaseName() != null) {

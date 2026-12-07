@@ -30,7 +30,7 @@ public:
    {
       jinit_JObject_0();
       {
-        this.timeLong = (Long { }).jinit_Long_1(time);
+        this.timeLong = (Long { }).jinit_Long_1_String(time);
       }
       return this;
    }

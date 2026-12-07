@@ -41,7 +41,7 @@ JString DownloadItemData_SPECIAL_NAME;
 JString DownloadItemData_VERSION;
 JString DownloadItemData_CHANGES;
 JString DownloadItemData_LICENSE_FILE;
-JString DownloadItemData_FILE;
+JString DownloadItemData_FILE_;
 JString DownloadItemData_EXTRA_FILES;
 JString DownloadItemData_SIZE;
 JString DownloadItemData_VALID_TIME;
@@ -75,7 +75,7 @@ void DownloadItemData_jclinit()
    
    DownloadItemData_LICENSE_FILE = JR_lit("DOWNLOADITEM_LICENSE_FILE");
    
-   DownloadItemData_FILE = JR_lit("DOWNLOADITEM_FILE");
+   DownloadItemData_FILE_ = JR_lit("DOWNLOADITEM_FILE");
    
    DownloadItemData_EXTRA_FILES = JR_lit("DOWNLOADITEM_EXTRA_FILES");
    

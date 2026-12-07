@@ -81,12 +81,11 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-      int jtemp4;
       Life jtemp5;
         this.myFontProcessor.process(graphics);
         jtemp5 = this.getLifeInterface();
-        index--; jtemp4 = index;
-        { int index; for (index = ((int) jtemp5.get_()); jtemp4 >= 0; ) {
+        
+        { int index; for (index = ((int) jtemp5.get_()); --index >= 0; ) {
             this.animationInterface.paintXY(graphics, this.xArray[index], this.getY());
         } }
    }

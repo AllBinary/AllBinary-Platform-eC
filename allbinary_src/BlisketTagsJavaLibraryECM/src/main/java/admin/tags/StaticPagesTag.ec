@@ -142,7 +142,10 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp5;
+      JString jtemp6;
       LogConfigTypeFactory jtemp7;
+      HashMap jtemp9;
       TransformInfoData jtemp10;
       LogConfigTypeFactory jtemp11;
         {
@@ -152,19 +155,19 @@ public:
             if (setjmp(jtry3.buf) == 0) {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    
-                    if (this.getCommand().compareTo((SearchData_jclinit(), SearchData_GENERATESTATICPAGES)) == 0) {
+                    jtemp5 = this.getCommand();
+                    if (jtemp5.compareTo((SearchData_jclinit(), SearchData_GENERATESTATICPAGES)) == 0) {
                         JString output;
                         jtemp10 = TransformInfoData_getInstance();
-                        
-                        this.getPropertiesHashMap().put(jtemp10.TEMPLATEFILENAME, this.xslFile);
+                        jtemp9 = this.getPropertiesHashMap();
+                        jtemp9.put(jtemp10.TEMPLATEFILENAME, this.xslFile);
                         output = this.generateStaticPages();
                         jtemp11 = LogConfigTypeFactory_getInstance();
                         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.JSPTAGEXTRAOUTPUT)) {
                             
                             this.pageContext.getOut().print(output);
                         }
-                    } else if (this.getCommand().compareTo((SearchData_jclinit(), SearchData_MAKEPUBLIC)) == 0) {
+                    } else if (jtemp6.compareTo((SearchData_jclinit(), SearchData_MAKEPUBLIC)) == 0) {
                         JString output;
                         output = this.makePublic();
                         jtemp7 = LogConfigTypeFactory_getInstance();

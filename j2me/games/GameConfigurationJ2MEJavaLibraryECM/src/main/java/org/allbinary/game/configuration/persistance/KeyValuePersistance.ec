@@ -82,7 +82,7 @@ public:
             char * recordAsBytes;
             ByteArrayInputStream byteArrayInputStream;
             DataInputStream inputStream;
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
             recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             hashtable = null;
             name = null;
@@ -108,7 +108,7 @@ public:
                         name = inputStream.readUTF();
                         inputStream.readUTF();
                         value = inputStream.readUTF();
-                        hashtable.put_2_ObjectObject(name, value);
+                        hashtable.put(name, value);
                     } }
                     this.valueList.add(hashtable);
                     this.idList.add(smallIntegerSingletonFactory.getAt(id));
@@ -158,9 +158,9 @@ public:
             jtemp4 = jtemp5.append(this.persistanceStrings.SAVING);
             jtemp3 = jtemp4.append(jtemp6.toString1(hashtable));
             this.logUtil.putF(jtemp3.toString(), this, this.commonStrings.SAVE);
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
             byteArrayOutputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
-            outputStream = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(byteArrayOutputStream);
+            outputStream = (DataOutputStream { }).jinit_DataOutputStream_1(byteArrayOutputStream);
             value = null;
             commonSeps = CommonSeps_getInstance();
             jtemp7 = HashtableUtil_getInstance();

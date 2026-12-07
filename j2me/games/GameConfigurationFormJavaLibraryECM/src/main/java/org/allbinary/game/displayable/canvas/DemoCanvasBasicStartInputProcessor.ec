@@ -48,6 +48,8 @@ public:
       StringMaker jtemp3;
       StringUtil jtemp4;
       GameInputStrings jtemp5;
+      JObject jtemp6;
+      MyCanvas jtemp7;
       GameCommandsFactory jtemp8;
         BasicArrayList list;
         int size;
@@ -65,9 +67,9 @@ public:
             this.logUtil.putF(jtemp1.toString(), this, jtemp5.PROCESS_INPUT);
         } }
         jtemp8 = GameCommandsFactory_getInstance();
-        
-        
-        ((void (*)(void *, void *, void *))JR_method(this.getCanvas().getCustomCommandListener(), "commandAction"))(this.getCanvas().getCustomCommandListener(), jtemp8.START_COMMAND, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
+        jtemp7 = this.getCanvas();
+        jtemp6 = jtemp7.getCustomCommandListener();
+        ((void (*)(void *, void *, void *))JR_method(jtemp6, "commandAction"))(jtemp6, jtemp8.START_COMMAND, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
         return size;
    }
 };

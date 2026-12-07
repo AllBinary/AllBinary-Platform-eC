@@ -41,11 +41,12 @@ public:
    }
    virtual void processAt(AllBinaryLayerManager allBinaryLayerManager, AllBinaryLayer layerInterface, int index)
    {
+      CollidableBaseBehavior jtemp1;
       AllBinaryCollisionManager jtemp2;
         JObject collidableInterfaceCompositeInterface;
         collidableInterfaceCompositeInterface = ((JObject)(layerInterface));
-        
-        if (((CollidableBaseBehavior)((void * (*)(void *))JR_method(collidableInterfaceCompositeInterface, "getCollidableInferface"))(collidableInterfaceCompositeInterface)).isCollidable(((CollidableCompositeLayer)(collidableInterfaceCompositeInterface)))) {
+        jtemp1 = ((CollidableBaseBehavior)((void * (*)(void *))JR_method(collidableInterfaceCompositeInterface, "getCollidableInferface"))(collidableInterfaceCompositeInterface));
+        if (jtemp1.isCollidable(((CollidableCompositeLayer)(collidableInterfaceCompositeInterface)))) {
             jtemp2 = AllBinaryCollisionManager_getInstance();
             jtemp2.process(this.getLayerManager(), collidableInterfaceCompositeInterface, index);
         }

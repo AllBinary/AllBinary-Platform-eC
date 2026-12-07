@@ -99,10 +99,13 @@ public:
    }
    void set_()
    {
+      JObject jtemp2;
+      Point jtemp3;
+      Point jtemp4;
         ComboBoxModel inputTypeComboBoxModel;
         inputTypeComboBoxModel = this.inputAutomationTypeJComboBox.getModel();
-        
-        inputTypeComboBoxModel.setSelectedItem(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getInputRobotInterface"))(this.mouseActionScriptInputInterface)), "getName"))(((JObject)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getInputRobotInterface"))(this.mouseActionScriptInputInterface)))));
+        jtemp2 = ((JObject)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getInputRobotInterface"))(this.mouseActionScriptInputInterface));
+        inputTypeComboBoxModel.setSelectedItem(((JString)((void * (*)(void *))JR_method(jtemp2, "getName"))(jtemp2)));
         if ((((int (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getButtonClicks"))(this.mouseActionScriptInputInterface) & InputEvent_BUTTON1_MASK) != 0) {
             this.button1JCheckBox.setSelected(true);
         } else {
@@ -114,10 +117,10 @@ public:
             this.button2JCheckBox.setSelected(false);
         }
         this.mouseDelayJTextField.setText(JR_ofInt(((int (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getTime"))(this.mouseActionScriptInputInterface)));
-        
-        this.mouseXJTextField.setText(JR_ofInt(((Point)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getPoint"))(this.mouseActionScriptInputInterface)).x));
-        
-        this.mouseYJTextField.setText(JR_ofInt(((Point)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getPoint"))(this.mouseActionScriptInputInterface)).y));
+        jtemp3 = ((Point)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getPoint"))(this.mouseActionScriptInputInterface));
+        this.mouseXJTextField.setText(JR_ofInt(jtemp3.x));
+        jtemp4 = ((Point)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getPoint"))(this.mouseActionScriptInputInterface));
+        this.mouseYJTextField.setText(JR_ofInt(jtemp4.y));
         ((void (*)(void *))JR_method(this.mouseActionScriptInputInterface, "log"))(this.mouseActionScriptInputInterface);
    }
    void updateInputType()
@@ -138,8 +141,10 @@ public:
    {
       StringValidationUtil jtemp7;
       StringValidationUtil jtemp8;
+      Point jtemp9;
       StringValidationUtil jtemp10;
       StringValidationUtil jtemp11;
+      Point jtemp12;
         JString mouseXString;
         JString mouseYString;
         this.updateInputType();
@@ -171,15 +176,15 @@ public:
         jtemp7 = StringValidationUtil_getInstance();
         jtemp8 = StringValidationUtil_getInstance();
         if (!jtemp7.isEmpty(mouseXString) && jtemp8.isNumber(mouseXString)) {
-            
-            ((Point)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getPoint"))(this.mouseActionScriptInputInterface)).x = Integer_parseInt_1(mouseXString);
+            jtemp9 = ((Point)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getPoint"))(this.mouseActionScriptInputInterface));
+            jtemp9.x = Integer_parseInt(mouseXString);
         }
         mouseYString = this.mouseYJTextField.getText();
         jtemp10 = StringValidationUtil_getInstance();
         jtemp11 = StringValidationUtil_getInstance();
         if (!jtemp10.isEmpty(mouseYString) && jtemp11.isNumber(mouseYString)) {
-            
-            ((Point)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getPoint"))(this.mouseActionScriptInputInterface)).y = Integer_parseInt_1(mouseYString);
+            jtemp12 = ((Point)((void * (*)(void *))JR_method(this.mouseActionScriptInputInterface, "getPoint"))(this.mouseActionScriptInputInterface));
+            jtemp12.y = Integer_parseInt(mouseYString);
         }
         ((void (*)(void *))JR_method(this.mouseActionScriptInputInterface, "log"))(this.mouseActionScriptInputInterface);
    }
@@ -283,7 +288,7 @@ public:
         
         
         
-        mouseActionJDialogLayout.setHorizontalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.inputTypeJLabel).addGroup(GroupLayout_Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addComponent(this.jLabel2).addGap(25, 25, 25)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel3).addComponent(this.jLabel6)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED))).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.mouseDelayJTextField, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 154, (Short_jclinit(), Short_MAX_VALUE)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addGap(45, 45, 45)).addGroup(GroupLayout_Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.inputAutomationTypeJComboBox, 0, 154, (Short_jclinit(), Short_MAX_VALUE))).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.button1JCheckBox).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.button2JCheckBox)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.TRAILING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.okJButton)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.jLabel4).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 5, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.mouseXJTextField, GroupLayout_PREFERRED_SIZE, 59, GroupLayout_PREFERRED_SIZE))).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.mouseYJTextField, GroupLayout_DEFAULT_SIZE, 62, (Short_jclinit(), Short_MAX_VALUE)))))).addContainerGap()));
+        mouseActionJDialogLayout.setHorizontalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.inputTypeJLabel).addGroup(GroupLayout_Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addComponent(this.jLabel2).addGap(25, 25, 25)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel3).addComponent(this.jLabel6)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED))).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.mouseDelayJTextField, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 154, Short_MAX_VALUE).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addGap(45, 45, 45)).addGroup(GroupLayout_Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.inputAutomationTypeJComboBox, 0, 154, Short_MAX_VALUE)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.button1JCheckBox).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.button2JCheckBox)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.TRAILING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.okJButton)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.jLabel4).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 5, Short_MAX_VALUE).addComponent(this.mouseXJTextField, GroupLayout_PREFERRED_SIZE, 59, GroupLayout_PREFERRED_SIZE))).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.mouseYJTextField, GroupLayout_DEFAULT_SIZE, 62, Short_MAX_VALUE))))).addContainerGap()));
         
         
         
@@ -310,7 +315,7 @@ public:
         
         
         
-        mouseActionJDialogLayout.setVerticalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.inputTypeJLabel).addComponent(this.inputAutomationTypeJComboBox, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel2, GroupLayout_PREFERRED_SIZE, 15, GroupLayout_PREFERRED_SIZE).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.button1JCheckBox).addComponent(this.button2JCheckBox))).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel6).addComponent(this.mouseDelayJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel3).addComponent(this.jLabel4).addComponent(this.jLabel5).addComponent(this.mouseYJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addComponent(this.mouseXJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.okJButton).addContainerGap()));
+        mouseActionJDialogLayout.setVerticalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.inputTypeJLabel).addComponent(this.inputAutomationTypeJComboBox, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel2, GroupLayout_PREFERRED_SIZE, 15, GroupLayout_PREFERRED_SIZE).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.button1JCheckBox).addComponent(this.button2JCheckBox))).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel6).addComponent(this.mouseDelayJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel3).addComponent(this.jLabel4).addComponent(this.jLabel5).addComponent(this.mouseYJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addComponent(this.mouseXJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE).addComponent(this.okJButton).addContainerGap()));
         this.setMinimumSize((Dimension { }).jinit_Dimension_2(100, 0));
         this.mouseActionJButton.setText(JR_lit("Edit"));
         this.mouseActionJButton.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
@@ -321,7 +326,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 36, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.mouseActionJButton)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 36, Short_MAX_VALUE).addComponent(this.mouseActionJButton)));
         
         
         

@@ -101,16 +101,18 @@ public:
    }
    virtual void updateMeasurement(Graphics graphics)
    {
+      GPoint jtemp3;
+      GPoint jtemp4;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             this.hudGraphicsPosition = this.getHudGraphicsPositionWH(this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight(), this.updateMaxWidth, this.updateMaxHeight);
-            
-            this.x = this.hudGraphicsPosition.getPoint().getX();
-            
-            this.setY(this.hudGraphicsPosition.getPoint().getY());
+            jtemp3 = this.hudGraphicsPosition.getPoint();
+            this.x = jtemp3.getX();
+            jtemp4 = this.hudGraphicsPosition.getPoint();
+            this.setY(jtemp4.getY());
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -249,7 +251,7 @@ public:
    virtual void paintSSOO(Graphics graphics, JString string, JString string2, int offset, int offset2)
    {
         this.myFontProcessor.process(graphics);
-        graphics.setColor_1(this.getColor());
+        graphics.setColor(this.getColor());
         graphics.drawString(string, this.x + offset, this.getY(), this.hudGraphicsPosition.getAnchor());
         graphics.drawString(string2, this.x + offset2, this.getY(), this.hudGraphicsPosition.getAnchor());
    }

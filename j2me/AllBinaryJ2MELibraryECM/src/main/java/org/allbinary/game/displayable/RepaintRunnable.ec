@@ -47,7 +47,7 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            this.canvas.repaint_0();
+            this.canvas.repaint();
             jtemp1 = DisplayInfoSingleton_getInstance();
             jtemp1.process();
             JR_pop(&jtry1);

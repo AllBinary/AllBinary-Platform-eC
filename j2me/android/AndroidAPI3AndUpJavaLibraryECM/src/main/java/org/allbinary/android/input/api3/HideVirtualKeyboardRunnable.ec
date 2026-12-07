@@ -65,15 +65,15 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             InputMethodManager inputMethodManager;
-            JObject viewCompositeInterface;
+            ViewCompositeInterface viewCompositeInterface;
             View view;
             IBinder token;
             inputMethodManager = ((InputMethodManager)(this.activity.getSystemService(Context_INPUT_METHOD_SERVICE)));
-            viewCompositeInterface = ((JObject)(this.activity));
+            viewCompositeInterface = ((ViewCompositeInterface)(this.activity));
             if (viewCompositeInterface == null) {
                 ForcedLogUtil_log(JR_lit("Activity Null"), this);
             }
-            view = ((View)((void * (*)(void *))JR_method(viewCompositeInterface, "getView"))(viewCompositeInterface));
+            view = viewCompositeInterface.getView();
             if (view.getWindowToken() == null) {
                 this.logUtil.putF(JR_lit("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window"), this, commonStrings.RUN);
                 JR_pop(&jtry1); return;

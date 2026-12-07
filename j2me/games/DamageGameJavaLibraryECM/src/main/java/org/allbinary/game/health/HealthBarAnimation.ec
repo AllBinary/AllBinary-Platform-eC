@@ -82,14 +82,16 @@ public:
    }
    virtual int getY()
    {
+      ViewPositionBase jtemp1;
+      ViewPositionBase jtemp2;
         BasicHudFactory basicHudFactory;
         basicHudFactory = BasicHudFactory_getInstance();
         if (this.location == basicHudFactory.TOPLEFT) {
-            
-            return this.allbinaryLayer.getViewPosition().getY() - 4;
+            jtemp2 = this.allbinaryLayer.getViewPosition();
+            return jtemp2.getY() - 4;
         } else if (this.location == basicHudFactory.BOTTOMLEFT) {
-            
-            return this.allbinaryLayer.getViewPosition().getY2() + 4;
+            jtemp1 = this.allbinaryLayer.getViewPosition();
+            return jtemp1.getY2() + 4;
         }
         return -1;
    }

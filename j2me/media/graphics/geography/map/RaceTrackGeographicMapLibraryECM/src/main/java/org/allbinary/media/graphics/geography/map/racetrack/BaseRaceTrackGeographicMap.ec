@@ -55,11 +55,14 @@ public:
    }
    BaseRaceTrackGeographicMap jinit_BaseRaceTrackGeographicMap_7(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData, AllBinaryTiledLayer tiledLayer, BasicGeographicMap miniGeographicMap, JObject geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory geographicMapCellTypeFactory)
    {
+      BasicGeographicMapCellPositionFactory jtemp1;
       StringMaker jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
       StringMaker jtemp5;
       StringMaker jtemp6;
+      BasicGeographicMapCellPositionFactory jtemp7;
+      BasicGeographicMapCellPositionFactory jtemp8;
       {
         AllBinaryTiledLayer miniTiledLayer;
         jinit_BasicGeographicMap_9(raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);
@@ -68,23 +71,23 @@ public:
         this.raceTrackData = raceTrackData;
         this.miniGeographicMap = miniGeographicMap;
         miniTiledLayer = this.miniGeographicMap.getAllBinaryTiledLayer();
-        
-        if (miniTiledLayer.getColumns() != this.getGeographicMapCellPositionFactory().getColumns()) {
+        jtemp1 = this.getGeographicMapCellPositionFactory();
+        if (miniTiledLayer.getColumns() != jtemp1.getColumns()) {
             JString error;
             CommonStrings commonStrings;
             jtemp6 = (StringMaker { }).jinit_StringMaker_0();
             jtemp5 = jtemp6.append(JR_lit("RaceTrackMap has incorrect Mini Map columns: "));
-            
+            jtemp7 = this.getGeographicMapCellPositionFactory();
             jtemp4 = jtemp5.appendint(miniTiledLayer.getColumns());
             jtemp3 = jtemp4.append(JR_lit(" != "));
-            jtemp2 = jtemp3.appendint(this.getGeographicMapCellPositionFactory().getColumns());
+            jtemp2 = jtemp3.appendint(jtemp7.getColumns());
             error = jtemp2.toString();
             commonStrings = CommonStrings_getInstance();
             this.logUtil.putF(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR);
             JR_throw((Exception { }).jinit_Exception_1(error));
         }
-        
-        if (miniTiledLayer.getRows() != this.getGeographicMapCellPositionFactory().getRows()) {
+        jtemp8 = this.getGeographicMapCellPositionFactory();
+        if (miniTiledLayer.getRows() != jtemp8.getRows()) {
             JString error;
             CommonStrings commonStrings;
             error = JR_lit("RaceTrackMap has incorrect Mini Map rows");

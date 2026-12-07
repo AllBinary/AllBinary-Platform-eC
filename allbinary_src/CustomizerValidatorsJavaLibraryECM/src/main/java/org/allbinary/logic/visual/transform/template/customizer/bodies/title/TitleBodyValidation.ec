@@ -137,6 +137,7 @@ public:
       LogConfigTypeFactory jtemp8;
       StringValidationUtil jtemp9;
       BodyData jtemp10;
+      Boolean jtemp11;
       LogConfigTypeFactory jtemp12;
       LogConfigTypeFactory jtemp13;
         {
@@ -155,8 +156,8 @@ public:
             if (!jtemp9.isValidNotRequired(this.body, jtemp10.MIN, (AbSqlData_jclinit(), AbSqlData_MAXBLOB))) {
                 isValid = false;
             }
-            
-            if (!this.titleValidation.isValid().booleanValue()) {
+            jtemp11 = this.titleValidation.isValid();
+            if (!jtemp11.booleanValue()) {
                 isValid = false;
             }
             jtemp12 = LogConfigTypeFactory_getInstance();

@@ -65,7 +65,7 @@ public:
             FileOutputStream idFile;
             DataOutputStream idOutData;
             idFile = (FileOutputStream { }).jinit_FileOutputStream_1(this.fileName);
-            idOutData = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(idFile);
+            idOutData = (DataOutputStream { }).jinit_DataOutputStream_1(idFile);
             idOutData.writeBytes(JR_concat(JR_ofString(text), JR_ofString(this.string)));
             { bool jreturnValue = true; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
@@ -106,7 +106,7 @@ public:
             start = this.string.substring_2(0, index);
             end = this.string.substring_2(index + 1, this.string.length());
             idFile = (FileOutputStream { }).jinit_FileOutputStream_1(this.fileName);
-            idOutData = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(idFile);
+            idOutData = (DataOutputStream { }).jinit_DataOutputStream_1(idFile);
             idOutData.writeBytes(JR_concat(JR_ofString(JR_concat(JR_ofString(start), JR_ofString(text))), JR_ofString(end)));
             idOutData.close();
             idFile.close();
@@ -138,7 +138,7 @@ public:
             FileOutputStream idFile;
             DataOutputStream idOutData;
             idFile = (FileOutputStream { }).jinit_FileOutputStream_1(this.fileName);
-            idOutData = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(idFile);
+            idOutData = (DataOutputStream { }).jinit_DataOutputStream_1(idFile);
             idOutData.writeBytes(JR_concat(JR_ofString(this.string), JR_ofString(text)));
             { bool jreturnValue = true; JR_pop(&jtry3); return jreturnValue; }
             JR_pop(&jtry3);

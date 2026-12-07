@@ -40,7 +40,7 @@ public:
    virtual JString get_()
    {
       CommonSeps jtemp1;
-      AndroidGameStatistics jtemp2;
+      GameStatisticsFactory jtemp2;
       CommonSeps jtemp3;
       Features jtemp4;
       OpenGLFeatureFactory jtemp5;

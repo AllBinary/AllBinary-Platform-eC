@@ -84,6 +84,7 @@ public:
    virtual Boolean isValid()
    {
       LogConfigTypeFactory jtemp2;
+      Boolean jtemp3;
       LogConfigTypeFactory jtemp4;
       LogConfigTypeFactory jtemp5;
         {
@@ -102,8 +103,8 @@ public:
             { int i; for (i = 0; i < size; i++) {
                 JObject styleValidationInterface;
                 styleValidationInterface = ((JObject)(this.cssStyleElementVector.get_(i)));
-                
-                if (!((Boolean)((void * (*)(void *))JR_method(styleValidationInterface, "isValid"))(styleValidationInterface)).booleanValue()) {
+                jtemp3 = ((Boolean)((void * (*)(void *))JR_method(styleValidationInterface, "isValid"))(styleValidationInterface));
+                if (!jtemp3.booleanValue()) {
                     isValid = false;
                 }
             } }

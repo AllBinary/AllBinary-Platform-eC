@@ -43,13 +43,14 @@ public:
    virtual BasicGeographicMap getInstance5(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData, JObject tiledLayerFactoryInterface, JObject geographicMapCellPositionFactoryInterface, GeographicMapCellTypeFactory geographicMapCellTypeFactory)
    {
       SmallIntegerSingletonFactory jtemp1;
+      Integer jtemp2;
       BasicColorFactory jtemp3;
       BasicColorFactory jtemp4;
-        
+        jtemp2 = raceTrackInfo.getId();
         jtemp1 = SmallIntegerSingletonFactory_getInstance();
         jtemp3 = BasicColorFactory_getInstance();
         jtemp4 = BasicColorFactory_getInstance();
-        return (BasicGeographicMap { }).jinit_BasicGeographicMap_9(jtemp1.getAt(raceTrackInfo.getId().intValue() + 100 + 1), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), ((AllBinaryTiledLayer)((void * (*)(void *, void *))JR_method(tiledLayerFactoryInterface, "getMiniInstance"))(tiledLayerFactoryInterface, raceTrackData)), jtemp3.CLEAR_COLOR, jtemp4.CLEAR_COLOR, geographicMapCellPositionFactoryInterface, (GeographicMapCellPositionBaseFactory { }).jinit_GeographicMapCellPositionBaseFactory_0(), geographicMapCellTypeFactory);
+        return (BasicGeographicMap { }).jinit_BasicGeographicMap_9(jtemp1.getAt(jtemp2.intValue() + 100 + 1), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), ((AllBinaryTiledLayer)((void * (*)(void *, void *))JR_method(tiledLayerFactoryInterface, "getMiniInstance"))(tiledLayerFactoryInterface, raceTrackData)), jtemp3.CLEAR_COLOR, jtemp4.CLEAR_COLOR, geographicMapCellPositionFactoryInterface, (GeographicMapCellPositionBaseFactory { }).jinit_GeographicMapCellPositionBaseFactory_0(), geographicMapCellTypeFactory);
    }
 };
 

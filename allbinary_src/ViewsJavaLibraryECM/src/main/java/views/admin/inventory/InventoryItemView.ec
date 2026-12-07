@@ -74,22 +74,24 @@ public:
    }
    InventoryItemView jinit_InventoryItemView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_InventoryItemView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp1 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp1.getRequest()));
         this.getFormData();
       }
       return this;
    }
    InventoryItemView jinit_InventoryItemView_2(JObject transformInfoInterface, JString empty)
    {
+      PageContext jtemp2;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_InventoryItemView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp2 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp2.getRequest()));
       }
       return this;
    }
@@ -183,13 +185,14 @@ public:
    virtual void processImageFiles()
    {
       HashMap jtemp9;
+      WeblisketSession jtemp10;
       HashMap jtemp11;
         JObject set_;
         JObject * fieldNameArray;
         int size;
         jtemp9 = this.getRequestHashMap();
         set_ = jtemp9.keySet();
-        fieldNameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        fieldNameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(fieldNameArray);
         { int index; for (index = 0; index < size; index++) {
             JString fieldName;
@@ -198,8 +201,8 @@ public:
                 JObject storeFrontInterface;
                 InventoryUploadMediaUtil inventoryUploadMediaUtil;
                 FileItem fileItem;
-                
-                storeFrontInterface = StoreFrontFactory_getInstance1(this.getWeblisketSession().getStoreName());
+                jtemp10 = this.getWeblisketSession();
+                storeFrontInterface = StoreFrontFactory_getInstance1(jtemp10.getStoreName());
                 inventoryUploadMediaUtil = (InventoryUploadMediaUtil { }).jinit_InventoryUploadMediaUtil_2(storeFrontInterface, this.itemInterface);
                 jtemp11 = this.getRequestHashMap();
                 fileItem = ((FileItem)(jtemp11.get_(this.basicItemData.IMAGE)));

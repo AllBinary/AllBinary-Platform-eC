@@ -97,6 +97,9 @@ public:
       MediaDataFactory jtemp1;
       MediaDataFactory jtemp2;
       MediaDataFactory jtemp3;
+      BufferedImage jtemp4;
+      BufferedImage jtemp5;
+      BufferedImage jtemp6;
         CommonStrings commonStrings;
         StringMaker filePathStringBuffer;
         StringMaker filePathStringBuffer1;
@@ -142,17 +145,17 @@ public:
         { int index; for (index = 0; index < this.NUMBER_OF_IMAGES; index++) {
             bufferedImageCacheables[index] = ((BufferedImageCacheable)(((JObject)((void * (*)(void *, void *))JR_method(poolInterface, "remove"))(poolInterface, bufferedImageInfo))));
         } }
-        
-        bufferedImageCacheables[0].getBufferedImage().setData(imageComparisonInfo.getBufferedImages()[1].getData());
+        jtemp4 = bufferedImageCacheables[0].getBufferedImage();
+        jtemp4.setData(imageComparisonInfo.getBufferedImages()[1].getData());
         if (this.NUMBER_OF_IMAGES > 1) {
-            
-            bufferedImageCacheables[1].getBufferedImage().setData(imageComparisonInfo.getBufferedImages()[1].getData());
+            jtemp5 = bufferedImageCacheables[1].getBufferedImage();
+            jtemp5.setData(imageComparisonInfo.getBufferedImages()[1].getData());
         }
         bufferedImageGraphicsArray = null;
         bufferedImageGraphicsArray = ((Graphics *) JR_newArray(sizeof(Graphics), this.NUMBER_OF_IMAGES));
         { int index; for (index = 0; index < this.NUMBER_OF_IMAGES; index++) {
-            
-            bufferedImageGraphicsArray[index] = bufferedImageCacheables[index].getBufferedImage().getGraphics();
+            jtemp6 = bufferedImageCacheables[index].getBufferedImage();
+            bufferedImageGraphicsArray[index] = jtemp6.getGraphics();
         } }
         rectangelList = motionRectangles.getVector();
         size = rectangelList.size();
@@ -162,7 +165,7 @@ public:
             motionRectangle = ((MotionRectangle)(rectangelList.get_(index2)));
             rectangle = motionRectangle.getRectangle();
             { int index; for (index = 0; index < this.NUMBER_OF_IMAGES; index++) {
-                bufferedImageGraphicsArray[index].setColor_1(Color_ORANGE);
+                bufferedImageGraphicsArray[index].setColor(Color_ORANGE);
                 bufferedImageGraphicsArray[index].drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
             } }
         } }

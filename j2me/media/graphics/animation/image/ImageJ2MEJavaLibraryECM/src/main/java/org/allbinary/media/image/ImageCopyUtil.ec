@@ -65,6 +65,7 @@ public:
    }
    virtual Image createImage(Image originalImage)
    {
+      Graphics jtemp1;
         Image image;
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.put(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, (Exception { }).jinit_Exception_0());
@@ -72,8 +73,8 @@ public:
         }
         image = this.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight());
         if (image.isMutable()) {
-            
-            image.getGraphics().drawImage(originalImage, 0, 0, this.anchor);
+            jtemp1 = image.getGraphics();
+            jtemp1.drawImage(originalImage, 0, 0, this.anchor);
             return image;
         } else {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Not Mutable")));

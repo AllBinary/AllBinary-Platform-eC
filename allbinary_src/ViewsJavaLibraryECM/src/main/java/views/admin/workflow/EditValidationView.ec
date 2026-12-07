@@ -51,6 +51,7 @@ public:
    }
    EditValidationView jinit_EditValidationView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp2;
       WorkFlowData jtemp3;
       {
         JObject httpTransformInfoInterface;
@@ -58,14 +59,15 @@ public:
         jfields_EditValidationView();
         httpTransformInfoInterface = ((JObject)(this.getTransformInfoInterface()));
         jtemp3 = WorkFlowData_getInstance();
+        jtemp2 = ((PageContext)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPageContext"))(httpTransformInfoInterface));
         
-        
-        this.workFlowName = ((PageContext)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPageContext"))(httpTransformInfoInterface)).getRequest().getParameter(jtemp3.NAME);
+        this.workFlowName = jtemp2.getRequest().getParameter(jtemp3.NAME);
       }
       return this;
    }
    virtual Boolean isValid()
    {
+      WorkFlowEntity jtemp4;
       WorkFlowEntityFactory jtemp5;
       JObject jtemp6;
       LogConfigTypeFactory jtemp7;
@@ -80,8 +82,8 @@ public:
             }
             jtemp6 = this.getTransformInfoInterface();
             jtemp5 = WorkFlowEntityFactory_getInstance();
-            
-            if (jtemp5.create2().get__2(this.workFlowName, ((JString)((void * (*)(void *))JR_method(jtemp6, "getStoreName"))(jtemp6))) == null) {
+            jtemp4 = jtemp5.create2();
+            if (jtemp4.get__2(this.workFlowName, ((JString)((void * (*)(void *))JR_method(jtemp6, "getStoreName"))(jtemp6))) == null) {
                 jtemp7 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.VIEW)) {
                     this.logUtil.putF(JR_lit("WorkFlow does not exist."), this, this.commonStrings.IS_VALID);
@@ -107,6 +109,7 @@ public:
    }
    virtual JString validationInfo()
    {
+      WorkFlowEntity jtemp9;
       WorkFlowEntityFactory jtemp10;
       JObject jtemp11;
       LogConfigTypeFactory jtemp12;
@@ -123,8 +126,8 @@ public:
             }
             jtemp11 = this.getTransformInfoInterface();
             jtemp10 = WorkFlowEntityFactory_getInstance();
-            
-            if (jtemp10.create2().get__2(this.workFlowName, ((JString)((void * (*)(void *))JR_method(jtemp11, "getStoreName"))(jtemp11))) == null) {
+            jtemp9 = jtemp10.create2();
+            if (jtemp9.get__2(this.workFlowName, ((JString)((void * (*)(void *))JR_method(jtemp11, "getStoreName"))(jtemp11))) == null) {
                 jtemp12 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp12.VIEW)) {
                     this.logUtil.putF(JR_lit("WorkFlow does not exist."), this, JR_lit("validationInfo()"));

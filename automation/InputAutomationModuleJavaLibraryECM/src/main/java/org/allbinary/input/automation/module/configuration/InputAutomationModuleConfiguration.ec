@@ -109,6 +109,7 @@ public:
    }
    virtual void init_1(JObject abeClientInformation)
    {
+      AbeFactory jtemp2;
       AbeFactory jtemp3;
         {
             JR_Frame jtry1;
@@ -118,8 +119,8 @@ public:
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Name: ")), JR_ofString(this.getName())), this, this.commonStrings.INIT);
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("ClassName: ")), JR_ofString(this.className)), this, this.commonStrings.INIT);
             jtemp3 = AbeFactory_getInstance();
-            
-            this.setInputAutomationModuleInterface(((InputAutomationModuleFactoryInterface)(jtemp3.getInstance().getInstance2(abeClientInformation, this.getClassName()))));
+            jtemp2 = jtemp3.getInstance();
+            this.setInputAutomationModuleInterface(((InputAutomationModuleFactoryInterface)(jtemp2.getInstance2(abeClientInformation, this.getClassName()))));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

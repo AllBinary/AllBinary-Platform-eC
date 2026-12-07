@@ -166,7 +166,7 @@ public:
         int size;
         node = document.createElement((GenericProfilesData_jclinit(), GenericProfilesData_NAME));
         set_ = this.hashMap.keySet();
-        nameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        nameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(nameArray);
         { int index; for (index = 0; index < size; index++) {
             GenericProfile genericProfile;
@@ -190,7 +190,7 @@ public:
         DataOutputStream idOutData;
         JString documentString;
         idFile = (FileOutputStream { }).jinit_FileOutputStream_1(this.fileName);
-        idOutData = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(idFile);
+        idOutData = (DataOutputStream { }).jinit_DataOutputStream_1(idFile);
         documentString = XmlDocumentHelper_toString1(this.toXmlDoc());
         idOutData.writeBytes(documentString);
    }

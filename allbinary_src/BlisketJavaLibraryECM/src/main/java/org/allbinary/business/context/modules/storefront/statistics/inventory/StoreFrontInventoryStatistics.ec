@@ -61,7 +61,7 @@ public:
             Money itemPriceMoney;
             itemInterface = ((JObject)(itemVector.get_(index)));
             
-            numberInStock = Integer_valueOf_1(((JString)((void * (*)(void *))JR_method(itemInterface, "getNumber"))(itemInterface))).intValue();
+            numberInStock = Integer_valueOf(((JString)((void * (*)(void *))JR_method(itemInterface, "getNumber"))(itemInterface))).intValue();
             this.totalNumberOfItems = this.totalNumberOfItems + ((int64) numberInStock);
             itemPriceMoney = ((Money)((void * (*)(void *))JR_method(itemInterface, "getPrice"))(itemInterface));
             itemPriceMoney.multiply_1_int(numberInStock);

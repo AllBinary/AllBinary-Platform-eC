@@ -58,7 +58,9 @@ public:
    }
    virtual Node toXmlNode(Document document)
    {
+      PaymentEntity jtemp1;
       PaymentEntityFactory jtemp2;
+      WeblisketSession jtemp3;
       LogConfigTypeFactory jtemp4;
         {
             JR_Frame jtry1;
@@ -70,10 +72,10 @@ public:
             int size;
             paymentNode = document.createElement((PaymentData_jclinit(), PaymentData_PAYMENT));
             document.appendChild(paymentNode);
-            
+            jtemp3 = this.getWeblisketSession();
             jtemp2 = PaymentEntityFactory_getInstance();
-            
-            paymentVector = jtemp2.getPaymentEntityInstance().get_(this.getWeblisketSession().getUserName());
+            jtemp1 = jtemp2.getPaymentEntityInstance();
+            paymentVector = jtemp1.get_(jtemp3.getUserName());
             size = paymentVector.size();
             { int index; for (index = 0; index < size; index++) {
                 Payment payment;

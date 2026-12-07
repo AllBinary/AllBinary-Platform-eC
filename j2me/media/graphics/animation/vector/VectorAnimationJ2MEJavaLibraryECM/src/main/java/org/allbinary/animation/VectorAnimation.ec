@@ -74,10 +74,11 @@ public:
    }
    virtual void changeBasicColor(BasicColor basicColor)
    {
+      BasicColor jtemp3;
         bool changed;
         changed = false;
-        
-        if (this.getChangeBasicColor() == null || this.getChangeBasicColor().intValue() != basicColor.intValue()) {
+        jtemp3 = this.getChangeBasicColor();
+        if (this.getChangeBasicColor() == null || jtemp3.intValue() != basicColor.intValue()) {
             changed = true;
         }
         IndexedAnimation::changeBasicColor(basicColor);
@@ -131,7 +132,6 @@ public:
    }
    virtual void paintVectors(Graphics graphics, int x, int y)
    {
-      int jtemp4;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -151,8 +151,8 @@ public:
             currentPointsFrame = this.currentPoints[this.circularIndexUtil.getIndex()];
             size = JR_len(currentPointsFrame);
             index = size - 2;
-            index--; jtemp4 = index;
-            while (jtemp4 >= 0) {
+            
+            while (--index >= 0) {
                 nextPoint = currentPointsFrame[index];
                 point = currentPointsFrame[index + 1];
                 nextPointX = nextPoint[0];

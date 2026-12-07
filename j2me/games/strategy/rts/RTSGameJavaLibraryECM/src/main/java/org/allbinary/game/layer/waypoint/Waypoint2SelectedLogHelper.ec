@@ -146,12 +146,13 @@ public:
    }
    virtual void setTargetPathIgnoreNewPath(JObject associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase)
    {
+      CollidableDestroyableDamageableLayer jtemp1;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(associatedAdvancedRTSGameLayer, "getName"))(associatedAdvancedRTSGameLayer)));
         stringBuffer.append(JR_lit(" Set Path To Target: "));
-        
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetLayerInterface().getName());
+        jtemp1 = waypointBehaviorBase.getCurrentTargetLayerInterface();
+        stringBuffer.append(jtemp1.getName());
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.stringUtil.toString1(waypointBehaviorBase.getCurrentTargetLayerInterface()));
         this.logUtil.putF(stringBuffer.toString(), this, JR_lit("selected: setTargetPath"));
@@ -175,6 +176,7 @@ public:
    }
    virtual void processWaypointTracked(JObject associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase)
    {
+      GeographicMapCellHistory jtemp2;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(associatedAdvancedRTSGameLayer, "getName"))(associatedAdvancedRTSGameLayer)));
@@ -183,8 +185,8 @@ public:
         stringBuffer.append(JR_lit(" nextUnvisitedPathGeographicMapCellPosition: "));
         stringBuffer.append(this.stringUtil.toString1(waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()));
         stringBuffer.append(JR_lit(" Tracked: "));
-        
-        stringBuffer.append(this.stringUtil.toString1(waypointBehaviorBase.getCurrentGeographicMapCellHistory().getTracked()));
+        jtemp2 = waypointBehaviorBase.getCurrentGeographicMapCellHistory();
+        stringBuffer.append(this.stringUtil.toString1(jtemp2.getTracked()));
         this.logUtil.putF(stringBuffer.toString(), this, JR_lit("selected: processWaypoint"));
    }
    virtual void processWaypointTrackedVisit(JObject associatedAdvancedRTSGameLayer, GeographicMapCellPosition geographicMapCellPosition)
@@ -292,6 +294,7 @@ public:
    }
    virtual void addWaypointFromUser(JObject associatedAdvancedRTSGameLayer, JObject advancedRTSGameLayer)
    {
+      JObject jtemp15;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(associatedAdvancedRTSGameLayer, "getName"))(associatedAdvancedRTSGameLayer)));
@@ -299,8 +302,8 @@ public:
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getName"))(advancedRTSGameLayer)));
         if (((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)) != null) {
             stringBuffer.append(JR_lit(" With Parent: "));
-            
-            stringBuffer.append(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)), "getName"))(((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer)))));
+            jtemp15 = ((JObject)((void * (*)(void *))JR_method(advancedRTSGameLayer, "getParentLayer"))(advancedRTSGameLayer));
+            stringBuffer.append(((JString)((void * (*)(void *))JR_method(jtemp15, "getName"))(jtemp15)));
         }
         this.logUtil.putF(stringBuffer.toString(), this, JR_lit("selected: onWaypointEvent"));
    }

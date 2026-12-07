@@ -65,14 +65,13 @@ public:
    }
    void updateColor()
    {
-      int jtemp2;
         ColorBufferList colorBufferList;
         int size;
         
         colorBufferList = this.rectangle.getVertices().getColor4BufferList();
         size = colorBufferList.size();
-        index--; jtemp2 = index;
-        { int index; for (index = size; jtemp2 >= 0; ) {
+        
+        { int index; for (index = size; --index >= 0; ) {
             colorBufferList.set__2(index, this.basicColor);
         } }
    }

@@ -120,6 +120,7 @@ public:
       StringMaker jtemp13;
       CommonSeps jtemp14;
       GameKeyFactory jtemp15;
+      UpGameKeyEventHandlerBase jtemp16;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -144,8 +145,8 @@ public:
                 gameKeyEventSourceInterface = ((JObject)(canvas));
                 gameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey);
                 this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
-                
-                this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
+                jtemp16 = this.upGameKeyEventHandler.getInstanceForDevice(deviceId);
+                jtemp16.fireEvent(gameKeyEvent);
             }
             JR_pop(&jtry2);
             } else {

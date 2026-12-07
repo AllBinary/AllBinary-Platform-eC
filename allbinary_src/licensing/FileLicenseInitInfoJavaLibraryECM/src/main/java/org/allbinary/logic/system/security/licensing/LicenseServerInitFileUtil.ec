@@ -121,7 +121,7 @@ public:
                 if (b == -1) {
                     break;
                 }
-                fileOutputStream.write_1_int(b);
+                fileOutputStream.write_1(b);
                 index++;
             }
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Wrote Bytes: ")), JR_ofInt(index)), this, this.commonStrings.INIT);

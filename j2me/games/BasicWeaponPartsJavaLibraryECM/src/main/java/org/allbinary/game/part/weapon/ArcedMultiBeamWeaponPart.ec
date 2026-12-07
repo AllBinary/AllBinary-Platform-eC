@@ -67,7 +67,7 @@ public:
         weaponLayer = null;
         { int index; for (index = 0; index < this.total; index++) {
             weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship.getX(), this.relativeRelationship.getY(), 0, (minAngle + increment), ((int) otherAngle), weaponProperties, scoreableInterface);
-            allbinaryLayerManager.append_1_AllBinaryLayer(weaponLayer);
+            allbinaryLayerManager.append(weaponLayer);
             next += ((int) increment);
         } }
    }

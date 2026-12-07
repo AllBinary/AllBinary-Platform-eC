@@ -51,14 +51,15 @@ public:
    virtual void addDomNodeInterfaces()
    {
       PaymentProcessorInterfaceFactory jtemp1;
+      JObject jtemp2;
         JObject paymentProcessorInterface;
         JObject httpTransformInfoInterface;
         jtemp1 = PaymentProcessorInterfaceFactory_getInstance();
         paymentProcessorInterface = jtemp1.getInstance1(this.getTransformInfoInterface());
         ((void (*)(void *))JR_method(paymentProcessorInterface, "process"))(paymentProcessorInterface);
         httpTransformInfoInterface = ((JObject)(this.getTransformInfoInterface()));
-        
-        ((void (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getWeblisketSession"))(httpTransformInfoInterface)), "removeBasket"))(((JObject)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getWeblisketSession"))(httpTransformInfoInterface)));
+        jtemp2 = ((JObject)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getWeblisketSession"))(httpTransformInfoInterface));
+        ((void (*)(void *))JR_method(jtemp2, "removeBasket"))(jtemp2);
         this.addDomNodeInterface(((JObject)(paymentProcessorInterface)));
    }
    virtual JString view()

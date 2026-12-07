@@ -96,7 +96,7 @@ public:
         jtemp2 = PickupLayerCircularStaticPool_getInstance();
         pickupLayer = ((RaceTrackPickupLayer)(jtemp2.getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3)));
         pickupLayer.setTiledLayer(tiledLayer);
-        allBinaryLayerManager.append_1_AllBinaryLayer(pickupLayer);
+        allBinaryLayerManager.append(pickupLayer);
    }
 };
 

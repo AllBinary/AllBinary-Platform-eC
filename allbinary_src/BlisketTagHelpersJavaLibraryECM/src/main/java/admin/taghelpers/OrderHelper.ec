@@ -173,6 +173,7 @@ public:
    {
       OrderProcessorUtil jtemp6;
       LogConfigTypeFactory jtemp7;
+      JObject jtemp8;
       LogConfigTypeFactory jtemp9;
         {
             JR_Frame jtry3;
@@ -204,8 +205,8 @@ public:
                 Throwable jrethrow4 = null;
                 JR_push(&jtry4);
                 if (setjmp(jtry4.buf) == 0) {
-                
-                stringBuffer.append(((JString)((void * (*)(void *))JR_method(this.weblisketSession.getOrder(), "getId"))(this.weblisketSession.getOrder())));
+                jtemp8 = this.weblisketSession.getOrder();
+                stringBuffer.append(((JString)((void * (*)(void *))JR_method(jtemp8, "getId"))(jtemp8)));
                 JR_pop(&jtry4);
                 } else {
                 Throwable jcaught4 = jtry4.exception;

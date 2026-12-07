@@ -36,7 +36,7 @@ public:
    }
    virtual Image createImageUrl(JString url)
    {
-        return Image_createImage_1_String(url);
+        return Image_createImage_1(url);
    }
    virtual Image createImage(JString caller, int width, int height)
    {

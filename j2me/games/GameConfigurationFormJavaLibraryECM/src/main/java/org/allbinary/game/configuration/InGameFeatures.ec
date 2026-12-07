@@ -42,6 +42,9 @@ public:
    }
    virtual void init()
    {
+      ABHashtable jtemp1;
+      GameFeatureChoiceGroups jtemp2;
+      ABHashtable jtemp3;
       TouchFeatureFactory jtemp4;
       TouchFeatureFactory jtemp5;
       TouchFeatureFactory jtemp6;
@@ -52,14 +55,14 @@ public:
         Features features;
         LABEL = JR_lit("Screen Buttons");
         orientationData = OrientationData_getInstance();
-        
-        
-        exclusiveOrientationSensorVector = ((BasicArrayList)(GameFeatureChoiceGroups_getExclusiveInstance().get_().get_(((JObject)(orientationData.ORIENTATION_SENSOR_INPUT)))));
+        jtemp2 = GameFeatureChoiceGroups_getExclusiveInstance();
+        jtemp1 = jtemp2.get_();
+        exclusiveOrientationSensorVector = ((BasicArrayList)(jtemp1.get_(((JObject)(orientationData.ORIENTATION_SENSOR_INPUT)))));
         inGameFeatureChoiceGroups = InGameFeatureChoiceGroups_getExclusiveInstance();
         if (exclusiveOrientationSensorVector != null) {
             JObject inGameExclusiveOrientationSensorVectorCanBeNull;
-            
-            inGameExclusiveOrientationSensorVectorCanBeNull = inGameFeatureChoiceGroups.get_().get_(((JObject)(orientationData.ORIENTATION_SENSOR_INPUT)));
+            jtemp3 = inGameFeatureChoiceGroups.get_();
+            inGameExclusiveOrientationSensorVectorCanBeNull = jtemp3.get_(((JObject)(orientationData.ORIENTATION_SENSOR_INPUT)));
             if (inGameExclusiveOrientationSensorVectorCanBeNull == null) {
                 this.addToInGameMenu();
             } else {
@@ -89,6 +92,7 @@ public:
    {
       SensorFeatureFactory jtemp7;
       SensorFeatureFactory jtemp8;
+      InGameFeatureChoiceGroups jtemp9;
         OrientationData orientationData;
         BasicArrayList inGameExclusiveOrientationSensorVector;
         orientationData = OrientationData_getInstance();
@@ -97,11 +101,13 @@ public:
         inGameExclusiveOrientationSensorVector.add(jtemp7.ORIENTATION_SENSORS);
         jtemp8 = SensorFeatureFactory_getInstance();
         inGameExclusiveOrientationSensorVector.add(jtemp8.NO_ORIENTATION);
-        
-        InGameFeatureChoiceGroups_getExclusiveInstance().add(orientationData.ORIENTATION_SENSOR_INPUT, inGameExclusiveOrientationSensorVector);
+        jtemp9 = InGameFeatureChoiceGroups_getExclusiveInstance();
+        jtemp9.add(orientationData.ORIENTATION_SENSOR_INPUT, inGameExclusiveOrientationSensorVector);
    }
    virtual bool isAny()
    {
+      ABHashtable jtemp10;
+      GameFeatureChoiceGroups jtemp11;
       OrientationData jtemp12;
         Features features;
         TouchFeatureFactory touchFeatureFactory;
@@ -112,9 +118,9 @@ public:
             return true;
         }
         jtemp12 = OrientationData_getInstance();
-        
-        
-        exclusiveOrientationSensorVector = ((BasicArrayList)(GameFeatureChoiceGroups_getExclusiveInstance().get_().get_(((JObject)(jtemp12.ORIENTATION_SENSOR_INPUT)))));
+        jtemp11 = GameFeatureChoiceGroups_getExclusiveInstance();
+        jtemp10 = jtemp11.get_();
+        exclusiveOrientationSensorVector = ((BasicArrayList)(jtemp10.get_(((JObject)(jtemp12.ORIENTATION_SENSOR_INPUT)))));
         if (exclusiveOrientationSensorVector != null) {
             return true;
         }

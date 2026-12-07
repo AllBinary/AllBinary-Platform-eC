@@ -53,7 +53,9 @@ public:
    }
    virtual Rectangle getRectangleXY(JString resource, int x, int y)
    {
+      Integer jtemp1;
       GameConfigurationCentral jtemp2;
+      BasicArrayList jtemp3;
       StringMaker jtemp4;
       StringMaker jtemp5;
       StringMaker jtemp6;
@@ -64,10 +66,10 @@ public:
         pointFactory = PointFactory_getInstance();
         list = this.getList();
         jtemp2 = GameConfigurationCentral_getInstance();
-        
-        scale = jtemp2.SCALE.getValue().intValue();
-        
-        size = this.getList().size();
+        jtemp1 = jtemp2.SCALE.getValue();
+        scale = jtemp1.intValue();
+        jtemp3 = this.getList();
+        size = jtemp3.size();
         { int index; for (index = 0; index < size; index++) {
             JObject featureInterface;
             featureInterface = ((JObject)(list.objectArray[index]));
@@ -94,15 +96,18 @@ public:
    }
    JObject getBasicAnimationInterfaceFactoryInstance(JString resource)
    {
+      BasicArrayList jtemp7;
       CommonSeps jtemp8;
       StringMaker jtemp9;
       StringMaker jtemp10;
       StringMaker jtemp11;
       StringMaker jtemp12;
       CommonSeps jtemp13;
+      JObject jtemp14;
       CommonSeps jtemp15;
       CommonSeps jtemp16;
       StringUtil jtemp17;
+      ABHashtable jtemp18;
         BasicArrayList list;
         BasicArrayList resourceTypeAvailableList;
         int size;
@@ -110,8 +115,8 @@ public:
         JObject animationInterfaceFactoryInterface;
         list = this.getList();
         resourceTypeAvailableList = (BasicArrayListD { }).jinit_BasicArrayListD_0();
-        
-        size = this.getList().size();
+        jtemp7 = this.getList();
+        size = jtemp7.size();
         featureInterface = null;
         animationInterfaceFactoryInterface = null;
         { int index; for (index = 0; index < size; index++) {
@@ -146,8 +151,8 @@ public:
             stringBuffer.append(FOR_FACTORIES);
             size2 = resourceTypeAvailableList.size();
             { int index; for (index = 0; index < size2; index++) {
-                
-                stringBuffer.append(resourceTypeAvailableList.get_(index).toString());
+                jtemp14 = resourceTypeAvailableList.get_(index);
+                stringBuffer.append(jtemp14.toString());
                 jtemp15 = CommonSeps_getInstance();
                 stringBuffer.append(jtemp15.COMMA_SEP);
             } }
@@ -161,8 +166,8 @@ public:
                     jtemp17 = StringUtil_getInstance();
                     stringBuffer.append(jtemp17.toString1(featureInterface));
                     stringBuffer.append(HAS_KEY);
-                    
-                    stringBuffer.appendint(((ABHashtable)((void * (*)(void *))JR_method(featureInterface, "getHashtable"))(featureInterface)).size());
+                    jtemp18 = ((ABHashtable)((void * (*)(void *))JR_method(featureInterface, "getHashtable"))(featureInterface));
+                    stringBuffer.appendint(jtemp18.size());
                     stringBuffer.append(RESOURCES_LABEL);
                 }
             } }

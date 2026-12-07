@@ -143,13 +143,15 @@ public:
    }
    virtual void update(HashMap updatedValues)
    {
+      EntryData jtemp9;
       EntryData jtemp10;
+      EntryData jtemp11;
       EntryData jtemp12;
         jtemp12 = EntryData_getInstance();
-        
+        jtemp11 = jtemp12.getInstance();
         jtemp10 = EntryData_getInstance();
-        
-        AbSqlBean::updateWhere_3(jtemp10.getInstance().ID, ((JString)(updatedValues.get_(jtemp12.getInstance().ID))), updatedValues);
+        jtemp9 = jtemp10.getInstance();
+        AbSqlBean::updateWhere_3(jtemp9.ID, ((JString)(updatedValues.get_(jtemp11.ID))), updatedValues);
    }
    virtual JString createTableStatement()
    {

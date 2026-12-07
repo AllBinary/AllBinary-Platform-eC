@@ -36,15 +36,17 @@ public class InGameOptionsForm : CommandForm
 public:
    InGameOptionsForm jinit_InGameOptionsForm_4(JObject commandListener, JString title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor)
    {
+      InGameFeatureChoiceGroups jtemp4;
+      InGameFeatureChoiceGroups jtemp5;
       {
         GameFeatureFormUtil gameFeatureFormUtil;
         jinit_CommandForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor);
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         gameFeatureFormUtil = GameFeatureFormUtil_getInstance();
-        
-        gameFeatureFormUtil.addChoiceGroup(this, InGameFeatureChoiceGroups_getExclusiveInstance().get_(), (Choice_jclinit(), Choice_EXCLUSIVE));
-        
-        gameFeatureFormUtil.addChoiceGroup(this, InGameFeatureChoiceGroups_getMultipleInstance().get_(), (Choice_jclinit(), Choice_MULTIPLE));
+        jtemp4 = InGameFeatureChoiceGroups_getExclusiveInstance();
+        gameFeatureFormUtil.addChoiceGroup(this, jtemp4.get_(), (Choice_jclinit(), Choice_EXCLUSIVE));
+        jtemp5 = InGameFeatureChoiceGroups_getMultipleInstance();
+        gameFeatureFormUtil.addChoiceGroup(this, jtemp5.get_(), (Choice_jclinit(), Choice_MULTIPLE));
         this.initCommands(commandListener);
       }
       return this;

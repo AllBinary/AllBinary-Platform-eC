@@ -37,8 +37,9 @@ public:
    }
    virtual Boolean visit_1_AbFile(AbFile file)
    {
-        
-        if (this.getFilterStringBasicArrayList().size() == 0) {
+      BasicArrayList jtemp1;
+        jtemp1 = this.getFilterStringBasicArrayList();
+        if (jtemp1.size() == 0) {
             return false;
         }
         return BooleanFileVisitor::visit_1_AbFile(file);

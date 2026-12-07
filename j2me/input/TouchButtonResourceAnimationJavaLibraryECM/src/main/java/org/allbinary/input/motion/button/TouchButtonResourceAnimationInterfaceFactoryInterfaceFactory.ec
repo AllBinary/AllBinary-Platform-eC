@@ -74,6 +74,7 @@ public:
       StringMaker jtemp5;
       StringMaker jtemp6;
       int jtemp7;
+      GenericOperatingSystem jtemp8;
       OperatingSystemFactory jtemp9;
       TouchButtonResource jtemp10;
       int jtemp11;
@@ -86,6 +87,7 @@ public:
       int jtemp18;
       int jtemp19;
       int jtemp20;
+      GenericOperatingSystem jtemp21;
       OperatingSystemFactory jtemp22;
       TouchButtonResource jtemp23;
         int portion;
@@ -144,8 +146,8 @@ public:
         touchButtonStrafeRightResourceImage = imageCache.getWithKey(touchButtonStrafeRightResource.RESOURCE);
         nullAnimationFactory = NullAnimationFactory_getFactoryInstance();
         jtemp9 = OperatingSystemFactory_getInstance();
-        
-        if (jtemp9.getOperatingSystemInstance().isOverScan()) {
+        jtemp8 = jtemp9.getOperatingSystemInstance();
+        if (jtemp8.isOverScan()) {
             jtemp10 = TouchButtonStartResource_getInstance();
             imageCache.getWithKey(jtemp10.HINT);
         }
@@ -197,8 +199,8 @@ public:
         this.add(touchButtonStrafeRightResource.RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStrafeRightResourceImage, AnimationBehaviorFactory_getInstance()));
         this.add(touchButtonStrafeRightResource.HINT, nullAnimationFactory);
         jtemp22 = OperatingSystemFactory_getInstance();
-        
-        if (jtemp22.getOperatingSystemInstance().isOverScan()) {
+        jtemp21 = jtemp22.getOperatingSystemInstance();
+        if (jtemp21.isOverScan()) {
             Image touchButtonStartHintResource;
             jtemp23 = TouchButtonStartResource_getInstance();
             touchButtonStartHintResource = imageCache.getWithKey(jtemp23.HINT);

@@ -53,6 +53,7 @@ public:
    }
    virtual JString create()
    {
+      BasicGroupItemsEntity jtemp1;
       BasicGroupItemsEntityFactory jtemp2;
       LogConfigTypeFactory jtemp3;
       LogConfigTypeFactory jtemp4;
@@ -63,8 +64,8 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             JString success;
             jtemp2 = BasicGroupItemsEntityFactory_getInstance();
-            
-            success = jtemp2.getBasicGroupItemsEntityInstance().createTable();
+            jtemp1 = jtemp2.getBasicGroupItemsEntityInstance();
+            success = jtemp1.createTable();
             jtemp3 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("create()"));
@@ -90,6 +91,7 @@ public:
    }
    virtual JString drop()
    {
+      BasicGroupItemsEntity jtemp5;
       BasicGroupItemsEntityFactory jtemp6;
       LogConfigTypeFactory jtemp7;
       LogConfigTypeFactory jtemp8;
@@ -100,8 +102,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             JString success;
             jtemp6 = BasicGroupItemsEntityFactory_getInstance();
-            
-            success = jtemp6.getBasicGroupItemsEntityInstance().dropTable();
+            jtemp5 = jtemp6.getBasicGroupItemsEntityInstance();
+            success = jtemp5.dropTable();
             jtemp7 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP);

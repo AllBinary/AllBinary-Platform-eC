@@ -61,6 +61,8 @@ public:
    {
       PointsUtil jtemp1;
       PointFactory jtemp2;
+      IntegerDimension jtemp3;
+      IntegerDimension jtemp4;
         BasicArrayList tempPointVector;
         Document document;
         Node linesNode;
@@ -69,11 +71,11 @@ public:
         GPoint firstPoint;
         GPoint rotatedFirstPoint;
         int index;
-        
-        
+        jtemp3 = canvasDom.getDimension();
+        jtemp4 = canvasDom.getDimension();
         jtemp2 = PointFactory_getInstance();
         jtemp1 = PointsUtil_getInstance();
-        tempPointVector = jtemp1.doTransforms(pointVector, (Double { }).jinit_Double_1(canvasDom.getAngle()), jtemp2.createXY(canvasDom.getDimension().getWidth(), canvasDom.getDimension().getHeight()));
+        tempPointVector = jtemp1.doTransforms(pointVector, (Double { }).jinit_Double_1(canvasDom.getAngle()), jtemp2.createXY(jtemp3.getWidth(), jtemp4.getHeight()));
         document = WorkAreaJPanel_getDocument();
         linesNode = ((Node)(document.createElement(this.LINES)));
         size2 = tempPointVector.size();

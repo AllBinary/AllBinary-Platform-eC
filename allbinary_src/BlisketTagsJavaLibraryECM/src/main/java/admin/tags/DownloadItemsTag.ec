@@ -45,7 +45,12 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp1;
+      JString jtemp2;
+      JString jtemp3;
+      JString jtemp4;
       ParentInventoryTagHelper jtemp5;
+      HashMap jtemp6;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -53,17 +58,17 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    
-                    
-                    
-                    
-                    if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_BACKUP)) != 0 && this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_RESTORE)) != 0 && this.getCommand().compareTo(this.commonStrings.CREATE) != 0 && this.getCommand().compareTo(this.commonStrings.DROP) != 0) {
+                    jtemp1 = this.getCommand();
+                    jtemp2 = this.getCommand();
+                    jtemp3 = this.getCommand();
+                    jtemp4 = this.getCommand();
+                    if (jtemp1.compareTo((GLOBALS2_jclinit(), GLOBALS2_BACKUP)) != 0 && jtemp2.compareTo((GLOBALS2_jclinit(), GLOBALS2_RESTORE)) != 0 && jtemp3.compareTo(this.commonStrings.CREATE) != 0 && jtemp4.compareTo(this.commonStrings.DROP) != 0) {
                         Tag parentTag;
                         parentTag = this.getParent();
                         jtemp5 = ParentInventoryTagHelper_getInstance();
                         jtemp5.isValid(this, parentTag);
-                        
-                        this.getPropertiesHashMap().put((AbTagData_jclinit(), AbTagData_PARENT), parentTag);
+                        jtemp6 = this.getPropertiesHashMap();
+                        jtemp6.put((AbTagData_jclinit(), AbTagData_PARENT), parentTag);
                     }
                     { int jreturnValue = TableTag::doStartTag(); JR_pop(&jtry1); return jreturnValue; }
                 }

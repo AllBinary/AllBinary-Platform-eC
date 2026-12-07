@@ -74,7 +74,7 @@ public:
                 DataOutputStream idOutData;
                 text = this.string.substring_2(endIndex, this.string.length());
                 idFile = (FileOutputStream { }).jinit_FileOutputStream_1(this.fileName);
-                idOutData = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(idFile);
+                idOutData = (DataOutputStream { }).jinit_DataOutputStream_1(idFile);
                 idOutData.writeBytes(text);
                 { bool jreturnValue = true; JR_pop(&jtry1); return jreturnValue; }
             }
@@ -117,7 +117,7 @@ public:
                 newStart = this.string.substring_2(0, beginIndex);
                 text = this.string.substring_2(endIndex + end.length(), this.string.length());
                 idFile = (FileOutputStream { }).jinit_FileOutputStream_1(this.fileName);
-                idOutData = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(idFile);
+                idOutData = (DataOutputStream { }).jinit_DataOutputStream_1(idFile);
                 idOutData.writeBytes(JR_concat(JR_ofString(JR_concat(JR_ofString(newStart), JR_ofString(newText))), JR_ofString(text)));
                 { bool jreturnValue = true; JR_pop(&jtry2); return jreturnValue; }
             }

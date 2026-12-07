@@ -55,13 +55,14 @@ public:
    }
    ShippingAddressesView jinit_ShippingAddressesView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         JObject httpTransformInfoInterface;
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_ShippingAddressesView();
         httpTransformInfoInterface = ((JObject)(this.getTransformInfoInterface()));
-        
-        this.request = ((HttpServletRequest)(((PageContext)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPageContext"))(httpTransformInfoInterface)).getRequest()));
+        jtemp1 = ((PageContext)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPageContext"))(httpTransformInfoInterface));
+        this.request = ((HttpServletRequest)(jtemp1.getRequest()));
       }
       return this;
    }

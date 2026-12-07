@@ -42,10 +42,11 @@ public:
    }
    virtual void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition)
    {
+      GeologicalResource jtemp1;
         GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition;
         geologicalGeographicMapCellPosition = (((GeologicalGeographicMapCellPosition)(cellPosition)));
-        
-        geologicalGeographicMapCellPosition.getGeologicalResource().init();
+        jtemp1 = geologicalGeographicMapCellPosition.getGeologicalResource();
+        jtemp1.init();
    }
 };
 

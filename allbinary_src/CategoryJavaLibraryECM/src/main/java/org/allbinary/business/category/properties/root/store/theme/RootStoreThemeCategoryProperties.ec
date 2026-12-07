@@ -74,6 +74,7 @@ public:
       AbPathData jtemp3;
       FREEBLISKET_PATH_GLOBALS jtemp4;
       StringUtil jtemp5;
+      PageContext jtemp6;
       StringUtil jtemp7;
       StringUtil jtemp8;
         JObject transformInfoHttpStoreInterface;
@@ -95,8 +96,8 @@ public:
         stringBuffer.append(jtemp4.THEMEPATH);
         jtemp5 = StringUtil_getInstance();
         abPath = (AbPath { }).jinit_AbPath_2(stringBuffer.toString(), jtemp5.EMPTY_STRING);
-        
-        httpServletRequest = ((HttpServletRequest)(((PageContext)((void * (*)(void *))JR_method(transformInfoHttpStoreInterface, "getPageContext"))(transformInfoHttpStoreInterface)).getRequest()));
+        jtemp6 = ((PageContext)((void * (*)(void *))JR_method(transformInfoHttpStoreInterface, "getPageContext"))(transformInfoHttpStoreInterface));
+        httpServletRequest = ((HttpServletRequest)(jtemp6.getRequest()));
         jtemp7 = StringUtil_getInstance();
         this.webAppAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofObject(httpServletRequest.getContextPath()), JR_ofString(abPath.toString())), jtemp7.EMPTY_STRING);
         jtemp8 = StringUtil_getInstance();

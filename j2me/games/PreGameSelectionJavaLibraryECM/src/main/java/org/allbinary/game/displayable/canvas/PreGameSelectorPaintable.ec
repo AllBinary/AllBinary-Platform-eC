@@ -57,7 +57,7 @@ public:
       BasicColorFactory jtemp1;
       PreGameScrollSelectionForm jtemp2;
         jtemp1 = BasicColorFactory_getInstance();
-        graphics.setColor_1(jtemp1.WHITE.intValue());
+        graphics.setColor(jtemp1.WHITE.intValue());
         this.canvasDrawLineString.paint(graphics, this.title, 0);
         jtemp2 = this.getPreGameSelectionForm();
         jtemp2.paint(graphics);

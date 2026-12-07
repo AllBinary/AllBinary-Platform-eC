@@ -72,6 +72,7 @@ public:
    BasicPopupMenuPaintable jinit_BasicPopupMenuPaintable_3(Rectangle rectangle, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
       BasicColorFactory jtemp1;
+      NullAnimationFactory jtemp2;
       jinit_Paintable_0();
       jfields_BasicPopupMenuPaintable();
       {
@@ -79,8 +80,8 @@ public:
         this.label = (BasicPopupMenuPaintable_jclinit(), BasicPopupMenuPaintable_NAME);
         this.rectangle = rectangle;
         if (J2MEUtil_isJ2ME() || J2MEUtil_isHTML()) {
-            
-            this.animationInterface = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+            jtemp2 = NullAnimationFactory_getFactoryInstance();
+            this.animationInterface = jtemp2.getInstance1(0);
         } else {
             jtemp1 = BasicColorFactory_getInstance();
             this.animationInterface = (RectangleFilledAnimation { }).jinit_RectangleFilledAnimation_3(this.rectangle.getWidth(), this.rectangle.getHeight(), jtemp1.TRANSPARENT_GREY);

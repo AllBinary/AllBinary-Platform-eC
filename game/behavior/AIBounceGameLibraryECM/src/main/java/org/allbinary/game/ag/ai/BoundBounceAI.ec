@@ -53,11 +53,13 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
+      GPoint jtemp1;
+      GPoint jtemp2;
         Rectangle rectange;
         rectange = this.layerBounds.getRectangleP();
-        
-        
-        graphics.drawRect(rectange.getPoint().getX(), rectange.getPoint().getY(), rectange.getWidth(), rectange.getHeight());
+        jtemp1 = rectange.getPoint();
+        jtemp2 = rectange.getPoint();
+        graphics.drawRect(jtemp1.getX(), jtemp2.getY(), rectange.getWidth(), rectange.getHeight());
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {

@@ -64,14 +64,15 @@ public:
    }
    void removeJButtonActionPerformed(ActionEvent evt)
    {
+      GenericProfileActionScript jtemp1;
         GenericProfileAction genericProfileAction;
         genericProfileAction = this.genericProfileActionJPanel.getGenericProfileAction();
         if (genericProfileAction == null) {
             this.logUtil.putF(JR_lit("GenericProfileAction was null"), this, JR_lit("removeJButtonActionPerformed"));
             return;
         }
-        
-        genericProfileAction.getGenericProfileActionScript().removeCondition(this.profileActionScriptConditionInterface);
+        jtemp1 = genericProfileAction.getGenericProfileActionScript();
+        jtemp1.removeCondition(this.profileActionScriptConditionInterface);
         this.genericProfileActionJPanel.updateProfileActionUI();
    }
 };

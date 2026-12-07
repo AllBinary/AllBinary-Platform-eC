@@ -60,17 +60,25 @@ public:
    }
    BasketView jinit_BasketView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_BasketView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp1 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp1.getRequest()));
       }
       return this;
    }
    virtual Node toXmlNode(Document document)
    {
       InventoryEntityFactory jtemp2;
+      JObject jtemp3;
+      WeblisketSession jtemp4;
+      Integer jtemp5;
+      Integer jtemp6;
+      Integer jtemp7;
+      JString jtemp8;
+      Money jtemp9;
       LogConfigTypeFactory jtemp10;
         {
             JR_Frame jtry1;
@@ -93,14 +101,14 @@ public:
             Node subTotalTextNode;
             jtemp2 = InventoryEntityFactory_getInstance();
             inventoryEntity = jtemp2.getInventoryEntityInstance();
-            
-            
-            basketInterface = this.getWeblisketSession().getOrder().getBasket();
+            jtemp4 = this.getWeblisketSession();
+            jtemp3 = jtemp4.getOrder();
+            basketInterface = ((JObject)((void * (*)(void *))JR_method(jtemp3, "getBasket"))(jtemp3));
             basketNode = document.createElement((BasketData_jclinit(), BasketData_BASKET));
             itemsAndNumberInBasket = ((HashMap)((void * (*)(void *))JR_method(basketInterface, "getItems"))(basketInterface));
             numberOfResults = 1;
             items = itemsAndNumberInBasket.keySet();
-            productArray = ((void (*)(void *))JR_method(items, "toArray"))(items);
+            productArray = ((JObject *)((void * (*)(void *))JR_method(items, "toArray"))(items));
             size = JR_len(productArray);
             { int index; for (index = 0; index < size; index++) {
                 JString product;
@@ -115,13 +123,13 @@ public:
                     Money itemTotal;
                     basicItemView = (BasicItemView { }).jinit_BasicItemView_2(itemInterface, (BasicArrayListD { }).jinit_BasicArrayListD_0());
                     node = basicItemView.toXmlNode(document);
-                    
-                    numberInBasket = ((Integer)((void * (*)(void *, void *))JR_method(basketInterface, "getNumberOf"))(basketInterface, product)).toString();
+                    jtemp5 = ((Integer)((void * (*)(void *, void *))JR_method(basketInterface, "getNumberOf"))(basketInterface, product));
+                    numberInBasket = jtemp5.toString();
                     node.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, (BasketData_jclinit(), BasketData_ITEMTOTALINBASKET), numberInBasket));
                     itemPrice = ((Money)((void * (*)(void *))JR_method(itemInterface, "getPrice"))(itemInterface));
                     itemTotal = (Money { }).jinit_Money_1_Money(itemPrice);
-                    
-                    itemTotal.multiply_1_int(((Integer)((void * (*)(void *, void *))JR_method(basketInterface, "getNumberOf"))(basketInterface, product)).intValue());
+                    jtemp6 = ((Integer)((void * (*)(void *, void *))JR_method(basketInterface, "getNumberOf"))(basketInterface, product));
+                    itemTotal.multiply_1_Float(jtemp6.intValue());
                     node.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(document, (BasketData_jclinit(), BasketData_ITEMTOTAL), itemTotal.toString()));
                     basketNode.appendChild(node);
                 } else {
@@ -130,16 +138,16 @@ public:
                 numberOfResults++;
             } }
             totalNumberNode = document.createElement((SearchData_jclinit(), SearchData_TOTAL_NUMBER_ITEMS));
-            
-            totalNumberTextNode = document.createTextNode(((Integer)((void * (*)(void *))JR_method(basketInterface, "getNumberOfItems"))(basketInterface)).toString());
+            jtemp7 = ((Integer)((void * (*)(void *))JR_method(basketInterface, "getNumberOfItems"))(basketInterface));
+            totalNumberTextNode = document.createTextNode(jtemp7.toString());
             totalNumberNode.appendChild(totalNumberTextNode);
             totalWeightNode = document.createElement((BasketData_jclinit(), BasketData_TOTALWEIGHT));
-            
-            totalWeightTextNode = document.createTextNode(((JString)((void * (*)(void *))JR_method(basketInterface, "getTotalWeight"))(basketInterface)).toString());
+            jtemp8 = ((JString)((void * (*)(void *))JR_method(basketInterface, "getTotalWeight"))(basketInterface));
+            totalWeightTextNode = document.createTextNode(jtemp8.toString());
             totalWeightNode.appendChild(totalWeightTextNode);
             subTotalNode = document.createElement((BasketData_jclinit(), BasketData_SUBTOTAL));
-            
-            subTotalTextNode = document.createTextNode(((Money)((void * (*)(void *))JR_method(basketInterface, "getSubTotal"))(basketInterface)).toString());
+            jtemp9 = ((Money)((void * (*)(void *))JR_method(basketInterface, "getSubTotal"))(basketInterface));
+            subTotalTextNode = document.createTextNode(jtemp9.toString());
             subTotalNode.appendChild(subTotalTextNode);
             basketNode.appendChild(totalNumberNode);
             basketNode.appendChild(totalWeightNode);

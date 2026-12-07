@@ -105,7 +105,7 @@ void VirtualKeyboardAPI3_jclinit()
    if (jdone) return;
    jdone = true;
    
-   VirtualKeyboardAPI3_MAX_API = (Integer_jclinit(), Integer_MAX_VALUE);
+   VirtualKeyboardAPI3_MAX_API = Integer_MAX_VALUE;
 }
 
 

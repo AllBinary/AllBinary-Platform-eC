@@ -53,7 +53,7 @@ public:
    }
    virtual void add(Integer pathId, BasicArrayList list)
    {
-        this.hashtable.put_2_ObjectObject(pathId, list);
+        this.hashtable.put(pathId, list);
    }
    virtual void remove(Integer pathId)
    {

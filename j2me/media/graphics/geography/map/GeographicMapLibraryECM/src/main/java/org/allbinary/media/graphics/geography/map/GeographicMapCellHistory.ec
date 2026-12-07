@@ -273,21 +273,21 @@ public:
    }
    void paintNotVisitedRelativeToPoint(Graphics graphics, AllBinaryTiledLayer tiledLayer, GPoint point)
    {
+      Font jtemp1;
         int x;
         int y;
         int height;
         x = point.getX() - tiledLayer.getXP();
         y = point.getY() - tiledLayer.getYP();
         if (this.halfWidth == 0) {
-            
-            this.halfWidth = (graphics.getFont().stringWidth(this.MISSED_INFO) >> 1);
+            jtemp1 = graphics.getFont();
+            this.halfWidth = (jtemp1.stringWidth(this.MISSED_INFO) >> 1);
         }
         height = 2 * this.fontHeight;
         this.animation.paintXY(graphics, x + this.halfWidth, y + (height));
    }
    virtual void paintNotVisited(Graphics graphics, BasicGeographicMap geographicMapInterface)
    {
-      int jtemp3;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -298,13 +298,13 @@ public:
             GeographicMapCellPosition geographicMapCellPosition;
             Boolean isCellVisitedBoolean;
             this.myFontProcessor.process(graphics);
-            graphics.setColor_1(this.RED);
+            graphics.setColor(this.RED);
             localVisitedList = this.visitedList;
             size = localVisitedList.size();
             geographicMapCellPosition = null;
             isCellVisitedBoolean = null;
-            index--; jtemp3 = index;
-            { int index; for (index = size; jtemp3 >= 0; ) {
+            
+            { int index; for (index = size; --index >= 0; ) {
                 geographicMapCellPosition = ((GeographicMapCellPosition)(this.list.get_(index)));
                 isCellVisitedBoolean = ((Boolean)(localVisitedList.get_(index)));
                 if (!isCellVisitedBoolean.booleanValue()) {

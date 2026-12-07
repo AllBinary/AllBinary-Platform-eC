@@ -73,20 +73,22 @@ public:
    }
    LogoValidation jinit_LogoValidation_1_Node(Node node)
    {
+      Node jtemp1;
       LogoData jtemp2;
       StringUtil jtemp3;
+      Node jtemp4;
       LogoData jtemp5;
       jinit_Validation_0();
       jfields_LogoValidation();
       {
         this.isFile = false;
         jtemp2 = LogoData_getInstance();
-        
+        jtemp1 = DomSearchHelper_getNode(jtemp2.IMAGEPATH, node.getChildNodes());
         jtemp3 = StringUtil_getInstance();
-        this.logoAbPath = (AbPath { }).jinit_AbPath_2(DomSearchHelper_getNode(jtemp2.IMAGEPATH, node.getChildNodes()).getNodeValue(), jtemp3.EMPTY_STRING);
+        this.logoAbPath = (AbPath { }).jinit_AbPath_2(jtemp1.getNodeValue(), jtemp3.EMPTY_STRING);
         jtemp5 = LogoData_getInstance();
-        
-        this.logoFile = DomSearchHelper_getNode(jtemp5.IMAGEFILENAME, node.getChildNodes()).getNodeValue();
+        jtemp4 = DomSearchHelper_getNode(jtemp5.IMAGEFILENAME, node.getChildNodes());
+        this.logoFile = jtemp4.getNodeValue();
       }
       return this;
    }

@@ -38,7 +38,7 @@ public:
    }
    virtual void process()
    {
-        this.runnableCanvas.repaint_0();
+        this.runnableCanvas.repaint();
    }
 };
 

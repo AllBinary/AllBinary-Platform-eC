@@ -55,6 +55,7 @@ public:
    }
    AllBinaryNoFlickerAndroidImageRotationAnimation jinit_AllBinaryNoFlickerAndroidImageRotationAnimation_5(Image originalImage, Image image, AngleInfo angleInfo, short totalAngle, AnimationBehavior animationBehavior)
    {
+      AngleIncrementInfo jtemp1;
       ImageCopyUtil jtemp2;
       {
         jinit_ImageBaseRotationAnimation_4(image, angleInfo, totalAngle, animationBehavior);
@@ -62,8 +63,8 @@ public:
         this.originalImage = originalImage;
         this.halfWidth = (image.getWidth() >> 1);
         this.halfHeight = (image.getHeight() >> 1);
-        
-        this.increment = (this.angleInfo.getAngleIncrementInfo().getAngleIncrement());
+        jtemp1 = this.angleInfo.getAngleIncrementInfo();
+        this.increment = (jtemp1.getAngleIncrement());
         this.imageToShow = image;
         this.twoImages[0] = image;
         jtemp2 = ImageCopyUtil_getInstance();
@@ -73,10 +74,11 @@ public:
    }
    virtual void setBasicColorP(BasicColor basicColor)
    {
+      BasicColor jtemp3;
         bool changed;
         changed = false;
-        
-        if (this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
+        jtemp3 = this.getBasicColorP();
+        if (this.getBasicColorP() == null || jtemp3.intValue() != basicColor.intValue()) {
             this.imageModifierUtil.setColor(this.originalImage, this.imageToShow, 0, basicColor);
             changed = true;
         }

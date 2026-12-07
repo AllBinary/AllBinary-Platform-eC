@@ -64,7 +64,7 @@ public:
         keyValue = hashtable.get_(abeClientInformationData.KEY);
         if (keyValue != null) {
             if (JR_isA(keyValue, class(JString))) {
-                this.hashtable.put_2_ObjectObject(abeClientInformationData.KEY, keyValue);
+                this.hashtable.put(abeClientInformationData.KEY, keyValue);
             }
         }
         this.id = ((JString)(hashtable.get_(abeClientInformationData.LICENSEID)));

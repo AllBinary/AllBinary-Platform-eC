@@ -85,7 +85,7 @@ public:
    }
    virtual JString all(JString replace)
    {
-        return this.upTo(replace, (Integer_jclinit(), Integer_MIN_VALUE));
+        return this.upTo(replace, Integer_MIN_VALUE);
    }
    virtual JString upTo(JString replace, int total)
    {
@@ -148,7 +148,7 @@ public:
                         }
                     }
                     totalNumberOfReplaces++;
-                    if (total != (Integer_jclinit(), Integer_MIN_VALUE) && totalNumberOfReplaces >= total) {
+                    if (total != Integer_MIN_VALUE && totalNumberOfReplaces >= total) {
                         break;
                     }
                 } else {

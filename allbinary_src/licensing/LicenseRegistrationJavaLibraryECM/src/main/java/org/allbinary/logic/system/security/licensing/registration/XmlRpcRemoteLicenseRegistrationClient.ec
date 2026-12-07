@@ -58,7 +58,9 @@ public:
    }
    virtual JObject get_(JObject anyType, JObject cryptInterface)
    {
+      JObject jtemp1;
       CommonLabels jtemp2;
+      JObject jtemp3;
       StringUtil jtemp4;
       StringUtil jtemp5;
       ExceptionUtil jtemp6;
@@ -75,8 +77,8 @@ public:
             XmlRpcClient xmlRpcClient;
             ABHashtable hashtable;
             JObject result;
-            
-            server = ((JString)((void * (*)(void *, int))JR_method(this.getClientInfo(), "getLicenseServer"))(this.getClientInfo(), this.getServer()));
+            jtemp1 = this.getClientInfo();
+            server = ((JString)((void * (*)(void *, int))JR_method(jtemp1, "getLicenseServer"))(jtemp1, this.getServer()));
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             stringBuffer.append(this.TRYING);
             stringBuffer.appendint(this.getServer());
@@ -85,8 +87,8 @@ public:
             jtemp2 = CommonLabels_getInstance();
             this.logUtil.putF(JR_concat(JR_ofString(jtemp2.START_LABEL), JR_ofString(stringBuffer.toString())), this, this.commonStrings.GET);
             param = (BasicArrayListD { }).jinit_BasicArrayListD_0();
-            
-            serverUrl = ((JString)((void * (*)(void *, int))JR_method(this.getClientInfo(), "getLicenseServer"))(this.getClientInfo(), this.getServer()));
+            jtemp3 = this.getClientInfo();
+            serverUrl = ((JString)((void * (*)(void *, int))JR_method(jtemp3, "getLicenseServer"))(jtemp3, this.getServer()));
             index = serverUrl.lastIndexOf_1(JR_lit("/"));
             serverUrl = JR_concat(JR_ofString(serverUrl.substring_2(0, index + 1)), JR_ofString(this.PAGE));
             xmlRpcClient = (XmlRpcClient { }).jinit_XmlRpcClient_1_String(serverUrl);
@@ -112,7 +114,7 @@ public:
             if (!e.getMessage().startsWith_1(this.HOST_NOT_RESOLVED)) {
                 return this.tryAnother(anyType);
             } else {
-                JR_throw((Exception { }).jinit_Exception_1(this.HOST_NOT_RESOLVED_MSG));
+                JR_throw((Exception { }).jinit_Exception_1_Throwable(this.HOST_NOT_RESOLVED_MSG));
             }
             }
             else if (JR_isA(jcaught1, class(XmlRpcException))) {

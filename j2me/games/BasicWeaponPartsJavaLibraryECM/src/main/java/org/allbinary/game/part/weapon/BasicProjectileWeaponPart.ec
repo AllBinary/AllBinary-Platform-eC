@@ -48,7 +48,7 @@ public:
    {
         WeaponLayer weaponLayer;
         weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship.getX(), this.relativeRelationship.getY(), this.relativeRelationship.getZ(), ((int) angle), ((int) otherAngle), weaponProperties, scoreableInterface);
-        allbinaryLayerManager.append_1_AllBinaryLayer(weaponLayer);
+        allbinaryLayerManager.append(weaponLayer);
    }
 };
 

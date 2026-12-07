@@ -51,19 +51,21 @@ public:
    MineCountedPickedUpLayerInterfaceFactory jinit_MineCountedPickedUpLayerInterfaceFactory_0()
    {
       PickedUpLayerTypeFactory jtemp1;
+      JObject jtemp2;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp3;
       MineWeaponResources jtemp4;
+      JObject jtemp5;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp6;
       MineWeaponResources jtemp7;
       {
         jtemp4 = MineWeaponResources_getInstance();
         jtemp3 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         jtemp7 = MineWeaponResources_getInstance();
-        
+        jtemp2 = jtemp3.get_(jtemp4.DROP_ICON_RESOURCE);
         jtemp6 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         jtemp1 = PickedUpLayerTypeFactory_getInstance();
-        
-        jinit_CountedPickedUpLayerInterfaceFactory_3(jtemp1.MINE, IconLayerFactory_getInstance3(((Animation)((void * (*)(void *, int))JR_method(jtemp3.get_(jtemp4.DROP_ICON_RESOURCE), "getInstance1"))(jtemp3.get_(jtemp4.DROP_ICON_RESOURCE), 0)), 10, 10), ((Animation)((void * (*)(void *, int))JR_method(jtemp6.get_(jtemp7.DROP_RESOURCE), "getInstance1"))(jtemp6.get_(jtemp7.DROP_RESOURCE), 0)));
+        jtemp5 = jtemp6.get_(jtemp7.DROP_RESOURCE);
+        jinit_CountedPickedUpLayerInterfaceFactory_3(jtemp1.MINE, IconLayerFactory_getInstance3(((Animation)((void * (*)(void *, int))JR_method(jtemp2, "getInstance1"))(jtemp2, 0)), 10, 10), ((Animation)((void * (*)(void *, int))JR_method(jtemp5, "getInstance1"))(jtemp5, 0)));
         jfields_MineCountedPickedUpLayerInterfaceFactory();
       }
       return this;

@@ -49,7 +49,7 @@ public:
    void jfields_AllBinaryVisualDebugVibration()
    {
     this.displayInfoSingleton = DisplayInfoSingleton_getInstance();
-    this.timeDelayHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1((Integer_jclinit(), Integer_MAX_VALUE));
+    this.timeDelayHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1(Integer_MAX_VALUE);
     this.VIBRATING = JR_lit("Vibrating");
     this.myFontProcessor = (UpdateMyFontProcessor { }).jinit_UpdateMyFontProcessor_1(this);
     this.anchor = (Anchor_jclinit(), Anchor_TOP_LEFT);
@@ -75,7 +75,7 @@ public:
    virtual void paint(Graphics graphics)
    {
         if (this.timeDelayHelper.isTimeTNT()) {
-            this.timeDelayHelper.delay = (Integer_jclinit(), Integer_MAX_VALUE);
+            this.timeDelayHelper.delay = Integer_MAX_VALUE;
             this.myFontProcessor.process(graphics);
             graphics.drawString(this.VIBRATING, this.displayInfoSingleton.getLastHalfWidth() - (this.width >> 1), 0, this.anchor);
         }

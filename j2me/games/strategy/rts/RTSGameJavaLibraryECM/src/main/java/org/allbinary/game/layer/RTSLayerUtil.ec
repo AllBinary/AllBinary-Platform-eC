@@ -50,7 +50,7 @@ public:
    {
     this.logUtil = LogUtil_getInstance();
     this.groupCommonFactory = GroupCommonFactory_getInstance();
-    this.MAX_RELOAD_TIME = ((int64) (Integer_jclinit(), Integer_MAX_VALUE)) / 100000LL;
+    this.MAX_RELOAD_TIME = ((int64) Integer_MAX_VALUE) / 100000LL;
    }
 
    RTSLayerUtil jinit_RTSLayerUtil_0()
@@ -61,6 +61,7 @@ public:
    }
    WeaponProperties createWeaponProperties(WeaponProperties weaponProperties, int currentLevel, int lastLevel)
    {
+      BasicDecimal jtemp1;
         int64 reloadTime;
         WeaponProperties newWeaponProperties;
         reloadTime = weaponProperties.getReloadTime();
@@ -69,13 +70,12 @@ public:
         } else if (lastLevel < currentLevel) {
             reloadTime = reloadTime - 50LL;
         }
-        
-        newWeaponProperties = (WeaponProperties { }).jinit_WeaponProperties_5(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation());
+        jtemp1 = weaponProperties.getSpeed();
+        newWeaponProperties = (WeaponProperties { }).jinit_WeaponProperties_5(reloadTime, weaponProperties.getTargetingTime(), jtemp1.getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation());
         return newWeaponProperties;
    }
    virtual void downgrade(RTSLayer rtsLayer)
    {
-      int jtemp2;
         JObject * partInterfaceArray;
         int size;
         BasicWeaponPart partInterface;
@@ -83,8 +83,8 @@ public:
         partInterfaceArray = rtsLayer.getPartInterfaceArray();
         size = JR_len(partInterfaceArray);
         partInterface = null;
-        index--; jtemp2 = index;
-        { int index; for (index = size; jtemp2 >= 0; ) {
+        
+        { int index; for (index = size; --index >= 0; ) {
             partInterface = ((BasicWeaponPart)(partInterfaceArray[index]));
             partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() + 1));
         } }
@@ -92,7 +92,6 @@ public:
    }
    virtual void upgrade(RTSLayer rtsLayer)
    {
-      int jtemp3;
         JObject * partInterfaceArray;
         int size;
         BasicWeaponPart partInterface;
@@ -100,8 +99,8 @@ public:
         partInterfaceArray = rtsLayer.getPartInterfaceArray();
         size = JR_len(partInterfaceArray);
         partInterface = null;
-        index--; jtemp3 = index;
-        { int index; for (index = size; jtemp3 >= 0; ) {
+        
+        { int index; for (index = size; --index >= 0; ) {
             partInterface = ((BasicWeaponPart)(partInterfaceArray[index]));
             partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() - 1));
         } }
@@ -224,12 +223,12 @@ public:
         hashtable = jtemp10.createHashtable();
         layerManager = (FakeLayerManager { }).jinit_FakeLayerManager_1((GameInfo_jclinit(), GameInfo_NONE));
         layerManager.setGeographicMapInterface(((BasicGeographicMap *) JR_arrayOfRef(1, baseRaceTrackGeographicMap)));
-        hashtable.put_2_ObjectObject((AllBinaryGameLayerManager_jclinit(), AllBinaryGameLayerManager_ID), layerManager);
+        hashtable.put((AllBinaryGameLayerManager_jclinit(), AllBinaryGameLayerManager_ID), layerManager);
         jtemp11 = DirectionFactory_getInstance();
         jtemp12 = DirectionFactory_getInstance();
-        hashtable.put_2_ObjectObject(jtemp11.NAME, jtemp12.LEFT);
+        hashtable.put(jtemp11.NAME, jtemp12.LEFT);
         jtemp13 = BasicGroupFactory_getInstance();
-        hashtable.put_2_ObjectObject(this.groupCommonFactory.ID, jtemp13.NONE_ARRAY);
+        hashtable.put(this.groupCommonFactory.ID, jtemp13.NONE_ARRAY);
         return hashtable;
    }
 };

@@ -66,10 +66,11 @@ AdvancedRTSProperties AdvancedRTSProperties_createPropertiesSimulated()
 
 AdvancedRTSProperties AdvancedRTSProperties_createProperties()
 {
+      Integer jtemp1;
       GameConfigurationCentral jtemp2;
         jtemp2 = GameConfigurationCentral_getInstance();
-        
-        return (AdvancedRTSProperties { }).jinit_AdvancedRTSProperties_4(ShakeAnimationListenerFactory_getInstance(), AllBinaryVibration_getInstance(), jtemp2.VIBRATION.getValue().intValue() * 100, (WaypointBehaviorBase { }).jinit_WaypointBehaviorBase_0());
+        jtemp1 = jtemp2.VIBRATION.getValue();
+        return (AdvancedRTSProperties { }).jinit_AdvancedRTSProperties_4(ShakeAnimationListenerFactory_getInstance(), AllBinaryVibration_getInstance(), jtemp1.intValue() * 100, (WaypointBehaviorBase { }).jinit_WaypointBehaviorBase_0());
 }
 
 

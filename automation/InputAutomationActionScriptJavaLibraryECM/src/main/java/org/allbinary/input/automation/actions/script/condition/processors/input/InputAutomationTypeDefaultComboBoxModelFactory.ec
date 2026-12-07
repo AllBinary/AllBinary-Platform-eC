@@ -47,6 +47,7 @@ void InputAutomationTypeDefaultComboBoxModelFactory_jclinit()
 
 DefaultComboBoxModel InputAutomationTypeDefaultComboBoxModelFactory_getInstance()
 {
+      ABHashtable jtemp1;
       InputRobotFactory jtemp2;
         DefaultComboBoxModel defaultComboBoxModel;
         JObject set_;
@@ -54,9 +55,9 @@ DefaultComboBoxModel InputAutomationTypeDefaultComboBoxModelFactory_getInstance(
         int size;
         defaultComboBoxModel = (DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_0();
         jtemp2 = InputRobotFactory_getInstance();
-        
-        set_ = jtemp2.get__0().keySet();
-        nameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        jtemp1 = jtemp2.get__0();
+        set_ = jtemp1.keySet();
+        nameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(nameArray);
         { int index; for (index = 0; index < size; index++) {
             defaultComboBoxModel.addElement(((JString)(nameArray[index])));

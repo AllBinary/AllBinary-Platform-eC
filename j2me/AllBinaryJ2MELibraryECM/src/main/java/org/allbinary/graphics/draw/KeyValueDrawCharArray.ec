@@ -61,9 +61,10 @@ public:
    }
    virtual void updateMeasurement(Graphics graphics)
    {
+      JObject jtemp2;
         int labelWidth;
-        
-        labelWidth = ((int (*)(void *, void *))JR_method(graphics.getFont(), "stringWidth"))(graphics.getFont(), this.LABEL) - this.LABEL.length();
+        jtemp2 = graphics.getFont();
+        labelWidth = ((int (*)(void *, void *))JR_method(jtemp2, "stringWidth"))(jtemp2, this.LABEL) - this.LABEL.length();
         this.valueX = labelWidth + this.labelX;
         this.myFontProcessor = MyFontProcessor_getInstance();
    }

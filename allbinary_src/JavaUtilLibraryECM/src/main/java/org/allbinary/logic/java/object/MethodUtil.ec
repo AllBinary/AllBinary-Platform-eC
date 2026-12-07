@@ -47,6 +47,7 @@ void MethodUtil_jclinit()
 
 JString MethodUtil_viewAll(JClass myClass, JString lineBreak)
 {
+      Type jtemp1;
         StringMaker stringBuffer;
         Method * method;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -54,8 +55,8 @@ JString MethodUtil_viewAll(JClass myClass, JString lineBreak)
         stringBuffer.append(JR_lit("Methods: "));
         stringBuffer.append(lineBreak);
         { int index; for (index = 0; index < JR_len(method); index++) {
-            
-            stringBuffer.append(method[index].getReturnType().getName());
+            jtemp1 = method[index].getReturnType();
+            stringBuffer.append(jtemp1.getName());
             stringBuffer.append(JR_lit(" "));
             stringBuffer.append(method[index].getName());
             stringBuffer.append(JR_lit("("));

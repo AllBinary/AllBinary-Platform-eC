@@ -171,10 +171,11 @@ public:
    }
    void init_1(JObject storeThemeCategoryInterface)
    {
+      AbPath jtemp6;
       StringUtil jtemp7;
-        
+        jtemp6 = ((AbPath)((void * (*)(void *))JR_method(storeThemeCategoryInterface, "getRootFilePath"))(storeThemeCategoryInterface));
         jtemp7 = StringUtil_getInstance();
-        this.fileAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(((AbPath)((void * (*)(void *))JR_method(storeThemeCategoryInterface, "getRootFilePath"))(storeThemeCategoryInterface)).toString()), JR_ofString(this.categoryAbPath.toString())), jtemp7.EMPTY_STRING);
+        this.fileAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(jtemp6.toString()), JR_ofString(this.categoryAbPath.toString())), jtemp7.EMPTY_STRING);
         this.webAppAbPath = ((AbPath)((void * (*)(void *))JR_method(storeThemeCategoryInterface, "getWebAppPath"))(storeThemeCategoryInterface));
    }
    virtual JObject getTransformInfoInterface()
@@ -223,6 +224,7 @@ public:
       LogConfigTypeFactory jtemp12;
       StringValidationUtil jtemp13;
       StringValidationUtil jtemp14;
+      Boolean jtemp15;
       CssStyleValidation jtemp16;
       LogConfigTypeFactory jtemp17;
       LogConfigTypeFactory jtemp18;
@@ -246,8 +248,8 @@ public:
                 isValid = false;
             }
             jtemp16 = this.getCssStyleValidation();
-            
-            if (!jtemp16.isValid().booleanValue()) {
+            jtemp15 = jtemp16.isValid();
+            if (!jtemp15.booleanValue()) {
                 isValid = false;
             }
             jtemp17 = LogConfigTypeFactory_getInstance();

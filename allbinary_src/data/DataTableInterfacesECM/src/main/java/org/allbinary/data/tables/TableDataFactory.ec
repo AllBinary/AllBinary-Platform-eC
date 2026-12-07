@@ -32,7 +32,7 @@ public:
    void jfields_TableDataFactory()
    {
       CommonPhoneStrings jtemp1;
-    this.INTEGER_MAX_VALUE_STRING = JR_ofInt((Integer_jclinit(), Integer_MAX_VALUE));
+    this.INTEGER_MAX_VALUE_STRING = JR_ofInt(Integer_MAX_VALUE);
     jtemp1 = CommonPhoneStrings_getInstance();
     this.ZERO_STRING = jtemp1.ZERO;
    }

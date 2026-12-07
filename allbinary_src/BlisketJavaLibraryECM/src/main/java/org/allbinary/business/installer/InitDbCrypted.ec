@@ -225,19 +225,29 @@ public:
    virtual Boolean addTables()
    {
       UserEntity jtemp3;
+      StoreFrontsEntity jtemp4;
       StoreFrontsEntityFactory jtemp5;
+      BillingAddressesEntityFactory jtemp6;
       BillingAddressesEntityFactory jtemp7;
+      ShippingAddressesEntityFactory jtemp8;
       ShippingAddressesEntityFactory jtemp9;
+      PaymentEntity jtemp10;
       PaymentEntityFactory jtemp11;
+      QuoteRequestEntity jtemp12;
       QuoteRequestEntityFactory jtemp13;
       OrderHistoryEntity jtemp14;
       OrderItemsEntity jtemp15;
+      TransactionEntity jtemp16;
       TransactionEntityFactory jtemp17;
+      TransactionResultEntity jtemp18;
       TransactionResultEntityFactory jtemp19;
       PaymentGatewayEntity jtemp20;
+      InventoryEntity jtemp21;
       InventoryEntityFactory jtemp22;
       InitInfoEntity jtemp23;
+      LogTableEntity jtemp24;
       LogTableEntityFactory jtemp25;
+      StaticPagesEntity jtemp26;
       StaticPagesEntityFactory jtemp27;
       TransformInfoEntity jtemp28;
         {
@@ -251,43 +261,43 @@ public:
             jtemp3 = UserEntityFactory_getInstance();
             stringBuffer.append(jtemp3.createTable());
             jtemp5 = StoreFrontsEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp5.getStoreFrontsEntityInstance().createTable());
+            jtemp4 = jtemp5.getStoreFrontsEntityInstance();
+            stringBuffer.append(jtemp4.createTable());
             jtemp7 = BillingAddressesEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp7.getInstance1(this.stringUtil.EMPTY_STRING).createTable());
+            jtemp6 = jtemp7.getInstance1(this.stringUtil.EMPTY_STRING);
+            stringBuffer.append(jtemp6.createTable());
             jtemp9 = ShippingAddressesEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp9.getInstance1(this.stringUtil.EMPTY_STRING).createTable());
+            jtemp8 = jtemp9.getInstance1(this.stringUtil.EMPTY_STRING);
+            stringBuffer.append(jtemp8.createTable());
             jtemp11 = PaymentEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp11.getPaymentEntityInstance().createTable());
+            jtemp10 = jtemp11.getPaymentEntityInstance();
+            stringBuffer.append(jtemp10.createTable());
             jtemp13 = QuoteRequestEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp13.getQuoteRequestEntityInstance().createTable());
+            jtemp12 = jtemp13.getQuoteRequestEntityInstance();
+            stringBuffer.append(jtemp12.createTable());
             jtemp14 = OrderHistoryEntityFactory_getInstance();
             stringBuffer.append(jtemp14.createTable());
             jtemp15 = OrderItemsEntityFactory_getInstance();
             stringBuffer.append(jtemp15.createTable());
             jtemp17 = TransactionEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp17.getTransactionEntityInstance().createTable());
+            jtemp16 = jtemp17.getTransactionEntityInstance();
+            stringBuffer.append(jtemp16.createTable());
             jtemp19 = TransactionResultEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp19.getTransactionResultEntityInstance().createTable());
+            jtemp18 = jtemp19.getTransactionResultEntityInstance();
+            stringBuffer.append(jtemp18.createTable());
             jtemp20 = PaymentGatewayEntityFactory_getInstance();
             stringBuffer.append(jtemp20.createTable());
             jtemp22 = InventoryEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp22.getInventoryEntityInstance().createTable());
+            jtemp21 = jtemp22.getInventoryEntityInstance();
+            stringBuffer.append(jtemp21.createTable());
             jtemp23 = (InitInfoEntity { }).jinit_InitInfoEntity_0();
             stringBuffer.append(jtemp23.createTable());
             jtemp25 = LogTableEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp25.getLogTableEntityInstance().createTable());
+            jtemp24 = jtemp25.getLogTableEntityInstance();
+            stringBuffer.append(jtemp24.createTable());
             jtemp27 = StaticPagesEntityFactory_getInstance();
-            
-            stringBuffer.append(jtemp27.getStaticPagesEntityInstance().createTable());
+            jtemp26 = jtemp27.getStaticPagesEntityInstance();
+            stringBuffer.append(jtemp26.createTable());
             jtemp28 = TransformInfoEntityBuilder_getInstance();
             stringBuffer.append(jtemp28.createTable());
             this.logUtil.putF(JR_concat(JR_ofObject(this.ADD_TABLES_RESULTS_LABEL), JR_ofString(stringBuffer.toString())), this, this.METHOD_ADD_TABLES);

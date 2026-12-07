@@ -46,7 +46,7 @@ void AndroidUtil_jclinit()
    
    AndroidUtil_NULL_ACTIVITY = (Activity { }).jinit_Activity_0();
    
-   AndroidUtil_version = Integer_parseInt_1(Build_VERSION.SDK);
+   AndroidUtil_version = Integer_parseInt(Build_VERSION.SDK);
 }
 
 bool AndroidUtil_isMemoryRestrictive()

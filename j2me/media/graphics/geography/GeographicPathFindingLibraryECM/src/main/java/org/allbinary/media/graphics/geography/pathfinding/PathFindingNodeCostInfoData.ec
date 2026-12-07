@@ -30,8 +30,8 @@ public:
 
    void jfields_PathFindingNodeCostInfoData()
    {
-    this.MAX_TOTAL_COST = (Integer_jclinit(), Integer_MAX_VALUE);
-    this.MAX_NODE_COST = (Integer_jclinit(), Integer_MAX_VALUE) / 10000;
+    this.MAX_TOTAL_COST = Integer_MAX_VALUE;
+    this.MAX_NODE_COST = Integer_MAX_VALUE / 10000;
    }
    PathFindingNodeCostInfoData jinit_PathFindingNodeCostInfoData_0()
    {

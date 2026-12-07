@@ -40,7 +40,7 @@ public:
    virtual void setBasicAuthentication(JString user, JString password)
    {
    }
-   virtual JObject execute_2_StringBasicArrayList(JString method, BasicArrayList params)
+   virtual JObject execute(JString method, BasicArrayList params)
    {
       NullUtil jtemp1;
         jtemp1 = NullUtil_getInstance();

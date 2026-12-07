@@ -56,23 +56,26 @@ public:
    }
    OrderView jinit_OrderView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_OrderView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp1 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp1.getRequest()));
         this.getFormData();
       }
       return this;
    }
    void getFormData()
    {
+      JObject jtemp2;
+      WeblisketSession jtemp3;
         JString id;
         id = this.request.getParameter((OrderData_jclinit(), OrderData_ID));
         if (id == null) {
-            
-            
-            id = ((JString)((void * (*)(void *))JR_method(this.getWeblisketSession().getOrder(), "getId"))(this.getWeblisketSession().getOrder()));
+            jtemp3 = this.getWeblisketSession();
+            jtemp2 = jtemp3.getOrder();
+            id = ((JString)((void * (*)(void *))JR_method(jtemp2, "getId"))(jtemp2));
         }
         this.order = (Order { }).jinit_Order_1((Basket { }).jinit_Basket_0());
         this.order.setId(id);

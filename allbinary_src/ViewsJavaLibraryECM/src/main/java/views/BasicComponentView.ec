@@ -100,7 +100,9 @@ public:
    virtual Document getDoc()
    {
       JObject jtemp2;
+      Document jtemp3;
       JObject jtemp4;
+      Node jtemp5;
       JObject jtemp6;
       JObject jtemp7;
         Document document;
@@ -108,12 +110,12 @@ public:
         jtemp2 = this.getTransformInfoInterface();
         document = ((Document)((void * (*)(void *))JR_method(jtemp2, "getDataDocument"))(jtemp2));
         jtemp4 = this.getTransformDocumentInterface();
-        
-        dataNode = ((Document)((void * (*)(void *))JR_method(jtemp4, "getDoc"))(jtemp4)).importNode(document.getFirstChild(), true);
+        jtemp3 = ((Document)((void * (*)(void *))JR_method(jtemp4, "getDoc"))(jtemp4));
+        dataNode = jtemp3.importNode(document.getFirstChild(), true);
         if (dataNode != null) {
             jtemp6 = this.getTransformDocumentInterface();
-            
-            ((Node)((void * (*)(void *))JR_method(jtemp6, "getBaseNode"))(jtemp6)).appendChild(dataNode);
+            jtemp5 = ((Node)((void * (*)(void *))JR_method(jtemp6, "getBaseNode"))(jtemp6));
+            jtemp5.appendChild(dataNode);
         }
         jtemp7 = this.getTransformDocumentInterface();
         return ((Document)((void * (*)(void *))JR_method(jtemp7, "getDoc"))(jtemp7));

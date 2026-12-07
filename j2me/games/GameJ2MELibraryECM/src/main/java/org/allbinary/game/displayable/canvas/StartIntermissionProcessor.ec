@@ -51,12 +51,15 @@ public:
    }
    virtual void process()
    {
-        
-        
-        if (((TimeDelayHelper)((void * (*)(void *))JR_method(this.gameCanvas.getStartIntermissionInterface(), "getTimeDelayHelper"))(this.gameCanvas.getStartIntermissionInterface())).isElapsedTNT(this.WAIT)) {
+      TimeDelayHelper jtemp1;
+      JObject jtemp2;
+      JObject jtemp3;
+        jtemp2 = this.gameCanvas.getStartIntermissionInterface();
+        jtemp1 = ((TimeDelayHelper)((void * (*)(void *))JR_method(jtemp2, "getTimeDelayHelper"))(jtemp2));
+        if (jtemp1.isElapsedTNT(this.WAIT)) {
             this.logUtil.putF(JR_lit("Intermission End"), this, this.commonStrings.PROCESS);
-            
-            ((void (*)(void *, bool))JR_method(this.gameCanvas.getStartIntermissionInterface(), "setEnabled"))(this.gameCanvas.getStartIntermissionInterface(), false);
+            jtemp3 = this.gameCanvas.getStartIntermissionInterface();
+            ((void (*)(void *, bool))JR_method(jtemp3, "setEnabled"))(jtemp3, false);
         }
    }
 };

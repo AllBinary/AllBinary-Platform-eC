@@ -54,7 +54,7 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             AndroidBasicTitleProgressBar progressCanvas;
             progressCanvas = ((AndroidBasicTitleProgressBar)(this.progressCanvas));
-            ((void (*)(void *, int, void *))JR_method(this.midletActivity, "onSetProgress"))(this.midletActivity, ((int) (this.progressCanvas.getValue() + this.progressCanvas.getMaxValue() / ((float) progressCanvas.getPortion()))), this.progressCanvas.getText());
+            this.midletActivity.onSetProgress(((int) (this.progressCanvas.getValue() + this.progressCanvas.getMaxValue() / progressCanvas.getPortion())), this.progressCanvas.getText());
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

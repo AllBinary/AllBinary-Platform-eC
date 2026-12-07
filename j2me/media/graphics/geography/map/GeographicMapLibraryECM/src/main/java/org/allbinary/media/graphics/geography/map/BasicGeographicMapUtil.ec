@@ -111,15 +111,14 @@ public:
    virtual Layer * getAllBinaryTiledLayerArray(BasicGeographicMap * geographicMapInterfaceArray, Layer * tiledLayerArray, int startIndex)
    {
       int jtemp1;
-      int jtemp2;
         BasicGeographicMap geographicMapInterface;
         int size;
         int count;
         geographicMapInterface = null;
         size = JR_len(geographicMapInterfaceArray);
         count = 0;
-        index--; jtemp2 = index;
-        { int index; for (index = size + startIndex; jtemp2 >= startIndex; ) {
+        
+        { int index; for (index = size + startIndex; --index >= startIndex; ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
             jtemp1 = count; count++;
             tiledLayerArray[jtemp1] = geographicMapInterface.getAllBinaryTiledLayer();
@@ -128,31 +127,32 @@ public:
    }
    virtual void move(BasicGeographicMap * geographicMapInterfaceArray, int dx, int dy)
    {
-      int jtemp4;
+      AllBinaryTiledLayer jtemp3;
         BasicGeographicMap geographicMapInterface;
         int size;
         geographicMapInterface = null;
         size = JR_len(geographicMapInterfaceArray);
-        index--; jtemp4 = index;
-        { int index; for (index = size; jtemp4 >= 0; ) {
+        
+        { int index; for (index = size; --index >= 0; ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            
-            geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy);
+            jtemp3 = geographicMapInterface.getAllBinaryTiledLayer();
+            jtemp3.moveDXY(dx, dy);
         } }
    }
    virtual void setPosition(BasicGeographicMap * geographicMapInterfaceArray, int x, int y)
    {
-      int jtemp7;
+      AllBinaryTiledLayer jtemp5;
+      AllBinaryTiledLayer jtemp6;
         BasicGeographicMap geographicMapInterface;
         int size;
         geographicMapInterface = null;
         size = JR_len(geographicMapInterfaceArray);
-        index--; jtemp7 = index;
-        { int index; for (index = size; jtemp7 >= 0; ) {
+        
+        { int index; for (index = size; --index >= 0; ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            
-            
-            geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP());
+            jtemp6 = geographicMapInterface.getAllBinaryTiledLayer();
+            jtemp5 = geographicMapInterface.getAllBinaryTiledLayer();
+            jtemp5.setPosition(x, y, jtemp6.getZP());
         } }
    }
 };

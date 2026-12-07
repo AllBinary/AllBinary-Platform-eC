@@ -73,14 +73,15 @@ public:
    }
    virtual JString * toStringArray()
    {
+      TimeDelayHelper jtemp1;
         JString * stringArray;
         int64 totalTime;
         stringArray = BaseGameStatistics::toStringArray();
         { int index; for (index = 0; index < JR_len(stringArray); index++) {
             this.ANDROID_STRING_ARRAY[index] = stringArray[index];
         } }
-        
-        totalTime = this.getTimeDelayHelper().getElapsed(this.gameTickTimeDelayHelper.startTime);
+        jtemp1 = this.getTimeDelayHelper();
+        totalTime = jtemp1.getElapsed(this.gameTickTimeDelayHelper.startTime);
         totalTime = (totalTime / 10000LL);
         this.ANDROID_STRING_ARRAY[10] = this.TOTAL_ONDRAWS;
         this.ANDROID_STRING_ARRAY[11] = JR_ofLong(this.totalOnDraws);
@@ -90,9 +91,10 @@ public:
    }
    virtual JString toString()
    {
+      TimeDelayHelper jtemp2;
         int64 totalTime;
-        
-        totalTime = this.getTimeDelayHelper().getElapsed(this.gameTickTimeDelayHelper.startTime);
+        jtemp2 = this.getTimeDelayHelper();
+        totalTime = jtemp2.getElapsed(this.gameTickTimeDelayHelper.startTime);
         totalTime = (totalTime / 1000LL);
         if (totalTime > 0LL) {
             StringMaker stringBuffer;

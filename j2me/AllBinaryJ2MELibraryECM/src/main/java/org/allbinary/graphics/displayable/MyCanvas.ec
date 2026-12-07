@@ -98,7 +98,7 @@ public:
         Canvas::setFullScreenMode(mode);
         this.displayInfo.update(this, this.canvasStrings.SET_FULL_SCREEN_MODE);
    }
-   virtual void sizeChanged_2(int w, int h)
+   virtual void sizeChanged(int w, int h)
    {
         this.displayInfo.update(this, this.canvasStrings.SIZE_CHANGED);
    }

@@ -108,6 +108,7 @@ public:
    void jfields_GameCommandCanvas()
    {
       ScreenRepaintProcessorFactory jtemp1;
+      PersistentInputMapping jtemp2;
       PlatformInputMappingFactory jtemp3;
       Features jtemp4;
       InputFeatureFactory jtemp5;
@@ -115,8 +116,8 @@ public:
     this.repaintProcessor = jtemp1.create(this);
     this.gameInputStrings = GameInputStrings_getInstance();
     jtemp3 = PlatformInputMappingFactory_getInstance();
-    
-    this.inputToGameKeyMapping = jtemp3.getPersistentInputMappingInstance().getInputMapping();
+    jtemp2 = jtemp3.getPersistentInputMappingInstance();
+    this.inputToGameKeyMapping = jtemp2.getInputMapping();
     this.gameKeyFactory = GameKeyFactory_getInstance();
     this.gameKeyEventFactory = GameKeyEventFactory_getInstance();
     this.downGameKeyEventHandler = DownGameKeyEventHandler_getInstance();
@@ -347,6 +348,7 @@ public:
       StringMaker jtemp33;
       StringMaker jtemp34;
       StringMaker jtemp35;
+      DownGameKeyEventHandlerBase jtemp36;
         {
             JR_Frame jtry3;
             Throwable jrethrow3 = null;
@@ -358,8 +360,8 @@ public:
                 GameKeyEvent gameKeyEvent;
                 gameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this, gameKey);
                 this.downGameKeyEventHandler.fireEvent(gameKeyEvent);
-                
-                this.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
+                jtemp36 = this.downGameKeyEventHandler.getInstanceForDevice(deviceId);
+                jtemp36.fireEvent(gameKeyEvent);
             } else {
                 jtemp35 = (StringMaker { }).jinit_StringMaker_0();
                 jtemp34 = jtemp35.append(this.gameInputStrings.NO_KEY);
@@ -383,6 +385,7 @@ public:
       StringMaker jtemp37;
       StringMaker jtemp38;
       StringMaker jtemp39;
+      UpGameKeyEventHandlerBase jtemp40;
         {
             JR_Frame jtry4;
             Throwable jrethrow4 = null;
@@ -394,8 +397,8 @@ public:
                 GameKeyEvent gameKeyEvent;
                 gameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this, gameKey);
                 this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
-                
-                this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
+                jtemp40 = this.upGameKeyEventHandler.getInstanceForDevice(deviceId);
+                jtemp40.fireEvent(gameKeyEvent);
             } else {
                 jtemp39 = (StringMaker { }).jinit_StringMaker_0();
                 jtemp38 = jtemp39.append(this.gameInputStrings.NO_KEY);

@@ -370,7 +370,7 @@ public:
         stringUtil = StringUtil_getInstance();
         hashMap = this.toHashMap();
         keySet = hashMap.keySet();
-        keyArray = ((void (*)(void *))JR_method(keySet, "toArray"))(keySet);
+        keyArray = ((JObject *)((void * (*)(void *))JR_method(keySet, "toArray"))(keySet));
         size = JR_len(keyArray);
         node = document.createElement((StreetAddressData_jclinit(), StreetAddressData_ADDRESS));
         { int i; for (i = 0; i < size; i++) {

@@ -49,7 +49,7 @@ public:
             canvas.addCommand(gameCommandsFactory.TOGGLE_KEYBOARD);
         }
         jtemp2 = MultiPlayerGameFeatureFactory_getInstance();
-        jtemp2.addCommands_1_Canvas(canvas);
+        jtemp2.addCommands(canvas);
    }
 };
 

@@ -68,6 +68,7 @@ public:
    }
    virtual Node toXmlNode(Document document)
    {
+      JObject jtemp1;
         TransformInfoData transformInfoData;
         Node subViewNode;
         Attr viewNameAttr;
@@ -75,8 +76,8 @@ public:
         transformInfoData = TransformInfoData_getInstance();
         subViewNode = document.createElement(transformInfoData.NAME);
         viewNameAttr = document.createAttribute(transformInfoData.NAME);
-        
-        viewNameAttr.setValue(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getName"))(this.getTransformInfoInterface())));
+        jtemp1 = this.getTransformInfoInterface();
+        viewNameAttr.setValue(((JString)((void * (*)(void *))JR_method(jtemp1, "getName"))(jtemp1)));
         componentNodeAttributes = subViewNode.getAttributes();
         componentNodeAttributes.setNamedItem(viewNameAttr);
         if (this.getMappedName() != null) {

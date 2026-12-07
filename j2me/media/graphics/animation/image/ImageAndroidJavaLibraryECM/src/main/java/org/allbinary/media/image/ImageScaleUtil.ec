@@ -77,14 +77,14 @@ public:
    }
    virtual Image createImage(ImageCache imageCache, Image originalImage, float scaleX, float scaleY, bool cached)
    {
-        JObject originalAndroidImage;
+        AndroidImageInterface originalAndroidImage;
         Bitmap originalBitmap;
         int width;
         int height;
         int index;
         bool alreadyAvailable;
-        originalAndroidImage = ((JObject)(originalImage));
-        originalBitmap = ((Bitmap)((void * (*)(void *))JR_method(originalAndroidImage, "getBitmap"))(originalAndroidImage));
+        originalAndroidImage = ((AndroidImageInterface)(originalImage));
+        originalBitmap = originalAndroidImage.getBitmap();
         width = ((int) (((float) originalBitmap.getWidth()) * scaleX));
         height = ((int) (((float) originalBitmap.getHeight()) * scaleY));
         index = this.imageBasicArrayList.indexOf(originalImage);
@@ -116,6 +116,7 @@ public:
    }
    Image getScaledImage(ImageCache imageCache, Image originalImage, float scaleX, float scaleY, int width, int height, bool cached)
    {
+      Graphics jtemp2;
         Image image;
         image = (NullImage_jclinit(), NullImage_NULL_IMAGE);
         if (cached) {
@@ -128,8 +129,8 @@ public:
             Matrix matrix;
             matrix = (Matrix { }).jinit_Matrix_0();
             this.scale(image, matrix, scaleX, scaleY);
-            
-            image.getGraphics().drawImage(originalImage, 0, 0, this.anchor);
+            jtemp2 = image.getGraphics();
+            jtemp2.drawImage(originalImage, 0, 0, this.anchor);
             return image;
         } else {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Not Mutable")));
@@ -139,7 +140,7 @@ public:
    {
         Canvas canvas;
         matrix.setScale(scaleX, scaleY);
-        canvas = ((Canvas)((void * (*)(void *))JR_method((((JObject)(image))), "getCanvas"))((((JObject)(image)))));
+        canvas = (((AndroidImageInterface)(image))).getCanvas();
         canvas.concat(matrix);
    }
 };

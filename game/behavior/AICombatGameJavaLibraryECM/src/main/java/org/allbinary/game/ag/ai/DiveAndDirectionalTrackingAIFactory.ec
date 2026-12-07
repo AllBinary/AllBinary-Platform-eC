@@ -61,7 +61,7 @@ public:
         }
         jtemp1 = (BasicProbabilityAIDataFactory { }).jinit_BasicProbabilityAIDataFactory_0();
         hashtable2 = jtemp1.getInstance();
-        hashtable2.put_2_ObjectObject((BasicAI_jclinit(), BasicAI_AI_VISITOR), LastKeyAIVisitorFactory_getInstance());
+        hashtable2.put((BasicAI_jclinit(), BasicAI_AI_VISITOR), LastKeyAIVisitorFactory_getInstance());
         jtemp2 = (BasicRandomAIFactory { }).jinit_BasicRandomAIFactory_0();
         artificialIntelligenceInterface = jtemp2.getInstance3(hashtable2, ownerLayerInterface, gameInput);
         return (DiveAndDirectionalTrackingAI { }).jinit_DiveAndDirectionalTrackingAI_4(ownerLayerInterface, artificialIntelligenceInterface, gameInput, ((Visitor)(visitorCanBeNull)));

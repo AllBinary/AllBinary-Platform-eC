@@ -213,7 +213,7 @@ public:
                         GPoint cellPoint;
                         positionedLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]));
                         cellPoint = geographicMapCellPosition.getPoint();
-                        positionedLayer.setPosition_3(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ());
+                        positionedLayer.setPosition(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ());
                         positionedLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface);
                     }
                     rtsLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]));
@@ -354,7 +354,7 @@ public:
         this.dropCellPositionHistory.addAll(occupyList, layerInterface);
         rtsPlayerGameInput = ((RTSPlayerGameInput)(((PlayerGameInput)((void * (*)(void *))JR_method(rtsPlayerLayerInterface, "getPlayerGameInput"))(rtsPlayerLayerInterface))));
         rtsPlayerGameInput.setSelectedRTSLayer(layerInterface, this.getSelectedGeographicCellPosition());
-        layerManager.append_1_AllBinaryLayer(layerInterface);
+        layerManager.append(layerInterface);
         ((void (*)(void *, void *))JR_method(rtsPlayerLayerInterface, "add"))(rtsPlayerLayerInterface, BuildingSound_getInstance());
         if (!((bool (*)(void *))JR_method(rtsPlayerLayerInterface, "implmentsArtificialIntelligenceCompositeInterface"))(rtsPlayerLayerInterface)) {
             jtemp33 = GameNotificationEventHandler_getInstance();

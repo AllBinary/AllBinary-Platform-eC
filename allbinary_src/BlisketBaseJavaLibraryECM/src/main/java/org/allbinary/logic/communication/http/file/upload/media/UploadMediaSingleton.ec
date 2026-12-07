@@ -69,7 +69,7 @@ public:
         this.writerFileTypesHashMap = jtemp2.createHashMap();
         hashMap = MediaData_toHashMap();
         set_ = hashMap.keySet();
-        mediaDataNameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        mediaDataNameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(mediaDataNameArray);
         { int index; for (index = 0; index < size; index++) {
             JString mediaDataName;

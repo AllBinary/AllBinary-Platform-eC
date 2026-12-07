@@ -210,7 +210,7 @@ public:
             } }
             stringBuffer.append(this.sqlStrings.WHERE);
             set_ = whereKeyValuePairs.keySet();
-            keyArray2 = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+            keyArray2 = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
             size2 = JR_len(keyArray2);
             { int i; for (i = 0; i < size2; i++) {
                 JString key;
@@ -310,7 +310,7 @@ public:
             int size;
             JString sqlStatement;
             set_ = keysAndValues.keySet();
-            keyArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
             size = JR_len(keyArray);
             { int i; for (i = 0; i < size; i++) {
                 JString key;
@@ -423,7 +423,7 @@ public:
             ResultSetMetaData resultSetMetaData;
             result = null;
             set_ = keysAndValues.keySet();
-            keyArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
             size = JR_len(keyArray);
             { int index; for (index = 0; index < size; index++) {
                 JString key;
@@ -513,7 +513,7 @@ public:
             ResultSetMetaData resultSetMetaData;
             rows = (BasicArrayListD { }).jinit_BasicArrayListD_0();
             set_ = keysAndValues.keySet();
-            keyArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
             size = JR_len(keyArray);
             { int index; for (index = 0; index < size; index++) {
                 JString key;
@@ -667,7 +667,7 @@ public:
             set_ = whereKeyValuePairs.keySet();
             key = null;
             value = null;
-            keyArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
             size = JR_len(keyArray);
             { int index; for (index = 0; index < size; index++) {
                 key = ((JString)(keyArray[index]));

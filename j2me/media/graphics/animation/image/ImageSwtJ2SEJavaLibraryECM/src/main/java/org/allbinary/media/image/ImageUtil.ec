@@ -83,7 +83,7 @@ public:
    virtual Image create(int width, int height)
    {
         EclipseDisplay display;
-        display = (BareMain_jclinit(), BareMain_shell).getDisplay();
+        display = BareMain_shell.getDisplay();
         return (Image { }).jinit_Image_3_Deviceintint(display, width, height);
    }
    virtual Image * createBufferedImage(Image * bufferedImageArray, int percent, bool scale)
@@ -166,6 +166,8 @@ public:
       StringMaker jtemp15;
       StringMaker jtemp16;
       StringMaker jtemp17;
+      Rectangle jtemp18;
+      Rectangle jtemp19;
         ImageData imageData;
         float width;
         float height;
@@ -218,7 +220,7 @@ public:
             jtemp13 = jtemp14.appendfloat(dy);
             this.logUtil.putF(jtemp13.toString(), this, this.CREATE_BUFFERED_IMAGE);
         }
-        newBufferedImage = (Image { }).jinit_Image_3_Deviceintint((BareMain_jclinit(), BareMain_shell).getDisplay(), newWidth, newHeight);
+        newBufferedImage = (Image { }).jinit_Image_3_Deviceintint(BareMain_shell.getDisplay(), newWidth, newHeight);
         gc = (GC { }).jinit_GC_1(newBufferedImage);
         affineTransform = (Transform { }).jinit_Transform_1(gc.getDevice());
         affineTransform.scale(ratioX, ratioY);
@@ -226,9 +228,9 @@ public:
         gc.setTransform(affineTransform);
         gc.setAntialias((SWT_jclinit(), SWT_ON));
         gc.setInterpolation((SWT_jclinit(), SWT_HIGH));
-        
-        
-        gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, 0, 0, newWidth, newHeight);
+        jtemp18 = bufferedImage.getBounds();
+        jtemp19 = bufferedImage.getBounds();
+        gc.drawImage(bufferedImage, 0, 0, jtemp18.width, jtemp19.height, 0, 0, newWidth, newHeight);
         gc.dispose();
         return newBufferedImage;
    }

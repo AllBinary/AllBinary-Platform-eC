@@ -50,7 +50,7 @@ public:
         AndroidGameStatistics::initView(view);
         
         this.frameProcessingTimeElapsed = this.getTimeDelayHelper().getStartTime();
-        this.bestFrameProcessingTime = (Integer_jclinit(), Integer_MAX_VALUE);
+        this.bestFrameProcessingTime = Integer_MAX_VALUE;
         this.worstFrameProcessingTime = 0;
    }
    virtual void nextFrame()

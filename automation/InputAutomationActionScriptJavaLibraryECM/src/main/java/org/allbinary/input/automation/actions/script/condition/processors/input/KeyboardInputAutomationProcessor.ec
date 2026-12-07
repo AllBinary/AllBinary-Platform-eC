@@ -68,7 +68,7 @@ void KeyboardInputAutomationProcessor_process(JObject keyActionScriptInputInterf
                     ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyPress"))(inputRobotInterface, integer[index]);
                 }
             } }
-            Thread_sleep_1(((int (*)(void *))JR_method(keyActionScriptInputInterface, "getTime"))(keyActionScriptInputInterface));
+            Thread_sleep(((int (*)(void *))JR_method(keyActionScriptInputInterface, "getTime"))(keyActionScriptInputInterface));
             
             { int index; for (index = JR_len(((Integer *)((void * (*)(void *))JR_method(keyActionScriptInputInterface, "getKeyArray"))(keyActionScriptInputInterface))) - 1; index >= 0; index--) {
                 if (((bool (*)(void *))JR_method(keyActionScriptInputInterface, "isRelease"))(keyActionScriptInputInterface)) {
@@ -83,7 +83,7 @@ void KeyboardInputAutomationProcessor_process(JObject keyActionScriptInputInterf
                 if (((bool (*)(void *))JR_method(keyActionScriptInputInterface, "isPress"))(keyActionScriptInputInterface)) {
                     ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyPress"))(inputRobotInterface, integer[index]);
                 }
-                Thread_sleep_1(((int (*)(void *))JR_method(keyActionScriptInputInterface, "getTime"))(keyActionScriptInputInterface));
+                Thread_sleep(((int (*)(void *))JR_method(keyActionScriptInputInterface, "getTime"))(keyActionScriptInputInterface));
                 if (((bool (*)(void *))JR_method(keyActionScriptInputInterface, "isRelease"))(keyActionScriptInputInterface)) {
                     ((void (*)(void *, void *))JR_method(inputRobotInterface, "keyRelease"))(inputRobotInterface, integer[index]);
                 }
@@ -91,7 +91,7 @@ void KeyboardInputAutomationProcessor_process(JObject keyActionScriptInputInterf
                 toLong = 0;
                 while (!timeHelper.isTimeTNT() || toLong > 6000) {
                     toLong++;
-                    Thread_sleep_1(50);
+                    Thread_sleep(50);
                 }
             } }
         }

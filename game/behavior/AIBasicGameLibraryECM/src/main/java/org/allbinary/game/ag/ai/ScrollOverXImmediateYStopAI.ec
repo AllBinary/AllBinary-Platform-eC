@@ -56,16 +56,16 @@ public:
         height = ownerLayerInterface.getHeight();
         displayInfo = DisplayInfoSingleton_getInstance();
         if (x2 > displayInfo.getLastWidth()) {
-            ownerLayerInterface.setPosition_3(0, y, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition(0, y, ownerLayerInterface.getZP());
         }
         if (y2 > displayInfo.getLastHeight()) {
-            ownerLayerInterface.setPosition_3(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP());
         }
         if (x < 0) {
-            ownerLayerInterface.setPosition_3(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP());
         }
         if (y < 0) {
-            ownerLayerInterface.setPosition_3(x, 0, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition(x, 0, ownerLayerInterface.getZP());
         }
    }
 };

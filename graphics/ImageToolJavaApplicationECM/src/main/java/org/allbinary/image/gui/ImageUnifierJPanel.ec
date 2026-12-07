@@ -167,6 +167,8 @@ public:
    {
       ImageProcessorInput jtemp2;
       ImageUtil jtemp4;
+      ImageUnifierCell jtemp5;
+      ImageUnifierCell jtemp6;
       Double jtemp7;
         {
             JR_Frame jtry2;
@@ -186,10 +188,10 @@ public:
                 BufferedImage bufferedImage;
                 
                 indexedImageIcon = ((ImageIconUnique)(this.imageJList.getModel().getElementAt(index)));
-                
-                
+                jtemp5 = this.imageUnifierProperties.getImageUnifierCell();
+                jtemp6 = this.imageUnifierProperties.getImageUnifierCell();
                 jtemp4 = ImageUtil_getInstance();
-                bufferedImage = jtemp4.createBufferedImage_4(bufferedImageArray[indexedImageIcon.getId()], this.imageUnifierProperties.getImageUnifierCell().getWidth(), this.imageUnifierProperties.getImageUnifierCell().getHeight(), false);
+                bufferedImage = jtemp4.createBufferedImage_4(bufferedImageArray[indexedImageIcon.getId()], jtemp5.getWidth(), jtemp6.getHeight(), false);
                 tempBufferedImageArray[index] = bufferedImage;
             } }
             totalImages = this.imageUnifierProperties.getRows() * this.imageUnifierProperties.getColumns();
@@ -223,6 +225,8 @@ public:
    {
       ImageProcessorInput jtemp8;
       ImageUtil jtemp10;
+      ImageUnifierCell jtemp11;
+      ImageUnifierCell jtemp12;
         {
             JR_Frame jtry3;
             Throwable jrethrow3 = null;
@@ -241,10 +245,10 @@ public:
                 BufferedImage bufferedImage;
                 
                 indexedImageIcon = ((ImageIconUnique)(this.imageJList.getModel().getElementAt(index)));
-                
-                
+                jtemp11 = this.imageUnifierProperties.getImageUnifierCell();
+                jtemp12 = this.imageUnifierProperties.getImageUnifierCell();
                 jtemp10 = ImageUtil_getInstance();
-                bufferedImage = jtemp10.createBufferedImage_4(bufferedImageArray[indexedImageIcon.getId()], this.imageUnifierProperties.getImageUnifierCell().getWidth(), this.imageUnifierProperties.getImageUnifierCell().getHeight(), false);
+                bufferedImage = jtemp10.createBufferedImage_4(bufferedImageArray[indexedImageIcon.getId()], jtemp11.getWidth(), jtemp12.getHeight(), false);
                 tempBufferedImageArray[index] = bufferedImage;
             } }
             totalImages = this.imageUnifierProperties.getRows() * this.imageUnifierProperties.getColumns();
@@ -288,9 +292,9 @@ public:
             double cellRatio;
             JString cellRatioString;
             this.imageUnifierProperties = (ImageUnifierProperties { }).jinit_ImageUnifierProperties_0();
-            this.imageUnifierProperties.setRows((Integer { }).jinit_Integer_1(this.rowsJTextField.getText()));
-            this.imageUnifierProperties.setColumns((Integer { }).jinit_Integer_1(this.columnsJTextField.getText()));
-            imageUnifierCell = (ImageUnifierCell { }).jinit_ImageUnifierCell_2((Integer { }).jinit_Integer_1(this.cellWidthJTextField.getText()), (Integer { }).jinit_Integer_1(this.cellHeightJTextField.getText()));
+            this.imageUnifierProperties.setRows((Integer { }).jinit_Integer_1_String(this.rowsJTextField.getText()));
+            this.imageUnifierProperties.setColumns((Integer { }).jinit_Integer_1_String(this.columnsJTextField.getText()));
+            imageUnifierCell = (ImageUnifierCell { }).jinit_ImageUnifierCell_2((Integer { }).jinit_Integer_1_String(this.cellWidthJTextField.getText()), (Integer { }).jinit_Integer_1_String(this.cellHeightJTextField.getText()));
             this.imageUnifierProperties.setImageUnifierCell(imageUnifierCell);
             cellRatio = (((double) imageUnifierCell.getWidth()) / imageUnifierCell.getHeight());
             jtemp19 = (Double { }).jinit_Double_1(cellRatio);
@@ -400,7 +404,7 @@ public:
         
         
         
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.TRAILING).addComponent(this.jButton1, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addGroup(jPanel1Layout.createSequentialGroup().addComponent(this.upJButton, GroupLayout_PREFERRED_SIZE, 71, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 10, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.downJButton, GroupLayout_PREFERRED_SIZE, 70, GroupLayout_PREFERRED_SIZE)).addComponent(this.fudgeItJButton, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(this.jLabel3).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 99, GroupLayout_PREFERRED_SIZE)).addGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(this.jLabel4).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 96, GroupLayout_PREFERRED_SIZE)).addComponent(this.avgRatioJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.jLabel6, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.cellRatioJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.jLabel5, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.cellHeightJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.cellWidthJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.jButton2, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE)).addGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel2).addComponent(this.jLabel1)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.rowsJTextField, GroupLayout_DEFAULT_SIZE, 103, (Short_jclinit(), Short_MAX_VALUE)).addGroup(jPanel1Layout.createSequentialGroup().addComponent(this.columnsJTextField, GroupLayout_DEFAULT_SIZE, 102, (Short_jclinit(), Short_MAX_VALUE)).addGap(1, 1, 1)))).addComponent(this.jButtonOrder, GroupLayout_DEFAULT_SIZE, 151, (Short_jclinit(), Short_MAX_VALUE))).addContainerGap()));
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.TRAILING).addComponent(this.jButton1, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(this.upJButton, GroupLayout_PREFERRED_SIZE, 71, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 10, Short_MAX_VALUE).addComponent(this.downJButton, GroupLayout_PREFERRED_SIZE, 70, GroupLayout_PREFERRED_SIZE)).addComponent(this.fudgeItJButton, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(this.jLabel3).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 99, GroupLayout_PREFERRED_SIZE)).addGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(this.jLabel4).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 96, GroupLayout_PREFERRED_SIZE)).addComponent(this.avgRatioJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addComponent(this.jLabel6, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addComponent(this.cellRatioJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addComponent(this.jLabel5, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addComponent(this.cellHeightJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addComponent(this.cellWidthJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addComponent(this.jButton2, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).addGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel2).addComponent(this.jLabel1)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.rowsJTextField, GroupLayout_DEFAULT_SIZE, 103, Short_MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(this.columnsJTextField, GroupLayout_DEFAULT_SIZE, 102, Short_MAX_VALUE).addGap(1, 1, 1)))).addComponent(this.jButtonOrder, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE)).addContainerGap()));
         
         
         
@@ -439,7 +443,7 @@ public:
         
         
         
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(this.jButton1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.upJButton).addComponent(this.downJButton)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jButtonOrder).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.fudgeItJButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel2).addComponent(this.columnsJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel1).addComponent(this.rowsJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel3).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.cellWidthJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel4).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.cellHeightJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jButton2).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.cellRatioJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addGap(7, 7, 7).addComponent(this.jLabel6).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.avgRatioJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addGap(66, 66, 66)));
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(this.jButton1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.upJButton).addComponent(this.downJButton)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jButtonOrder).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.fudgeItJButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel2).addComponent(this.columnsJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.jLabel1).addComponent(this.rowsJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel3).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.cellWidthJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel4).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.cellHeightJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jButton2).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE).addComponent(this.cellRatioJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addGap(7, 7, 7).addComponent(this.jLabel6).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.avgRatioJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addGap(66, 66, 66)));
         layout = (GroupLayout { }).jinit_GroupLayout_1(this);
         this.setLayout(layout);
         
@@ -448,14 +452,14 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout_PREFERRED_SIZE, 84, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jPanel1, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jScrollPane2, GroupLayout_DEFAULT_SIZE, 527, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout_PREFERRED_SIZE, 84, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jPanel1, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jScrollPane2, GroupLayout_DEFAULT_SIZE, 527, Short_MAX_VALUE)));
         
         
         
         
         
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.TRAILING).addComponent(this.jPanel1, GroupLayout_Alignment.LEADING, 0, 445, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.jScrollPane2, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 445, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.jScrollPane1, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 445, (Short_jclinit(), Short_MAX_VALUE))).addContainerGap()));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.TRAILING).addComponent(this.jPanel1, GroupLayout_Alignment.LEADING, 0, 445, Short_MAX_VALUE).addComponent(this.jScrollPane2, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 445, Short_MAX_VALUE).addComponent(this.jScrollPane1, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 445, Short_MAX_VALUE)).addContainerGap()));
    }
    void jButton2ActionPerformed(ActionEvent evt)
    {

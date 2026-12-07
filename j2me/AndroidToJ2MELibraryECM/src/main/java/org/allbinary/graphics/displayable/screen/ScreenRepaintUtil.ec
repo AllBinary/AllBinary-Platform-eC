@@ -47,7 +47,7 @@ void ScreenRepaintUtil_repaint(Displayable displayable)
 {
         Canvas canvas;
         canvas = ((Canvas)(displayable));
-        canvas.repaint_0();
+        canvas.repaint();
 }
 
 

@@ -105,8 +105,9 @@ public:
    }
    virtual void showDialog()
    {
-        
-        this.alwaysActionScriptConditionJPanel.getAlwaysActionJDialog().setVisible(true);
+      JDialog jtemp3;
+        jtemp3 = this.alwaysActionScriptConditionJPanel.getAlwaysActionJDialog();
+        jtemp3.setVisible(true);
    }
    virtual HashMap toHashMap()
    {

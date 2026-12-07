@@ -52,9 +52,11 @@ public:
    }
    virtual void process()
    {
+      TimeDelayHelper jtemp1;
+      HighScoresPaintable jtemp2;
         if (this.gameCanvas.isHighScoreSubmitted()) {
-            
-            if (this.gameCanvas.getGameStateTimeHelper().isElapsedTNT(this.WAIT)) {
+            jtemp1 = this.gameCanvas.getGameStateTimeHelper();
+            if (jtemp1.isElapsedTNT(this.WAIT)) {
                 if (this.gameCanvas.getGameState() == this.gameStateFactory.SHOW_END_RESULT_GAME_STATE) {
                     HighScoresHelperBase highScoresBase;
                     HighScores highScores;
@@ -62,8 +64,8 @@ public:
                     highScores = highScoresBase.getSelectedHighScores();
                     if (highScores != NullHighScoresSingletonFactory_getInstance()) {
                         highScoresBase.selectHighScores();
-                        
-                        this.gameCanvas.getRealHighScoresPaintable().setHighScores(highScores);
+                        jtemp2 = this.gameCanvas.getRealHighScoresPaintable();
+                        jtemp2.setHighScores(highScores);
                         this.gameCanvas.setGameState(this.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE);
                         this.gameCanvas.setHighScoresPaintable(this.gameCanvas.getRealHighScoresPaintable());
                     }

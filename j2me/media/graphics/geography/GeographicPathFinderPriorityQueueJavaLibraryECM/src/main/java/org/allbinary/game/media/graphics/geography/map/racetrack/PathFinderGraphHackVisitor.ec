@@ -36,7 +36,7 @@ public:
       }
       return this;
    }
-   virtual void visit_3_ObjectBasicArrayListBasicArrayList(JObject graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
+   virtual void visit(JObject graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
    {
         this.fixStart(graph, startPathFindingNodeList);
         this.fixEnd(graph, endPathFindingNodeList);
@@ -57,7 +57,7 @@ public:
    void removeOverPassEdges(BasicArrayList pathList)
    {
    }
-   virtual bool isValid_1_Object(JObject graphPath)
+   virtual bool isValid(JObject graphPath)
    {
         return false;
    }

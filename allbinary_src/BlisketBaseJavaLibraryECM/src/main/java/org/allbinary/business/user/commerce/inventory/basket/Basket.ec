@@ -102,14 +102,14 @@ public:
             items = itemsAndNumberInBasket.keySet();
             product = null;
             weightFloat = null;
-            itemArray = ((void (*)(void *))JR_method(items, "toArray"))(items);
+            itemArray = ((JObject *)((void * (*)(void *))JR_method(items, "toArray"))(items));
             size = JR_len(itemArray);
             { int index; for (index = 0; index < size; index++) {
                 product = JString_copy(((JString)(itemArray[index])));
                 jtemp3 = (InventoryEntity { }).jinit_InventoryEntity_0();
-                weightFloat = (Float { }).jinit_Float_1_float(jtemp3.getWeight(product));
+                weightFloat = (Float { }).jinit_Float_1_String(jtemp3.getWeight(product));
                 jtemp4 = this.getNumberOf(product);
-                weightFloat = (Float { }).jinit_Float_1_float(jtemp4.floatValue() * weightFloat.floatValue());
+                weightFloat = (Float { }).jinit_Float_1(jtemp4.floatValue() * weightFloat.floatValue());
                 totalWeight.add_1_String(weightFloat.toString());
             } }
         }
@@ -151,7 +151,7 @@ public:
             items = itemsAndNumberInBasket.keySet();
             inventoryEntityFactory = InventoryEntityFactory_getInstance();
             inventoryEntity = ((InventoryEntity)(inventoryEntityFactory.getInventoryEntityInstance()));
-            itemArray = ((void (*)(void *))JR_method(items, "toArray"))(items);
+            itemArray = ((JObject *)((void * (*)(void *))JR_method(items, "toArray"))(items));
             size = JR_len(itemArray);
             { int index; for (index = 0; index < size; index++) {
                 JString product;
@@ -161,7 +161,7 @@ public:
                 itemInterface = inventoryEntity.getItem(product);
                 productTotal = ((Money)((void * (*)(void *))JR_method(itemInterface, "getPrice"))(itemInterface));
                 jtemp5 = this.getNumberOf(product);
-                productTotal.multiply_1_int(jtemp5.intValue());
+                productTotal.multiply_1_Float(jtemp5.intValue());
                 subTotal.add_1_String(productTotal.toString());
             } }
         }

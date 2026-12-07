@@ -36,13 +36,12 @@ public:
    }
    virtual GeographicMapCellType * getCellTypeAt(BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
    {
-      int jtemp1;
         int size;
         GeographicMapCellType cellType;
         size = JR_len(geographicMapInterfaceArray);
         cellType = (GeographicMapCellType_jclinit(), GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE);
-        index--; jtemp1 = index;
-        { int index; for (index = size; jtemp1 >= 0; ) {
+        
+        { int index; for (index = size; --index >= 0; ) {
             cellType = geographicMapInterfaceArray[index].getCellTypeAt(geographicMapCellPosition);
             geographicMapCellTypeArray[index] = cellType;
         } }

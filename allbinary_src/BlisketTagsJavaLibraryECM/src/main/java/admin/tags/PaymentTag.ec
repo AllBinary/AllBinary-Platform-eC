@@ -105,6 +105,7 @@ public:
    {
       StdUtil jtemp3;
       StoreFrontData jtemp4;
+      JString jtemp5;
       LogConfigTypeFactory jtemp6;
         {
             JR_Frame jtry2;
@@ -117,8 +118,8 @@ public:
                 jtemp4 = StoreFrontData_getInstance();
                 this.propertiesHashMap.put(jtemp4.NAME, this.storeName);
                 if (this.getCommand() != null) {
-                    
-                    if (this.getCommand().compareTo((PaymentData_jclinit(), PaymentData_SELECT)) == 0) {
+                    jtemp5 = this.getCommand();
+                    if (jtemp5.compareTo((PaymentData_jclinit(), PaymentData_SELECT)) == 0) {
                         JString output;
                         output = this.select();
                         jtemp6 = LogConfigTypeFactory_getInstance();

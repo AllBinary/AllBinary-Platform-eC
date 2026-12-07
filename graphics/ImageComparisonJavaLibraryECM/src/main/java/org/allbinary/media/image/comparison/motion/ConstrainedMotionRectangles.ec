@@ -51,19 +51,22 @@ public:
    }
    virtual void applyMotionRectangleConstraints(MotionRectangles motionRectangles)
    {
+      BasicArrayList jtemp1;
+      ImageComparisonResult jtemp2;
       JObject jtemp3;
       JObject jtemp4;
       JObject jtemp5;
       JObject jtemp6;
+      ImageComparisonResult jtemp7;
         BufferedImage * bufferedImageArray;
         BufferedImage bufferedImage;
         BasicArrayList vector;
         BasicArrayList vector2;
         int size;
-        
-        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Start - Size Before: ")), JR_ofInt(motionRectangles.getVector().size())), this, JR_lit("applyMotionRectangleConstraints"));
-        
-        bufferedImageArray = motionRectangles.getImageComparisonResult().getBufferedImages();
+        jtemp1 = motionRectangles.getVector();
+        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Start - Size Before: ")), JR_ofInt(jtemp1.size())), this, JR_lit("applyMotionRectangleConstraints"));
+        jtemp2 = motionRectangles.getImageComparisonResult();
+        bufferedImageArray = jtemp2.getBufferedImages();
         bufferedImage = bufferedImageArray[1];
         vector = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         vector2 = motionRectangles.getVector();
@@ -92,9 +95,9 @@ public:
             if (isTooBig) {
                 continue;
             }
-            
+            jtemp7 = this.getImageComparisonResult();
             jtemp6 = this.getMotionRectangleConstraintsInterface();
-            isValid = ((bool (*)(void *, void *, void *, void *))JR_method(jtemp6, "isValid"))(jtemp6, this.getImageComparisonResult().getFrameTwo(), bufferedImage, motionRectangle.getRectangle());
+            isValid = ((bool (*)(void *, void *, void *, void *))JR_method(jtemp6, "isValid"))(jtemp6, jtemp7.getFrameTwo(), bufferedImage, motionRectangle.getRectangle());
             if (!isValid) {
                 continue;
             }

@@ -111,13 +111,14 @@ public:
    virtual AbPath getRootFilePath()
    {
       StringUtil jtemp2;
+      JObject jtemp3;
         AbPath rootAbPath;
         JObject categoryInterface;
         jtemp2 = StringUtil_getInstance();
         rootAbPath = (AbPath { }).jinit_AbPath_2((Category_jclinit(), Category_NOT_ROOT), jtemp2.EMPTY_STRING);
         categoryInterface = ((JObject)((void * (*)(void *))JR_method(this.categoryHierarchyInterface, "getRoot"))(this.categoryHierarchyInterface));
-        
-        if (((bool (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)), "isRoot"))(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)))) {
+        jtemp3 = ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface));
+        if (((bool (*)(void *))JR_method(jtemp3, "isRoot"))(jtemp3)) {
             JObject rootCategoryPropertiesInterface;
             rootCategoryPropertiesInterface = ((JObject)(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface))));
             rootAbPath = ((AbPath)((void * (*)(void *))JR_method(rootCategoryPropertiesInterface, "getRootFilePath"))(rootCategoryPropertiesInterface));
@@ -127,20 +128,22 @@ public:
    virtual AbPath getFilePath()
    {
       AbPath jtemp4;
+      AbPath jtemp5;
       JObject jtemp6;
       JObject jtemp7;
         jtemp6 = this.getProperties();
         jtemp4 = this.getRootFilePath();
-        
+        jtemp5 = ((AbPath)((void * (*)(void *, void *))JR_method(jtemp6, "getPath"))(jtemp6, this.getHierarchy()));
         jtemp7 = this.getProperties();
-        return (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(jtemp4.toString()), JR_ofString(((AbPath)((void * (*)(void *, void *))JR_method(jtemp6, "getPath"))(jtemp6, this.getHierarchy())).toString())), ((JString)((void * (*)(void *))JR_method(jtemp7, "getFileName"))(jtemp7)));
+        return (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofString(jtemp4.toString()), JR_ofString(jtemp5.toString())), ((JString)((void * (*)(void *))JR_method(jtemp7, "getFileName"))(jtemp7)));
    }
    virtual AbPath getWebAppPath()
    {
+      JObject jtemp8;
         JObject categoryInterface;
         categoryInterface = ((JObject)((void * (*)(void *))JR_method(this.categoryHierarchyInterface, "getRoot"))(this.categoryHierarchyInterface));
-        
-        return ((AbPath)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)), "getWebAppPath"))(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface))));
+        jtemp8 = ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface));
+        return ((AbPath)((void * (*)(void *))JR_method(jtemp8, "getWebAppPath"))(jtemp8));
    }
    virtual AbPath getPath()
    {
@@ -175,6 +178,9 @@ public:
    }
    virtual bool removeChild(JObject categoryInterface)
    {
+      JString jtemp11;
+      JObject jtemp12;
+      JObject jtemp13;
         BasicArrayList removalVector;
         bool bool_return;
         int size;
@@ -187,10 +193,10 @@ public:
                 JObject currentCategoryInterface;
                 anyType = this.childCategoryVector.get_(index);
                 currentCategoryInterface = ((JObject)(anyType));
-                
-                
-                
-                if (((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(currentCategoryInterface, "getProperties"))(currentCategoryInterface)), "getValue"))(((JObject)((void * (*)(void *))JR_method(currentCategoryInterface, "getProperties"))(currentCategoryInterface)))).compareTo(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)), "getValue"))(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface))))) == 0) {
+                jtemp13 = ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface));
+                jtemp12 = ((JObject)((void * (*)(void *))JR_method(currentCategoryInterface, "getProperties"))(currentCategoryInterface));
+                jtemp11 = ((JString)((void * (*)(void *))JR_method(jtemp12, "getValue"))(jtemp12));
+                if (jtemp11.compareTo(((JString)((void * (*)(void *))JR_method(jtemp13, "getValue"))(jtemp13))) == 0) {
                     removalVector.add(currentCategoryInterface);
                     bool_return = true;
                 }
@@ -214,6 +220,10 @@ public:
    }
    bool removeDuplicateChild(JObject categoryInterface)
    {
+      JString jtemp14;
+      JObject jtemp15;
+      JString jtemp16;
+      JObject jtemp17;
         BasicArrayList removalVector;
         bool bool_return;
         int size;
@@ -226,9 +236,9 @@ public:
             if (this.PROPERTIES == this.typeVector.get_(index)) {
                 JObject categoryPropertiesInterface;
                 categoryPropertiesInterface = ((JObject)(anyType));
-                
-                
-                if (((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)), "getValue"))(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)))).compareTo(((JString)((void * (*)(void *))JR_method(categoryPropertiesInterface, "getValue"))(categoryPropertiesInterface))) == 0) {
+                jtemp17 = ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface));
+                jtemp16 = ((JString)((void * (*)(void *))JR_method(jtemp17, "getValue"))(jtemp17));
+                if (jtemp16.compareTo(((JString)((void * (*)(void *))JR_method(categoryPropertiesInterface, "getValue"))(categoryPropertiesInterface))) == 0) {
                     removalVector.add(categoryPropertiesInterface);
                     bool_return = true;
                     break;
@@ -238,9 +248,9 @@ public:
                 JObject categoryPropertiesInterface;
                 existingCategoryInterface = ((JObject)(anyType));
                 categoryPropertiesInterface = ((JObject)((void * (*)(void *))JR_method(existingCategoryInterface, "getProperties"))(existingCategoryInterface));
-                
-                
-                if (((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)), "getValue"))(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)))).compareTo(((JString)((void * (*)(void *))JR_method(categoryPropertiesInterface, "getValue"))(categoryPropertiesInterface))) == 0) {
+                jtemp15 = ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface));
+                jtemp14 = ((JString)((void * (*)(void *))JR_method(jtemp15, "getValue"))(jtemp15));
+                if (jtemp14.compareTo(((JString)((void * (*)(void *))JR_method(categoryPropertiesInterface, "getValue"))(categoryPropertiesInterface))) == 0) {
                     removalVector.add(existingCategoryInterface);
                     bool_return = true;
                     break;
@@ -279,9 +289,12 @@ public:
    }
    virtual Boolean isValid()
    {
+      Boolean jtemp18;
+      Boolean jtemp19;
+      Boolean jtemp20;
         int size;
-        
-        if (!((Boolean)((void * (*)(void *))JR_method(this.categoryPropertiesInterface, "isValid"))(this.categoryPropertiesInterface)).booleanValue()) {
+        jtemp18 = ((Boolean)((void * (*)(void *))JR_method(this.categoryPropertiesInterface, "isValid"))(this.categoryPropertiesInterface));
+        if (!jtemp18.booleanValue()) {
             return false;
         }
         size = this.childCategoryVector.size();
@@ -291,15 +304,15 @@ public:
             if (this.PROPERTIES == this.typeVector.get_(index)) {
                 JObject categoryPropertiesInterface;
                 categoryPropertiesInterface = ((JObject)(anyType));
-                
-                if (!((Boolean)((void * (*)(void *))JR_method(categoryPropertiesInterface, "isValid"))(categoryPropertiesInterface)).booleanValue()) {
+                jtemp20 = ((Boolean)((void * (*)(void *))JR_method(categoryPropertiesInterface, "isValid"))(categoryPropertiesInterface));
+                if (!jtemp20.booleanValue()) {
                     return false;
                 }
             } else if (this.CATEGORY == this.typeVector.get_(index)) {
                 JObject categoryInterface;
                 categoryInterface = ((JObject)(anyType));
-                
-                if (!((Boolean)((void * (*)(void *))JR_method(categoryInterface, "isValid"))(categoryInterface)).booleanValue()) {
+                jtemp19 = ((Boolean)((void * (*)(void *))JR_method(categoryInterface, "isValid"))(categoryInterface));
+                if (!jtemp19.booleanValue()) {
                     return false;
                 }
             }

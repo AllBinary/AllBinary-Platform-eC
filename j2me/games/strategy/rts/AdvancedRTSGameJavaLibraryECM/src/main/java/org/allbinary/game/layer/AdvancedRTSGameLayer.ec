@@ -108,11 +108,12 @@ public:
    }
    virtual void updateWaypointBehavior(BasicGeographicMap geographicMapInterface)
    {
+      WaypointBase jtemp4;
       WaypointBehaviorBase jtemp5;
         RTSLayer::updateWaypointBehavior(geographicMapInterface);
         jtemp5 = this.getWaypointBehavior();
-        
-        jtemp5.getWaypoint().setAllBinaryGameLayerManager(this.allBinaryGameLayerManagerP);
+        jtemp4 = jtemp5.getWaypoint();
+        jtemp4.setAllBinaryGameLayerManager(this.allBinaryGameLayerManagerP);
    }
    virtual void initVisibility(JObject rtsPlayerLayerInterface)
    {
@@ -207,11 +208,20 @@ public:
    virtual bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition)
    {
       GeographicMapDirectionUtil jtemp15;
+      RotationAnimation jtemp16;
       FrameUtil jtemp17;
       DirectionFactory jtemp18;
       DirectionFactory jtemp19;
       DirectionFactory jtemp20;
       DirectionFactory jtemp21;
+      BasicArrayList jtemp22;
+      BasicArrayList jtemp23;
+      BasicArrayList jtemp24;
+      BasicArrayList jtemp25;
+      BasicArrayList jtemp26;
+      BasicArrayList jtemp27;
+      BasicArrayList jtemp28;
+      BasicArrayList jtemp29;
         GeographicMapCellPosition geographicMapCellPosition;
         Direction buildingDirection;
         AngleInfo angleInfo;
@@ -220,8 +230,8 @@ public:
         geographicMapCellPosition = this.getCurrentGeographicMapCellPosition();
         jtemp15 = GeographicMapDirectionUtil_getInstance();
         buildingDirection = jtemp15.getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition);
-        
-        angleInfo = this.getRotationAnimationInterface().getAngleInfoP();
+        jtemp16 = this.getRotationAnimationInterface();
+        angleInfo = jtemp16.getAngleInfoP();
         jtemp17 = FrameUtil_getInstance();
         angle = jtemp17.adjustAngleToFrameAngle(((int) angleInfo.getAngle()) + 90);
         gameKeyEventFactory = GameKeyEventFactory_getInstance();
@@ -230,15 +240,15 @@ public:
             this.rtsLayer2LogHelper.buildingAbove(this);
             if (angle > 180 && angle < 360) {
                 this.rtsLayer2LogHelper.buildingChaseLeft(this, angle);
-                
-                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
+                jtemp29 = this.getGameKeyEventList();
+                jtemp29.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
                 if (angle <= 190) {
                     return true;
                 }
             } else {
                 this.rtsLayer2LogHelper.buildingChaseRight(this, angle);
-                
-                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
+                jtemp28 = this.getGameKeyEventList();
+                jtemp28.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
                 if (angle >= 170) {
                     return true;
                 }
@@ -247,15 +257,15 @@ public:
             this.rtsLayer2LogHelper.buildingDown(this);
             if (angle > 180 && angle < 360) {
                 this.rtsLayer2LogHelper.buildingChaseLeft(this, angle);
-                
-                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
+                jtemp27 = this.getGameKeyEventList();
+                jtemp27.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
                 if (angle > 315) {
                     return true;
                 }
             } else {
                 this.rtsLayer2LogHelper.buildingChaseRight(this, angle);
-                
-                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
+                jtemp26 = this.getGameKeyEventList();
+                jtemp26.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
                 if (angle < 45) {
                     return true;
                 }
@@ -264,15 +274,15 @@ public:
             this.rtsLayer2LogHelper.buildingLeft();
             if (angle > 90 && angle < 270) {
                 this.rtsLayer2LogHelper.buildingChaseDown(this, angle);
-                
-                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
+                jtemp25 = this.getGameKeyEventList();
+                jtemp25.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
                 if (angle < 135) {
                     return true;
                 }
             } else {
                 this.rtsLayer2LogHelper.buildingChaseUp(this, angle);
-                
-                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
+                jtemp24 = this.getGameKeyEventList();
+                jtemp24.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
                 if (angle > 45) {
                     return true;
                 }
@@ -281,15 +291,15 @@ public:
             this.rtsLayer2LogHelper.buildingRight();
             if (angle > 90 && angle < 270) {
                 this.rtsLayer2LogHelper.buildingChaseDown(this, angle);
-                
-                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
+                jtemp23 = this.getGameKeyEventList();
+                jtemp23.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
                 if (angle > 225) {
                     return true;
                 }
             } else {
                 this.rtsLayer2LogHelper.buildingChaseUp(this, angle);
-                
-                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
+                jtemp22 = this.getGameKeyEventList();
+                jtemp22.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
                 if (angle < 315 && angle > 180) {
                     return true;
                 }

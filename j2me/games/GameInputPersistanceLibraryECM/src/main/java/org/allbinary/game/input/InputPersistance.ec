@@ -91,7 +91,7 @@ public:
             char * recordAsBytes;
             ByteArrayInputStream byteArrayInputStream;
             DataInputStream inputStream;
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
             recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             gameActionInputId = 0;
             inputId = 0;
@@ -123,10 +123,10 @@ public:
                     while (inputStream.available() > 0) {
                         JString gameActionInputIdAsString;
                         gameActionInputIdAsString = inputStream.readUTF();
-                        value = Integer_parseInt_1(gameActionInputIdAsString);
+                        value = Integer_parseInt(gameActionInputIdAsString);
                         gameActionInputId = ((int64) value);
                         inputStream.readUTF();
-                        value = Integer_parseInt_1(inputStream.readUTF());
+                        value = Integer_parseInt(inputStream.readUTF());
                         inputId = ((int64) value);
                         gameActionInput = gameKeyFactory.getGameKey(((int) gameActionInputId));
                         input = inputFactory.getInstanceById(((int) inputId));
@@ -149,7 +149,7 @@ public:
                             }
                         } else {
                         }
-                        hashtable.put_2_ObjectObject(input, gameActionInput);
+                        hashtable.put(input, gameActionInput);
                     }
                     this.valueList.add(hashtable);
                     this.idList.add(smallIntegerSingletonFactory.getAt(id));
@@ -177,6 +177,8 @@ public:
       StringMaker jtemp3;
       StringMaker jtemp4;
       StringUtil jtemp5;
+      Integer jtemp6;
+      Integer jtemp7;
         RecordStore recordStore;
         recordStore = (NullRecordStore_jclinit(), NullRecordStore_NULL_RECORD_STORE);
         {
@@ -200,9 +202,9 @@ public:
             jtemp4 = stringBuffer.append(this.persistanceStrings.SAVING);
             jtemp3 = jtemp4.append(jtemp5.toString1(hashtable));
             PreLogUtil_put(jtemp3.toString(), this, this.commonStrings.SAVE);
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
             byteArrayOutputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
-            outputStream = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(byteArrayOutputStream);
+            outputStream = (DataOutputStream { }).jinit_DataOutputStream_1(byteArrayOutputStream);
             gameActionInput = null;
             list = null;
             input = null;
@@ -217,13 +219,13 @@ public:
                 { int index2; for (index2 = 0; index2 < list.size(); index2++) {
                     JString gameActionInputIdAsString;
                     JString inputIdAsString;
-                    
-                    gameActionInputIdAsString = smallIntegerSingletonFactory.getAt(gameActionInput.getId()).toString();
+                    jtemp6 = smallIntegerSingletonFactory.getAt(gameActionInput.getId());
+                    gameActionInputIdAsString = jtemp6.toString();
                     outputStream.writeUTF(gameActionInputIdAsString);
                     outputStream.writeUTF(commonSeps.EQUALS);
                     input = ((Input)(list.objectArray[index2]));
-                    
-                    inputIdAsString = smallIntegerSingletonFactory.getAt(input.getId()).toString();
+                    jtemp7 = smallIntegerSingletonFactory.getAt(input.getId());
+                    inputIdAsString = jtemp7.toString();
                     outputStream.writeUTF(inputIdAsString);
                 } }
             } }

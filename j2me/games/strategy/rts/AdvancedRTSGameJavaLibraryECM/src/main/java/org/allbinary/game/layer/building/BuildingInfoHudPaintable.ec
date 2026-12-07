@@ -128,29 +128,32 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
+      Animation jtemp2;
         SelectionHudPaintable::paint(graphics);
         this.myFontProcessor.process(graphics);
         this.productivityHud.paint(graphics);
         this.efficiencyHud.paint(graphics);
         this.healthHud.paint(graphics);
         this.maxHealthHud.paint(graphics);
-        
-        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
+        jtemp2 = this.getAnimationInterface();
+        jtemp2.paintXY(graphics, this.imageX, this.y);
    }
    virtual void updateSelectionInfo()
    {
+      Health jtemp3;
+      Health jtemp4;
         BuildingLayer buildingLayer;
         buildingLayer = ((BuildingLayer)(this.rtsLayer));
         this.setName(buildingLayer.getName());
         this.setAnimationInterface(buildingLayer.getVerticleBuildAnimationInterface());
         this.productivityHud.set_(buildingLayer.getProductivity());
         this.efficiencyHud.set_(buildingLayer.getEfficiency() / 100);
-        
-        this.currentHealth = buildingLayer.getHealthInterface().getHealth();
+        jtemp3 = buildingLayer.getHealthInterface();
+        this.currentHealth = jtemp3.getHealth();
         this.healthHud.set_(this.currentHealth);
         this.myFontProcessor = this.updateMyFontProcessor;
-        
-        this.maxHealthHud.set_(buildingLayer.getHealthInterface().getMaxHealth());
+        jtemp4 = buildingLayer.getHealthInterface();
+        this.maxHealthHud.set_(jtemp4.getMaxHealth());
    }
    virtual void setRtsLayer(JObject rtsLayer)
    {

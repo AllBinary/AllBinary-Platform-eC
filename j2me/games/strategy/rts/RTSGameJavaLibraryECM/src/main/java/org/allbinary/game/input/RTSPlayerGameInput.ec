@@ -156,13 +156,15 @@ public:
    }
    virtual void left()
    {
-        
-        ((ScrollSelectionForm)((void * (*)(void *))JR_method(this.rtsPlayerLayerInterface, "getCurrentScrollSelectionForm"))(this.rtsPlayerLayerInterface)).processInputKey((Canvas_jclinit(), Canvas_LEFT));
+      ScrollSelectionForm jtemp8;
+        jtemp8 = ((ScrollSelectionForm)((void * (*)(void *))JR_method(this.rtsPlayerLayerInterface, "getCurrentScrollSelectionForm"))(this.rtsPlayerLayerInterface));
+        jtemp8.processInputKey((Canvas_jclinit(), Canvas_LEFT));
    }
    virtual void right()
    {
-        
-        ((ScrollSelectionForm)((void * (*)(void *))JR_method(this.rtsPlayerLayerInterface, "getCurrentScrollSelectionForm"))(this.rtsPlayerLayerInterface)).processInputKey((Canvas_jclinit(), Canvas_RIGHT));
+      ScrollSelectionForm jtemp9;
+        jtemp9 = ((ScrollSelectionForm)((void * (*)(void *))JR_method(this.rtsPlayerLayerInterface, "getCurrentScrollSelectionForm"))(this.rtsPlayerLayerInterface));
+        jtemp9.processInputKey((Canvas_jclinit(), Canvas_RIGHT));
    }
    virtual void initInputProcessors()
    {
@@ -297,7 +299,7 @@ public:
         geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         jtemp21 = BasicColorFactory_getInstance();
-        graphics.setColor_1(jtemp21.GREEN.intValue());
+        graphics.setColor(jtemp21.GREEN.intValue());
         jtemp22 = this.getSelectedBuildingPlayerGameInput();
         list = jtemp22.getPaintSelectedRTSLayersList();
         width = 0;

@@ -45,26 +45,30 @@ public:
    }
    virtual void visit(UnitLayer unitLayer)
    {
-      int jtemp4;
+      BasicArrayList jtemp2;
+      GeographicMapCellPositionAreaBase jtemp3;
+      BasicArrayList jtemp5;
+      BasicArrayList jtemp6;
+      BasicArrayList jtemp7;
         int size;
         if (unitLayer.getGroupInterface()[0] != ((Group *)((void * (*)(void *))JR_method(this.ownerLayer, "getGroupInterface"))(this.ownerLayer))[0]) {
             return;
         }
-        
-        size = this.getConnectedWaypointList().size();
+        jtemp2 = this.getConnectedWaypointList();
+        size = jtemp2.size();
         if (size > 0) {
             BasicArrayList occupyList;
             bool outOfResources;
             GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition;
             GeologicalResource geologicalResource;
             WaypointInfoHudPaintable waypointInfoHudPaintable;
-            
-            occupyList = ((GeographicMapCellPositionAreaBase)((void * (*)(void *))JR_method(this.ownerLayer, "getGeographicMapCellPositionArea"))(this.ownerLayer)).getOccupyingGeographicMapCellPositionList();
+            jtemp3 = ((GeographicMapCellPositionAreaBase)((void * (*)(void *))JR_method(this.ownerLayer, "getGeographicMapCellPositionArea"))(this.ownerLayer));
+            occupyList = jtemp3.getOccupyingGeographicMapCellPositionList();
             outOfResources = true;
             geologicalGeographicMapCellPosition = null;
             geologicalResource = null;
-            index--; jtemp4 = index;
-            { int index; for (index = occupyList.size(); jtemp4 >= 0; ) {
+            
+            { int index; for (index = occupyList.size(); --index >= 0; ) {
                 geologicalGeographicMapCellPosition = ((GeologicalGeographicMapCellPosition)(occupyList.get_(index)));
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource();
                 if (geologicalResource.getTotal() >= 1) {
@@ -84,13 +88,13 @@ public:
                 RTSLayer rtsLayer;
                 unitWaypointBehavior = ((UnitWaypointBehavior)(unitLayer.getWaypointBehavior()));
                 rtsLayer = null;
-                
-                while (this.getConnectedWaypointList().size() > 0) {
-                    
-                    rtsLayer = ((RTSLayer)(this.getConnectedWaypointList().get_(0)));
+                jtemp7 = this.getConnectedWaypointList();
+                while (jtemp7.size() > 0) {
+                    jtemp5 = this.getConnectedWaypointList();
+                    rtsLayer = ((RTSLayer)(jtemp5.get_(0)));
                     if (rtsLayer.isDestroyed()) {
-                        
-                        this.getConnectedWaypointList().remove(rtsLayer);
+                        jtemp6 = this.getConnectedWaypointList();
+                        jtemp6.remove(rtsLayer);
                     } else {
                         unitWaypointBehavior.insertWaypoint(0, rtsLayer);
                         break;

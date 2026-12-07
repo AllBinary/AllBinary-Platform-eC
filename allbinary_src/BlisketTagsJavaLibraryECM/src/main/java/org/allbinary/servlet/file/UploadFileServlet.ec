@@ -186,7 +186,7 @@ public:
                     file.createNewFile();
                 }
                 fileOutputStream = AbFileOutputStream_createFromAbFile(file);
-                fileOutputStream.write_1_byteA(byteArray);
+                fileOutputStream.write(byteArray);
             }
             JR_pop(&jtry2);
             } else {

@@ -60,7 +60,7 @@ void BufferedIOUtil_copy(AbFile backupFile, AbFile backupFileBak)
         tmpIn = (BufferedReader { }).jinit_BufferedReader_1((FileReader { }).jinit_FileReader_1(AbFileNativeUtil_get_(backupFile)));
         while (tmpIn.ready()) {
             line = tmpIn.readLine();
-            tmpOut.write(line, 0, line.length());
+            tmpOut.write_3_Stringintint(line, 0, line.length());
             tmpOut.newLine();
         }
         tmpOut.flush();

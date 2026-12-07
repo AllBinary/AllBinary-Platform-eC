@@ -33,6 +33,7 @@ public:
    {
       StringUtil jtemp1;
       StringUtil jtemp2;
+      AbPath jtemp3;
       {
         AbPathData pathData;
         PathUtil abPathUtil;
@@ -43,8 +44,8 @@ public:
         abPathUtil = PathUtil_getInstance();
         this.schema = this.getSchema(aPath);
         this.setName(pathData.getNameFromPath(aPath));
-        
-        this.setPath(abPathUtil.adjust(this.getPathFromPath(abPathUtil.removeNameFromPath(aPath).toString())));
+        jtemp3 = abPathUtil.removeNameFromPath(aPath);
+        this.setPath(abPathUtil.adjust(this.getPathFromPath(jtemp3.toString())));
       }
       return this;
    }

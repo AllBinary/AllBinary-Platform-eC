@@ -217,6 +217,7 @@ public:
    void setFileNames(JString fileName)
    {
       AbPathData jtemp12;
+      MediaData jtemp13;
         StringMaker stringBuffer;
         JString END;
         JString newImageFileName;
@@ -224,8 +225,8 @@ public:
         stringBuffer.append(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getId"))(this.itemInterface)));
         jtemp12 = AbPathData_getInstance();
         stringBuffer.append(jtemp12.EXTENSION_SEP);
-        
-        stringBuffer.append(MediaData_getDefault().getName());
+        jtemp13 = MediaData_getDefault();
+        stringBuffer.append(jtemp13.getName());
         END = stringBuffer.toString();
         stringBuffer.delete_(0, stringBuffer.length());
         stringBuffer.append(fileName);

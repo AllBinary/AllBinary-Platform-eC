@@ -124,7 +124,7 @@
 
         <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryECM</module>
         <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryECM</module>
-        <module>../../input/AllBinaryMagneticFieldSensorJavaLibraryECM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryECM</module>-->
         <!--<module>../../android/VirtualKeyboardJavaLibraryECM</module>-->
 
     </modules>

@@ -62,6 +62,7 @@ public:
    virtual JString getProduct(JObject abeClientInformation, SearchRequest searchRequest, JString product)
    {
       InventoryEntityFactory jtemp1;
+      Node jtemp2;
       BasicItemView jtemp3;
       StoreTransformer jtemp4;
       LogConfigTypeFactory jtemp5;
@@ -81,8 +82,8 @@ public:
                 JString outputStr;
                 viewDocumentInterface = TransformStoreDocumentFactory_getInstance1(searchRequest);
                 jtemp3 = (BasicItemView { }).jinit_BasicItemView_2(itemInterface, (BasicArrayListD { }).jinit_BasicArrayListD_0());
-                
-                ((Node)((void * (*)(void *))JR_method(viewDocumentInterface, "getBaseNode"))(viewDocumentInterface)).appendChild(jtemp3.toXmlNode(((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface))));
+                jtemp2 = ((Node)((void * (*)(void *))JR_method(viewDocumentInterface, "getBaseNode"))(viewDocumentInterface));
+                jtemp2.appendChild(jtemp3.toXmlNode(((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface))));
                 success = XmlDocumentHelper_toString1(((Document)((void * (*)(void *))JR_method(viewDocumentInterface, "getDoc"))(viewDocumentInterface)));
                 jtemp4 = (StoreTransformer { }).jinit_StoreTransformer_2(abeClientInformation, ((JObject)((TransformInfoHttpSearch { }).jinit_TransformInfoHttpSearch_1(searchRequest))));
                 outputStr = jtemp4.translate(success);

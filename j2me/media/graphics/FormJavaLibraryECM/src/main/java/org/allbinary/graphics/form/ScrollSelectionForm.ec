@@ -289,7 +289,7 @@ public:
         width = item.getMinimumWidth();
         height = item.getMinimumHeight();
         jtemp17 = this.getButtonBasicColor();
-        graphics.setColor_1(jtemp17.intValue());
+        graphics.setColor(jtemp17.intValue());
         adjustedBorder = 3;
         graphics.drawRect(x - this.halfBorder - adjustedBorder, y - this.halfBorder - adjustedBorder, width + this.border + this.adjustedExtraBorder, height + this.border + this.adjustedExtraBorder);
         return this.scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y);
@@ -298,7 +298,7 @@ public:
    {
       BasicColor jtemp18;
         jtemp18 = this.getButtonBasicColor();
-        graphics.setColor_1(jtemp18.intValue());
+        graphics.setColor(jtemp18.intValue());
         item.paintUnselected(graphics, x, y);
         return this.scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y);
    }

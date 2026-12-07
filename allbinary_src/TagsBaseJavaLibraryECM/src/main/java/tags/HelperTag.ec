@@ -55,11 +55,12 @@ public:
    virtual void setHelper()
    {
       LogConfigTypeFactory jtemp2;
+      HashMap jtemp3;
         if (this.anyType == null) {
             jtemp2 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.JSPTAG)) {
-                
-                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Creating TagHelper with: \n")), JR_ofString(this.getPropertiesHashMap().toString())), this, JR_lit("doStartTag"));
+                jtemp3 = this.getPropertiesHashMap();
+                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Creating TagHelper with: \n")), JR_ofString(jtemp3.toString())), this, JR_lit("doStartTag"));
             }
             this.anyType = ((JObject)((void * (*)(void *, void *, void *))JR_method(this.tagHelperFactoryInterface, "getInstance2"))(this.tagHelperFactoryInterface, this.getPropertiesHashMap(), this.pageContext));
         }

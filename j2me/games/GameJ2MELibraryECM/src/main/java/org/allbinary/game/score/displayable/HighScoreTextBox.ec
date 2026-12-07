@@ -65,6 +65,7 @@ public:
    {
       OperatingSystemFactory jtemp2;
       InApplicationPurchaseFactory jtemp3;
+      ABTextFieldItem jtemp4;
       {
         GenericOperatingSystem operatingSystemInterface;
         jinit_CustomTextBox_8(cmdListener, JR_lit("New High Score Enter Name:"), name, 12, (TextField_jclinit(), TextField_ANY), Font_getDefaultFont(), backgrounBasicColor, foregroundBasicColor);
@@ -76,8 +77,8 @@ public:
             JString username;
             jtemp3 = InApplicationPurchaseFactory_getInstance();
             username = jtemp3.getUserName();
-            
-            this.getTextFieldItem().setString(username);
+            jtemp4 = this.getTextFieldItem();
+            jtemp4.setString(username);
         }
       }
       return this;
@@ -114,9 +115,10 @@ public:
    }
    virtual void update()
    {
+      ABTextFieldItem jtemp6;
         JString name;
-        
-        name = this.getTextFieldItem().getString();
+        jtemp6 = this.getTextFieldItem();
+        name = jtemp6.getString();
         this.highScoreUtil.update(name);
         CustomTextBox::update();
    }

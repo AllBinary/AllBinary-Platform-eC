@@ -65,18 +65,20 @@ public:
    {
       StringUtil jtemp1;
       StringUtil jtemp2;
+      AllBinaryGameLayerManager jtemp3;
+      AllBinaryGameLayerManager jtemp4;
         ABToGBUtil abToGBUtil;
         AllBinaryGameCanvas abCanvas;
         Font font;
         CustomTextBox customTextBox;
         abToGBUtil = ABToGBUtil_getInstance();
         abCanvas = ((AllBinaryGameCanvas)(abToGBUtil.abCanvas));
-        font = Font_getFont_3((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), this.scaleProperties.scaleHeight);
+        font = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), this.scaleProperties.scaleHeight);
         jtemp1 = StringUtil_getInstance();
         jtemp2 = StringUtil_getInstance();
-        
-        
-        customTextBox = (CustomTextBox2 { }).jinit_CustomTextBox2_8(abCanvas.getCustomCommandListener(), jtemp1.EMPTY_STRING, jtemp2.EMPTY_STRING, this.maxLength, (TextField_jclinit(), TextField_ANY), font, abCanvas.getLayerManager().getBackgroundBasicColor(), abCanvas.getLayerManager().getForegroundBasicColor());
+        jtemp3 = abCanvas.getLayerManager();
+        jtemp4 = abCanvas.getLayerManager();
+        customTextBox = (CustomTextBox2 { }).jinit_CustomTextBox2_8(abCanvas.getCustomCommandListener(), jtemp1.EMPTY_STRING, jtemp2.EMPTY_STRING, this.maxLength, (TextField_jclinit(), TextField_ANY), font, jtemp3.getBackgroundBasicColor(), jtemp4.getForegroundBasicColor());
         return (CustomTextBoxIndexedAnimation { }).jinit_CustomTextBoxIndexedAnimation_1(customTextBox);
    }
    virtual void setInitialScale(ScaleProperties scaleProperties)

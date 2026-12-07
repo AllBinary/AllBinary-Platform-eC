@@ -69,7 +69,7 @@ public:
             nominator = GraphicsAnalysisUtil_getNominator(bufferedImage[index], this.getMinX(), this.getMaxX(), this.getY());
             this.getRatios()[index] = (Double { }).jinit_Double_1(nominator / this.getSize());
         } }
-        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() > ((double) 0.93f)) {
+        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() > 0.93f) {
             this.setGood(true);
         } else {
             this.setGood(false);

@@ -58,12 +58,13 @@ public:
    }
    virtual void updateSelectionInfo()
    {
+      JObject jtemp1;
         RTSLayer rtsLayer;
         rtsLayer = ((RTSLayer)(this.rtsLayerP));
         this.setName(rtsLayer.getName());
         this.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface());
-        
-        this.keyvalueDrawString.update(((JString)((void * (*)(void *))JR_method(rtsLayer.getParentLayer(), "getName"))(rtsLayer.getParentLayer())));
+        jtemp1 = rtsLayer.getParentLayer();
+        this.keyvalueDrawString.update(((JString)((void * (*)(void *))JR_method(jtemp1, "getName"))(jtemp1)));
    }
    virtual void setRtsLayer(RTSLayer rtsLayer)
    {
@@ -75,10 +76,11 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
+      Animation jtemp2;
         SelectionHudPaintable::paint(graphics);
         this.keyvalueDrawString.paint(graphics, this.textLine2Y);
-        
-        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
+        jtemp2 = this.getAnimationInterface();
+        jtemp2.paintXY(graphics, this.imageX, this.y);
    }
 };
 

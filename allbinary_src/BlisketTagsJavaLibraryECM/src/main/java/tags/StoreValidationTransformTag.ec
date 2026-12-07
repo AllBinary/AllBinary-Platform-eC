@@ -49,11 +49,12 @@ public:
    }
    virtual void setStoreName(JString value)
    {
+      HashMap jtemp1;
       StoreFrontData jtemp2;
         this.storeName = value;
         jtemp2 = StoreFrontData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp2.NAME, this.storeName);
+        jtemp1 = this.getPropertiesHashMap();
+        jtemp1.put(jtemp2.NAME, this.storeName);
    }
    virtual int doStartTag()
    {

@@ -88,7 +88,7 @@ public:
             path = JR_concat(JR_ofObject(file.getAbsolutePath()), JR_ofString(jtemp3.FONT_ATLAS));
             this.logUtil.putF(path, this, commonStrings.CONSTRUCTOR);
             fos = (FileOutputStream { }).jinit_FileOutputStream_1(path);
-            bitmap = ((Bitmap)((void * (*)(void *))JR_method((((JObject)(this.fontImage.openGLBitmap.getImage()))), "getBitmap"))((((JObject)(this.fontImage.openGLBitmap.getImage())))));
+            bitmap = (((AndroidImageInterface)(this.fontImage.openGLBitmap.getImage()))).getBitmap();
             bitmap.compress(Bitmap_CompressFormat.PNG, 100, fos);
             JR_pop(&jtry1);
             } else {

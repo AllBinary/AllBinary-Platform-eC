@@ -180,27 +180,32 @@ public:
    }
    void teleportIfNoProgress()
    {
-        
-        if (this.isTrackingWaypoint() || ((bool (*)(void *))JR_method(this.associatedAdvancedRTSGameLayer.getParentLayer(), "isDestroyed"))(this.associatedAdvancedRTSGameLayer.getParentLayer())) {
+      JObject jtemp1;
+      TimeDelayHelper jtemp2;
+      BasicArrayList jtemp3;
+        jtemp1 = this.associatedAdvancedRTSGameLayer.getParentLayer();
+        if (this.isTrackingWaypoint() || ((bool (*)(void *))JR_method(jtemp1, "isDestroyed"))(jtemp1)) {
             if (this.progressTimeDelayHelper.isTimeTNT() && this.nextUnvisitedPathGeographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
                 this.associatedAdvancedRTSGameLayer.teleportTo(this.nextUnvisitedPathGeographicMapCellPosition);
             }
-            
-            if (this.getCompleteTimeDelayHelper().isTimeTNT()) {
+            jtemp2 = this.getCompleteTimeDelayHelper();
+            if (jtemp2.isTimeTNT()) {
                 GeographicMapCellPosition geographicMapCellPosition;
-                
-                geographicMapCellPosition = ((GeographicMapCellPosition)(this.currentGeographicMapCellHistoryP.getTracked().get_(this.currentGeographicMapCellHistoryP.getSize() - 1)));
+                jtemp3 = this.currentGeographicMapCellHistoryP.getTracked();
+                geographicMapCellPosition = ((GeographicMapCellPosition)(jtemp3.get_(this.currentGeographicMapCellHistoryP.getSize() - 1)));
                 this.associatedAdvancedRTSGameLayer.teleportTo(geographicMapCellPosition);
             }
         }
    }
    void setTarget(AdvancedRTSGameLayer layerInterface, int anotherTargetDistance)
    {
+      CaptionAnimationHelperBase jtemp4;
       BasicColorFactory jtemp5;
+      WaypointBehaviorBase jtemp6;
         this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
         jtemp5 = BasicColorFactory_getInstance();
-        
-        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.TARGET, jtemp5.GREEN);
+        jtemp4 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+        jtemp4.update(this.unitWaypointStrings.TARGET, jtemp5.GREEN);
         this.associatedAdvancedRTSGameLayer.setLoad(0);
         this.setCurrentTargetDistance(anotherTargetDistance);
         this.setCurrentTargetLayerInterface(layerInterface);
@@ -213,8 +218,8 @@ public:
             BasicArrayList list;
             geographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition();
             pathFindingLayerInterface = (((JObject)(this.currentTargetLayerInterfaceP)));
-            
-            waypoint = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(pathFindingLayerInterface, "getWaypointBehavior"))(pathFindingLayerInterface)).getWaypoint();
+            jtemp6 = ((WaypointBehaviorBase)((void * (*)(void *))JR_method(pathFindingLayerInterface, "getWaypointBehavior"))(pathFindingLayerInterface));
+            waypoint = jtemp6.getWaypoint();
             list = waypoint.getPathsListFromCacheOnly(geographicMapCellPosition);
             this.setWaypointPathsList(list);
             if (this.waypointPathsListP == null) {
@@ -226,11 +231,12 @@ public:
    }
    void setTargetPath()
    {
+      CaptionAnimationHelperBase jtemp7;
         if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer_getNullInstance()) {
             if (this.currentTargetLayerInterfaceP.isDestroyed()) {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPath(this.associatedAdvancedRTSGameLayer);
-                
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.KILL, this.basicColorFactory.ORANGE);
+                jtemp7 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+                jtemp7.update(this.unitWaypointStrings.KILL, this.basicColorFactory.ORANGE);
                 this.clearTarget();
                 return;
             }
@@ -249,6 +255,13 @@ public:
    }
    void processWaypoint()
    {
+      WaypointBase jtemp8;
+      WaypointBehaviorBase jtemp9;
+      CaptionAnimationHelperBase jtemp10;
+      WaypointBase jtemp11;
+      WaypointBehaviorBase jtemp12;
+      CaptionAnimationHelperBase jtemp13;
+      CaptionAnimationHelperBase jtemp14;
         int size;
         size = this.targetList.size();
         if (size > 0) {
@@ -256,8 +269,8 @@ public:
             targetLayer = ((AdvancedRTSGameLayer)(this.targetList.get_(0)));
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypoint(this.associatedAdvancedRTSGameLayer, this, targetLayer, size);
             if (targetLayer.isDestroyed()) {
-                
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory.YELLOW);
+                jtemp14 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+                jtemp14.update(this.unitWaypointStrings.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory.YELLOW);
                 this.removeWaypoint(targetLayer, this.unitWaypointStrings.WAYPOINT_DESTROYED);
             } else {
                 GeographicMapCellPosition geographicMapCellPosition;
@@ -270,23 +283,23 @@ public:
                     if (this.currentGeographicMapCellHistoryP.isAllVisited2() && this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer_getNullInstance()) {
                         AdvancedRTSGameLayer oldWaypointLayer;
                         oldWaypointLayer = ((AdvancedRTSGameLayer)(this.currentTargetLayerInterfaceP));
-                        
-                        
-                        oldWaypointLayer.getWaypointBehavior().getWaypoint().visit(this.associatedAdvancedRTSGameLayer);
-                        
-                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.ALL_VISITED_SHORT, this.basicColorFactory.GREEN);
+                        jtemp12 = oldWaypointLayer.getWaypointBehavior();
+                        jtemp11 = jtemp12.getWaypoint();
+                        jtemp11.visit(this.associatedAdvancedRTSGameLayer);
+                        jtemp13 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+                        jtemp13.update(this.unitWaypointStrings.ALL_VISITED_SHORT, this.basicColorFactory.GREEN);
                         this.removeWaypoint(((AdvancedRTSGameLayer)(this.currentTargetLayerInterfaceP)), this.unitWaypointStrings.ALL_VISITED);
                     }
                 } else if (this.currentTargetLayerInterfaceP == null || this.waypointOverridesAttacking) {
                     BasicArrayList list;
-                    
-                    
-                    list = targetLayer.getWaypointBehavior().getWaypoint().getPathsListFromCacheOnly(geographicMapCellPosition);
+                    jtemp9 = targetLayer.getWaypointBehavior();
+                    jtemp8 = jtemp9.getWaypoint();
+                    list = jtemp8.getPathsListFromCacheOnly(geographicMapCellPosition);
                     this.setWaypointPathsList(list);
                     if (this.waypointPathsListP == null) {
                         this.waitingOnWaypointPath = true;
-                        
-                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.THINKING, this.basicColorFactory.GREEN);
+                        jtemp10 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+                        jtemp10.update(this.unitWaypointStrings.THINKING, this.basicColorFactory.GREEN);
                         this.runWaypointPathTask(targetLayer);
                         return;
                     }
@@ -297,10 +310,11 @@ public:
    }
    void wander()
    {
+      CaptionAnimationHelperBase jtemp15;
         if (this.currentGeographicMapCellHistoryP.isAllVisited2()) {
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.wander(this.associatedAdvancedRTSGameLayer);
-            
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.WANDERING, this.basicColorFactory.RED);
+            jtemp15 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+            jtemp15.update(this.unitWaypointStrings.WANDERING, this.basicColorFactory.RED);
             this.wanderPathsList.clear();
             this.wanderPathsList.add(this.associatedAdvancedRTSGameLayer.getSurroundingGeographicMapCellPositionList());
             this.setRandomGeographicMapCellHistory(this.wanderPathsList);
@@ -348,37 +362,45 @@ public:
    }
    void processTargetList()
    {
+      BasicArrayList jtemp16;
+      BasicArrayList jtemp17;
+      BasicArrayList jtemp18;
+      CaptionAnimationHelperBase jtemp19;
+      BasicArrayList jtemp20;
         this.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer_getNullInstance();
-        
-        { int index; for (index = this.getPossibleTargetList().size() - 1; index >= 0; index--) {
+        jtemp18 = this.getPossibleTargetList();
+        { int index; for (index = jtemp18.size() - 1; index >= 0; index--) {
             AdvancedRTSGameLayer layerInterface;
-            
-            layerInterface = ((AdvancedRTSGameLayer)(this.getPossibleTargetList().get_(index)));
+            jtemp16 = this.getPossibleTargetList();
+            layerInterface = ((AdvancedRTSGameLayer)(jtemp16.get_(index)));
             if (layerInterface.isDestroyed()) {
-                
-                this.getPossibleTargetList().remove(layerInterface);
+                jtemp17 = this.getPossibleTargetList();
+                jtemp17.remove(layerInterface);
             } else {
                 this.onEnemyMovement(layerInterface);
             }
         } }
         if (this.targetWithoutCachedPathLayerInterface != CollidableDestroyableDamageableLayer_getNullInstance()) {
             this.waitingOnTargetPath = true;
-            
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.THINKING_ABOUT_TARGET, this.basicColorFactory.GREEN);
+            jtemp19 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+            jtemp19.update(this.unitWaypointStrings.THINKING_ABOUT_TARGET, this.basicColorFactory.GREEN);
             this.runWaypointPathTask(((AdvancedRTSGameLayer)(this.currentTargetLayerInterfaceP)));
         }
-        
-        this.getPossibleTargetList().clear();
+        jtemp20 = this.getPossibleTargetList();
+        jtemp20.clear();
    }
    void processTargeting()
    {
+      JObject jtemp21;
+      CaptionAnimationHelperBase jtemp22;
+      CaptionAnimationHelperBase jtemp23;
         if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer_getNullInstance() && (this.isInSensorRange(this.currentTargetLayerInterfaceP, this.getCurrentTargetDistance()) || this.isTrackingWaypoint())) {
             int dx;
             int dy;
             if (this.currentTargetLayerInterfaceP.isDestroyed()) {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.targetDestroyed(this.associatedAdvancedRTSGameLayer);
-                
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.KILL, this.basicColorFactory.ORANGE);
+                jtemp23 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+                jtemp23.update(this.unitWaypointStrings.KILL, this.basicColorFactory.ORANGE);
                 this.clearTarget();
                 return;
             }
@@ -398,13 +420,13 @@ public:
             }
             this.associatedAdvancedRTSGameLayer.trackToDXY(dx, dy);
         } else {
-            
-            if (((bool (*)(void *))JR_method(this.associatedAdvancedRTSGameLayer.getParentLayer(), "isDestroyed"))(this.associatedAdvancedRTSGameLayer.getParentLayer())) {
+            jtemp21 = this.associatedAdvancedRTSGameLayer.getParentLayer();
+            if (((bool (*)(void *))JR_method(jtemp21, "isDestroyed"))(jtemp21)) {
                 this.wander();
             } else {
                 if (this.associatedAdvancedRTSGameLayer.showMoreCaptionStates) {
-                    
-                    this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.STOP, this.basicColorFactory.YELLOW);
+                    jtemp22 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+                    jtemp22.update(this.unitWaypointStrings.STOP, this.basicColorFactory.YELLOW);
                 }
                 this.associatedAdvancedRTSGameLayer.allStop();
             }
@@ -422,18 +444,21 @@ public:
    }
    void setWaypointPath(AdvancedRTSGameLayer waypointLayer)
    {
+      WaypointBase jtemp24;
+      WaypointBehaviorBase jtemp25;
+      CaptionAnimationHelperBase jtemp26;
         if (this.waypointPathsListP.size() != 0) {
             int MAX;
             this.setCurrentTargetLayerInterface(waypointLayer);
-            MAX = (Integer_jclinit(), Integer_MAX_VALUE);
+            MAX = Integer_MAX_VALUE;
             this.setCurrentTargetDistance(MAX);
             this.setRandomGeographicMapCellHistory(this.waypointPathsListP);
         } else {
-            
-            
-            waypointLayer.getWaypointBehavior().getWaypoint().visit(this.associatedAdvancedRTSGameLayer);
-            
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.ALREADY_THERE_SHORT, this.basicColorFactory.YELLOW);
+            jtemp25 = waypointLayer.getWaypointBehavior();
+            jtemp24 = jtemp25.getWaypoint();
+            jtemp24.visit(this.associatedAdvancedRTSGameLayer);
+            jtemp26 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+            jtemp26.update(this.unitWaypointStrings.ALREADY_THERE_SHORT, this.basicColorFactory.YELLOW);
             this.removeWaypoint(waypointLayer, this.unitWaypointStrings.ALREADY_THERE);
         }
    }
@@ -465,7 +490,7 @@ public:
         this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.clearTarget(this.associatedAdvancedRTSGameLayer);
         this.setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer_getNullInstance());
         this.setTrackingWaypoint(false);
-        MAX = (Integer_jclinit(), Integer_MAX_VALUE);
+        MAX = Integer_MAX_VALUE;
         this.setCurrentTargetDistance(MAX);
         jtemp27 = TrackingEventHandler_getInstance();
         jtemp27.fireEvent(this.associatedAdvancedRTSGameLayer.getTrackingEvent());
@@ -521,17 +546,22 @@ public:
    }
    virtual void addBuildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition)
    {
-        
-        if (!this.buildingSteeringVisitor.getList().contains(allbinaryLayer)) {
-            
-            this.buildingSteeringVisitor.getList().add(allbinaryLayer);
-            
-            this.buildingSteeringVisitor.getPositionList().add(cellPosition);
+      BasicArrayList jtemp36;
+      BasicArrayList jtemp37;
+      BasicArrayList jtemp38;
+      BasicArrayList jtemp39;
+      BasicArrayList jtemp40;
+        jtemp36 = this.buildingSteeringVisitor.getList();
+        if (!jtemp36.contains(allbinaryLayer)) {
+            jtemp37 = this.buildingSteeringVisitor.getList();
+            jtemp37.add(allbinaryLayer);
+            jtemp38 = this.buildingSteeringVisitor.getPositionList();
+            jtemp38.add(cellPosition);
         }
-        
-        if (!this.getSteeringVisitorList().contains(this.buildingSteeringVisitor)) {
-            
-            this.getSteeringVisitorList().add(this.buildingSteeringVisitor);
+        jtemp39 = this.getSteeringVisitorList();
+        if (!jtemp39.contains(this.buildingSteeringVisitor)) {
+            jtemp40 = this.getSteeringVisitorList();
+            jtemp40.add(this.buildingSteeringVisitor);
         }
    }
    bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition)
@@ -575,7 +605,10 @@ public:
    }
    virtual JObject visit(JObject anyType)
    {
+      BasicArrayList jtemp28;
+      BasicArrayList jtemp29;
       BasicArrayList jtemp30;
+      BasicArrayList jtemp31;
       NullUtil jtemp32;
       BooleanFactory jtemp33;
       NullUtil jtemp34;
@@ -587,19 +620,19 @@ public:
                 Throwable jrethrow1 = null;
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
-                
-                if (this.getList().size() > 0) {
+                jtemp28 = this.getList();
+                if (jtemp28.size() > 0) {
                     AllBinaryLayer allbinaryLayer;
                     GeographicMapCellPosition cellPosition;
                     bool clear;
-                    
-                    allbinaryLayer = ((AllBinaryLayer)(this.getList().get_(0)));
+                    jtemp29 = this.getList();
+                    allbinaryLayer = ((AllBinaryLayer)(jtemp29.get_(0)));
                     jtemp30 = this.getPositionList();
                     cellPosition = ((GeographicMapCellPosition)(jtemp30.get_(0)));
                     clear = this.buildingChase(allbinaryLayer, cellPosition);
                     if (clear) {
-                        
-                        this.getList().clear();
+                        jtemp31 = this.getList();
+                        jtemp31.clear();
                         this.positionList.clear();
                         jtemp32 = NullUtil_getInstance();
                         { JObject jreturnValue = jtemp32.NULL_OBJECT; JR_pop(&jtry1); return jreturnValue; }

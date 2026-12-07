@@ -54,10 +54,10 @@ void AllBinaryAndroidGameInitializationUtil_init()
         resourceUtil = ResourceUtil_getInstance();
         androidResources = AndroidResources_getInstance();
         licenseInitInfoUtil = LicenseInitInfoUtil_getInstance();
-        resourceUtil.addResource(licenseInitInfoUtil.INITFILENAME, Integer_valueOf_1(androidResources.raw.licenseinitdata));
+        resourceUtil.addResource(licenseInitInfoUtil.INITFILENAME, Integer_valueOf(androidResources.raw.licenseinitdata));
         jtemp1 = PartnerIdentifierFileUtil_getInstance();
-        resourceUtil.addResource(jtemp1.FILE_NAME, Integer_valueOf_1(androidResources.raw.partner));
-        resourceUtil.addResource(licenseInitInfoUtil.ABOUT, Integer_valueOf_1(androidResources.raw.about));
+        resourceUtil.addResource(jtemp1.FILE_NAME, Integer_valueOf(androidResources.raw.partner));
+        resourceUtil.addResource(licenseInitInfoUtil.ABOUT, Integer_valueOf(androidResources.raw.about));
 }
 
 

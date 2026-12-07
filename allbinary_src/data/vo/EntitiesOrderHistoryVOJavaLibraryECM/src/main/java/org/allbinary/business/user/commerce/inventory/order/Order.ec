@@ -238,7 +238,7 @@ public:
         Node node;
         hashMap = this.toHashMapOrder();
         keySet = hashMap.keySet();
-        keyArray = ((void (*)(void *))JR_method(keySet, "toArray"))(keySet);
+        keyArray = ((JObject *)((void * (*)(void *))JR_method(keySet, "toArray"))(keySet));
         size = JR_len(keyArray);
         node = document.createElement((OrderData_jclinit(), OrderData_ORDER));
         { int i; for (i = 0; i < size; i++) {

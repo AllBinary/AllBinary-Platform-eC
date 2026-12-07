@@ -121,10 +121,14 @@ public:
    }
    void setEncryptedTemplateAsInputStream()
    {
+      JString jtemp5;
+      JObject jtemp6;
       AbKeys jtemp7;
+      JObject jtemp8;
       LogConfigTypeFactory jtemp9;
       TransformInfoTemplateData jtemp10;
       LogConfigTypeFactory jtemp11;
+      JObject jtemp12;
         ByteArrayOutputStream outputStream;
         ByteArrayInputStream inputStream;
         outputStream = null;
@@ -137,13 +141,13 @@ public:
             AbCrypt abCrypt;
             char * decrypted;
             outputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
-            
-            
-            inputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getTemplate"))(this.getTransformInfoInterface())).getBytes());
+            jtemp6 = this.getTransformInfoInterface();
+            jtemp5 = ((JString)((void * (*)(void *))JR_method(jtemp6, "getTemplate"))(jtemp6));
+            inputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(jtemp5.getBytes());
             outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, outputStream, ((char *) JR_newArray(sizeof(char), 16384)))));
-            
+            jtemp8 = this.getTransformInfoInterface();
             jtemp7 = AbKeys_getInstance();
-            abCrypt = (AbCrypt { }).jinit_AbCrypt_2((KeySpecFactory_jclinit(), KeySpecFactory_DESEDE), jtemp7.getKey(this.abeClientInformation, ((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getName"))(this.getTransformInfoInterface()))));
+            abCrypt = (AbCrypt { }).jinit_AbCrypt_2((KeySpecFactory_jclinit(), KeySpecFactory_DESEDE), jtemp7.getKey(this.abeClientInformation, ((JString)((void * (*)(void *))JR_method(jtemp8, "getName"))(jtemp8))));
             decrypted = abCrypt.decrypt(outputStream.toByteArray());
             jtemp9 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.TAGHELPERFACTORY)) {
@@ -159,8 +163,8 @@ public:
             Exception e = (Exception)jcaught2;
             jtemp11 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.TAGHELPERFACTORYERROR)) {
-                
-                this.logUtil.put(JR_concat(JR_ofString(JR_lit("Failed to set with template: ")), JR_ofObject(((AbPath)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getTemplateFilePath"))(this.getTransformInfoInterface())))), this, JR_lit("setEncryptedTemplateFileAsInputStream()"), e);
+                jtemp12 = this.getTransformInfoInterface();
+                this.logUtil.put(JR_concat(JR_ofString(JR_lit("Failed to set with template: ")), JR_ofObject(((AbPath)((void * (*)(void *))JR_method(jtemp12, "getTemplateFilePath"))(jtemp12)))), this, JR_lit("setEncryptedTemplateFileAsInputStream()"), e);
             }
             JR_throw(e);
             }
@@ -174,12 +178,21 @@ public:
    void setTemplateAsInputStream()
    {
       LogConfigTypeFactory jtemp13;
+      JObject jtemp14;
+      JObject jtemp15;
+      JObject jtemp16;
+      JObject jtemp17;
       LogConfigTypeFactory jtemp18;
+      JObject jtemp19;
+      JObject jtemp20;
       AbPathData jtemp21;
       AbPathData jtemp22;
       LogConfigTypeFactory jtemp23;
+      JObject jtemp24;
       LogConfigTypeFactory jtemp25;
+      JObject jtemp26;
       LogConfigTypeFactory jtemp27;
+      JObject jtemp28;
       LogConfigTypeFactory jtemp29;
       LogConfigTypeFactory jtemp30;
       LogConfigTypeFactory jtemp31;
@@ -196,23 +209,23 @@ public:
             PathUtil pathUtil;
             jtemp13 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.TAGHELPERFACTORY)) {
-                
-                this.logUtil.putF(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "log"))(this.getTransformInfoInterface())), this, JR_lit("setTemplateAsInputStream()"));
+                jtemp14 = this.getTransformInfoInterface();
+                this.logUtil.putF(((JString)((void * (*)(void *))JR_method(jtemp14, "log"))(jtemp14)), this, JR_lit("setTemplateAsInputStream()"));
             }
             transformInfoTemplateData = TransformInfoTemplateData_getInstance();
             pathUtil = PathUtil_getInstance();
-            
-            if (((AbPath)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getTemplateFilePath"))(this.getTransformInfoInterface())) != null) {
+            jtemp15 = this.getTransformInfoInterface();
+            if (((AbPath)((void * (*)(void *))JR_method(jtemp15, "getTemplateFilePath"))(jtemp15)) != null) {
                 JString extension;
                 JString filePath;
-                
-                extension = pathUtil.getExtensionWithAbPath(((AbPath)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getTemplateFilePath"))(this.getTransformInfoInterface())));
-                
-                filePath = pathUtil.getWithoutExtensionWithAbPath(((AbPath)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getTemplateFilePath"))(this.getTransformInfoInterface())));
+                jtemp16 = this.getTransformInfoInterface();
+                extension = pathUtil.getExtensionWithAbPath(((AbPath)((void * (*)(void *))JR_method(jtemp16, "getTemplateFilePath"))(jtemp16)));
+                jtemp17 = this.getTransformInfoInterface();
+                filePath = pathUtil.getWithoutExtensionWithAbPath(((AbPath)((void * (*)(void *))JR_method(jtemp17, "getTemplateFilePath"))(jtemp17)));
                 jtemp18 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp18.TAGHELPERFACTORY)) {
-                    
-                    this.logUtil.putF(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "log"))(this.getTransformInfoInterface())), this, JR_lit("setTemplateAsInputStream()"));
+                    jtemp19 = this.getTransformInfoInterface();
+                    this.logUtil.putF(((JString)((void * (*)(void *))JR_method(jtemp19, "log"))(jtemp19)), this, JR_lit("setTemplateAsInputStream()"));
                 }
                 if (extension.compareTo(transformInfoTemplateData.UNCRYPTED_EXTENSION) == 0) {
                     StringMaker stringBuffer;
@@ -225,8 +238,8 @@ public:
                     encFile = AbFile_createAbFile(stringBuffer.toString());
                     jtemp23 = LogConfigTypeFactory_getInstance();
                     if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp23.TAGHELPERFACTORY)) {
-                        
-                        this.logUtil.putF(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "log"))(this.getTransformInfoInterface())), this, JR_lit("setTemplateAsInputStream()"));
+                        jtemp24 = this.getTransformInfoInterface();
+                        this.logUtil.putF(((JString)((void * (*)(void *))JR_method(jtemp24, "log"))(jtemp24)), this, JR_lit("setTemplateAsInputStream()"));
                     }
                     jtemp25 = LogConfigTypeFactory_getInstance();
                     if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp25.TAGHELPERFACTORY)) {
@@ -242,12 +255,12 @@ public:
                         JR_pop(&jtry3); return;
                     } else {
                         AbFile file;
-                        
-                        file = AbFile_createAbFileFromAbPath(((AbPath)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getTemplateFilePath"))(this.getTransformInfoInterface())));
+                        jtemp26 = this.getTransformInfoInterface();
+                        file = AbFile_createAbFileFromAbPath(((AbPath)((void * (*)(void *))JR_method(jtemp26, "getTemplateFilePath"))(jtemp26)));
                         jtemp27 = LogConfigTypeFactory_getInstance();
                         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp27.TAGHELPERFACTORY)) {
-                            
-                            this.logUtil.putF(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "log"))(this.getTransformInfoInterface())), this, JR_lit("setTemplateAsInputStream()"));
+                            jtemp28 = this.getTransformInfoInterface();
+                            this.logUtil.putF(((JString)((void * (*)(void *))JR_method(jtemp28, "log"))(jtemp28)), this, JR_lit("setTemplateAsInputStream()"));
                         }
                         jtemp29 = LogConfigTypeFactory_getInstance();
                         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp29.TAGHELPERFACTORY)) {
@@ -279,8 +292,8 @@ public:
                         this.setEncryptedTemplateFileAsInputStream(file);
                     }
                 } else {
-                    
-                    JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("View Template File Type Is Not Recognized: ")), JR_ofObject(((AbPath)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getTemplateFilePath"))(this.getTransformInfoInterface()))))));
+                    jtemp20 = this.getTransformInfoInterface();
+                    JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("View Template File Type Is Not Recognized: ")), JR_ofObject(((AbPath)((void * (*)(void *))JR_method(jtemp20, "getTemplateFilePath"))(jtemp20))))));
                 }
             } else {
                 this.setEncryptedTemplateAsInputStream();

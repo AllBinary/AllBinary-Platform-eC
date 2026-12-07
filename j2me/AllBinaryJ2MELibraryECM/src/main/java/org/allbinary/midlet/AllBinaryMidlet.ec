@@ -103,7 +103,7 @@ public:
             this.logUtil.putF(jtemp5.toString(), this, this.SET_DISPLAY);
         }
         display = this.getDisplay();
-        display.setCurrent_1(newDisplay);
+        display.setCurrent(newDisplay);
    }
    virtual Display getDisplay()
    {
@@ -111,8 +111,9 @@ public:
    }
    virtual Displayable getCurrentDisplayable()
    {
-        
-        return Display_getDisplay(this).getCurrent();
+      Display jtemp11;
+        jtemp11 = Display_getDisplay(this);
+        return jtemp11.getCurrent();
    }
    virtual void setDestroyed(bool destroyed)
    {

@@ -39,7 +39,7 @@ public:
 
    bool jimplements(const char * jname)
    {
-      return !strcmp(jname, "GameFeatureListenerInterface") || !strcmp(jname, "GameInitializedListenerInterface") || !strcmp(jname, "SimpleProgressActivityInterface") || !strcmp(jname, "KeyInputViewCompositeInterface") || !strcmp(jname, "GenericMotionEventVerifyInterface") || !strcmp(jname, "EventListenerInterface") || !strcmp(jname, "ViewCompositeInterface") || Activity::jimplements(jname);
+      return !strcmp(jname, "GameFeatureListenerInterface") || !strcmp(jname, "GameInitializedListenerInterface") || !strcmp(jname, "SimpleProgressActivityInterface") || !strcmp(jname, "KeyInputViewCompositeInterface") || !strcmp(jname, "GenericMotionEventVerifyInterface") || !strcmp(jname, "EventListenerInterface") || Activity::jimplements(jname);
    }
 
    MidletActivityBase jinit_MidletActivityBase_0()

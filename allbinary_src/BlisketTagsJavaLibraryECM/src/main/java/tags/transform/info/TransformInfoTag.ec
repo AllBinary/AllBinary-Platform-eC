@@ -71,92 +71,103 @@ public:
    }
    virtual void setName(JString value)
    {
+      HashMap jtemp1;
       TransformInfoData jtemp2;
         this.name = value;
         jtemp2 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp2.NAME, this.name);
+        jtemp1 = this.getPropertiesHashMap();
+        jtemp1.put(jtemp2.NAME, this.name);
    }
    virtual void setStoreName(JString value)
    {
+      HashMap jtemp3;
       StoreFrontData jtemp4;
         this.storeName = value;
         jtemp4 = StoreFrontData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp4.NAME, this.storeName);
+        jtemp3 = this.getPropertiesHashMap();
+        jtemp3.put(jtemp4.NAME, this.storeName);
    }
    virtual void setObjectFile(JString value)
    {
+      HashMap jtemp5;
       TransformInfoData jtemp6;
         this.objectFile = value;
         jtemp6 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp6.OBJECTFILENAME, this.objectFile);
+        jtemp5 = this.getPropertiesHashMap();
+        jtemp5.put(jtemp6.OBJECTFILENAME, this.objectFile);
    }
    virtual void setObject(JString value)
    {
+      HashMap jtemp7;
       TransformInfoData jtemp8;
         this.anyType = value;
         jtemp8 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp8.OBJECT, this.anyType);
+        jtemp7 = this.getPropertiesHashMap();
+        jtemp7.put(jtemp8.OBJECT, this.anyType);
    }
    virtual void setTemplateFile(JString value)
    {
+      HashMap jtemp9;
       TransformInfoData jtemp10;
         this.templateFile = value;
         jtemp10 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp10.TEMPLATEFILENAME, this.templateFile);
+        jtemp9 = this.getPropertiesHashMap();
+        jtemp9.put(jtemp10.TEMPLATEFILENAME, this.templateFile);
    }
    virtual void setTemplate(JString value)
    {
+      HashMap jtemp11;
       TransformInfoData jtemp12;
         this.template = value;
         jtemp12 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp12.TEMPLATE, this.template);
+        jtemp11 = this.getPropertiesHashMap();
+        jtemp11.put(jtemp12.TEMPLATE, this.template);
    }
    virtual void setDataFile(JString value)
    {
+      HashMap jtemp13;
       TransformInfoData jtemp14;
         this.dataFile = value;
         jtemp14 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp14.DATAFILENAME, this.dataFile);
+        jtemp13 = this.getPropertiesHashMap();
+        jtemp13.put(jtemp14.DATAFILENAME, this.dataFile);
    }
    virtual void setData(JString value)
    {
+      HashMap jtemp15;
       TransformInfoData jtemp16;
         this.data = value;
         jtemp16 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp16.DATA, this.data);
+        jtemp15 = this.getPropertiesHashMap();
+        jtemp15.put(jtemp16.DATA, this.data);
    }
    virtual void setObjectConfigFile(JString value)
    {
+      HashMap jtemp17;
       TransformInfoData jtemp18;
         this.objectConfigFile = value;
         jtemp18 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp18.OBJECTCONFIGFILENAME, this.objectConfigFile);
+        jtemp17 = this.getPropertiesHashMap();
+        jtemp17.put(jtemp18.OBJECTCONFIGFILENAME, this.objectConfigFile);
    }
    virtual void setObjectConfig(JString value)
    {
+      HashMap jtemp19;
       TransformInfoData jtemp20;
         this.objectConfig = value;
         jtemp20 = TransformInfoData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp20.OBJECTCONFIG, this.objectConfig);
+        jtemp19 = this.getPropertiesHashMap();
+        jtemp19.put(jtemp20.OBJECTCONFIG, this.objectConfig);
    }
    virtual void setType(JString value)
    {
+      HashMap jtemp21;
       OutputTypeData jtemp22;
       LogConfigTypeFactory jtemp23;
         this.type = value;
         jtemp22 = OutputTypeData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp22.NAME, this.type);
+        jtemp21 = this.getPropertiesHashMap();
+        jtemp21.put(jtemp22.NAME, this.type);
         jtemp23 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp23.JSPTAG)) {
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("TransformInfoTag type set: ")), JR_ofString(this.type)), this, JR_lit("setType"));

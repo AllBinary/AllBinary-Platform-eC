@@ -22,7 +22,7 @@ public:
 
    void jfields_OpenGLBitmapFactory()
    {
-    this.ARGB_8888 = (OpenGLBitmapConfig { }).jinit_OpenGLBitmapConfig_1_Object(null);
+    this.ARGB_8888 = (OpenGLBitmapConfig { }).jinit_OpenGLBitmapConfig_1(null);
    }
 
    OpenGLBitmapFactory jinit_OpenGLBitmapFactory_0()
@@ -33,7 +33,7 @@ public:
    }
    virtual OpenGLBitmap createBitmap_3(int width, int height, OpenGLBitmapConfig config)
    {
-        return (OpenGLBitmap { }).jinit_OpenGLBitmap_1(Image_createImage_2(width, height));
+        return (OpenGLBitmap { }).jinit_OpenGLBitmap_1(Image_createImageWH(width, height));
    }
    virtual OpenGLBitmap decodeStream(InputStream inputStream)
    {

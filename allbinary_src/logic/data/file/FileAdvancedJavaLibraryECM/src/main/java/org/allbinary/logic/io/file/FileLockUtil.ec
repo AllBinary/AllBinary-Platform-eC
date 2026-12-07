@@ -113,7 +113,7 @@ public:
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
             FileLock fileLock;
-            fileLock = this.getLock_1_FileChannel(fileOutputStream.getChannel());
+            fileLock = this.getLock_1_AbFile(fileOutputStream.getChannel());
             { FileLock jreturnValue = fileLock; JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {

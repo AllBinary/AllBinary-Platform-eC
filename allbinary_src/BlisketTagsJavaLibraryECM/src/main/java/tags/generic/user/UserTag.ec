@@ -40,49 +40,61 @@ public:
    }
    virtual void setRole(JString value)
    {
+      HashMap jtemp1;
         this.role = value;
-        
-        this.getPropertiesHashMap().put((UserRoleData_jclinit(), UserRoleData_NAME), this.role);
+        jtemp1 = this.getPropertiesHashMap();
+        jtemp1.put((UserRoleData_jclinit(), UserRoleData_NAME), this.role);
    }
    virtual int doStartTag()
    {
+      JString jtemp2;
+      JString jtemp3;
+      JString jtemp4;
+      JString jtemp5;
+      JString jtemp6;
+      JString jtemp7;
+      JString jtemp8;
+      JString jtemp9;
+      JString jtemp10;
+      JString jtemp11;
+      JString jtemp12;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             if (this.getCommand() != null) {
-                
-                if (this.getCommand().compareTo(JR_concat(JR_ofString((GLOBALS2_jclinit(), GLOBALS2_EDIT)), JR_ofString((GLOBALS2_jclinit(), GLOBALS2_EDIT)))) == 0) {
+                jtemp2 = this.getCommand();
+                if (jtemp2.compareTo(JR_concat(JR_ofString((GLOBALS2_jclinit(), GLOBALS2_EDIT)), JR_ofString((GLOBALS2_jclinit(), GLOBALS2_EDIT)))) == 0) {
                     this.setName(JR_lit("Edit Session Validation User View - i.e. User Profile Edit"));
                     this.setObjectFile(JR_lit("views.generic.user.EditValidationView"));
                 }
-                
-                if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_NEW)) == 0) {
+                jtemp3 = this.getCommand();
+                if (jtemp3.compareTo((GLOBALS2_jclinit(), GLOBALS2_NEW)) == 0) {
                     this.setName(JR_lit("New User View"));
                     this.setObjectFile(JR_lit("views.generic.user.NewUserView"));
-                } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
+                } else if (jtemp4.compareTo(this.commonStrings.INSERT) == 0) {
                     this.setName(JR_lit("Add Validation User View"));
                     this.setObjectFile(JR_lit("views.generic.user.AddValidationUserView"));
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
+                } else if (jtemp5.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
                     this.setName(JR_lit("Validation User View"));
                     this.setObjectFile(JR_lit("views.generic.user.ViewValidationUserView"));
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_EDIT)) == 0) {
+                } else if (jtemp6.compareTo((GLOBALS2_jclinit(), GLOBALS2_EDIT)) == 0) {
                     this.setName(JR_lit("Validation User View"));
                     this.setObjectFile(JR_lit("views.generic.user.EditValidationUserView"));
-                } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0) {
+                } else if (jtemp7.compareTo(this.commonStrings.UPDATE) == 0) {
                     this.setName(JR_lit("Update Validation User View"));
                     this.setObjectFile(JR_lit("views.generic.user.UpdateValidationUserView"));
-                } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
+                } else if (jtemp8.compareTo(this.commonStrings.DELETE) == 0) {
                     this.setName(JR_lit("Delete Validation User View"));
                     this.setObjectFile(JR_lit("views.generic.user.DeleteValidationUserView"));
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_BACKUP)) == 0) {
+                } else if (jtemp9.compareTo((GLOBALS2_jclinit(), GLOBALS2_BACKUP)) == 0) {
                     JR_throw((Exception { }).jinit_Exception_1(JR_lit("View not implemented")));
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_RESTORE)) == 0) {
+                } else if (jtemp10.compareTo((GLOBALS2_jclinit(), GLOBALS2_RESTORE)) == 0) {
                     JR_throw((Exception { }).jinit_Exception_1(JR_lit("View not implemented")));
-                } else if (this.getCommand().compareTo(this.commonStrings.DROP) == 0) {
+                } else if (jtemp11.compareTo(this.commonStrings.DROP) == 0) {
                     JR_throw((Exception { }).jinit_Exception_1(JR_lit("View not implemented")));
-                } else if (this.getCommand().compareTo(this.commonStrings.CREATE) == 0) {
+                } else if (jtemp12.compareTo(this.commonStrings.CREATE) == 0) {
                     JR_throw((Exception { }).jinit_Exception_1(JR_lit("View not implemented")));
                 } else {
                     JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("No Such View Command: ")), JR_ofObject(this.getCommand()))));

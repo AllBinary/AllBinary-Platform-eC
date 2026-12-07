@@ -43,7 +43,7 @@ public:
    {
       Context jtemp4;
         jtemp4 = this.getContext();
-        return (AbFileInputStream { }).jinit_AbFileInputStream_1_FileInputStream(jtemp4.openFileInput(fileName));
+        return (AbFileInputStream { }).jinit_AbFileInputStream_1(jtemp4.openFileInput(fileName));
    }
    virtual AbFileOutputStream getFileOutputStreamInstance(JString path, JString fileName)
    {

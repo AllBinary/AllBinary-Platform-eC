@@ -26,7 +26,7 @@ public:
    virtual void setFullScreenMode(bool mode)
    {
    }
-   virtual void sizeChanged_2(int w, int h)
+   virtual void sizeChanged(int w, int h)
    {
    }
    virtual Stack getCommandStack()

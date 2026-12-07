@@ -53,19 +53,21 @@ public:
    }
    virtual void setOutput(JString value)
    {
+      HashMap jtemp2;
       InputOutputTypeData jtemp3;
         this.output = value;
         jtemp3 = InputOutputTypeData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp3.NAME, this.output);
+        jtemp2 = this.getPropertiesHashMap();
+        jtemp2.put(jtemp3.NAME, this.output);
    }
    virtual void setFile(JString value)
    {
+      HashMap jtemp4;
       InputOutputTypeData jtemp5;
         this.file = value;
         jtemp5 = InputOutputTypeData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp5.FILE, this.file);
+        jtemp4 = this.getPropertiesHashMap();
+        jtemp4.put(jtemp5.FILE_, this.file);
    }
 };
 

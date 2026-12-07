@@ -57,7 +57,9 @@ public:
    virtual void write()
    {
       DataOutputStreamFactory jtemp4;
+      JString jtemp5;
       WeakCrypt jtemp6;
+      JString jtemp7;
       WeakCrypt jtemp8;
       LogConfigTypeFactory jtemp9;
         AbPath FILEABPATH;
@@ -76,11 +78,11 @@ public:
             jtemp4 = DataOutputStreamFactory_getInstance();
             dataOutputStream = jtemp4.getInstanceForAbFile(newFile);
             jtemp6 = (WeakCrypt { }).jinit_WeakCrypt_1(1);
-            
-            cryptedUserName = jtemp6.encrypt(this.getUserName()).getBytes();
+            jtemp5 = jtemp6.encrypt(this.getUserName());
+            cryptedUserName = jtemp5.getBytes();
             jtemp8 = (WeakCrypt { }).jinit_WeakCrypt_1(2);
-            
-            cryptedPassword = jtemp8.encrypt(this.getPassword()).getBytes();
+            jtemp7 = jtemp8.encrypt(this.getPassword());
+            cryptedPassword = jtemp7.getBytes();
             dataOutputStream.writeUTF(DatabaseEncoder_encode(cryptedUserName));
             dataOutputStream.writeUTF(DatabaseEncoder_encode(cryptedPassword));
             InstallerInfo_hasRead = false;

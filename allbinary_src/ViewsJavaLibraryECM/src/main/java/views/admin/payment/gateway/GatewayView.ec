@@ -53,19 +53,24 @@ public:
    virtual void getFormData(HttpServletRequest request)
    {
       StringValidationUtil jtemp1;
+      PaymentGatewayPrimaryKey jtemp2;
+      PaymentGatewayPrimaryKey jtemp3;
+      WeblisketSession jtemp4;
         PaymentGatewayViewAbstract::getFormData(request);
-        
+        jtemp2 = this.getPaymentGatewayPrimaryKey();
         jtemp1 = StringValidationUtil_getInstance();
-        if (jtemp1.isEmpty(this.getPaymentGatewayPrimaryKey().getName())) {
-            
-            
-            this.getPaymentGatewayPrimaryKey().setName(this.getWeblisketSession().getPaymentMethod());
+        if (jtemp1.isEmpty(jtemp2.getName())) {
+            jtemp4 = this.getWeblisketSession();
+            jtemp3 = this.getPaymentGatewayPrimaryKey();
+            jtemp3.setName(jtemp4.getPaymentMethod());
         }
    }
    virtual JString view()
    {
       PaymentGatewayEntity jtemp5;
+      PaymentGatewayPrimaryKey jtemp6;
       BasicPaymentTypeUtil jtemp7;
+      PaymentGatewayPrimaryKey jtemp8;
       PaymentGatewayComponent jtemp9;
       LogConfigTypeFactory jtemp10;
         {
@@ -74,11 +79,11 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             JObject paymentGatewayInterface;
-            
-            
+            jtemp8 = this.getPaymentGatewayPrimaryKey();
+            jtemp6 = this.getPaymentGatewayPrimaryKey();
             jtemp7 = BasicPaymentTypeUtil_getInstance();
             jtemp5 = PaymentGatewayEntityFactory_getInstance();
-            paymentGatewayInterface = jtemp5.getPaymentGatewayInterface(this.getPaymentGatewayPrimaryKey().getStoreName(), jtemp7.get_(this.getPaymentGatewayPrimaryKey().getName()));
+            paymentGatewayInterface = jtemp5.getPaymentGatewayInterface(jtemp6.getStoreName(), jtemp7.get_(jtemp8.getName()));
             jtemp9 = (PaymentGatewayComponent { }).jinit_PaymentGatewayComponent_2(this.getTransformInfoInterface(), paymentGatewayInterface);
             { JString jreturnValue = jtemp9.view(); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);

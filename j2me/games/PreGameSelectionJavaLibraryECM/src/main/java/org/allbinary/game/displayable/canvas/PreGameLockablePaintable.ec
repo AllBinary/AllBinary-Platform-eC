@@ -35,6 +35,7 @@ public:
    ScrollCurrentSelectionForm paintableForm;
    PreGameLockablePaintable jinit_PreGameLockablePaintable_2(ScrollCurrentSelectionForm paintableForm, int lockedIndex)
    {
+      Image jtemp1;
       ImageCache jtemp2;
       LockedResources jtemp3;
       {
@@ -42,8 +43,8 @@ public:
         this.paintableForm = paintableForm;
         jtemp3 = LockedResources_getInstance();
         jtemp2 = GameFeatureImageCacheFactory_getInstance();
-        
-        this.halfWidth = jtemp2.getWithKey(jtemp3.LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth() / 2;
+        jtemp1 = jtemp2.getWithKey(jtemp3.LOCKED_DEMO_GAME_FEATURE_RESOURCE);
+        this.halfWidth = jtemp1.getWidth() / 2;
       }
       return this;
    }
@@ -51,6 +52,7 @@ public:
    {
       LockedUtil jtemp4;
       ScrollCurrentSelectionForm jtemp5;
+      Animation jtemp6;
       ScrollCurrentSelectionForm jtemp7;
       ScrollCurrentSelectionForm jtemp8;
         jtemp5 = this.getPaintableForm();
@@ -58,8 +60,8 @@ public:
         if (jtemp4.isLocked() && jtemp5.getSelectedIndex() >= this.getLockedIndex()) {
             jtemp7 = this.getPaintableForm();
             jtemp8 = this.getPaintableForm();
-            
-            this.getAnimation().paintXY(graphics, jtemp7.getDx() - this.halfWidth, jtemp8.getDy() + 34);
+            jtemp6 = this.getAnimation();
+            jtemp6.paintXY(graphics, jtemp7.getDx() - this.halfWidth, jtemp8.getDy() + 34);
         }
    }
    virtual ScrollCurrentSelectionForm getPaintableForm()

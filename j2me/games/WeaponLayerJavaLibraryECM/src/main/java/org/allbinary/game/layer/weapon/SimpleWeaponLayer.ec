@@ -55,13 +55,15 @@ void SimpleWeaponLayer_jclinit()
 
 Animation SimpleWeaponLayer_createDestroyed()
 {
+      JObject jtemp1;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp2;
       ExplosionResources jtemp3;
+      NullIndexedAnimationFactory jtemp4;
         jtemp3 = ExplosionResources_getInstance();
-        
+        jtemp4 = NullIndexedAnimationFactory_getFactoryInstance();
         jtemp2 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
-        
-        return ((Animation)((void * (*)(void *, void *))JR_method(jtemp2.getProcedural(jtemp3.THIRD_EXPLOSION_RESOURCE), "getInstanceAnimation"))(jtemp2.getProcedural(jtemp3.THIRD_EXPLOSION_RESOURCE), NullIndexedAnimationFactory_getFactoryInstance().getInstance1(0)));
+        jtemp1 = jtemp2.getProcedural(jtemp3.THIRD_EXPLOSION_RESOURCE);
+        return ((Animation)((void * (*)(void *, void *))JR_method(jtemp1, "getInstanceAnimation"))(jtemp1, jtemp4.getInstance1(0)));
 }
 
 

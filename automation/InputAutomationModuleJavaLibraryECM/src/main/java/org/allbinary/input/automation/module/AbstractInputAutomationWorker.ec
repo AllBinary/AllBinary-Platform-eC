@@ -89,7 +89,7 @@ public:
    virtual void startDataWorkers()
    {
         if (!this.isAnyDataWorkerRunning()) {
-            this.captureThread = (Thread { }).jinit_Thread_1_Runnable(this.getCaptureWorker());
+            this.captureThread = (Thread { }).jinit_Thread_1(this.getCaptureWorker());
             
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Starting CaptureWorkers - Need more images - Thread State: ")), JR_ofString(this.captureThread.getState().toString())), this, JR_lit("startCaptureWorkers"));
             this.captureThread.start();
@@ -99,7 +99,7 @@ public:
    {
         while (this.isAnyDataWorkerRunning()) {
             this.logUtil.putF(JR_lit("Waiting"), this, this.commonStrings.RUN);
-            Thread_sleep_1(250);
+            Thread_sleep(250);
         }
    }
    virtual void stopDataWorkers()

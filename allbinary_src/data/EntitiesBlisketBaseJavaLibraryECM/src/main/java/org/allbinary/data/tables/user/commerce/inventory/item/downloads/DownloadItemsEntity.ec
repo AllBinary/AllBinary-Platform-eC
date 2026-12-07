@@ -240,7 +240,7 @@ public:
         jtemp10 = jtemp11.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
         jtemp9 = jtemp10.append((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE));
         jtemp9.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
-        jtemp43 = stringBuffer.append((DownloadItemData_jclinit(), DownloadItemData_FILE));
+        jtemp43 = stringBuffer.append((DownloadItemData_jclinit(), DownloadItemData_FILE_));
         jtemp42 = jtemp43.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
         jtemp41 = jtemp42.append((DownloadItemData_jclinit(), DownloadItemData_SIZE));
         jtemp40 = jtemp41.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);

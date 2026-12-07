@@ -201,7 +201,7 @@ public:
                 JR_push(&jtry4);
                 if (setjmp(jtry4.buf) == 0) {
                 
-                Thread_currentThread().sleep_1(2000);
+                Thread_currentThread().sleep(2000);
                 if (this.connectAttemptCounter < 10) {
                     this.connectAttemptCounter++;
                     this.initialize();

@@ -100,10 +100,10 @@ int64 TimeTypeTest_millisForHourLocal(int hour)
 {
         Calendar cal;
         cal = Calendar_getInstance();
-        cal.set__2((Calendar_jclinit(), Calendar_HOUR_OF_DAY), hour);
-        cal.set__2((Calendar_jclinit(), Calendar_MINUTE), 0);
-        cal.set__2((Calendar_jclinit(), Calendar_SECOND), 0);
-        cal.set__2((Calendar_jclinit(), Calendar_MILLISECOND), 0);
+        cal.set_(Calendar_HOUR_OF_DAY, hour);
+        cal.set_(Calendar_MINUTE, 0);
+        cal.set_(Calendar_SECOND, 0);
+        cal.set_(Calendar_MILLISECOND, 0);
         return cal.getTimeInMillis();
 }
 

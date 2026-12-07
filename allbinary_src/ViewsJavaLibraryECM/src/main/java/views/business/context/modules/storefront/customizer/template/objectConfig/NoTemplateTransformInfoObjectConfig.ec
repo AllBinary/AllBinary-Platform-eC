@@ -75,11 +75,15 @@ public:
    virtual Document generate(Document objectConfigDocument)
    {
       LogConfigTypeFactory jtemp1;
+      JObject jtemp2;
+      JObject jtemp3;
       StdUtil jtemp4;
       TransformInfoObjectConfigData jtemp5;
       StoreFrontData jtemp6;
       TransformInfoData jtemp7;
       TransformTemplateCustomizerUtil jtemp8;
+      JObject jtemp9;
+      JObject jtemp10;
       TransformInfoData jtemp11;
       LogConfigTypeFactory jtemp12;
         JString docString;
@@ -95,10 +99,10 @@ public:
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp1.VIEW)) {
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Initial ObjectConfig: ")), JR_ofString(docString)), this, JR_lit("generate()"));
         }
-        
-        storeName = ((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getStoreName"))(this.getTransformInfoInterface()));
-        
-        viewName = ((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getName"))(this.getTransformInfoInterface()));
+        jtemp2 = this.getTransformInfoInterface();
+        storeName = ((JString)((void * (*)(void *))JR_method(jtemp2, "getStoreName"))(jtemp2));
+        jtemp3 = this.getTransformInfoInterface();
+        viewName = ((JString)((void * (*)(void *))JR_method(jtemp3, "getName"))(jtemp3));
         jtemp4 = StdUtil_getInstance();
         hashMap = jtemp4.createHashMap();
         jtemp5 = TransformInfoObjectConfigData_getInstance();
@@ -107,10 +111,10 @@ public:
         hashMap.put(JR_concat(JR_ofString(VARKEY), JR_ofString(jtemp6.NAME)), storeName);
         jtemp7 = TransformInfoData_getInstance();
         hashMap.put(JR_concat(JR_ofString(VARKEY), JR_ofString(jtemp7.OWNER)), viewName);
-        
-        
+        jtemp9 = this.getTransformInfoInterface();
+        jtemp10 = this.getTransformInfoInterface();
         jtemp8 = TransformTemplateCustomizerUtil_getInstance();
-        pageName = jtemp8.getPageNameHack(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getName"))(this.getTransformInfoInterface())), ((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getStoreName"))(this.getTransformInfoInterface())));
+        pageName = jtemp8.getPageNameHack(((JString)((void * (*)(void *))JR_method(jtemp9, "getName"))(jtemp9)), ((JString)((void * (*)(void *))JR_method(jtemp10, "getStoreName"))(jtemp10)));
         jtemp11 = TransformInfoData_getInstance();
         hashMap.put(JR_concat(JR_ofString(VARKEY), JR_ofString(jtemp11.PARTIAL)), pageName);
         replace = (Replace { }).jinit_Replace_1(hashMap);

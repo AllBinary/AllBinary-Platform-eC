@@ -130,7 +130,7 @@ public:
                 image3.addCallback(callback);
             }
         } else {
-            this.logUtil.putF(JR_concat(JR_ofString(this.resourceCallbackStrings.NULL), JR_ofBool(image.isMutable())), this, this.resourceCallbackStrings.HANDLE_IMAGE);
+            this.logUtil.putF(this.resourceCallbackStrings.NULL_ + image.isMutable(), this, this.resourceCallbackStrings.HANDLE_IMAGE);
         }
    }
    virtual void copy(Image * imageArray, int index, Image image, Image image3)
@@ -142,7 +142,7 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             Image image2;
             Graphics graphics;
-            image2 = Image_createImage_2(image3.width(), image3.height());
+            image2 = Image_createImageWH(image3.width(), image3.height());
             graphics = image2.getGraphics();
             graphics.drawImage(image, 0, 0, (Anchor_jclinit(), Anchor_TOP_LEFT));
             imageArray[index] = image2;
@@ -151,7 +151,7 @@ public:
             Throwable jcaught1 = jtry1.exception;
             if (JR_isA(jcaught1, class(Exception))) {
             Exception e = (Exception)jcaught1;
-            this.logUtil.putF(JR_concat(JR_ofString(this.commonStrings.EXCEPTION_LABEL), JR_ofString(this.resourceCallbackStrings.DONE)), this, this.resourceCallbackStrings.HANDLE_IMAGE);
+            this.logUtil.putF(JR_concat(JR_ofString(this.commonStrings.EXCEPTION_LABEL), JR_ofObject(this.resourceCallbackStrings.DONE)), this, this.resourceCallbackStrings.HANDLE_IMAGE);
             }
             else jrethrow1 = jcaught1;
             }

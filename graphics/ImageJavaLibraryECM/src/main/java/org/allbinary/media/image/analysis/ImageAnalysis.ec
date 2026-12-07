@@ -85,6 +85,8 @@ ImageAnalysis ImageAnalysis_getInstance()
 ImageAnalysisResults ImageAnalysis_process_2_BufferedImageColorRangeInterface(BufferedImage bufferedImage, JObject colorRangeInterface)
 {
       JObject jtemp2;
+      ImageColorRangeResults jtemp3;
+      ImageColorResults jtemp4;
         ImageAnalysisResults imageAnalysisResults;
         int64 redTotal;
         int64 greenTotal;
@@ -100,7 +102,7 @@ ImageAnalysisResults ImageAnalysis_process_2_BufferedImageColorRangeInterface(Bu
                 Integer keyInteger;
                 ColorCacheable colorCacheable;
                 Color color;
-                keyInteger = Integer_valueOf_1(bufferedImage.getRGB(indexX, indexY));
+                keyInteger = Integer_valueOf(bufferedImage.getRGB(indexX, indexY));
                 jtemp2 = ColorCacheFactory_getInstance();
                 colorCacheable = ((ColorCacheable)(((JObject)((void * (*)(void *, void *))JR_method(jtemp2, "get_"))(jtemp2, keyInteger))));
                 color = colorCacheable.getColor();
@@ -111,10 +113,10 @@ ImageAnalysisResults ImageAnalysis_process_2_BufferedImageColorRangeInterface(Bu
                 blueTotal += ((int64) color.getBlue());
             } }
         } }
-        
-        totalPixels = imageAnalysisResults.getImageColorRangeResults().getTotalPixelsChecked();
-        
-        colorAverage = imageAnalysisResults.getImageColorResults().getColorAverage();
+        jtemp3 = imageAnalysisResults.getImageColorRangeResults();
+        totalPixels = jtemp3.getTotalPixelsChecked();
+        jtemp4 = imageAnalysisResults.getImageColorResults();
+        colorAverage = jtemp4.getColorAverage();
         colorAverage.setAvgRed(((float) redTotal) / ((float) totalPixels));
         colorAverage.setAvgGreen(((float) greenTotal) / ((float) totalPixels));
         colorAverage.setAvgBlue(((float) blueTotal) / ((float) totalPixels));
@@ -123,46 +125,60 @@ ImageAnalysisResults ImageAnalysis_process_2_BufferedImageColorRangeInterface(Bu
 
 void ImageAnalysis_processColorRangeResults(ImageAnalysisResults imageAnalysisResults, JObject colorRangeInterface, Color color)
 {
+      ImageColorRangeResults jtemp5;
+      ImageColorRangeResults jtemp6;
         if (((bool (*)(void *, void *))JR_method(colorRangeInterface, "isInRange"))(colorRangeInterface, color)) {
-            
-            imageAnalysisResults.getImageColorRangeResults().addMatchingPixelsChecked();
+            jtemp5 = imageAnalysisResults.getImageColorRangeResults();
+            jtemp5.addMatchingPixelsChecked();
         } else {
         }
-        
-        imageAnalysisResults.getImageColorRangeResults().addTotalPixelsChecked();
+        jtemp6 = imageAnalysisResults.getImageColorRangeResults();
+        jtemp6.addTotalPixelsChecked();
 }
 
 void ImageAnalysis_processImageColorResults(ImageColorResults imageColorResults, JObject colorRangeInterface, Color color)
 {
-        
-        if (color.getRed() < imageColorResults.getColorRange().getMinRed()) {
-            
-            imageColorResults.getColorRange().setMinRed(color.getRed());
+      ColorRange jtemp7;
+      ColorRange jtemp8;
+      ColorRange jtemp9;
+      ColorRange jtemp10;
+      ColorRange jtemp11;
+      ColorRange jtemp12;
+      ColorRange jtemp13;
+      ColorRange jtemp14;
+      ColorRange jtemp15;
+      ColorRange jtemp16;
+      ColorRange jtemp17;
+      ColorRange jtemp18;
+        jtemp7 = imageColorResults.getColorRange();
+        if (color.getRed() < jtemp7.getMinRed()) {
+            jtemp8 = imageColorResults.getColorRange();
+            jtemp8.setMinRed(color.getRed());
         }
-        
-        if (color.getGreen() < imageColorResults.getColorRange().getMinGreen()) {
-            
-            imageColorResults.getColorRange().setMinGreen(color.getGreen());
+        jtemp9 = imageColorResults.getColorRange();
+        if (color.getGreen() < jtemp9.getMinGreen()) {
+            jtemp10 = imageColorResults.getColorRange();
+            jtemp10.setMinGreen(color.getGreen());
         }
-        
-        if (color.getBlue() < imageColorResults.getColorRange().getMinBlue()) {
-            
-            imageColorResults.getColorRange().setMinBlue(color.getBlue());
+        jtemp11 = imageColorResults.getColorRange();
+        if (color.getBlue() < jtemp11.getMinBlue()) {
+            jtemp12 = imageColorResults.getColorRange();
+            jtemp12.setMinBlue(color.getBlue());
         }
-        
-        if (color.getRed() > imageColorResults.getColorRange().getMaxRed()) {
-            
-            imageColorResults.getColorRange().setMaxRed(color.getRed());
+        jtemp13 = imageColorResults.getColorRange();
+        if (color.getRed() > jtemp13.getMaxRed()) {
+            jtemp14 = imageColorResults.getColorRange();
+            jtemp14.setMaxRed(color.getRed());
         }
-        
-        if (color.getGreen() > imageColorResults.getColorRange().getMaxGreen()) {
-            
-            imageColorResults.getColorRange().setMaxGreen(color.getGreen());
+        jtemp15 = imageColorResults.getColorRange();
+        if (color.getGreen() > jtemp15.getMaxGreen()) {
+            jtemp16 = imageColorResults.getColorRange();
+            jtemp16.setMaxGreen(color.getGreen());
         }
-        
-        if (color.getBlue() > imageColorResults.getColorRange().getMaxBlue()) {
-            
-            imageColorResults.getColorRange().setMaxBlue(color.getBlue());
+        jtemp17 = imageColorResults.getColorRange();
+        if (color.getBlue() > jtemp17.getMaxBlue()) {
+            jtemp18 = imageColorResults.getColorRange();
+            jtemp18.setMaxBlue(color.getBlue());
         }
 }
 

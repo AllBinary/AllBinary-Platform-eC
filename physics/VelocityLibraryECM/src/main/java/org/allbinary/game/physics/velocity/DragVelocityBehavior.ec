@@ -36,15 +36,17 @@ public:
    }
    virtual void reduce(BasicVelocityProperties velocityProperties, int nominator, int denominator)
    {
-        
-        if (velocityProperties.getVelocityXBasicDecimalP().getUnscaled() != 0LL) {
+      BasicDecimal jtemp1;
+      BasicDecimal jtemp2;
+        jtemp1 = velocityProperties.getVelocityXBasicDecimalP();
+        if (jtemp1.getUnscaled() != 0LL) {
             BasicDecimal basicDecimal;
             basicDecimal = velocityProperties.getVelocityXBasicDecimalP();
             basicDecimal.multiplyint(nominator);
             basicDecimal.divideint(denominator);
         }
-        
-        if (velocityProperties.getVelocityYBasicDecimalP().getUnscaled() != 0LL) {
+        jtemp2 = velocityProperties.getVelocityYBasicDecimalP();
+        if (jtemp2.getUnscaled() != 0LL) {
             BasicDecimal basicDecimal;
             basicDecimal = velocityProperties.getVelocityYBasicDecimalP();
             basicDecimal.multiplyint(nominator);
@@ -62,8 +64,9 @@ public:
    }
    virtual void reduceY(BasicVelocityProperties velocityProperties, int nominator, int denominator)
    {
-        
-        if (velocityProperties.getVelocityYBasicDecimalP().getUnscaled() != 0LL) {
+      BasicDecimal jtemp3;
+        jtemp3 = velocityProperties.getVelocityYBasicDecimalP();
+        if (jtemp3.getUnscaled() != 0LL) {
             BasicDecimal basicDecimal;
             basicDecimal = velocityProperties.getVelocityYBasicDecimalP();
             basicDecimal.multiplyint(nominator);

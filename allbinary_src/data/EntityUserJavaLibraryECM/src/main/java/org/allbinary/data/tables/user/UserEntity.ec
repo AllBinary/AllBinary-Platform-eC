@@ -267,7 +267,7 @@ public:
             jtemp14 = EntryData_getInstance();
             encryption = AbSqlBean::getField_3((UserData_jclinit(), UserData_USERNAME), userName, jtemp14.ENCRYPTION);
             if (encryption != null && encryption.compareTo(this.stringUtil.EMPTY_STRING) != 0) {
-                jtemp17 = (Integer { }).jinit_Integer_1(encryption);
+                jtemp17 = (Integer { }).jinit_Integer_1_String(encryption);
             jtemp16 = (SuperCrypt { }).jinit_SuperCrypt_1(jtemp17.intValue());
             isUserNameAndPasswordCorrect = result.compareTo(jtemp16.encrypt(password));
             } else {
@@ -299,7 +299,7 @@ public:
                     stringBuffer.append(this.COMMAND_SUCCESS_BUT_LOGIN_FAILED);
                     stringBuffer.append(userName);
                     stringBuffer.append(this.INVALID_PASSWORD_LABEL);
-                    jtemp20 = (Integer { }).jinit_Integer_1(encryption);
+                    jtemp20 = (Integer { }).jinit_Integer_1_String(encryption);
                     jtemp19 = (SuperCrypt { }).jinit_SuperCrypt_1(jtemp20.intValue());
                     stringBuffer.append(jtemp19.encrypt(password));
                     stringBuffer.append(this.NOT_EQUAL);

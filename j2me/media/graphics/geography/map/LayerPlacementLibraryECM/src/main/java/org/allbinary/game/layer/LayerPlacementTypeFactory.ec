@@ -39,7 +39,7 @@ public:
       DirectionFactory jtemp2;
       DirectionFactory jtemp3;
       DirectionFactory jtemp4;
-    this.MAP = (LayerPlacementType { }).jinit_LayerPlacementType_1((Integer_jclinit(), Integer_MAX_VALUE));
+    this.MAP = (LayerPlacementType { }).jinit_LayerPlacementType_1(Integer_MAX_VALUE);
     jtemp1 = DirectionFactory_getInstance();
     this.LEFT = (LayerPlacementType { }).jinit_LayerPlacementType_1(jtemp1.LEFT.getValue());
     jtemp2 = DirectionFactory_getInstance();

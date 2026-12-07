@@ -110,9 +110,9 @@ JObject AllBinaryMediaManager_createPlayer(JString resource)
         if (jtemp6.isFeature(jtemp7.SOUND)) {
             jtemp8 = TsUtil_getInstance();
             if (jtemp8.compareTo(resource, (Manager_jclinit(), Manager_TONE_DEVICE_LOCATOR)) == 0) {
-                return Manager_createPlayer_1(resource);
+                return Manager_createPlayer(resource);
             } else {
-                return Manager_createPlayer_1(resource.substring_2(0, resource.length() - 4));
+                return Manager_createPlayer(resource.substring_2(0, resource.length() - 4));
             }
         } else {
             return (NoPlayer_jclinit(), NoPlayer_NO_PLAYER);

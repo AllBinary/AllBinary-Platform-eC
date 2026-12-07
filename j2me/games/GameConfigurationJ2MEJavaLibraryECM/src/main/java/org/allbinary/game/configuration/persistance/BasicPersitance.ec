@@ -93,7 +93,7 @@ public:
             jtemp2 = jtemp3.append(this.persistanceStrings.DELETING_WITH_ID);
             jtemp1 = jtemp2.appendint(deleteId);
             this.logUtil.putF(jtemp1.toString(), this, this.commonStrings.delete_);
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
             recordStore.deleteRecord(deleteId);
             JR_pop(&jtry1);
             } else {

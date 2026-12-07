@@ -151,11 +151,12 @@ public:
    }
    virtual UserRole getRole()
    {
+      BasicUserRole jtemp5;
         UserRole userRole;
         userRole = ((UserRole)(this.session.getAttribute((UserRoleData_jclinit(), UserRoleData_NAME).toString())));
         if (userRole != null) {
-            
-            return UserRoleB_getRole(userRole.getBasicUserRole().getRole());
+            jtemp5 = userRole.getBasicUserRole();
+            return UserRoleB_getRole(jtemp5.getRole());
         } else {
             return null;
         }

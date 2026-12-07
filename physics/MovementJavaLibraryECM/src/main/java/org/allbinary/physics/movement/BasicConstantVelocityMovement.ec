@@ -78,10 +78,13 @@ public:
    }
    virtual void process(AllBinaryGameLayer layer)
    {
-        
-        
-        
-        layer.moveDXYZ(this.velocityProperties.getVelocityXBasicDecimalP().getScaled(), this.velocityProperties.getVelocityYBasicDecimalP().getScaled(), this.velocityProperties.getVelocityZBasicDecimalP().getScaled());
+      BasicDecimal jtemp1;
+      BasicDecimal jtemp2;
+      BasicDecimal jtemp3;
+        jtemp1 = this.velocityProperties.getVelocityXBasicDecimalP();
+        jtemp2 = this.velocityProperties.getVelocityYBasicDecimalP();
+        jtemp3 = this.velocityProperties.getVelocityZBasicDecimalP();
+        layer.moveDXYZ(jtemp1.getScaled(), jtemp2.getScaled(), jtemp3.getScaled());
    }
    virtual JString toString()
    {

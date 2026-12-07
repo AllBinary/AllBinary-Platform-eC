@@ -164,6 +164,8 @@ public:
    virtual Image getFontBitmap(JString filename, int cellSize, BasicColor basicColor)
    {
       PointFactory jtemp7;
+      GPoint jtemp8;
+      GPoint jtemp9;
         int cellsPerRow2;
         int cellsPerRow3;
         int cellsPerRow4;
@@ -182,9 +184,9 @@ public:
         cellsPerRow5 = this.CELLS_PER_ROW * 5;
         cellsPerRow6 = this.CELLS_PER_ROW * 6;
         cellsPerRow7 = this.CELLS_PER_ROW * 7;
-        image = Image_createImage_2(this.textureSize, this.textureSize);
+        image = Image_createImageWH(this.textureSize, this.textureSize);
         graphics = image.getGraphics();
-        graphics.setColor_1(basicColor.intValue());
+        graphics.setColor(basicColor.intValue());
         biggestHeight = 0;
         jtemp7 = PointFactory_getInstance();
         bounds = (Rectangle { }).jinit_Rectangle_3(jtemp7.createXY(0, 0), cellSize, cellSize);
@@ -193,10 +195,10 @@ public:
         { int index; for (index = 0; index < this.size; index++) {
             this.characterArray[0] = this.pattern.charAt(index);
             this._characterWidth[index] = bounds.getMaxX();
-            
-            if (bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight) {
-                
-            biggestHeight = bounds.getMaxY() - bounds.getPoint().getX();
+            jtemp8 = bounds.getPoint();
+            if (bounds.getMaxY() - jtemp8.getX() > biggestHeight) {
+                jtemp9 = bounds.getPoint();
+            biggestHeight = bounds.getMaxY() - jtemp9.getX();
             }
             x = (index % this.CELLS_PER_ROW) * cellSize;
             x += (cellSize >> 1);

@@ -107,6 +107,7 @@ public:
    }
    virtual JString toString()
    {
+      JObject jtemp3;
         StringUtil stringUtil;
         JString result;
         JObject * attributeKeys;
@@ -133,8 +134,8 @@ public:
         result = JR_concat(JR_ofString(result), JR_ofString(this.END));
         size = this.htmlRowsVector.size();
         { int i; for (i = 0; i < size; i++) {
-            
-            result = JR_concat(JR_ofString(result), JR_ofString(this.htmlRowsVector.get_(i).toString()));
+            jtemp3 = this.htmlRowsVector.get_(i);
+            result = JR_concat(JR_ofString(result), JR_ofString(jtemp3.toString()));
             result = JR_concat(JR_ofString(result), JR_ofString(JR_lit(" ")));
         } }
         result = JR_concat(JR_ofString(result), JR_ofString(this.ENDTAG));

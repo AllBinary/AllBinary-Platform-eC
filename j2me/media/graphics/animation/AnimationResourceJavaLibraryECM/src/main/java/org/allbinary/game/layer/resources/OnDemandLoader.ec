@@ -71,15 +71,14 @@ public:
    }
    void initAll(ImageCache imageCache, JString loadingString)
    {
-      int jtemp3;
         int index;
         int portion;
         OnDemandResources onDemandResources;
         index = 0;
         portion = 120;
         onDemandResources = null;
-        onDemandIndex--; jtemp3 = onDemandIndex;
-        { int onDemandIndex; for (onDemandIndex = this.onDemandResourcesFactory.size(); jtemp3 >= 0; ) {
+        
+        { int onDemandIndex; for (onDemandIndex = this.onDemandResourcesFactory.size(); --onDemandIndex >= 0; ) {
             onDemandResources = this.onDemandResourcesFactory.remove(onDemandIndex);
             if (onDemandResources != (OnDemandResources_jclinit(), OnDemandResources_NULL_ON_DEMAND_RESOURCES)) {
                 index = onDemandResources.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);
@@ -91,7 +90,6 @@ public:
       StringMaker jtemp4;
       StringMaker jtemp5;
       StringMaker jtemp6;
-      int jtemp7;
         CommonStrings commonStrings;
         int portion;
         int index;
@@ -106,8 +104,8 @@ public:
         jtemp4 = jtemp5.appendint(JR_len(onDemandArray));
         PreLogUtil_put(jtemp4.toString(), this, JR_lit("initLevel"));
         onDemandResources = null;
-        onDemandIndex--; jtemp7 = onDemandIndex;
-        { int onDemandIndex; for (onDemandIndex = JR_len(onDemandArray); jtemp7 >= 0; ) {
+        
+        { int onDemandIndex; for (onDemandIndex = JR_len(onDemandArray); --onDemandIndex >= 0; ) {
             onDemandResources = this.onDemandResourcesFactory.remove(onDemandArray[onDemandIndex]);
             if (onDemandResources != (OnDemandResources_jclinit(), OnDemandResources_NULL_ON_DEMAND_RESOURCES)) {
                 index = onDemandResources.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);

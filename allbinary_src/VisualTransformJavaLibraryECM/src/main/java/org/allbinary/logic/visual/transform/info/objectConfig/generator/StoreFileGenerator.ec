@@ -65,12 +65,16 @@ public:
    {
       AbPathData jtemp1;
       StringUtil jtemp2;
+      HashMap jtemp3;
       InputOutputTypeData jtemp4;
+      JString jtemp5;
+      JString jtemp6;
       StdUtil jtemp7;
       TransformInfosData jtemp8;
       TransformInfosData jtemp9;
       CommonSeps jtemp10;
       StringUtil jtemp11;
+      HashMap jtemp12;
       InputOutputTypeData jtemp13;
       InputOutputTypeData jtemp14;
       AbPathData jtemp15;
@@ -95,17 +99,17 @@ public:
         jtemp2 = StringUtil_getInstance();
         abPath = (AbPath { }).jinit_AbPath_2(stringBuffer.toString(), jtemp2.EMPTY_STRING);
         jtemp4 = InputOutputTypeData_getInstance();
-        
-        fileName = ((JString)(((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).get_(jtemp4.FILE)));
+        jtemp3 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
+        fileName = ((JString)(jtemp3.get_(jtemp4.FILE_)));
         stringValidationUtil = StringValidationUtil_getInstance();
         if (stringValidationUtil.isEmpty(fileName)) {
             JObject transformInfoHttpStoreInterface;
             HashMap outputMappingHashMap;
             Replace replace;
             transformInfoHttpStoreInterface = ((JObject)(transformInfoInterface));
-            
-            
-            fileName = ((JString)((void * (*)(void *))JR_method(transformInfoInterface, "getName"))(transformInfoInterface)).substring_1(((JString)((void * (*)(void *))JR_method(transformInfoHttpStoreInterface, "getStoreName"))(transformInfoHttpStoreInterface)).length() + 1);
+            jtemp6 = ((JString)((void * (*)(void *))JR_method(transformInfoHttpStoreInterface, "getStoreName"))(transformInfoHttpStoreInterface));
+            jtemp5 = ((JString)((void * (*)(void *))JR_method(transformInfoInterface, "getName"))(transformInfoInterface));
+            fileName = jtemp5.substring_1(jtemp6.length() + 1);
             jtemp7 = StdUtil_getInstance();
             outputMappingHashMap = jtemp7.createHashMap();
             jtemp8 = TransformInfosData_getInstance();
@@ -122,8 +126,8 @@ public:
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("TransformInfoObjectConfigGenerator FileName Not Specified")));
         }
         jtemp13 = InputOutputTypeData_getInstance();
-        
-        tempOutput = ((JString)(((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).get_(jtemp13.NAME)));
+        jtemp12 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
+        tempOutput = ((JString)(jtemp12.get_(jtemp13.NAME)));
         if (stringValidationUtil.isEmpty(tempOutput)) {
             jtemp14 = InputOutputTypeData_getInstance();
             tempOutput = jtemp14.DEFAULT;

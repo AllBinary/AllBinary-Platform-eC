@@ -44,12 +44,13 @@ public:
    }
    TouchJ2ME jinit_TouchJ2ME_0()
    {
+      MotionGestureRecognizer jtemp1;
       jinit_JObject_0();
       jfields_TouchJ2ME();
       {
         BasicMotionGesturesHandler motionGesturesHandler;
-        
-        motionGesturesHandler = this.motionRecognizer.getMotionGestureRecognizer().getMotionGesturesHandler();
+        jtemp1 = this.motionRecognizer.getMotionGestureRecognizer();
+        motionGesturesHandler = jtemp1.getMotionGesturesHandler();
         motionGesturesHandler.addListenerInterface((GameMotionGestureListener { }).jinit_GameMotionGestureListener_1(MotionGestureReceiveInterfaceFactory_getInstance()));
       }
       return this;

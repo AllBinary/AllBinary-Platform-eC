@@ -58,10 +58,11 @@ public:
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
+      TimeDelayHelper jtemp1;
       GameTickTimeDelayHelper jtemp2;
         jtemp2 = GameTickTimeDelayHelperFactory_getInstance();
-        
-        if (this.inputProbability.getTimeDelayHelper().isTime(jtemp2.startTime)) {
+        jtemp1 = this.inputProbability.getTimeDelayHelper();
+        if (jtemp1.isTime(jtemp2.startTime)) {
             bool repeat;
             Integer * repeatLikelyhoodIntegerArray;
             this.i_random = this.myRandomFactory.getAbsoluteNextInt(this.inputProbability.getMax());

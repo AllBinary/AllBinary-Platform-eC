@@ -74,8 +74,9 @@ public:
    }
    virtual void adjustFrame(short angle)
    {
-        
-        this.setFrame(this.frameUtil.getFrameForAngle(angle, ((int) this.angleInfo.getAngleIncrementInfo().getAngleIncrement())));
+      AngleIncrementInfo jtemp2;
+        jtemp2 = this.angleInfo.getAngleIncrementInfo();
+        this.setFrame(this.frameUtil.getFrameForAngle(angle, ((int) jtemp2.getAngleIncrement())));
    }
 };
 

@@ -52,14 +52,16 @@ public:
    }
    WorkFlowsView jinit_WorkFlowsView_1(JObject transformInfoInterface)
    {
+      WorkFlowEntity jtemp1;
       WorkFlowEntityFactory jtemp2;
+      WeblisketSession jtemp3;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_WorkFlowsView();
-        
+        jtemp3 = this.getWeblisketSession();
         jtemp2 = WorkFlowEntityFactory_getInstance();
-        
-        this.workFlowsVector = jtemp2.create2().get__1(this.getWeblisketSession().getStoreName());
+        jtemp1 = jtemp2.create2();
+        this.workFlowsVector = jtemp1.get__1(jtemp3.getStoreName());
       }
       return this;
    }

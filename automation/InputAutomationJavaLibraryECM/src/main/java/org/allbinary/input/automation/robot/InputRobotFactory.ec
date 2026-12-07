@@ -76,7 +76,7 @@ public:
                 inputRobotInterface = ((JObject)((InputRobot { }).jinit_InputRobot_1(screens[i])));
                 this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Adding Robot: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(inputRobotInterface, "getName"))(inputRobotInterface)))), this, JR_lit("getRobots"));
                 jtemp2 = this.get__0();
-                jtemp2.put_2_ObjectObject(((JString)((void * (*)(void *))JR_method(inputRobotInterface, "getName"))(inputRobotInterface)), inputRobotInterface);
+                jtemp2.put(((JString)((void * (*)(void *))JR_method(inputRobotInterface, "getName"))(inputRobotInterface)), inputRobotInterface);
             } }
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Number Of Robots: ")), JR_ofInt(this.hashtable.size())), this, JR_lit("getRobots"));
             JR_pop(&jtry1);
@@ -103,7 +103,7 @@ public:
         HelpSet helpSet;
         this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Adding InputRobotInterface: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(inputRobotInterface, "getName"))(inputRobotInterface)))), this, JR_lit("add"));
         jtemp3 = this.get__0();
-        jtemp3.put_2_ObjectObject(((JString)((void * (*)(void *))JR_method(inputRobotInterface, "getName"))(inputRobotInterface)), inputRobotInterface);
+        jtemp3.put(((JString)((void * (*)(void *))JR_method(inputRobotInterface, "getName"))(inputRobotInterface)), inputRobotInterface);
         helpSet = ((HelpSet)((void * (*)(void *))JR_method(inputRobotInterface, "getHelpSet"))(inputRobotInterface));
         if (this.helpSetListenerInterface != null) {
             if (helpSet != null) {
@@ -129,7 +129,7 @@ public:
         jtemp4 = this.get__0();
         set_ = jtemp4.keySet();
         this.logUtil.putF(JR_lit("Loading Libraries"), this, JR_lit("loadLibraries"));
-        nameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        nameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(nameArray);
         { int index; for (index = 0; index < size; index++) {
             JObject inputRobotInterface;
@@ -149,7 +149,7 @@ public:
         jtemp6 = this.get__0();
         set_ = jtemp6.keySet();
         inputRobotInterface = null;
-        inputRobotArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        inputRobotArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(inputRobotArray);
         { int index; for (index = 0; index < size; index++) {
             inputRobotInterface = this.get__1(((JString)(inputRobotArray[index])));
@@ -196,7 +196,7 @@ void InputRobotFactory_loadLibraries_1(JObject collection)
         logUtil.putF(JR_lit("Loading Libraries"), JR_lit("InputRobotFactory"), JR_lit("loadLibraries"));
         iterator = ((JObject)((void * (*)(void *))JR_method(collection, "iterator"))(collection));
         while (((bool (*)(void *))JR_method(iterator, "hasNext"))(iterator)) {
-            InputRobotFactory_loadLibrary(((JObject)(((E)((void * (*)(void *))JR_method(iterator, "next"))(iterator)))));
+            InputRobotFactory_loadLibrary(((JObject)(((JObject)((void * (*)(void *))JR_method(iterator, "next"))(iterator)))));
         }
 }
 

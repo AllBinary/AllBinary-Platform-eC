@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Checks the eC (Ecere) sources the eC converter generated: every project file goes through the Ecere precompiler (ecp),
-# the compiler to C (ecc) and the C compiler (TDM gcc -c). No executable is made.
+# the compiler to C (ecc) and the C compiler (TDM gcc -c), then the static initializers of the project run.
 # eC imports a module by its file name and cyclic imports only work when every file is in one folder, so the hand written
 # runtime, the sources of the dependencies (META-INF/ec/src of their jars) and the project are copied into one flat
 # folder (a project file replaces a dependency file of the same name, like the Java class path). An import of a file that
@@ -10,6 +10,14 @@
 # compiled.
 # A project file fails on an ecc error, a gcc error, or an ecc warning that is a missing declaration (an undefined
 # function, an undeclared class, a member that is not there, a wrong argument count).
+# Static initializers (Tier 3): the files the project files reach through their imports (and the runtime) are compiled
+# too, ecs writes the module loader, and the program is linked with ecereCOM (the Ecere class system only: ecere.dll has
+# a Thread and a Date of its own that the runtime classes would redefine) into allbinary_ec_clinits.exe. Its main
+# (jrunclinits.ec, written here) runs Class_jclinit of every class of the project (name order), each in a try frame: a
+# Java exception it leaves (a null dereference is a NullPointerException, an integer division by zero an
+# ArithmeticException: JR_installSignals) prints "eC static initializer X left exception E (reset)" and the run goes on;
+# then "eC static initializers run: N (K left an exception)". A link error, a crash, an exit code other than 0, a run
+# over 120 s or a missing count line fails the project.
 # The project sources are copied to <output>/src for the dependent projects.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir sdk_dir "flags" artifactId fail_on_error
 
@@ -94,18 +102,17 @@ perl -i -e '
         print;
     }' "$object_dir/modules.txt" *.ec
 
-# The symbols of every file (ecp does not fail on errors, ecc reports them)
-for file in *.ec; do
-    "$ecp" -cpp gcc -I. -c "$file" -o "../obj/${file%.ec}.sym" -symbols ../obj > /dev/null 2>&1
-done
+# The symbols of every file (ecp does not fail on errors, ecc reports them), 4 at a time (ecp reads only its file: the
+# symbols are the same as one at a time)
+export ecp ecc gcc
+export ec_cflags="$7"
+ls *.ec | xargs -P "${EC_JOBS:-4}" -I{} bash -c 'f="$1"; "$ecp" -cpp gcc -I. -c "$f" -o "../obj/${f%.ec}.sym" -symbols ../obj > /dev/null 2>&1' _ {}
 
-# Each project file: ecc then gcc -c
-errors=0
-failed_files=""
-log="$object_dir/check.log"
-: > "$log"
-while IFS= read -r name; do
-    base="${name%.ec}"
+# Each project file: ecc then gcc -c, 4 at a time; the problems of a file go to ../obj/<file>.serious
+check_file() {
+    local name="$1"
+    local base="${name%.ec}"
+    local output status serious gcc_output
     output="$("$ecc" -cpp gcc -I. -c "$name" -o "../obj/$base.c" -symbols ../obj 2>&1)"
     status=$?
     # The missing declarations ecc only warns about. An undeclared class that the file does not name comes from the
@@ -129,12 +136,29 @@ $name: ecp wrote no class symbols (an eC construct ecp can not parse)"
     fi
     if [ "$status" = "0" ] && [ -z "$serious" ]; then
         # An integer used as a pointer (or the reverse) is an error: ecc reads an unknown type of another module as a class
-        gcc_output="$("$gcc" -c "${compiler_flags[@]}" -Werror=int-conversion -Werror=incompatible-pointer-types -Werror=implicit-function-declaration -Wno-pointer-sign -Wno-discarded-qualifiers "../obj/$base.c" -o "../obj/$base.o" 2>&1)"
+        # shellcheck disable=SC2086
+        gcc_output="$("$gcc" -c $ec_cflags -Werror=int-conversion -Werror=incompatible-pointer-types -Werror=implicit-function-declaration -Wno-pointer-sign -Wno-discarded-qualifiers "../obj/$base.c" -o "../obj/$base.o" 2>&1)"
         if [ $? -ne 0 ]; then
             serious="$(echo "$gcc_output" | grep -E 'error:' | head -20)"
             [ -z "$serious" ] && serious="$gcc_output"
+            rm -f "../obj/$base.o"
         fi
-        rm -f "../obj/$base.o"
+    fi
+    printf '%s' "$serious" > "../obj/$base.serious"
+}
+export -f check_file
+xargs -P "${EC_JOBS:-4}" -I{} bash -c 'check_file "$1"' _ {} < "$project_list"
+
+errors=0
+failed_files=""
+log="$object_dir/check.log"
+: > "$log"
+while IFS= read -r name; do
+    base="${name%.ec}"
+    if [ ! -e "../obj/$base.serious" ]; then
+        serious="$name: not checked"
+    else
+        serious="$(cat "../obj/$base.serious")"
     fi
     if [ -n "$serious" ]; then
         errors=$((errors + 1))
@@ -149,3 +173,88 @@ if [ "$errors" -gt 0 ]; then
     fail "$errors of $project_count files of $artifact:$failed_files"
 fi
 echo "eC check passed: $project_count files of $artifact"
+
+# ===== The static initializers =====
+cd "$flat" || exit 1
+obj="$object_dir/obj"
+clinit_list="$object_dir/clinits.txt"
+# Every converted class has Class_jclinit (a member class Outer_Inner is in the file of Outer)
+while IFS= read -r name; do
+    grep -h -o -E '^void [A-Za-z0-9_]+_jclinit\(\)' "$name" | sed -E 's/^void ([A-Za-z0-9_]+)_jclinit\(\)$/\1/'
+done < "$project_list" | LC_ALL=C sort -u > "$clinit_list"
+runner=jrunclinits
+if [ -e "$runner.ec" ]; then
+    fail "a file $runner.ec is in the flat folder of $artifact"
+fi
+perl -e '
+    my ($projectList, $clinitList) = @ARGV;
+    open(my $list, "<", $projectList) or die; my @modules = map { chomp; s/\.ec$//; $_ } <$list>; close($list);
+    open($list, "<", $clinitList) or die; my @classes = map { chomp; $_ } <$list>; close($list);
+    print "// Runs the static initializer of every class of the project (written by build-cygwin.sh)\n";
+    print "#include <stdio.h>\n#include <setjmp.h>\nimport \"allbinary_java\"\n";
+    print "import \"$_\"\n" for @modules;
+    print "void ${_}_jclinit();\n" for @classes;
+    print "static int jrCount;\nstatic int jrLeft;\n";
+    print "static void jrRun(const char * name, void (* initializer)())\n{\n   JR_Frame frame;\n   JR_push(&frame);\n";
+    print "   if(setjmp(frame.buf) == 0)\n   {\n      initializer();\n      JR_pop(&frame);\n   }\n   else\n   {\n";
+    print "      printf(\"eC static initializer %s left exception %s (reset)\\n\", name, frame.exception ? frame.exception.toString().cstr() : \"null\");\n";
+    print "      jrLeft++;\n   }\n   jrCount++;\n   fflush(stdout);\n}\n";
+    print "class JRClinitRunnerApplication : Application\n{\n   void Main()\n   {\n      JR_installSignals();\n";
+    print "      jrRun(\"$_\", ${_}_jclinit);\n" for @classes;
+    print "      printf(\"eC static initializers run: %d (%d left an exception)\\n\", jrCount, jrLeft);\n      fflush(stdout);\n   }\n}\n";
+' "$project_list" "$clinit_list" > "$runner.ec"
+cp "$runner.ec" "$object_dir/$runner.ec"
+"$ecp" -cpp gcc -I. -c "$runner.ec" -o "../obj/$runner.sym" -symbols ../obj > /dev/null 2>&1
+# The modules the runner reaches through the imports
+perl -e '
+    my %seen; my @queue = ($ARGV[0]);
+    while (@queue) {
+        my $module = shift @queue;
+        next if $seen{$module}++;
+        open(my $file, "<", "$module.ec") or next;
+        while (<$file>) { push @queue, $1 if /^import "([A-Za-z0-9_]+)"\s*$/; }
+        close($file);
+    }
+    print "$_\n" for sort keys %seen;' "$runner" > "$object_dir/reached.txt"
+echo "eC static initializers: $(wc -l < "$clinit_list") classes, $(wc -l < "$object_dir/reached.txt") modules to link"
+# Each reached module not compiled yet (the runner, the runtime, the dependency files): ecc then gcc -c, 4 at a time
+export ecc gcc
+export ec_cflags="$7"
+compile_module() {
+    local base="$1"
+    [ -s "../obj/$base.o" ] && return 0
+    if ! "$ecc" -cpp gcc -I. -c "$base.ec" -o "../obj/$base.c" -symbols ../obj > "../obj/$base.ecc.log" 2>&1 || [ ! -s "../obj/$base.c" ]; then
+        echo "eC static initializers: ecc failed on $base.ec: $(grep -m 3 -E 'error' "../obj/$base.ecc.log" | tr '\n' ' ')"
+        return 0
+    fi
+    # shellcheck disable=SC2086
+    if ! "$gcc" -c $ec_cflags -w "../obj/$base.c" -o "../obj/$base.o" > "../obj/$base.gcc.log" 2>&1; then
+        echo "eC static initializers: gcc failed on $base.c: $(grep -m 3 'error' "../obj/$base.gcc.log" | tr '\n' ' ')"
+    fi
+}
+export -f compile_module
+compile_output="$(xargs -P "${EC_JOBS:-4}" -I{} bash -c 'compile_module "$1"' _ {} < "$object_dir/reached.txt")"
+if [ -n "$compile_output" ]; then
+    echo "$compile_output" | head -40
+    fail "the static initializer program of $artifact does not compile"
+fi
+# The module loader (ecs) and the link
+(cd ../obj && sed 's/$/.sym/' "$object_dir/reached.txt" > ecs_inputs.txt && sed 's/$/.imp/' "$object_dir/reached.txt" >> ecs_inputs.txt && \
+    "$sdk_dir/bin/ecs.exe" -console @ecs_inputs.txt -symbols . -o "$runner.main.ec") > "$object_dir/ecs.log" 2>&1 || { cat "$object_dir/ecs.log"; fail "ecs failed for $artifact"; }
+(cd ../obj && "$ecp" -cpp gcc -I../flat -c "$runner.main.ec" -o "$runner.main.sym" -symbols . && \
+    "$ecc" -cpp gcc -I../flat -c "$runner.main.ec" -o "$runner.main.c" -symbols . && \
+    "$gcc" -c $ec_cflags -w "$runner.main.c" -o "$runner.main.o") > "$object_dir/main.log" 2>&1 || { head -40 "$object_dir/main.log"; fail "the module loader of $artifact does not compile"; }
+exe="allbinary_ec_clinits.exe"
+(cd ../obj && sed 's/$/.o/' "$object_dir/reached.txt" > link_inputs.txt && echo "$runner.main.o" >> link_inputs.txt && \
+    "$gcc" -o "$exe" @link_inputs.txt -L"$(cygpath -w "$sdk_dir/bin")" -lecereCOM -lm) > "$object_dir/link.log" 2>&1 || { head -40 "$object_dir/link.log"; fail "the static initializer program of $artifact does not link"; }
+(cd ../obj && timeout 120 "./$exe" < /dev/null) > "$object_dir/clinits_run.log" 2>&1
+run_status=$?
+tr -d '\r' < "$object_dir/clinits_run.log" > "$object_dir/clinits_run_lf.log"
+grep -E '^eC static initializer .* \(reset\)$' "$object_dir/clinits_run_lf.log" | head -100
+count_line="$(grep -E '^eC static initializers run: [0-9]+ \([0-9]+ left an exception\)$' "$object_dir/clinits_run_lf.log" | tail -1)"
+if [ "$run_status" != "0" ] || [ -z "$count_line" ]; then
+    grep -v -E '^eC static initializer .* \(reset\)$' "$object_dir/clinits_run_lf.log" | tail -20 | cut -c1-300
+    [ -z "$count_line" ] && echo "eC static initializers: no count line (run exit $run_status)"
+    fail "the static initializers of $artifact did not run (exit $run_status)"
+fi
+echo "$count_line"

@@ -94,12 +94,19 @@ public:
       StringUtil jtemp3;
       DataOutputStreamFactory jtemp4;
       StreamUtil jtemp5;
+      JString jtemp6;
       WeakCrypt jtemp7;
+      JString jtemp8;
       WeakCrypt jtemp9;
+      JString jtemp10;
       WeakCrypt jtemp11;
+      JString jtemp12;
       WeakCrypt jtemp13;
+      JString jtemp14;
       WeakCrypt jtemp15;
+      JString jtemp16;
       WeakCrypt jtemp17;
+      JString jtemp18;
       WeakCrypt jtemp19;
       LogConfigTypeFactory jtemp20;
         AbPath PATH;
@@ -132,26 +139,26 @@ public:
                 char * cryptedServer;
                 char * cryptedPort;
                 jtemp7 = (WeakCrypt { }).jinit_WeakCrypt_1(1);
-                
-                cryptedJdbcDriver = jtemp7.encrypt(this.getJdbcDriver()).getBytes();
+                jtemp6 = jtemp7.encrypt(this.getJdbcDriver());
+                cryptedJdbcDriver = jtemp6.getBytes();
                 jtemp9 = (WeakCrypt { }).jinit_WeakCrypt_1(2);
-                
-                cryptedName = jtemp9.encrypt(this.getName()).getBytes();
+                jtemp8 = jtemp9.encrypt(this.getName());
+                cryptedName = jtemp8.getBytes();
                 jtemp11 = (WeakCrypt { }).jinit_WeakCrypt_1(3);
-                
-                cryptedUserName = jtemp11.encrypt(this.getUserName()).getBytes();
+                jtemp10 = jtemp11.encrypt(this.getUserName());
+                cryptedUserName = jtemp10.getBytes();
                 jtemp13 = (WeakCrypt { }).jinit_WeakCrypt_1(4);
-                
-                cryptedPassword = jtemp13.encrypt(this.getPassword()).getBytes();
+                jtemp12 = jtemp13.encrypt(this.getPassword());
+                cryptedPassword = jtemp12.getBytes();
                 jtemp15 = (WeakCrypt { }).jinit_WeakCrypt_1(5);
-                
-                cryptedSchema = jtemp15.encrypt(this.getSchema()).getBytes();
+                jtemp14 = jtemp15.encrypt(this.getSchema());
+                cryptedSchema = jtemp14.getBytes();
                 jtemp17 = (WeakCrypt { }).jinit_WeakCrypt_1(6);
-                
-                cryptedServer = jtemp17.encrypt(this.getServer()).getBytes();
+                jtemp16 = jtemp17.encrypt(this.getServer());
+                cryptedServer = jtemp16.getBytes();
                 jtemp19 = (WeakCrypt { }).jinit_WeakCrypt_1(7);
-                
-                cryptedPort = jtemp19.encrypt(this.getPort()).getBytes();
+                jtemp18 = jtemp19.encrypt(this.getPort());
+                cryptedPort = jtemp18.getBytes();
                 dataOutputStream.writeUTF(DatabaseEncoder_encode(cryptedJdbcDriver));
                 dataOutputStream.writeUTF(DatabaseEncoder_encode(cryptedName));
                 dataOutputStream.writeUTF(DatabaseEncoder_encode(cryptedUserName));

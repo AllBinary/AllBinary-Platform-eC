@@ -54,20 +54,18 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-      int jtemp1;
-      int jtemp2;
         BasicArrayList list;
         TouchButton touchButton;
         list = this.touchButtonFactory.getList();
         this.basicSetColorUtil.setBasicColorP3(graphics, this.foregroundBasicColor, this.foregroundColor);
         touchButton = null;
-        index--; jtemp1 = index;
-        { int index; for (index = list.size(); jtemp1 >= 0; ) {
+        
+        { int index; for (index = list.size(); --index >= 0; ) {
             touchButton = ((TouchButton)(list.objectArray[index]));
             touchButton.paint(graphics);
         } }
-        index--; jtemp2 = index;
-        { int index; for (index = list.size(); jtemp2 >= 0; ) {
+        
+        { int index; for (index = list.size(); --index >= 0; ) {
             touchButton = ((TouchButton)(list.objectArray[index]));
             touchButton.paintHint(graphics);
         } }

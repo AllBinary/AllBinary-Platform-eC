@@ -97,8 +97,9 @@ public:
    }
    virtual void showDialog()
    {
-        
-        this.timeIntervalActionScriptConditionJPanel.getTimeIntervalActionJDialog().setVisible(true);
+      JDialog jtemp2;
+        jtemp2 = this.timeIntervalActionScriptConditionJPanel.getTimeIntervalActionJDialog();
+        jtemp2.setVisible(true);
    }
    virtual HashMap toHashMap()
    {

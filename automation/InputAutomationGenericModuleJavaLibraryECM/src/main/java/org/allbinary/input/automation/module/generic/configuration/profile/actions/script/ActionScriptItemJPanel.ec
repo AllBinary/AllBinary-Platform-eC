@@ -96,9 +96,9 @@ public:
         childActionScriptConditionJPanelLayout = (GroupLayout { }).jinit_GroupLayout_1(this.childActionScriptConditionJPanel);
         this.childActionScriptConditionJPanel.setLayout(childActionScriptConditionJPanelLayout);
         
-        childActionScriptConditionJPanelLayout.setHorizontalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 229, (Short_jclinit(), Short_MAX_VALUE)));
+        childActionScriptConditionJPanelLayout.setHorizontalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 229, Short_MAX_VALUE));
         
-        childActionScriptConditionJPanelLayout.setVerticalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 8, (Short_jclinit(), Short_MAX_VALUE)));
+        childActionScriptConditionJPanelLayout.setVerticalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 8, Short_MAX_VALUE));
         this.newActionScriptConditionJPanel.setLayout((GridLayout { }).jinit_GridLayout_2(1, 0));
         this.scriptItemJPanel.setLayout((GridLayout { }).jinit_GridLayout_2(1, 1));
         this.removeJPanel.setLayout((GridLayout { }).jinit_GridLayout_2(1, 1));
@@ -112,7 +112,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.scriptItemJPanel, GroupLayout_PREFERRED_SIZE, 167, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.removeJPanel, GroupLayout_DEFAULT_SIZE, 56, (Short_jclinit(), Short_MAX_VALUE))).addComponent(this.newActionScriptInputJPanel, GroupLayout_DEFAULT_SIZE, 229, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.newActionScriptConditionJPanel, GroupLayout_DEFAULT_SIZE, 229, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.childActionScriptConditionJPanel, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.scriptItemJPanel, GroupLayout_PREFERRED_SIZE, 167, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.removeJPanel, GroupLayout_DEFAULT_SIZE, 56, Short_MAX_VALUE)).addComponent(this.newActionScriptInputJPanel, GroupLayout_DEFAULT_SIZE, 229, Short_MAX_VALUE).addComponent(this.newActionScriptConditionJPanel, GroupLayout_DEFAULT_SIZE, 229, Short_MAX_VALUE).addComponent(this.childActionScriptConditionJPanel, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE));
         
         
         
@@ -123,7 +123,7 @@ public:
         
         
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.scriptItemJPanel, GroupLayout_DEFAULT_SIZE, 31, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.removeJPanel, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 31, (Short_jclinit(), Short_MAX_VALUE))).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.childActionScriptConditionJPanel, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newActionScriptConditionJPanel, GroupLayout_PREFERRED_SIZE, 28, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newActionScriptInputJPanel, GroupLayout_PREFERRED_SIZE, 30, GroupLayout_PREFERRED_SIZE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.scriptItemJPanel, GroupLayout_DEFAULT_SIZE, 31, Short_MAX_VALUE).addComponent(this.removeJPanel, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 31, Short_MAX_VALUE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.childActionScriptConditionJPanel, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newActionScriptConditionJPanel, GroupLayout_PREFERRED_SIZE, 28, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.newActionScriptInputJPanel, GroupLayout_PREFERRED_SIZE, 30, GroupLayout_PREFERRED_SIZE)));
    }
 };
 

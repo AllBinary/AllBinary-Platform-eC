@@ -118,7 +118,7 @@ Node ModDomHelper_createNameValueNodes_3_DocumentNodeHashMap(Document document, 
         int size;
         stringUtil = StringUtil_getInstance();
         keySet = hashMap.keySet();
-        keyArray = ((void (*)(void *))JR_method(keySet, "toArray"))(keySet);
+        keyArray = ((JObject *)((void * (*)(void *))JR_method(keySet, "toArray"))(keySet));
         size = JR_len(keyArray);
         { int i; for (i = 0; i < size; i++) {
             JObject objectKey;
@@ -192,7 +192,7 @@ Node ModDomHelper_createNodeWithValueNodes_3_DocumentNodeHashMap(Document docume
         int size;
         stringUtil = StringUtil_getInstance();
         keySet = hashMap.keySet();
-        keyArray = ((void (*)(void *))JR_method(keySet, "toArray"))(keySet);
+        keyArray = ((JObject *)((void * (*)(void *))JR_method(keySet, "toArray"))(keySet));
         size = JR_len(keyArray);
         { int i; for (i = 0; i < size; i++) {
             JString name;

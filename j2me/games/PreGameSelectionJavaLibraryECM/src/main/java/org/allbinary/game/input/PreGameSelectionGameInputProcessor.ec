@@ -88,10 +88,12 @@ public:
    }
    virtual void onInput(BasicArrayList list)
    {
+      PreGameScrollSelectionForm jtemp4;
       LockedUtil jtemp5;
       LockedFeatureNotificationUtil jtemp6;
       ThreadObjectUtil jtemp7;
       PlayerQueue jtemp8;
+      PreGameScrollSelectionForm jtemp9;
       PreGameSelectorPaintable jtemp10;
         int size;
         size = list.size();
@@ -105,14 +107,14 @@ public:
                     jtemp8 = SecondaryPlayerQueueFactory_getInstance();
                     jtemp8.add(SelectSound_getInstance());
                     jtemp10 = this.getPreGameSelectorPaintable();
-                    
-                    jtemp10.getPreGameSelectionForm().processInputKey(key);
+                    jtemp9 = jtemp10.getPreGameSelectionForm();
+                    jtemp9.processInputKey(key);
                     break;
                 }
             } else if (key == (Canvas_jclinit(), Canvas_KEY_NUM0)) {
                 int selectedIndex;
-                
-                selectedIndex = this.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex();
+                jtemp4 = this.preGameSelectorPaintable.getPreGameSelectionForm();
+                selectedIndex = jtemp4.getSelectedIndex();
                 jtemp5 = LockedUtil_getInstance();
                 if (selectedIndex < this.lockedIndex || !jtemp5.isLocked()) {
                     if (!this.abRunnable.isRunning()) {

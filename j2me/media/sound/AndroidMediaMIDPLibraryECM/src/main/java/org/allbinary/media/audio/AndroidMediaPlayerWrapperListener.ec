@@ -34,7 +34,7 @@ public:
    {
     this.logUtil = LogUtil_getInstance();
     this.commonStrings = CommonStrings_getInstance();
-    this.androidMediaPlayerWrapper = (AndroidMediaPlayerWrapper_jclinit(), AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPER);
+    this.androidMediaPlayerWrapper = AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPER;
     this.mOnBufferingUpdateListener = (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener { }).jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener_1(this);
     this.mOnPreparedListener = (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener { }).jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener_1(this);
     this.mOnErrorListener = (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener { }).jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener_1(this);

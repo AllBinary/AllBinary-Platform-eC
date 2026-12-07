@@ -48,7 +48,7 @@ public:
    virtual void paint(Graphics graphics)
    {
         this.colorFillPaintable.paint(graphics);
-        graphics.setColor_1(this.foregroundColor);
+        graphics.setColor(this.foregroundColor);
         { int index; for (index = JR_len(this.paintableArray) - 1; index >= 0; index--) {
             this.paintableArray[index].paint(graphics);
         } }

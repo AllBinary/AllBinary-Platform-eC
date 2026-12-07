@@ -180,6 +180,7 @@ public:
       StringMaker jtemp14;
       CommonLabels jtemp15;
       PlatformInputMappingFactory jtemp16;
+      InputToGameKeyMapping jtemp17;
       StringMaker jtemp18;
       StringMaker jtemp19;
       StringMaker jtemp20;
@@ -216,8 +217,8 @@ public:
             int size2;
             gameInputMapping = this.gameInputMappingArray[index];
             gameKey = gameInputMapping.getGameKey();
-            
-            list = gameKeyMapping.getInputMapping().getMappedInput(gameKey);
+            jtemp17 = gameKeyMapping.getInputMapping();
+            list = jtemp17.getMappedInput(gameKey);
             size2 = list.size();
             inputBasicColorArray[index] = ((BasicColor *) JR_newArray(sizeof(BasicColor), size2));
             { int index2; for (index2 = 0; index2 < size2; index2++) {
@@ -290,7 +291,7 @@ public:
         int beginWidth;
         this.myFontProcessor.process(graphics);
         halfWidth = this.displayInfo.getLastHalfWidth();
-        graphics.setColor_1(this.basicColor.intValue());
+        graphics.setColor(this.basicColor.intValue());
         graphics.drawString(this.title, halfWidth - this.titleBeginWidth, this.updateMyFontProperties.charHeight, this.anchor);
         inputInfo = this.inputInfo;
         size = JR_len(inputInfo);
@@ -308,17 +309,17 @@ public:
             list = this.keyMappingArray[index];
             size2 = list.size();
             beginWidth = this.updateMyFontProperties.keymappingBeginWidthArray[index];
-            graphics.setColor_1(this.actionBasicColor[index].intValue());
+            graphics.setColor(this.actionBasicColor[index].intValue());
             actionString = this.updateMyFontProperties.actionStringArray[index];
             graphics.drawString(actionString, halfWidth - beginWidth + deltaX, y, this.anchor);
             deltaX += this.updateMyFontProperties.actionStringDeltaXArray[index];
             { int index2; for (index2 = 0; index2 < size2; index2++) {
                 input = ((Input)(list.objectArray[index2]));
-                graphics.setColor_1(this.inputBasicColorArray[index][index2].intValue());
+                graphics.setColor(this.inputBasicColorArray[index][index2].intValue());
                 graphics.drawString(input.getName(), halfWidth - beginWidth + deltaX, y, this.anchor);
                 deltaX += this.updateMyFontProperties.inputDeltaXArray[index][index2];
                 sep = this.updateMyFontProperties.sepArray[index][index2];
-                graphics.setColor_1(this.basicColor.intValue());
+                graphics.setColor(this.basicColor.intValue());
                 graphics.drawString(sep, halfWidth - beginWidth + deltaX, y, this.anchor);
                 deltaX += this.updateMyFontProperties.sepWidthArray[index][index2];
             } }

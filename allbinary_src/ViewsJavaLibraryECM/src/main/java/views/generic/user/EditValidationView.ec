@@ -58,8 +58,10 @@ public:
    virtual Boolean isValid()
    {
       UserName jtemp1;
+      WeblisketSession jtemp2;
       LogConfigTypeFactory jtemp3;
       UserEntity jtemp4;
+      WeblisketSession jtemp5;
       LogConfigTypeFactory jtemp6;
       LogConfigTypeFactory jtemp7;
       LogConfigTypeFactory jtemp8;
@@ -68,18 +70,18 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            
+            jtemp2 = this.getWeblisketSession();
             jtemp1 = UserName_getInstance();
-            if (jtemp1.isValid_1(this.getWeblisketSession().getUserName()) == false) {
+            if (jtemp1.isValid_1(jtemp2.getUserName()) == false) {
                 jtemp3 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.VIEW)) {
                     this.logUtil.putF(JR_lit("Failed to validate username"), this, this.commonStrings.IS_VALID);
                 }
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
+            jtemp5 = this.getWeblisketSession();
             jtemp4 = UserEntityFactory_getInstance();
-            this.user = jtemp4.getUser(this.getWeblisketSession().getUserName());
+            this.user = jtemp4.getUser(jtemp5.getUserName());
             if (this.user == null) {
                 jtemp6 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp6.VIEW)) {
@@ -114,6 +116,7 @@ public:
    virtual JString validationInfo()
    {
       UserName jtemp9;
+      WeblisketSession jtemp10;
       LogConfigTypeFactory jtemp11;
       LogConfigTypeFactory jtemp12;
       LogConfigTypeFactory jtemp13;
@@ -125,9 +128,9 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-            
+            jtemp10 = this.getWeblisketSession();
             jtemp9 = UserName_getInstance();
-            if (jtemp9.isValid_1(this.getWeblisketSession().getUserName()) == false) {
+            if (jtemp9.isValid_1(jtemp10.getUserName()) == false) {
                 jtemp11 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.VIEW)) {
                     this.logUtil.putF(JR_lit("Failed to validate username"), this, JR_lit("validationInfo()"));

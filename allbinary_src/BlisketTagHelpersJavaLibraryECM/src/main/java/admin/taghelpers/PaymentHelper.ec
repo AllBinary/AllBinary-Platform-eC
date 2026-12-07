@@ -84,7 +84,7 @@ public:
             paymentEntity = jtemp1.getPaymentEntityInstance();
             paymentInterface = PaymentFactory_getInstance1(this.request);
             paymentEntity.add(this.weblisketSession.getUserName(), paymentInterface);
-            paymentEntity.setDefault(this.weblisketSession.getUserName(), (Integer { }).jinit_Integer_1(paymentEntity.getLastId(this.weblisketSession.getUserName())));
+            paymentEntity.setDefault(this.weblisketSession.getUserName(), (Integer { }).jinit_Integer_1_String(paymentEntity.getLastId(this.weblisketSession.getUserName())));
             jtemp2 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("addPayment()"));
@@ -123,7 +123,7 @@ public:
             success = JR_lit("Successfully Selected Payment");
             jtemp4 = PaymentEntityFactory_getInstance();
             paymentEntity = jtemp4.getPaymentEntityInstance();
-            paymentEntity.setDefault(this.weblisketSession.getUserName(), (Integer { }).jinit_Integer_1(this.value));
+            paymentEntity.setDefault(this.weblisketSession.getUserName(), (Integer { }).jinit_Integer_1_String(this.value));
             jtemp5 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp5.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("selectPayment()"));
@@ -163,10 +163,10 @@ public:
             success = JR_lit("Successfully Removed Payment");
             jtemp7 = PaymentEntityFactory_getInstance();
             paymentEntity = jtemp7.getPaymentEntityInstance();
-            paymentEntity.remove(this.weblisketSession.getUserName(), (Integer { }).jinit_Integer_1(this.value));
+            paymentEntity.remove(this.weblisketSession.getUserName(), (Integer { }).jinit_Integer_1_String(this.value));
             paymentInterface = paymentEntity.getDefault(this.weblisketSession.getUserName());
             if (paymentInterface == null) {
-                paymentEntity.setDefault(this.weblisketSession.getUserName(), (Integer { }).jinit_Integer_1(paymentEntity.getLastId(this.weblisketSession.getUserName())));
+                paymentEntity.setDefault(this.weblisketSession.getUserName(), (Integer { }).jinit_Integer_1_String(paymentEntity.getLastId(this.weblisketSession.getUserName())));
             }
             jtemp8 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp8.SQLTAGS)) {

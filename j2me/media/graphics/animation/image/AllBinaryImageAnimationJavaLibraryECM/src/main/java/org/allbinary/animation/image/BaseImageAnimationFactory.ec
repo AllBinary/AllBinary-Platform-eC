@@ -71,8 +71,9 @@ public:
    }
    virtual Animation getInstance1(int instanceId)
    {
-        
-        return NullAnimationFactory_getFactoryInstance().getInstance1(instanceId);
+      NullAnimationFactory jtemp1;
+        jtemp1 = NullAnimationFactory_getFactoryInstance();
+        return jtemp1.getInstance1(instanceId);
    }
    virtual Image getImage()
    {
@@ -86,8 +87,8 @@ public:
    {
         this.scaleProperties = scaleProperties;
         if (this.scaleProperties.shouldScale) {
-            this.scaleProperties.scaleWidth = ((int) (((float) this.animationFactoryInitializationVisitor.width) * this.scaleProperties.scaleX));
-            this.scaleProperties.scaleHeight = ((int) (((float) this.animationFactoryInitializationVisitor.height) * this.scaleProperties.scaleY));
+            this.scaleProperties.scaleWidth = ((int) (this.animationFactoryInitializationVisitor.width * this.scaleProperties.scaleX));
+            this.scaleProperties.scaleHeight = ((int) (this.animationFactoryInitializationVisitor.height * this.scaleProperties.scaleY));
         } else {
         }
    }

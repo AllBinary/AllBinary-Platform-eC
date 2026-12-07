@@ -102,6 +102,7 @@ public:
    virtual JString insert()
    {
       Long jtemp6;
+      CustomItemsEntity jtemp7;
       CustomItemsEntityFactory jtemp8;
       LogConfigTypeFactory jtemp9;
       LogConfigTypeFactory jtemp10;
@@ -124,8 +125,8 @@ public:
             values.add(time);
             values.add(time);
             jtemp8 = CustomItemsEntityFactory_getInstance();
-            
-            jtemp8.getCustomItemsEntityInstance().insert(values);
+            jtemp7 = jtemp8.getCustomItemsEntityInstance();
+            jtemp7.insert(values);
             success = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Successfully inserted ")), JR_ofString(this.id))), JR_ofString(JR_lit(" into items table")));
             jtemp9 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.SQLTAGS)) {
@@ -152,6 +153,7 @@ public:
    }
    virtual JString delete_()
    {
+      CustomItemsEntity jtemp11;
       CustomItemsEntityFactory jtemp12;
       LogConfigTypeFactory jtemp13;
       LogConfigTypeFactory jtemp14;
@@ -162,8 +164,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             JString success;
             jtemp12 = CustomItemsEntityFactory_getInstance();
-            
-            jtemp12.getCustomItemsEntityInstance().delete_(this.id);
+            jtemp11 = jtemp12.getCustomItemsEntityInstance();
+            jtemp11.delete_(this.id);
             success = JR_lit("Successfully deleted");
             jtemp13 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.SQLTAGS)) {
@@ -190,6 +192,7 @@ public:
    }
    virtual JString update()
    {
+      CustomItemsEntity jtemp15;
       CustomItemsEntityFactory jtemp16;
       LogConfigTypeFactory jtemp17;
       StringMaker jtemp18;
@@ -208,8 +211,8 @@ public:
             success = JR_lit("Update Pricing Successful");
             values = this.getHashMap();
             jtemp16 = CustomItemsEntityFactory_getInstance();
-            
-            jtemp16.getCustomItemsEntityInstance().update(values);
+            jtemp15 = jtemp16.getCustomItemsEntityInstance();
+            jtemp15.update(values);
             jtemp17 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp17.SQLTAGS)) {
                 jtemp22 = CommonSeps_getInstance();

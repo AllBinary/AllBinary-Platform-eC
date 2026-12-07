@@ -45,12 +45,13 @@ public:
    }
    StoreFrontStatisticsComponent jinit_StoreFrontStatisticsComponent_1(JObject transformInfoInterface)
    {
+      WeblisketSession jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_StoreFrontStatisticsComponent();
         this.newStoreFrontInterface = ((JObject)(StoreFrontFactory_getInstance1(((JString)((void * (*)(void *))JR_method(transformInfoInterface, "getStoreName"))(transformInfoInterface)))));
-        
-        this.domNodeInterface = (RealTimeStoreFrontStatisticsView { }).jinit_RealTimeStoreFrontStatisticsView_2((RealTimeStoreFrontStatistics { }).jinit_RealTimeStoreFrontStatistics_1(this.newStoreFrontInterface), this.getWeblisketSession().getRole());
+        jtemp1 = this.getWeblisketSession();
+        this.domNodeInterface = (RealTimeStoreFrontStatisticsView { }).jinit_RealTimeStoreFrontStatisticsView_2((RealTimeStoreFrontStatistics { }).jinit_RealTimeStoreFrontStatistics_1(this.newStoreFrontInterface), jtemp1.getRole());
       }
       return this;
    }

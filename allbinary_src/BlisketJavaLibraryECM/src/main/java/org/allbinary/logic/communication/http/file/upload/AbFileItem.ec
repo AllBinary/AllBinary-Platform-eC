@@ -70,7 +70,7 @@ public:
    }
    virtual InputStream getInputStream()
    {
-        JR_throw((IOException { }).jinit_IOException_1_String(this.commonStrings.NOT_IMPLEMENTED));
+        JR_throw((IOException { }).jinit_IOException_1(this.commonStrings.NOT_IMPLEMENTED));
    }
    virtual JString getContentType()
    {
@@ -160,7 +160,7 @@ public:
    }
    virtual OutputStream getOutputStream()
    {
-        JR_throw((IOException { }).jinit_IOException_1_String(this.commonStrings.NOT_IMPLEMENTED));
+        JR_throw((IOException { }).jinit_IOException_1(this.commonStrings.NOT_IMPLEMENTED));
    }
    virtual FileItemHeaders getHeaders()
    {

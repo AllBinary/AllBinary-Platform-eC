@@ -440,8 +440,8 @@ public:
       Integer jtemp10;
         Money itemTotal;
         itemTotal = (Money { }).jinit_Money_1_Money(this.price);
-        jtemp10 = (Integer { }).jinit_Integer_1(this.number);
-        itemTotal.multiply_1_int(jtemp10.intValue());
+        jtemp10 = (Integer { }).jinit_Integer_1_String(this.number);
+        itemTotal.multiply_1_Float(jtemp10.intValue());
         return itemTotal;
    }
    virtual HashMap toHashMap()

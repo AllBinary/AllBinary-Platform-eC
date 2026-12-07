@@ -52,9 +52,10 @@ public:
 
    void jfields_PickupLayer()
    {
+      NullAnimationFactory jtemp1;
     this.pickedUpLayerInterfaceFactoryInterface = (CountedPickedUpLayerInterfaceFactory_jclinit(), CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY);
-    
-    this.animationInterface = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+    jtemp1 = NullAnimationFactory_getFactoryInstance();
+    this.animationInterface = jtemp1.getInstance1(0);
    }
    PickupLayer jinit_PickupLayer_7(JString name, RemoteInfo remoteInfo, int total, JObject pickedUpLayerInterfaceFactoryInterface, Animation animationInterface, Rectangle rectangle, ViewPositionBase viewPosition)
    {
@@ -62,7 +63,7 @@ public:
       CollidableAlwaysPickupNeverCollideBehaviorFactory jtemp3;
       {
         jtemp2 = BasicGroupFactory_getInstance();
-        jinit_MultiPlayerGameLayer_5_RemoteInfoGroupAStringRectangleViewPositionBase(remoteInfo, jtemp2.NONE_ARRAY, name, rectangle, viewPosition);
+        jinit_MultiPlayerGameLayer_5(remoteInfo, jtemp2.NONE_ARRAY, name, rectangle, viewPosition);
         jfields_PickupLayer();
         jtemp3 = CollidableAlwaysPickupNeverCollideBehaviorFactory_getInstance();
         this.setCollidableInferface(jtemp3.createBehavior());
@@ -80,7 +81,7 @@ public:
    }
    virtual void initXYZ(int x, int y, int z)
    {
-        this.setPosition_3(x, y, z);
+        this.setPosition(x, y, z);
    }
    virtual void paint(Graphics graphics)
    {

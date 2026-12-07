@@ -39,23 +39,27 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp1;
+      JString jtemp2;
+      JString jtemp3;
+      JString jtemp4;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             if (this.getCommand() != null) {
-                
-                if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
+                jtemp1 = this.getCommand();
+                if (jtemp1.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.TaxValidationView"));
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_NEW)) == 0) {
+                } else if (jtemp2.compareTo((GLOBALS2_jclinit(), GLOBALS2_NEW)) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.NewValidationView"));
-                } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
+                } else if (jtemp3.compareTo(this.commonStrings.INSERT) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.AddTaxValidationView"));
-                } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0) {
+                } else if (jtemp4.compareTo(this.commonStrings.UPDATE) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.UpdateTaxValidationView"));
                 } else {

@@ -202,7 +202,7 @@ public:
    {
         this.currentThread = this.thread;
    }
-   virtual void showNotify_0()
+   virtual void showNotify()
    {
         {
             JR_Frame jtry1;
@@ -230,7 +230,7 @@ public:
             this.threadObjectUtil.notifyObject(this);
         }
         JR_monitorExit(this);
-        this.repaint_0();
+        this.repaint();
    }
    virtual void waitOnNotify(int64 wait)
    {
@@ -244,7 +244,7 @@ public:
    }
    virtual void processSleep()
    {
-        Thread_sleep_1(this.pauseWait);
+        Thread_sleep(this.pauseWait);
    }
    virtual bool isPausable()
    {
@@ -252,7 +252,7 @@ public:
    }
    virtual void processGameSleep(int64 sleep)
    {
-        Thread_sleep_1(sleep);
+        Thread_sleep(sleep);
    }
    virtual void processLoopSleep()
    {

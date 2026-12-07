@@ -39,8 +39,9 @@ void NullRotationAnimation_jclinit()
 
 NullRotationAnimation NullRotationAnimation_createTotalAngle(AngleInfo angleInfo, short totalAngle, AnimationBehavior animationBehavior)
 {
-        
-        return (NullRotationAnimation { }).jinit_NullRotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(totalAngle / angleInfo.getAngleIncrementInfo().getAngleIncrement()), animationBehavior);
+      AngleIncrementInfo jtemp1;
+        jtemp1 = angleInfo.getAngleIncrementInfo();
+        return (NullRotationAnimation { }).jinit_NullRotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(totalAngle / jtemp1.getAngleIncrement()), animationBehavior);
 }
 
 NullRotationAnimation NullRotationAnimation_createQuarter(AnimationBehavior animationBehavior)

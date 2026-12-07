@@ -52,6 +52,7 @@ public:
    }
    virtual JObject getInstance3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput)
    {
+      BasicDecimal jtemp1;
       PointFactory jtemp2;
         JObject velocityInterfaceCompositeInterface;
         JObject velocityInterface;
@@ -63,8 +64,8 @@ public:
         Rectangle rectangle;
         velocityInterfaceCompositeInterface = ((JObject)(ownerLayerInterface));
         velocityInterface = ((JObject)(((BasicVelocityProperties)((void * (*)(void *))JR_method(velocityInterfaceCompositeInterface, "getVelocityProperties"))(velocityInterfaceCompositeInterface))));
-        
-        maxDistancePerTick = (((int (*)(void *))JR_method(velocityInterface, "getMaxForwardVelocity"))(velocityInterface) >> ((BasicDecimal)((void * (*)(void *))JR_method(velocityInterface, "getVelocityXBasicDecimalP"))(velocityInterface)).getScaledFactor());
+        jtemp1 = ((BasicDecimal)((void * (*)(void *))JR_method(velocityInterface, "getVelocityXBasicDecimalP"))(velocityInterface));
+        maxDistancePerTick = (((int (*)(void *))JR_method(velocityInterface, "getMaxForwardVelocity"))(velocityInterface) >> jtemp1.getScaledFactor());
         halfWidth = ownerLayerInterface.getWidth() * 2 + maxDistancePerTick + 1;
         halfHeight = ownerLayerInterface.getHeight() * 2 + maxDistancePerTick + 1;
         jtemp2 = PointFactory_getInstance();

@@ -134,7 +134,7 @@ public:
                 image3.addCallback(callback);
             }
         } else {
-            this.logUtil.putF(JR_concat(JR_ofString(this.resourceCallbackStrings.NULL), JR_ofBool(image.isMutable())), this, this.resourceCallbackStrings.HANDLE_IMAGE);
+            this.logUtil.putF(this.resourceCallbackStrings.NULL_ + image.isMutable(), this, this.resourceCallbackStrings.HANDLE_IMAGE);
         }
    }
    virtual void copy(Image * imageArray, int index, Image image, CoreImage image3)
@@ -155,7 +155,7 @@ public:
             Throwable jcaught1 = jtry1.exception;
             if (JR_isA(jcaught1, class(Exception))) {
             Exception e = (Exception)jcaught1;
-            this.logUtil.putF(JR_concat(JR_ofString(this.commonStrings.EXCEPTION_LABEL), JR_ofString(this.resourceCallbackStrings.DONE)), this, this.resourceCallbackStrings.HANDLE_IMAGE);
+            this.logUtil.putF(JR_concat(JR_ofString(this.commonStrings.EXCEPTION_LABEL), JR_ofObject(this.resourceCallbackStrings.DONE)), this, this.resourceCallbackStrings.HANDLE_IMAGE);
             }
             else jrethrow1 = jcaught1;
             }
@@ -216,7 +216,7 @@ public:
             ResourceCallbackStrings resourceCallbackStrings;
             logUtil = LogUtil_getInstance();
             resourceCallbackStrings = this.imageModifierUtil.resourceCallbackStrings;
-            logUtil.putF(JR_concat(JR_ofString(resourceCallbackStrings.DONE), JR_ofString(this.image.getName())), this, resourceCallbackStrings.HANDLE_IMAGE);
+            logUtil.putF(JR_concat(JR_ofObject(resourceCallbackStrings.DONE), JR_ofString(this.image.getName())), this, resourceCallbackStrings.HANDLE_IMAGE);
             this.imageModifierUtil.copy(this.imageArray, this.index, this.image, this.image3);
    }
    virtual void onFailure(Throwable e)

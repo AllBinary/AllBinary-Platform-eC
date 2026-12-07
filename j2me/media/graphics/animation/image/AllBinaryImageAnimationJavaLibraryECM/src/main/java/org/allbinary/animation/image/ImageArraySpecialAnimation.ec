@@ -94,9 +94,10 @@ public:
    virtual void paintXY(Graphics graphics, int x, int y)
    {
       DisplayInfoSingleton jtemp2;
-        
+      Image jtemp3;
+        jtemp3 = this.getImage(this.circularIndexUtil.getIndex());
         jtemp2 = DisplayInfoSingleton_getInstance();
-        x = jtemp2.getLastHalfWidth() - (this.getImage(this.circularIndexUtil.getIndex()).getWidth() >> 1);
+        x = jtemp2.getLastHalfWidth() - (jtemp3.getWidth() >> 1);
         y = 5;
         ImageArrayAnimation::paintXY(graphics, x, y);
    }

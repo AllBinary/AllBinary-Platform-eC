@@ -41,10 +41,11 @@ public:
    virtual void processTick(AllBinaryLayerManager allBinaryLayerManager)
    {
       GameTickTimeDelayHelper jtemp1;
+      CollidableBaseBehavior jtemp2;
         jtemp1 = GameTickTimeDelayHelperFactory_getInstance();
         if (this.timeDelayHelper.isTime(jtemp1.startTime)) {
-            
-            this.getCollidableInferface().collide(this, this);
+            jtemp2 = this.getCollidableInferface();
+            jtemp2.collide(this, this);
             this.totalDamage = this.getInitDamage() + 1;
         }
         SimpleWeaponLayer::processTick(allBinaryLayerManager);

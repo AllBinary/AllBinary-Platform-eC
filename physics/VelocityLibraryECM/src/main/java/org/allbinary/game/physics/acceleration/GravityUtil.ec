@@ -43,8 +43,9 @@ public:
    }
    virtual void process(BasicVelocityProperties velocityProperties, int customGravity)
    {
-        
-        velocityProperties.getVelocityYBasicDecimalP().addint(customGravity);
+      BasicDecimal jtemp1;
+        jtemp1 = velocityProperties.getVelocityYBasicDecimalP();
+        jtemp1.addint(customGravity);
    }
 };
 

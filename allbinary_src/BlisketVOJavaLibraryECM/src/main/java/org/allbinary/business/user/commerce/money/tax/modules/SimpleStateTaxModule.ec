@@ -129,13 +129,13 @@ public:
                     Float taxRateFloat;
                     rateNode = DomSearchHelper_getNode((TaxData_jclinit(), TaxData_RATE), taxNodeChildren);
                     taxRate = DomNodeHelper_getTextNodeValue_1(rateNode);
-                    jtemp7 = (Float { }).jinit_Float_1_float(taxRate);
-                    taxRateFloat = (Float { }).jinit_Float_1_double(((double) jtemp7.floatValue()) * .01);
+                    jtemp7 = (Float { }).jinit_Float_1_String(taxRate);
+                    taxRateFloat = (Float { }).jinit_Float_1(jtemp7.floatValue() * .01);
                     return taxRateFloat;
                 }
             }
         } }
-        return (Float { }).jinit_Float_1_float(0);
+        return (Float { }).jinit_Float_1(0);
    }
    virtual Boolean isValid(StreetAddress streetAddress, JObject storeFrontInterface)
    {
@@ -146,6 +146,7 @@ public:
       LogConfigTypeFactory jtemp12;
       TransformInfoObjectConfigData jtemp14;
       LogConfigTypeFactory jtemp15;
+      JString jtemp17;
       LogConfigTypeFactory jtemp18;
         {
             JR_Frame jtry1;
@@ -199,8 +200,8 @@ public:
                 }
                 taxableStreetAddress = (StreetAddress { }).jinit_StreetAddress_1_Node(streetAddressNode);
                 stringValidationUtil = StringValidationUtil_getInstance();
-                
-                if (!stringValidationUtil.isEmpty(country) && !stringValidationUtil.isEmpty(taxableStreetAddress.getCountry()) && taxableStreetAddress.getCountry().compareTo(this.ALL) == 0) {
+                jtemp17 = taxableStreetAddress.getCountry();
+                if (!stringValidationUtil.isEmpty(country) && !stringValidationUtil.isEmpty(taxableStreetAddress.getCountry()) && jtemp17.compareTo(this.ALL) == 0) {
                     { Boolean jreturnValue = true; JR_pop(&jtry1); return jreturnValue; }
                 }
                 if (!stringValidationUtil.isEmpty(country) && !stringValidationUtil.isEmpty(taxableStreetAddress.getCountry()) && country.compareTo(taxableStreetAddress.getCountry()) == 0) {

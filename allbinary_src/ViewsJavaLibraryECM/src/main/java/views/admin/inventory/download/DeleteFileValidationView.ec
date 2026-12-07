@@ -122,6 +122,7 @@ public:
    virtual JString validationInfo()
    {
       StringValidationUtil jtemp6;
+      InventoryEntity jtemp7;
       InventoryEntityFactory jtemp8;
       DownloadItemsEntityFactory jtemp9;
         {
@@ -138,8 +139,8 @@ public:
                 stringBuffer.append(JR_lit("Id is not valid.<br />"));
             }
             jtemp8 = InventoryEntityFactory_getInstance();
-            
-            if (jtemp8.getInventoryEntityInstance().getItem(this.id) == null) {
+            jtemp7 = jtemp8.getInventoryEntityInstance();
+            if (jtemp7.getItem(this.id) == null) {
                 stringBuffer.append(JR_lit("Item does not exist.<br />"));
             }
             jtemp9 = DownloadItemsEntityFactory_getInstance();

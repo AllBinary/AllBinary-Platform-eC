@@ -50,12 +50,12 @@ public:
         int len;
         len = 0;
         while (true) {
-            len = inputStream.read_3(buffer, 0, JR_len(buffer));
+            len = inputStream.readBytes(buffer, 0, JR_len(buffer));
             if (len != -1) {
             } else {
                 break;
             }
-            outputStream.write_3(buffer, 0, len);
+            outputStream.writeBytes(buffer, 0, len);
         }
         return outputStream;
    }

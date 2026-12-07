@@ -135,7 +135,7 @@ public:
             ResultSet rset;
             field = this.stringUtil.EMPTY_STRING;
             set_ = keysAndValues.keySet();
-            keyArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
             size = JR_len(keyArray);
             key = null;
             value = null;

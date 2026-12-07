@@ -41,11 +41,10 @@ public:
    }
    virtual void setFrame(int frameIndex)
    {
-      int jtemp1;
         IndexedAnimation indexedAnimation;
         indexedAnimation = null;
-        index--; jtemp1 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp1 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             indexedAnimation = ((IndexedAnimation)(this.animationInterfaceArray[index]));
             indexedAnimation.setFrame(frameIndex);
         } }
@@ -64,11 +63,10 @@ public:
    }
    virtual void previousFrame()
    {
-      int jtemp2;
         IndexedAnimation indexedAnimation;
         indexedAnimation = null;
-        index--; jtemp2 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp2 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             indexedAnimation = ((IndexedAnimation)(this.animationInterfaceArray[index]));
             indexedAnimation.previousFrame();
         } }
@@ -82,9 +80,8 @@ public:
    }
    virtual void nextFrame()
    {
-      int jtemp3;
-        index--; jtemp3 = index;
-        { int index; for (index = JR_len(this.animationInterfaceArray); jtemp3 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
             this.animationInterfaceArray[index].nextFrame();
         } }
    }

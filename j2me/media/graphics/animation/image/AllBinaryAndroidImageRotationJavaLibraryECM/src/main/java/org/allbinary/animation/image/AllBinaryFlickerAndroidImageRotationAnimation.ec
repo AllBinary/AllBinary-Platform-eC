@@ -49,23 +49,25 @@ public:
    }
    AllBinaryFlickerAndroidImageRotationAnimation jinit_AllBinaryFlickerAndroidImageRotationAnimation_5(Image originalImage, Image image, AngleInfo angleInfo, short totalAngle, AnimationBehavior animationBehavior)
    {
+      AngleIncrementInfo jtemp1;
       {
         jinit_ImageBaseRotationAnimation_4(image, angleInfo, totalAngle, animationBehavior);
         jfields_AllBinaryFlickerAndroidImageRotationAnimation();
         this.originalImage = originalImage;
         this.halfWidth = (image.getWidth() >> 1);
         this.halfHeight = (image.getHeight() >> 1);
-        
-        this.increment = (this.angleInfo.getAngleIncrementInfo().getAngleIncrement());
+        jtemp1 = this.angleInfo.getAngleIncrementInfo();
+        this.increment = (jtemp1.getAngleIncrement());
       }
       return this;
    }
    virtual void setBasicColorP(BasicColor basicColor)
    {
+      BasicColor jtemp2;
         bool changed;
         changed = false;
-        
-        if (this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
+        jtemp2 = this.getBasicColorP();
+        if (this.getBasicColorP() == null || jtemp2.intValue() != basicColor.intValue()) {
             this.imageModifierUtil.setColor(this.originalImage, this.getImage(), 0, basicColor);
             changed = true;
         }

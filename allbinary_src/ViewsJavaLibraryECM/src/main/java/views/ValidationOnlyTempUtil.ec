@@ -49,6 +49,7 @@ public:
    virtual JString view(JObject validationComponentInterface)
    {
       LogConfigTypeFactory jtemp1;
+      JObject jtemp2;
       StringUtil jtemp3;
       LogConfigTypeFactory jtemp4;
         CommonStrings commonStrings;
@@ -60,8 +61,8 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             jtemp1 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp1.VIEW)) {
-                
-                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("View Name: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(validationComponentInterface, "getTransformInfoInterface"))(validationComponentInterface)), "getName"))(((JObject)((void * (*)(void *))JR_method(validationComponentInterface, "getTransformInfoInterface"))(validationComponentInterface)))))), this, JR_lit("view()"));
+                jtemp2 = ((JObject)((void * (*)(void *))JR_method(validationComponentInterface, "getTransformInfoInterface"))(validationComponentInterface));
+                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("View Name: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(jtemp2, "getName"))(jtemp2)))), this, JR_lit("view()"));
             }
             jtemp3 = StringUtil_getInstance();
             { JString jreturnValue = jtemp3.EMPTY_STRING; JR_pop(&jtry1); return jreturnValue; }

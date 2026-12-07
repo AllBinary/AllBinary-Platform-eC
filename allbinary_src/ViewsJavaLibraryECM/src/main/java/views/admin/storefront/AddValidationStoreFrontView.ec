@@ -58,20 +58,23 @@ public:
    }
    AddValidationStoreFrontView jinit_AddValidationStoreFrontView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
+      WeblisketSession jtemp2;
       {
         jinit_HttpContextView_1(transformInfoInterface);
         jfields_AddValidationStoreFrontView();
-        
-        this.newStoreFrontInterface = ((JObject)((StoreFront { }).jinit_StoreFront_1_HttpServletRequest(((HttpServletRequest)(this.getPageContext().getRequest())))));
+        jtemp1 = this.getPageContext();
+        this.newStoreFrontInterface = ((JObject)((StoreFront { }).jinit_StoreFront_1_HttpServletRequest(((HttpServletRequest)(jtemp1.getRequest())))));
         if (((JString)((void * (*)(void *))JR_method(this.newStoreFrontInterface, "getName"))(this.newStoreFrontInterface)) == null) {
-            
-        ((void (*)(void *, void *))JR_method(this.newStoreFrontInterface, "setName"))(this.newStoreFrontInterface, this.getWeblisketSession().getStoreName());
+            jtemp2 = this.getWeblisketSession();
+        ((void (*)(void *, void *))JR_method(this.newStoreFrontInterface, "setName"))(this.newStoreFrontInterface, jtemp2.getStoreName());
         }
       }
       return this;
    }
    virtual Boolean isValid()
    {
+      AbFile jtemp3;
       StringUtil jtemp4;
       LogConfigTypeFactory jtemp5;
         {
@@ -88,8 +91,8 @@ public:
                 valid = false;
             }
             jtemp4 = StringUtil_getInstance();
-            
-            if (AbFile_createAbFileFromAbPath((AbPath { }).jinit_AbPath_2(this.getStoreViewsPath(), jtemp4.EMPTY_STRING)).isFile()) {
+            jtemp3 = AbFile_createAbFileFromAbPath((AbPath { }).jinit_AbPath_2(this.getStoreViewsPath(), jtemp4.EMPTY_STRING));
+            if (jtemp3.isFile()) {
                 valid = false;
             }
             { Boolean jreturnValue = valid; JR_pop(&jtry1); return jreturnValue; }
@@ -122,6 +125,7 @@ public:
    }
    virtual JString validationInfo()
    {
+      AbFile jtemp7;
       StringUtil jtemp8;
       LogConfigTypeFactory jtemp9;
         {
@@ -138,8 +142,8 @@ public:
                 stringBuffer.append(JR_lit("Store name already used<br/>"));
             }
             jtemp8 = StringUtil_getInstance();
-            
-            if (AbFile_createAbFileFromAbPath((AbPath { }).jinit_AbPath_2(this.getStoreViewsPath(), jtemp8.EMPTY_STRING)).isFile()) {
+            jtemp7 = AbFile_createAbFileFromAbPath((AbPath { }).jinit_AbPath_2(this.getStoreViewsPath(), jtemp8.EMPTY_STRING));
+            if (jtemp7.isFile()) {
                 stringBuffer.append(JR_lit("Store name clashes with template name<br/>"));
             }
             { JString jreturnValue = stringBuffer.toString(); JR_pop(&jtry2); return jreturnValue; }

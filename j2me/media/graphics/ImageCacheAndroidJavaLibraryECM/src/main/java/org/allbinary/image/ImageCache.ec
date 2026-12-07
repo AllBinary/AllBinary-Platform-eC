@@ -141,7 +141,7 @@ public:
                 this.tsUtil.gc();
                 this.tsUtil.gc();
                 this.logUtil.putF(Memory_getInfo(), this, this.commonStrings.GET);
-                Thread_sleep_1(100);
+                Thread_sleep(100);
                 image = this.createImageFromInputStream(key, inputStream);
                 }
                 else jrethrow1 = jcaught1;
@@ -149,7 +149,7 @@ public:
                 if (jrethrow1 != null) JR_throw(jrethrow1);
             }
             inputStream.close();
-            this.hashtable.put_2_ObjectObject(resourceId, image);
+            this.hashtable.put(resourceId, image);
         }
         return image;
    }

@@ -151,38 +151,46 @@ public:
    }
    bool processDraggingMotionInput(AllBinaryLayerManager layerManager)
    {
+      BasicArrayList jtemp5;
+      BasicArrayList jtemp6;
+      ScrollSelectionForm jtemp7;
+      JObject jtemp8;
+      SelectedRTSLayersPlayerGameInput jtemp9;
+      SelectedRTSLayersPlayerGameInput jtemp10;
+      ScrollSelectionForm jtemp11;
+      JObject jtemp12;
         MotionGestureEvent motionGestureEvent;
         MotionGestureInput motionGestureInput;
         RTSFormInput rtsFormInput;
-        
-        
-        motionGestureEvent = ((MotionGestureEvent)(this.getMotionGestureInputList().get_(this.getMotionGestureInputList().size() - 1)));
+        jtemp6 = this.getMotionGestureInputList();
+        jtemp5 = this.getMotionGestureInputList();
+        motionGestureEvent = ((MotionGestureEvent)(jtemp5.get_(jtemp6.size() - 1)));
         motionGestureInput = motionGestureEvent.getMotionGesture();
         rtsFormInput = this.getSelectedRtsFormInput();
         if (motionGestureInput == this.PRESSED) {
             GPoint point;
             point = motionGestureEvent.getCurrentPoint();
-            
-            
-            if (((ScrollSelectionForm)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getCurrentScrollSelectionForm"))(this.getRtsPlayerLayerInterface())).isInForm(point)) {
+            jtemp12 = this.getRtsPlayerLayerInterface();
+            jtemp11 = ((ScrollSelectionForm)((void * (*)(void *))JR_method(jtemp12, "getCurrentScrollSelectionForm"))(jtemp12));
+            if (jtemp11.isInForm(point)) {
                 this.isDragging = rtsFormInput.processSticky(this.getSelectedRtsLayer(), this.getRtsPlayerLayerInterface(), layerManager, point);
             }
         } else if (motionGestureInput == this.RELEASED) {
             GPoint point;
             point = motionGestureEvent.getCurrentPoint();
-            
-            
-            if (((ScrollSelectionForm)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getCurrentScrollSelectionForm"))(this.getRtsPlayerLayerInterface())).isInForm(point)) {
+            jtemp8 = this.getRtsPlayerLayerInterface();
+            jtemp7 = ((ScrollSelectionForm)((void * (*)(void *))JR_method(jtemp8, "getCurrentScrollSelectionForm"))(jtemp8));
+            if (jtemp7.isInForm(point)) {
                 rtsFormInput.processAtPoint(this.getSelectedRtsLayer(), this.getRtsPlayerLayerInterface(), layerManager, point);
             } else if (rtsFormInput.isStickyItemSelected()) {
                 RTSFormInput previousRtsFormInput;
                 previousRtsFormInput = rtsFormInput;
                 this.select(motionGestureEvent);
-                
-                this.getSelectedBuildingPlayerGameInput().selectAllPreselected();
+                jtemp9 = this.getSelectedBuildingPlayerGameInput();
+                jtemp9.selectAllPreselected();
                 previousRtsFormInput.processAtPoint(this.getSelectedRtsLayer(), this.getRtsPlayerLayerInterface(), layerManager, point);
-                
-                this.getSelectedBuildingPlayerGameInput().deselectAllPreselected();
+                jtemp10 = this.getSelectedBuildingPlayerGameInput();
+                jtemp10.deselectAllPreselected();
             } else {
                 this.select(motionGestureEvent);
             }
@@ -195,9 +203,13 @@ public:
    }
    void makeSelection()
    {
+      PlayerOwnedRTSLayers jtemp16;
+      JObject jtemp17;
       StringMaker jtemp18;
       StringMaker jtemp19;
       StringMaker jtemp20;
+      SelectedRTSLayersPlayerGameInput jtemp21;
+      SelectedRTSLayersPlayerGameInput jtemp22;
         BasicArrayList rtsLayerList;
         int rectX1;
         int rectY1;
@@ -206,9 +218,9 @@ public:
         StringMaker stringBuffer;
         RTSLayer rtsLayer;
         CollidableDestroyableDamageableLayer gameLayer;
-        
-        
-        rtsLayerList = ((PlayerOwnedRTSLayers)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getPlayerOwnedRTSLayers"))(this.getRtsPlayerLayerInterface())).rtsLayerList;
+        jtemp17 = this.getRtsPlayerLayerInterface();
+        jtemp16 = ((PlayerOwnedRTSLayers)((void * (*)(void *))JR_method(jtemp17, "getPlayerOwnedRTSLayers"))(jtemp17));
+        rtsLayerList = jtemp16.rtsLayerList;
         rectX1 = this.startPoint.getX();
         rectY1 = this.startPoint.getY();
         rectX2 = this.endPoint.getX();
@@ -251,12 +263,12 @@ public:
                 jtemp18 = jtemp19.append(rtsLayer.getName());
                 this.logUtil.putF(jtemp18.toString(), this, this.METHOD);
                 rtsLayer.select();
-                
-                this.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer);
+                jtemp21 = this.getSelectedBuildingPlayerGameInput();
+                jtemp21.addSelectedRTSLayer(rtsLayer);
             }
         } }
-        
-        gameLayer = this.getSelectedBuildingPlayerGameInput().getLastSelectedRtsLayer();
+        jtemp22 = this.getSelectedBuildingPlayerGameInput();
+        gameLayer = jtemp22.getLastSelectedRtsLayer();
         if (gameLayer != CollidableDestroyableDamageableLayer_getNullInstance()) {
             RTSLayer lastRTSLayer;
             lastRTSLayer = ((RTSLayer)(gameLayer));
@@ -269,15 +281,17 @@ public:
    }
    void processSelectionBoxMotionInput(AllBinaryLayerManager layerManager)
    {
+      BasicArrayList jtemp23;
       PointFactory jtemp24;
       PointFactory jtemp25;
-        
-        { int index; for (index = this.getMotionGestureInputList().size() - 1; index >= 0; index--) {
+      BasicArrayList jtemp26;
+        jtemp26 = this.getMotionGestureInputList();
+        { int index; for (index = jtemp26.size() - 1; index >= 0; index--) {
             MotionGestureEvent motionGestureEvent;
             MotionGestureInput motionGestureInput;
             GPoint point;
-            
-            motionGestureEvent = ((MotionGestureEvent)(this.getMotionGestureInputList().get_(index)));
+            jtemp23 = this.getMotionGestureInputList();
+            motionGestureEvent = ((MotionGestureEvent)(jtemp23.get_(index)));
             motionGestureInput = motionGestureEvent.getMotionGesture();
             point = motionGestureEvent.getCurrentPoint();
             if (motionGestureInput == this.touchMotionGestureFactory.PRESSED) {
@@ -297,8 +311,10 @@ public:
    }
    virtual void processMotionInput(AllBinaryLayerManager layerManager)
    {
-        
-        if (this.getMotionGestureInputList().size() > 0) {
+      BasicArrayList jtemp27;
+      BasicArrayList jtemp28;
+        jtemp27 = this.getMotionGestureInputList();
+        if (jtemp27.size() > 0) {
             bool endDrag;
             endDrag = this.processDraggingMotionInput(layerManager);
             if (!this.isDragging) {
@@ -308,8 +324,8 @@ public:
                 this.isDragging = false;
             }
         }
-        
-        this.getMotionGestureInputList().clear();
+        jtemp28 = this.getMotionGestureInputList();
+        jtemp28.clear();
    }
    virtual void setSelectedRtsFormInput(RTSFormInput selectedRtsFormInput)
    {
@@ -331,38 +347,54 @@ public:
    }
    void updateFormForLayer(RTSLayer rtsLayer)
    {
+      JObject jtemp34;
+      JObject jtemp35;
+      JObject jtemp36;
+      JObject jtemp37;
+      SelectedRTSLayersPlayerGameInput jtemp38;
+      SelectedRTSLayersPlayerGameInput jtemp39;
         ScrollSelectionForm scrollSelectionForm;
         scrollSelectionForm = rtsLayer.getScrollSelectionForm();
-        
-        if (scrollSelectionForm != ScrollSelectionForm_getNullScrollSelectionForm() && ((Group *)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getGroupInterface"))(this.getRtsPlayerLayerInterface()))[0] == rtsLayer.getGroupInterface()[0]) {
+        jtemp34 = this.getRtsPlayerLayerInterface();
+        if (scrollSelectionForm != ScrollSelectionForm_getNullScrollSelectionForm() && ((Group *)((void * (*)(void *))JR_method(jtemp34, "getGroupInterface"))(jtemp34))[0] == rtsLayer.getGroupInterface()[0]) {
             this.updateForm(scrollSelectionForm, rtsLayer.getRTSFormInput());
-            
-            this.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer_getNullInstance());
+            jtemp39 = this.getSelectedBuildingPlayerGameInput();
+            jtemp39.setSelectedRTSLayer(CollidableDestroyableDamageableLayer_getNullInstance());
             this.setSelectedRtsLayer(rtsLayer);
         } else {
-            
-            
-            ((void (*)(void *, void *))JR_method(this.getRtsPlayerLayerInterface(), "setCurrentScrollSelectionForm"))(this.getRtsPlayerLayerInterface(), ((ScrollSelectionForm)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getBuildingScrollSelectionForm"))(this.getRtsPlayerLayerInterface())));
-            
-            this.setSelectedRtsFormInput(((RTSFormInput)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getRTSFormInput"))(this.getRtsPlayerLayerInterface())));
-            
-            this.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer_getNullInstance());
+            jtemp36 = this.getRtsPlayerLayerInterface();
+            jtemp35 = this.getRtsPlayerLayerInterface();
+            ((void (*)(void *, void *))JR_method(jtemp35, "setCurrentScrollSelectionForm"))(jtemp35, ((ScrollSelectionForm)((void * (*)(void *))JR_method(jtemp36, "getBuildingScrollSelectionForm"))(jtemp36)));
+            jtemp37 = this.getRtsPlayerLayerInterface();
+            this.setSelectedRtsFormInput(((RTSFormInput)((void * (*)(void *))JR_method(jtemp37, "getRTSFormInput"))(jtemp37)));
+            jtemp38 = this.getSelectedBuildingPlayerGameInput();
+            jtemp38.setSelectedRTSLayer(CollidableDestroyableDamageableLayer_getNullInstance());
         }
    }
    void updateForm(ScrollSelectionForm scrollSelectionForm, RTSFormInput rtfFormInput)
    {
-        
-        ((void (*)(void *, void *))JR_method(this.getRtsPlayerLayerInterface(), "setCurrentScrollSelectionForm"))(this.getRtsPlayerLayerInterface(), scrollSelectionForm);
+      JObject jtemp40;
+        jtemp40 = this.getRtsPlayerLayerInterface();
+        ((void (*)(void *, void *))JR_method(jtemp40, "setCurrentScrollSelectionForm"))(jtemp40, scrollSelectionForm);
         this.setSelectedRtsFormInput(rtfFormInput);
    }
    virtual void setSelectedRTSLayer(CollidableDestroyableDamageableLayer rtSLayer, GeographicMapCellPosition geographicMapCellPosition)
    {
+      JObject jtemp41;
+      JObject jtemp42;
       GameNotificationEventHandler jtemp43;
+      JObject jtemp44;
+      JObject jtemp45;
+      JObject jtemp46;
+      SelectedRTSLayersPlayerGameInput jtemp47;
+      JObject jtemp48;
+      RTSFormInput jtemp49;
+      SelectedRTSLayersPlayerGameInput jtemp50;
         AllBinaryGameCanvas gameCanvas;
-        
-        if (rtSLayer != CollidableDestroyableDamageableLayer_getNullInstance() && ((Group *)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getGroupInterface"))(this.getRtsPlayerLayerInterface()))[0] != rtSLayer.getGroupInterface()[0]) {
-            
-            ((void (*)(void *, void *))JR_method(this.getRtsPlayerLayerInterface(), "add"))(this.getRtsPlayerLayerInterface(), ErrorSound_getInstance());
+        jtemp41 = this.getRtsPlayerLayerInterface();
+        if (rtSLayer != CollidableDestroyableDamageableLayer_getNullInstance() && ((Group *)((void * (*)(void *))JR_method(jtemp41, "getGroupInterface"))(jtemp41))[0] != rtSLayer.getGroupInterface()[0]) {
+            jtemp42 = this.getRtsPlayerLayerInterface();
+            ((void (*)(void *, void *))JR_method(jtemp42, "add"))(jtemp42, ErrorSound_getInstance());
             jtemp43 = GameNotificationEventHandler_getInstance();
             jtemp43.fireEvent(this.notYoursGameNotificationEvent);
             return;
@@ -370,8 +402,8 @@ public:
         gameCanvas = this.getGameCanvas();
         if (rtSLayer != CollidableDestroyableDamageableLayer_getNullInstance()) {
             RTSLayer rtsLayer;
-            
-            ((void (*)(void *, void *))JR_method(this.getRtsPlayerLayerInterface(), "add"))(this.getRtsPlayerLayerInterface(), SelectBuildingSound_getInstance());
+            jtemp48 = this.getRtsPlayerLayerInterface();
+            ((void (*)(void *, void *))JR_method(jtemp48, "add"))(jtemp48, SelectBuildingSound_getInstance());
             rtsLayer = ((RTSLayer)(rtSLayer));
             rtsLayer.select();
             this.updateFormForLayer(rtsLayer);
@@ -391,13 +423,13 @@ public:
             }
         } else {
             this.logUtil.putF(JR_lit("Set Player Default Form"), this, JR_lit("setSelectedRTSLayer"));
-            
-            
-            ((void (*)(void *, void *))JR_method(this.getRtsPlayerLayerInterface(), "setCurrentScrollSelectionForm"))(this.getRtsPlayerLayerInterface(), ((ScrollSelectionForm)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getBuildingScrollSelectionForm"))(this.getRtsPlayerLayerInterface())));
-            
-            this.setSelectedRtsFormInput(((RTSFormInput)((void * (*)(void *))JR_method(this.getRtsPlayerLayerInterface(), "getRTSFormInput"))(this.getRtsPlayerLayerInterface())));
-            
-            this.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer_getNullInstance());
+            jtemp45 = this.getRtsPlayerLayerInterface();
+            jtemp44 = this.getRtsPlayerLayerInterface();
+            ((void (*)(void *, void *))JR_method(jtemp44, "setCurrentScrollSelectionForm"))(jtemp44, ((ScrollSelectionForm)((void * (*)(void *))JR_method(jtemp45, "getBuildingScrollSelectionForm"))(jtemp45)));
+            jtemp46 = this.getRtsPlayerLayerInterface();
+            this.setSelectedRtsFormInput(((RTSFormInput)((void * (*)(void *))JR_method(jtemp46, "getRTSFormInput"))(jtemp46)));
+            jtemp47 = this.getSelectedBuildingPlayerGameInput();
+            jtemp47.setSelectedRTSLayer(CollidableDestroyableDamageableLayer_getNullInstance());
             if (gameCanvas.getGameState() == this.gameStateFactory.PLAYING_GAME_STATE) {
                 gameCanvas.updateCurrentTouchInputFactory((NoBuildingSelectedTouchButtonsBuilder { }).jinit_NoBuildingSelectedTouchButtonsBuilder_0());
             } else {
@@ -409,17 +441,21 @@ public:
                 gameCanvas.updateCurrentTouchInputFactory(endLevelNoBuildingSelectedTouchButtonsBuilder);
             }
         }
-        
-        this.getSelectedRtsFormInput().setSelectedGeographicCellPosition(geographicMapCellPosition);
-        
-        this.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtSLayer);
+        jtemp49 = this.getSelectedRtsFormInput();
+        jtemp49.setSelectedGeographicCellPosition(geographicMapCellPosition);
+        jtemp50 = this.getSelectedBuildingPlayerGameInput();
+        jtemp50.setSelectedRTSLayer(rtSLayer);
         this.updatePaintable();
    }
    virtual void updatePaintable()
    {
+      SelectedRTSLayersPlayerGameInput jtemp51;
+      RTSLayerInfoPaintable jtemp52;
+      RTSLayerInfoPaintable jtemp53;
+      RTSLayerInfoPaintable jtemp54;
         BasicArrayList list;
-        
-        list = this.getSelectedBuildingPlayerGameInput().getSelectedBasicArrayList();
+        jtemp51 = this.getSelectedBuildingPlayerGameInput();
+        list = jtemp51.getSelectedBasicArrayList();
         if (list.size() > 1) {
             JObject geographicMapCompositeInterface;
             BasicGeographicMap geographicMapInterface;
@@ -427,16 +463,16 @@ public:
             geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
             this.multiSelectPaintable.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
             this.multiSelectPaintable.update(list);
-            
-            this.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(this.multiSelectPaintable);
+            jtemp54 = this.getRTSLayerInfoPaintable();
+            jtemp54.updateRTSLayerInfoSelection(this.multiSelectPaintable);
         } else if (list.size() == 1) {
             RTSLayer rtsLayer;
             rtsLayer = ((RTSLayer)(list.get_(0)));
-            
-            this.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(rtsLayer.createHudPaintable());
+            jtemp53 = this.getRTSLayerInfoPaintable();
+            jtemp53.updateRTSLayerInfoSelection(rtsLayer.createHudPaintable());
         } else {
-            
-            this.getRTSLayerInfoPaintable().updateRTSLayerInfoInit(NullInitUpdatePaintable_getInstance());
+            jtemp52 = this.getRTSLayerInfoPaintable();
+            jtemp52.updateRTSLayerInfoInit(NullInitUpdatePaintable_getInstance());
         }
    }
    virtual void paint(Graphics graphics)
@@ -453,7 +489,7 @@ public:
             int rectX2;
             int rectY2;
             jtemp57 = BasicColorFactory_getInstance();
-            graphics.setColor_1(jtemp57.RED.intValue());
+            graphics.setColor(jtemp57.RED.intValue());
             rectX1 = this.startPoint.getX();
             rectY1 = this.startPoint.getY();
             rectX2 = this.endPoint.getX();
@@ -471,8 +507,9 @@ public:
    }
    virtual void onMotionGestureEvent(MotionGestureEvent motionGestureEvent)
    {
-        
-        this.getMotionGestureInputList().add(motionGestureEvent);
+      BasicArrayList jtemp58;
+        jtemp58 = this.getMotionGestureInputList();
+        jtemp58.add(motionGestureEvent);
    }
    virtual void onScrolledMotionGestureEvent(MotionGestureEvent motionGestureEvent)
    {

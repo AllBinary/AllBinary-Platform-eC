@@ -61,6 +61,7 @@ public:
    virtual void update(GameKey selectedGameKey, Input selectedInput)
    {
       PlatformInputMappingFactory jtemp3;
+      InputToGameKeyMapping jtemp4;
       StringMaker jtemp5;
       StringMaker jtemp6;
       StringMaker jtemp7;
@@ -84,8 +85,8 @@ public:
         { int index; for (index = 0; index < size; index++) {
             gameInputMapping = this.gameInputMappingArray[index];
             gameKey = gameInputMapping.getGameKey();
-            
-            list = gameKeyMapping.getInputMapping().getMappedInput(gameKey);
+            jtemp4 = gameKeyMapping.getInputMapping();
+            list = jtemp4.getMappedInput(gameKey);
             stringMaker.delete_(0, stringMaker.length());
             jtemp7 = stringMaker.append(gameInputMapping.getName());
             jtemp6 = jtemp7.append(EQUAL);

@@ -41,7 +41,7 @@ public:
    LogConfigType NETBEANS_MODULE;
    LogConfigType NETBEANS_MODULE_ERROR;
    LogConfigType FACTORYERROR;
-   LogConfigType FILE;
+   LogConfigType FILE_;
    LogConfigType FILEERROR;
    LogConfigType HTTP;
    LogConfigType HTTPERROR;
@@ -113,7 +113,7 @@ public:
     this.NETBEANS_MODULE = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("NetBeans Module"), this.NO_DESCRIPTION);
     this.NETBEANS_MODULE_ERROR = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("NetBeans Module Error"), this.NO_DESCRIPTION);
     this.FACTORYERROR = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("General Factory Error"), this.NO_DESCRIPTION);
-    this.FILE = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("File"), this.NO_DESCRIPTION);
+    this.FILE_ = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("File"), this.NO_DESCRIPTION);
     this.FILEERROR = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("File Error"), this.NO_DESCRIPTION);
     this.HTTP = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("HTTP"), this.NO_DESCRIPTION);
     this.HTTPERROR = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("HTTP Error"), this.NO_DESCRIPTION);

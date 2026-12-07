@@ -63,14 +63,16 @@ public:
    {
       StringUtil jtemp1;
       PointFactory jtemp2;
+      AllBinaryTiledLayer jtemp3;
+      AllBinaryTiledLayer jtemp4;
       BasicColorFactory jtemp5;
       GeographicMapCellPositionEventHandler jtemp6;
       {
         jtemp2 = PointFactory_getInstance();
-        
-        
+        jtemp3 = geographicMapInterface.getAllBinaryTiledLayer();
+        jtemp4 = geographicMapInterface.getAllBinaryTiledLayer();
         jtemp1 = StringUtil_getInstance();
-        jinit_AllBinaryLayer_3(jtemp1.EMPTY_STRING, (Rectangle { }).jinit_Rectangle_3(jtemp2.createXY(0, viewPosition.getY()), geographicMapInterface.getAllBinaryTiledLayer().getWidth(), geographicMapInterface.getAllBinaryTiledLayer().getHeight()), viewPosition);
+        jinit_AllBinaryLayer_3(jtemp1.EMPTY_STRING, (Rectangle { }).jinit_Rectangle_3(jtemp2.createXY(0, viewPosition.getY()), jtemp3.getWidth(), jtemp4.getHeight()), viewPosition);
         this.allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         this.geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
         jtemp5 = BasicColorFactory_getInstance();
@@ -86,7 +88,7 @@ public:
    }
    virtual void init()
    {
-        this.allBinaryTiledLayer.setPosition_3(this.x, this.y, this.z);
+        this.allBinaryTiledLayer.setPosition(this.x, this.y, this.z);
    }
    virtual void onEvent(AllBinaryEventObject eventObject)
    {
@@ -140,7 +142,6 @@ public:
    }
    virtual void paintDots(Graphics graphics)
    {
-      int jtemp8;
         BasicArrayList localPositionList;
         BasicArrayList localBasicColorList;
         int length;
@@ -151,11 +152,11 @@ public:
         length = localPositionList.size();
         point = null;
         basicColor = null;
-        index--; jtemp8 = index;
-        { int index; for (index = length; jtemp8 >= 0; ) {
+        
+        { int index; for (index = length; --index >= 0; ) {
             point = ((GPoint)(localPositionList.get_(index)));
             basicColor = ((BasicColor)(localBasicColorList.get_(index)));
-            graphics.setColor_1(basicColor.intValue());
+            graphics.setColor(basicColor.intValue());
             this.animationInterface.setBasicColorP(basicColor);
             this.animationInterface.paintXY(graphics, point.getX() + this.x, point.getY() + this.y);
         } }

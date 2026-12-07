@@ -53,6 +53,7 @@ public:
    }
    virtual JString drop()
    {
+      LogTableEntity jtemp1;
       LogTableEntityFactory jtemp2;
       LogConfigTypeFactory jtemp3;
         {
@@ -61,8 +62,8 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             jtemp2 = LogTableEntityFactory_getInstance();
-            
-            { JString jreturnValue = jtemp2.getLogTableEntityInstance().dropTable(); JR_pop(&jtry1); return jreturnValue; }
+            jtemp1 = jtemp2.getLogTableEntityInstance();
+            { JString jreturnValue = jtemp1.dropTable(); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -83,6 +84,7 @@ public:
    }
    virtual JString create()
    {
+      LogTableEntity jtemp4;
       LogTableEntityFactory jtemp5;
       LogConfigTypeFactory jtemp6;
         {
@@ -91,8 +93,8 @@ public:
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
             jtemp5 = LogTableEntityFactory_getInstance();
-            
-            { JString jreturnValue = jtemp5.getLogTableEntityInstance().createTable(); JR_pop(&jtry2); return jreturnValue; }
+            jtemp4 = jtemp5.getLogTableEntityInstance();
+            { JString jreturnValue = jtemp4.createTable(); JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

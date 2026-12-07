@@ -54,12 +54,12 @@ public:
       {
         jinit_MeteredGameObject_4(bufferedImage, minX, maxX, y);
         jfields_HitPointGameObject();
-        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() < ((double) 1.0f)) {
+        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() < 1.0f) {
             this.setDamaged(true);
         } else {
             this.setDamaged(false);
         }
-        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() > ((double) 0.25f)) {
+        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() > 0.25f) {
             this.closeDeath = false;
         } else {
             this.closeDeath = true;
@@ -70,7 +70,7 @@ public:
    virtual bool isMoreThan(float aFloat)
    {
         
-        if (this.getRatios()[JR_len(this.getRatios()) - 1].doubleValue() > ((double) aFloat)) {
+        if (this.getRatios()[JR_len(this.getRatios()) - 1].doubleValue() > aFloat) {
             return true;
         } else {
             return false;

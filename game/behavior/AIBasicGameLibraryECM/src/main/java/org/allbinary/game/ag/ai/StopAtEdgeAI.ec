@@ -41,6 +41,14 @@ public:
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
+      BasicDecimal jtemp1;
+      BasicDecimal jtemp2;
+      BasicDecimal jtemp3;
+      BasicDecimal jtemp4;
+      BasicDecimal jtemp5;
+      BasicDecimal jtemp6;
+      BasicDecimal jtemp7;
+      BasicDecimal jtemp8;
         AllBinaryLayer ownerLayerInterface;
         JObject velocityInterfaceCompositeInterface;
         BasicVelocityProperties velocityProperties;
@@ -61,29 +69,29 @@ public:
         width = ownerLayerInterface.getWidth();
         height = ownerLayerInterface.getHeight();
         displayInfo = DisplayInfoSingleton_getInstance();
-        
-        if (x2 + velocityProperties.getVelocityXBasicDecimalP().getScaled() > displayInfo.getLastWidth()) {
-            ownerLayerInterface.setPosition_3(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP());
-            
-            velocityProperties.getVelocityYBasicDecimalP().setint(0);
+        jtemp1 = velocityProperties.getVelocityXBasicDecimalP();
+        if (x2 + jtemp1.getScaled() > displayInfo.getLastWidth()) {
+            ownerLayerInterface.setPosition(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP());
+            jtemp2 = velocityProperties.getVelocityYBasicDecimalP();
+            jtemp2.setint(0);
         }
-        
-        if (y2 + velocityProperties.getVelocityYBasicDecimalP().getScaled() > displayInfo.getLastHeight()) {
-            ownerLayerInterface.setPosition_3(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP());
-            
-            velocityProperties.getVelocityXBasicDecimalP().setint(0);
+        jtemp3 = velocityProperties.getVelocityYBasicDecimalP();
+        if (y2 + jtemp3.getScaled() > displayInfo.getLastHeight()) {
+            ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP());
+            jtemp4 = velocityProperties.getVelocityXBasicDecimalP();
+            jtemp4.setint(0);
         }
-        
-        if (x + velocityProperties.getVelocityXBasicDecimalP().getScaled() < 0) {
-            ownerLayerInterface.setPosition_3(0, y, ownerLayerInterface.getZP());
-            
-            velocityProperties.getVelocityYBasicDecimalP().setint(0);
+        jtemp5 = velocityProperties.getVelocityXBasicDecimalP();
+        if (x + jtemp5.getScaled() < 0) {
+            ownerLayerInterface.setPosition(0, y, ownerLayerInterface.getZP());
+            jtemp6 = velocityProperties.getVelocityYBasicDecimalP();
+            jtemp6.setint(0);
         }
-        
-        if (y + velocityProperties.getVelocityYBasicDecimalP().getScaled() < 0) {
-            ownerLayerInterface.setPosition_3(x, 0, ownerLayerInterface.getZP());
-            
-            velocityProperties.getVelocityXBasicDecimalP().setint(0);
+        jtemp7 = velocityProperties.getVelocityYBasicDecimalP();
+        if (y + jtemp7.getScaled() < 0) {
+            ownerLayerInterface.setPosition(x, 0, ownerLayerInterface.getZP());
+            jtemp8 = velocityProperties.getVelocityXBasicDecimalP();
+            jtemp8.setint(0);
         }
    }
 };

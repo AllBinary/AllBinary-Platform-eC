@@ -100,7 +100,7 @@ public:
             smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
             keyValuePersistance = GameConfigurationPersistanceSingleton_getInstance();
             keyValuePersistance.clear();
-            keyValuePersistance.loadAll_1_AbeClientInformationInterface(abeClientInformation);
+            keyValuePersistance.loadAll(abeClientInformation);
             list = keyValuePersistance.getIds();
             if (list.size() > 0) {
                 ABHashtable hashtable;
@@ -136,6 +136,19 @@ public:
    }
    virtual JString toString()
    {
+      Integer jtemp4;
+      Integer jtemp5;
+      Integer jtemp6;
+      Integer jtemp7;
+      Integer jtemp8;
+      Integer jtemp9;
+      Integer jtemp10;
+      Integer jtemp11;
+      Integer jtemp12;
+      Integer jtemp13;
+      Integer jtemp14;
+      Integer jtemp15;
+      Integer jtemp16;
         StringMaker stringBuffer;
         CommonSeps commonStrings;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -143,68 +156,68 @@ public:
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.SCALE.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.SCALE.getValue().intValue());
+        jtemp4 = this.SCALE.getValue();
+        stringBuffer.appendint(((int) jtemp4.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.ORIENTATION.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.ORIENTATION.getValue().intValue());
+        jtemp5 = this.ORIENTATION.getValue();
+        stringBuffer.appendint(((int) jtemp5.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.SENSOR_UPDATE_RATE.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.SENSOR_UPDATE_RATE.getValue().intValue());
+        jtemp6 = this.SENSOR_UPDATE_RATE.getValue();
+        stringBuffer.appendint(((int) jtemp6.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.VIBRATION.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.VIBRATION.getValue().intValue());
+        jtemp7 = this.VIBRATION.getValue();
+        stringBuffer.appendint(((int) jtemp7.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.CHALLENGE_LEVEL.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.CHALLENGE_LEVEL.getValue().intValue());
+        jtemp8 = this.CHALLENGE_LEVEL.getValue();
+        stringBuffer.appendint(((int) jtemp8.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.COLLIDE_DAMAGE.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.COLLIDE_DAMAGE.getValue().intValue());
+        jtemp9 = this.COLLIDE_DAMAGE.getValue();
+        stringBuffer.appendint(((int) jtemp9.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.DURABILITY_CHALLENGE_LEVEL.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.DURABILITY_CHALLENGE_LEVEL.getValue().intValue());
+        jtemp10 = this.DURABILITY_CHALLENGE_LEVEL.getValue();
+        stringBuffer.appendint(((int) jtemp10.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.SPEED_CHALLENGE_LEVEL.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.SPEED_CHALLENGE_LEVEL.getValue().intValue());
+        jtemp11 = this.SPEED_CHALLENGE_LEVEL.getValue();
+        stringBuffer.appendint(((int) jtemp11.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.ATTACK_CHALLENGE_LEVEL.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.ATTACK_CHALLENGE_LEVEL.getValue().intValue());
+        jtemp12 = this.ATTACK_CHALLENGE_LEVEL.getValue();
+        stringBuffer.appendint(((int) jtemp12.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.CONTROL_LEVEL.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.CONTROL_LEVEL.getValue().intValue());
+        jtemp13 = this.CONTROL_LEVEL.getValue();
+        stringBuffer.appendint(((int) jtemp13.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.SPEED.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.SPEED.getValue().intValue());
+        jtemp14 = this.SPEED.getValue();
+        stringBuffer.appendint(((int) jtemp14.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.MAX_GAME_OBJECTS.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.MAX_GAME_OBJECTS.getValue().intValue());
+        jtemp15 = this.MAX_GAME_OBJECTS.getValue();
+        stringBuffer.appendint(((int) jtemp15.intValue()));
         stringBuffer.append(commonStrings.COMMA_SEP);
         stringBuffer.append(this.MAX_LAYERS.getName());
         stringBuffer.append(commonStrings.EQUALS);
-        
-        stringBuffer.appendint(this.MAX_LAYERS.getValue().intValue());
+        jtemp16 = this.MAX_LAYERS.getValue();
+        stringBuffer.appendint(((int) jtemp16.intValue()));
         return stringBuffer.toString();
    }
 };

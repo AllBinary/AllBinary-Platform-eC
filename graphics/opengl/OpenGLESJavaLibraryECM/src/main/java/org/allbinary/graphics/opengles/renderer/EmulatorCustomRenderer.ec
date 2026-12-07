@@ -64,7 +64,7 @@ public:
                 WAIT_FOR_EMULATOR = JR_lit("Waiting on Emulator Initialization");
                 while (!initEmulatorFactory.isInitEmulator()) {
                     PreLogUtil_put(WAIT_FOR_EMULATOR, this, this.renderStrings.ON_SURFACE_CREATED);
-                    Thread_sleep_1(180);
+                    Thread_sleep(180);
                 }
                 JR_pop(&jtry1);
                 } else {

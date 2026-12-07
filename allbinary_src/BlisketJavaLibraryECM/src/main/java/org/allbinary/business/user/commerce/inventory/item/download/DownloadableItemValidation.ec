@@ -53,53 +53,68 @@ public:
    }
    virtual Boolean isValid()
    {
+      JString jtemp1;
+      JString jtemp2;
       StringValidationUtil jtemp3;
+      JString jtemp4;
+      JString jtemp5;
+      JString jtemp6;
+      JString jtemp7;
+      JString jtemp8;
+      JString jtemp9;
+      JString jtemp10;
+      JString jtemp11;
+      JString jtemp12;
+      JString jtemp13;
+      Long jtemp14;
+      Long jtemp15;
+      JString jtemp16;
       LogConfigTypeFactory jtemp17;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            
-            
-            if (this.downloadableItem.getId() == null || this.downloadableItem.getId().length() < 1 || this.downloadableItem.getId().length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
+            jtemp1 = this.downloadableItem.getId();
+            jtemp2 = this.downloadableItem.getId();
+            if (this.downloadableItem.getId() == null || jtemp1.length() < 1 || jtemp2.length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
             jtemp3 = StringValidationUtil_getInstance();
             if (this.downloadableItem.getId() != null && !jtemp3.isNumber(this.downloadableItem.getId())) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            
-            if (this.downloadableItem.getSystem() == null || this.downloadableItem.getSystem().length() < 1 || this.downloadableItem.getSystem().length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
+            jtemp4 = this.downloadableItem.getSystem();
+            jtemp5 = this.downloadableItem.getSystem();
+            if (this.downloadableItem.getSystem() == null || jtemp4.length() < 1 || jtemp5.length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            
-            if (this.downloadableItem.getPlatform() == null || this.downloadableItem.getPlatform().length() < 1 || this.downloadableItem.getPlatform().length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
+            jtemp6 = this.downloadableItem.getPlatform();
+            jtemp7 = this.downloadableItem.getPlatform();
+            if (this.downloadableItem.getPlatform() == null || jtemp6.length() < 1 || jtemp7.length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            
-            if (this.downloadableItem.getSpecialName() == null || this.downloadableItem.getSpecialName().length() < 0 || this.downloadableItem.getSpecialName().length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
+            jtemp8 = this.downloadableItem.getSpecialName();
+            jtemp9 = this.downloadableItem.getSpecialName();
+            if (this.downloadableItem.getSpecialName() == null || jtemp8.length() < 0 || jtemp9.length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            
-            if (this.downloadableItem.getVersion() == null || this.downloadableItem.getVersion().length() < 1 || this.downloadableItem.getVersion().length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
+            jtemp10 = this.downloadableItem.getVersion();
+            jtemp11 = this.downloadableItem.getVersion();
+            if (this.downloadableItem.getVersion() == null || jtemp10.length() < 1 || jtemp11.length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            
-            if (this.downloadableItem.getChanges() == null || this.downloadableItem.getChanges().length() < 1 || this.downloadableItem.getChanges().length() > (AbSqlData_jclinit(), AbSqlData_MAXBLOB)) {
+            jtemp12 = this.downloadableItem.getChanges();
+            jtemp13 = this.downloadableItem.getChanges();
+            if (this.downloadableItem.getChanges() == null || jtemp12.length() < 1 || jtemp13.length() > (AbSqlData_jclinit(), AbSqlData_MAXBLOB)) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
             if (this.downloadableItem.getSize() == null) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             } else {
                 JString size;
-                
-                size = this.downloadableItem.getSize().toString();
+                jtemp14 = this.downloadableItem.getSize();
+                size = jtemp14.toString();
                 if (size.length() < 1 || size.length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
                     { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
                 }
@@ -108,8 +123,8 @@ public:
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             } else {
                 JString size;
-                
-                size = this.downloadableItem.getValidTime().toString();
+                jtemp15 = this.downloadableItem.getValidTime();
+                size = jtemp15.toString();
                 if (size.length() < 1 || size.length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
                     { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
                 }
@@ -118,8 +133,8 @@ public:
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             } else {
                 JString size;
-                
-                size = this.downloadableItem.getRetries().toString();
+                jtemp16 = this.downloadableItem.getRetries();
+                size = jtemp16.toString();
                 if (size.length() < 1 || size.length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
                     { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
                 }
@@ -143,7 +158,22 @@ public:
    }
    virtual JString validationInfo()
    {
+      JString jtemp18;
+      JString jtemp19;
       StringValidationUtil jtemp20;
+      JString jtemp21;
+      JString jtemp22;
+      JString jtemp23;
+      JString jtemp24;
+      JString jtemp25;
+      JString jtemp26;
+      JString jtemp27;
+      JString jtemp28;
+      JString jtemp29;
+      JString jtemp30;
+      Long jtemp31;
+      Long jtemp32;
+      JString jtemp33;
       LogConfigTypeFactory jtemp34;
         {
             JR_Frame jtry2;
@@ -152,9 +182,9 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-            
-            
-            if (this.downloadableItem.getId() == null || this.downloadableItem.getId().length() < 1 || this.downloadableItem.getId().length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
+            jtemp18 = this.downloadableItem.getId();
+            jtemp19 = this.downloadableItem.getId();
+            if (this.downloadableItem.getId() == null || jtemp18.length() < 1 || jtemp19.length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
                 stringBuffer.append(JR_lit("Id is invalid. Must be number < "));
                 stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXNUM));
                 stringBuffer.append(JR_lit(" and > 0 digits.<br/>"));
@@ -163,37 +193,37 @@ public:
             if (this.downloadableItem.getId() != null && !jtemp20.isNumber(this.downloadableItem.getId())) {
                 stringBuffer.append(JR_lit("Id is invalid. Must be > 0.<br/>"));
             }
-            
-            
-            if (this.downloadableItem.getSystem() == null || this.downloadableItem.getSystem().length() < 1 || this.downloadableItem.getSystem().length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
+            jtemp21 = this.downloadableItem.getSystem();
+            jtemp22 = this.downloadableItem.getSystem();
+            if (this.downloadableItem.getSystem() == null || jtemp21.length() < 1 || jtemp22.length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
                 stringBuffer.append(JR_lit("System value is invalid. Must be < "));
                 stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXSTRING));
                 stringBuffer.append(JR_lit(" and > 0 characters long.<br/>"));
             }
-            
-            
-            if (this.downloadableItem.getPlatform() == null || this.downloadableItem.getPlatform().length() < 1 || this.downloadableItem.getPlatform().length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
+            jtemp23 = this.downloadableItem.getPlatform();
+            jtemp24 = this.downloadableItem.getPlatform();
+            if (this.downloadableItem.getPlatform() == null || jtemp23.length() < 1 || jtemp24.length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
                 stringBuffer.append(JR_lit("Platform value is invalid. Must be < "));
                 stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXSTRING));
                 stringBuffer.append(JR_lit(" and > 0 characters long.<br/>"));
             }
-            
-            
-            if (this.downloadableItem.getSpecialName() == null || this.downloadableItem.getSpecialName().length() < 0 || this.downloadableItem.getSpecialName().length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
+            jtemp25 = this.downloadableItem.getSpecialName();
+            jtemp26 = this.downloadableItem.getSpecialName();
+            if (this.downloadableItem.getSpecialName() == null || jtemp25.length() < 0 || jtemp26.length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
                 stringBuffer.append(JR_lit("Special Name value is invalid. Must be < "));
                 stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXSTRING));
                 stringBuffer.append(JR_lit(" and > 0 characters long.<br/>"));
             }
-            
-            
-            if (this.downloadableItem.getVersion() == null || this.downloadableItem.getVersion().length() < 1 || this.downloadableItem.getVersion().length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
+            jtemp27 = this.downloadableItem.getVersion();
+            jtemp28 = this.downloadableItem.getVersion();
+            if (this.downloadableItem.getVersion() == null || jtemp27.length() < 1 || jtemp28.length() > (AbSqlData_jclinit(), AbSqlData_MAXSTRING)) {
                 stringBuffer.append(JR_lit("Version value is invalid. Must be < "));
                 stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXSTRING));
                 stringBuffer.append(JR_lit(" and > 0 characters long.<br/>"));
             }
-            
-            
-            if (this.downloadableItem.getChanges() == null || this.downloadableItem.getChanges().length() < 0 || this.downloadableItem.getChanges().length() > (AbSqlData_jclinit(), AbSqlData_MAXBLOB)) {
+            jtemp29 = this.downloadableItem.getChanges();
+            jtemp30 = this.downloadableItem.getChanges();
+            if (this.downloadableItem.getChanges() == null || jtemp29.length() < 0 || jtemp30.length() > (AbSqlData_jclinit(), AbSqlData_MAXBLOB)) {
                 stringBuffer.append(JR_lit("Changes value is invalid. Must be < "));
                 stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXBLOB));
                 stringBuffer.append(JR_lit(" and >= 0 characters long.<br/>"));
@@ -202,8 +232,8 @@ public:
                 stringBuffer.append(JR_lit("File Size is null"));
             } else {
                 JString size;
-                
-                size = this.downloadableItem.getSize().toString();
+                jtemp31 = this.downloadableItem.getSize();
+                size = jtemp31.toString();
                 if (size.length() < 1 || size.length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
                     stringBuffer.append(JR_lit("File Size is invalid. Must be number < "));
                     stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXNUM));
@@ -214,8 +244,8 @@ public:
                 stringBuffer.append(JR_lit("Valid Time is null"));
             } else {
                 JString size;
-                
-                size = this.downloadableItem.getValidTime().toString();
+                jtemp32 = this.downloadableItem.getValidTime();
+                size = jtemp32.toString();
                 if (size.length() < 1 || size.length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
                     stringBuffer.append(JR_lit("Valid Time is invalid. Must be number < "));
                     stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXNUM));
@@ -226,8 +256,8 @@ public:
                 stringBuffer.append(JR_lit("Retries is null"));
             } else {
                 JString size;
-                
-                size = this.downloadableItem.getRetries().toString();
+                jtemp33 = this.downloadableItem.getRetries();
+                size = jtemp33.toString();
                 if (size.length() < 1 || size.length() > (AbSqlData_jclinit(), AbSqlData_MAXNUM)) {
                     stringBuffer.append(JR_lit("Retries is invalid. Must be number < "));
                     stringBuffer.appendint((AbSqlData_jclinit(), AbSqlData_MAXNUM));

@@ -114,20 +114,28 @@ public:
       StringMaker jtemp6;
       StringMaker jtemp7;
       StringMaker jtemp8;
+      JObject jtemp9;
       StringMaker jtemp10;
       StringMaker jtemp11;
       StringMaker jtemp12;
       StringMaker jtemp13;
       StringMaker jtemp14;
+      JObject jtemp15;
+      JObject jtemp16;
+      JObject jtemp17;
       StringMaker jtemp18;
       StringMaker jtemp19;
       StringMaker jtemp20;
       StringMaker jtemp21;
+      JObject jtemp22;
+      JObject jtemp23;
+      JObject jtemp24;
       StringMaker jtemp25;
       StringMaker jtemp26;
       StringMaker jtemp27;
       StringMaker jtemp28;
       StringMaker jtemp29;
+      JObject jtemp30;
       StringMaker jtemp31;
       StringMaker jtemp32;
       StringMaker jtemp33;
@@ -136,6 +144,7 @@ public:
       StringMaker jtemp36;
       StringMaker jtemp37;
       StringMaker jtemp38;
+      JObject jtemp39;
       StringUtil jtemp40;
         {
             JR_Frame jtry1;
@@ -174,13 +183,13 @@ public:
                     jtemp7 = jtemp8.append(NO_DURATION_FOR);
                     jtemp6 = jtemp7.append(this.currentSongSound.getResource());
                     PreLogUtil_put(jtemp6.toString(), this, this.commonStrings.PROCESS);
-                    
-                    ((void (*)(void *, void *))JR_method(this.currentSongSound.getPlayerP(), "addPlayerListener"))(this.currentSongSound.getPlayerP(), this.playerListener);
+                    jtemp9 = this.currentSongSound.getPlayerP();
+                    ((void (*)(void *, void *))JR_method(jtemp9, "addPlayerListener"))(jtemp9, this.playerListener);
                     this.noDuration = true;
                 }
                 if (endingCurrentSongSound != NoSound_getInstance()) {
-                    
-                    if (endingCurrentSongSound == startingCurrentSongSound && ((int (*)(void *))JR_method(endingCurrentSongSound.getPlayerP(), "getState"))(endingCurrentSongSound.getPlayerP()) == (Player_jclinit(), Player_STARTED)) {
+                    jtemp16 = endingCurrentSongSound.getPlayerP();
+                    if (endingCurrentSongSound == startingCurrentSongSound && ((int (*)(void *))JR_method(jtemp16, "getState"))(jtemp16) == (Player_jclinit(), Player_STARTED)) {
                         jtemp33 = (StringMaker { }).jinit_StringMaker_0();
                         jtemp32 = jtemp33.append(this.ALREADY_PLAYING);
                         jtemp31 = jtemp32.append(endingCurrentSongSound.getResource());
@@ -191,20 +200,20 @@ public:
                         jtemp35 = jtemp36.append(this.SONG);
                         jtemp34 = jtemp35.appendlong(duration);
                         PreLogUtil_put(jtemp34.toString(), this, this.commonStrings.PROCESS);
-                        
-                        ((void (*)(void *))JR_method(endingCurrentSongSound.getPlayerP(), "stop"))(endingCurrentSongSound.getPlayerP());
+                        jtemp39 = endingCurrentSongSound.getPlayerP();
+                        ((void (*)(void *))JR_method(jtemp39, "stop"))(jtemp39);
                         this.waitForStateChange(endingCurrentSongSound, startingCurrentSongSound);
                     } else {
-                        
-                        if (((int (*)(void *))JR_method(endingCurrentSongSound.getPlayerP(), "getState"))(endingCurrentSongSound.getPlayerP()) == (Player_jclinit(), Player_STARTED)) {
+                        jtemp17 = endingCurrentSongSound.getPlayerP();
+                        if (((int (*)(void *))JR_method(jtemp17, "getState"))(jtemp17) == (Player_jclinit(), Player_STARTED)) {
                             jtemp29 = (StringMaker { }).jinit_StringMaker_0();
                             jtemp28 = jtemp29.append(this.STOPPING);
                             jtemp27 = jtemp28.append(endingCurrentSongSound.getResource());
                             jtemp26 = jtemp27.append(this.SONG);
                             jtemp25 = jtemp26.appendlong(duration);
                             PreLogUtil_put(jtemp25.toString(), this, this.commonStrings.PROCESS);
-                            
-                            ((void (*)(void *))JR_method(endingCurrentSongSound.getPlayerP(), "stop"))(endingCurrentSongSound.getPlayerP());
+                            jtemp30 = endingCurrentSongSound.getPlayerP();
+                            ((void (*)(void *))JR_method(jtemp30, "stop"))(jtemp30);
                             this.waitForStateChange(endingCurrentSongSound, startingCurrentSongSound);
                         } else {
                             jtemp21 = (StringMaker { }).jinit_StringMaker_0();
@@ -213,13 +222,13 @@ public:
                             jtemp18 = jtemp19.append(startingCurrentSongSound.getResource());
                             PreLogUtil_put(jtemp18.toString(), this, this.commonStrings.PROCESS);
                             if (AvianUtil_isAvian()) {
-                                
-                                ((void (*)(void *))JR_method(endingCurrentSongSound.getPlayerP(), "stop"))(endingCurrentSongSound.getPlayerP());
-                                
-                                ((void (*)(void *))JR_method(startingCurrentSongSound.getPlayerP(), "stop"))(startingCurrentSongSound.getPlayerP());
+                                jtemp22 = endingCurrentSongSound.getPlayerP();
+                                ((void (*)(void *))JR_method(jtemp22, "stop"))(jtemp22);
+                                jtemp23 = startingCurrentSongSound.getPlayerP();
+                                ((void (*)(void *))JR_method(jtemp23, "stop"))(jtemp23);
                             }
-                            
-                            ((void (*)(void *))JR_method(startingCurrentSongSound.getPlayerP(), "start"))(startingCurrentSongSound.getPlayerP());
+                            jtemp24 = startingCurrentSongSound.getPlayerP();
+                            ((void (*)(void *))JR_method(jtemp24, "start"))(jtemp24);
                         }
                     }
                 } else {
@@ -229,8 +238,8 @@ public:
                     jtemp11 = jtemp12.append(this.SONG);
                     jtemp10 = jtemp11.appendlong(duration);
                     PreLogUtil_put(jtemp10.toString(), this, this.commonStrings.PROCESS);
-                    
-                    ((void (*)(void *))JR_method(this.currentSongSound.getPlayerP(), "start"))(this.currentSongSound.getPlayerP());
+                    jtemp15 = this.currentSongSound.getPlayerP();
+                    ((void (*)(void *))JR_method(jtemp15, "start"))(jtemp15);
                 }
             }
             JR_pop(&jtry1);
@@ -253,31 +262,35 @@ public:
    }
    void waitForStateChange(Sound endingCurrentSongSound, Sound startingCurrentSongSound)
    {
+      JObject jtemp41;
       StringMaker jtemp42;
       StringMaker jtemp43;
       StringMaker jtemp44;
       StringMaker jtemp45;
       StringMaker jtemp46;
-        
-        while (((int (*)(void *))JR_method(endingCurrentSongSound.getPlayerP(), "getState"))(endingCurrentSongSound.getPlayerP()) == (Player_jclinit(), Player_STARTED)) {
+      JObject jtemp47;
+      JObject jtemp48;
+        jtemp41 = endingCurrentSongSound.getPlayerP();
+        while (((int (*)(void *))JR_method(jtemp41, "getState"))(jtemp41) == (Player_jclinit(), Player_STARTED)) {
             PreLogUtil_put(this.WAITING_FOR_MEDIA_TO_END, this, this.commonStrings.PROCESS);
-            Thread_sleep_1(100);
+            Thread_sleep(100);
         }
-        
+        jtemp47 = endingCurrentSongSound.getPlayerP();
         jtemp46 = (StringMaker { }).jinit_StringMaker_0();
-        jtemp45 = jtemp46.append(this.playerStateUtil.convert(((int (*)(void *))JR_method(endingCurrentSongSound.getPlayerP(), "getState"))(endingCurrentSongSound.getPlayerP())));
+        jtemp45 = jtemp46.append(this.playerStateUtil.convert(((int (*)(void *))JR_method(jtemp47, "getState"))(jtemp47)));
         jtemp44 = jtemp45.append(this.commonSeps.SPACE);
         jtemp43 = jtemp44.append(this.PLAY);
         jtemp42 = jtemp43.append(startingCurrentSongSound.getResource());
         PreLogUtil_put(jtemp42.toString(), this, this.commonStrings.PROCESS);
-        
-        ((void (*)(void *))JR_method(startingCurrentSongSound.getPlayerP(), "start"))(startingCurrentSongSound.getPlayerP());
+        jtemp48 = startingCurrentSongSound.getPlayerP();
+        ((void (*)(void *))JR_method(jtemp48, "start"))(jtemp48);
    }
    virtual void stop()
    {
       StringMaker jtemp49;
       StringMaker jtemp50;
       StringMaker jtemp51;
+      JObject jtemp52;
       StringMaker jtemp53;
       StringMaker jtemp54;
       StringMaker jtemp55;
@@ -296,8 +309,8 @@ public:
                 jtemp50 = jtemp51.append(this.ENDING);
                 jtemp49 = jtemp50.append(currentSongSound.getResource());
                 PreLogUtil_put(jtemp49.toString(), this, this.commonStrings.PROCESS);
-                
-                ((void (*)(void *))JR_method(currentSongSound.getPlayerP(), "stop"))(currentSongSound.getPlayerP());
+                jtemp52 = currentSongSound.getPlayerP();
+                ((void (*)(void *))JR_method(jtemp52, "stop"))(jtemp52);
             }
             this.timeDelayHelper.setStartTime(0);
             jtemp56 = StringUtil_getInstance();

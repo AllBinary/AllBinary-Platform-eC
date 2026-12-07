@@ -61,11 +61,12 @@ public:
    }
    virtual Boolean visit_1_AbFile(AbFile file)
    {
+      JString jtemp1;
         if (file.isDirectory()) {
             return true;
         }
-        
-        if (this.includesString == null || file.getAbsolutePath().indexOf_1(this.includesString) >= 0) {
+        jtemp1 = file.getAbsolutePath();
+        if (this.includesString == null || jtemp1.indexOf_1(this.includesString) >= 0) {
             return IncludeFileExtensionsBooleanFileVisitor::visit_1_AbFile(file);
         } else {
             return false;

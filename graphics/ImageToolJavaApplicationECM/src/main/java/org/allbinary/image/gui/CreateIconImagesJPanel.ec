@@ -107,12 +107,12 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.aboveJButton).addGap(0, 335, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.aboveJButton).addGap(0, 335, Short_MAX_VALUE)));
         
         
         
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.aboveJButton).addContainerGap(286, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.aboveJButton).addContainerGap(286, Short_MAX_VALUE)));
    }
    void aboveJButtonActionPerformed(ActionEvent evt)
    {

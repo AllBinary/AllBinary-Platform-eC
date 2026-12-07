@@ -91,7 +91,7 @@ public:
    }
    virtual void initPosition()
    {
-        this.setPosition_3(this.initX, this.initY, this.initZ);
+        this.setPosition(this.initX, this.initY, this.initZ);
    }
    virtual void initPositionXYZ(int x, int y, int z)
    {

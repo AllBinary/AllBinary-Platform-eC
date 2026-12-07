@@ -182,11 +182,10 @@ public:
    virtual void downgrade()
    {
       GameNotificationEventHandler jtemp15;
-      int jtemp16;
         bool anyChanged;
         anyChanged = false;
-        index--; jtemp16 = index;
-        { int index; for (index = this.selectedRTSLayersList.size(); jtemp16 >= 0; ) {
+        
+        { int index; for (index = this.selectedRTSLayersList.size(); --index >= 0; ) {
             RTSLayer rtsLayer;
             rtsLayer = ((RTSLayer)(this.selectedRTSLayersList.get_(index)));
             if (rtsLayer.isDowngradeable()) {

@@ -153,7 +153,7 @@ bool FileLog_createLogFileBackup()
             tmpIn = (BufferedReader { }).jinit_BufferedReader_1((FileReader { }).jinit_FileReader_1((FileLog_jclinit(), FileLog_logFile)));
             while (tmpIn.ready()) {
                 line = tmpIn.readLine();
-                tmpOut.write(line, 0, line.length());
+                tmpOut.write_3_Stringintint(line, 0, line.length());
                 tmpOut.newLine();
             }
             tmpOut.flush();

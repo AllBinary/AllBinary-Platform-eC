@@ -77,7 +77,6 @@ public:
    }
    GeographicMapCellPosition getFirstNonRoadAdjacentCellPosition(int column, int row)
    {
-      int jtemp1;
         GeographicMapCellPosition nonRoadGeographicMapCellPosition;
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
         BaseRaceTrackGeographicMap baseRaceTrackGeographicMap;
@@ -94,8 +93,8 @@ public:
         raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory)(baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory()));
         geographicMapCellPosition = null;
         raceTrackGeographicMapCellType = null;
-        index--; jtemp1 = index;
-        { int index; for (index = JR_len(this.surroundingCellPositions); jtemp1 >= 0; ) {
+        
+        { int index; for (index = JR_len(this.surroundingCellPositions); --index >= 0; ) {
             geographicMapCellPosition = this.surroundingCellPositions[index];
             raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType)(((GeographicMapCellType)((void * (*)(void *, void *))JR_method(this.raceTrackGeographicMap, "getCellTypeAt"))(this.raceTrackGeographicMap, geographicMapCellPosition))));
             if (!raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType)) {
@@ -107,15 +106,15 @@ public:
    }
    virtual void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface)
    {
-        this.hashtable.put_2_ObjectObject((AllBinaryGameLayerManager_jclinit(), AllBinaryGameLayerManager_ID), allBinaryGameLayerManager);
+        this.hashtable.put((AllBinaryGameLayerManager_jclinit(), AllBinaryGameLayerManager_ID), allBinaryGameLayerManager);
         RaceTrackDropCellPositionGenerator::update(allBinaryGameLayerManager, geographicMapInterface);
    }
    virtual void drop(AllBinaryLayerManager allBinaryLayerManager, int index)
    {
       BasicGroupFactory jtemp3;
       DirectionFactory jtemp4;
+      JObject jtemp5;
       RaceTrackAdjacentDropLayerFactory jtemp6;
-      int jtemp7;
         GeographicMapCellPosition geographicMapCellPosition;
         GeographicMapCellPosition randomGeographicMapCellPosition;
         DropCellPositionHistory dropCellPositionHistory;
@@ -141,32 +140,32 @@ public:
             if (objectCanBeNull != null) {
             } else {
                 jtemp3 = BasicGroupFactory_getInstance();
-                this.hashtable.put_2_ObjectObject(this.groupCommonFactory.ID, jtemp3.NONE_ARRAY);
+                this.hashtable.put(this.groupCommonFactory.ID, jtemp3.NONE_ARRAY);
             }
             jtemp4 = DirectionFactory_getInstance();
-            this.hashtable.put_2_ObjectObject(jtemp4.NAME, direction);
+            this.hashtable.put(jtemp4.NAME, direction);
             point = randomGeographicMapCellPosition.getPoint();
             x = point.getX();
             y = point.getY();
             z = point.getZ();
             jtemp6 = RaceTrackAdjacentDropLayerFactory_getInstance();
-            
-            layerInterface = ((AllBinaryLayer)((void * (*)(void *, void *, int, int, int))JR_method(jtemp6.getRandomInstance(), "getNextInstance"))(jtemp6.getRandomInstance(), this.hashtable, x, y, z));
+            jtemp5 = jtemp6.getRandomInstance();
+            layerInterface = ((AllBinaryLayer)((void * (*)(void *, void *, int, int, int))JR_method(jtemp5, "getNextInstance"))(jtemp5, this.hashtable, x, y, z));
             baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap)(this.raceTrackGeographicMap));
             list = this.layerCoveringCellPositionsUtil.getAll(baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, (BasicArrayListD { }).jinit_BasicArrayListD_0());
             if (dropCellPositionHistory.anyCellPositionWithDrop(list)) {
                 return;
             }
             geographicMapCellType = null;
-            index2--; jtemp7 = index2;
-            { int index2; for (index2 = list.size(); jtemp7 >= 0; ) {
+            
+            { int index2; for (index2 = list.size(); --index2 >= 0; ) {
                 geographicMapCellType = ((GeographicMapCellType)((void * (*)(void *, void *))JR_method(this.raceTrackGeographicMap, "getCellTypeAt"))(this.raceTrackGeographicMap, ((GeographicMapCellPosition)(list.get_(index2)))));
                 if (this.raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)) {
                     return;
                 }
             } }
             dropCellPositionHistory.addAll(list, layerInterface);
-            allBinaryLayerManager.append_1_AllBinaryLayer(layerInterface);
+            allBinaryLayerManager.append(layerInterface);
         }
    }
 };

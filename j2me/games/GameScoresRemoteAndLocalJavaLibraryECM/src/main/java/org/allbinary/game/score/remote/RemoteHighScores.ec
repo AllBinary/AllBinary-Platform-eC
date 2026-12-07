@@ -80,14 +80,16 @@ public:
    }
    virtual void update(ABHashtable hashtable)
    {
+      BasicArrayList jtemp4;
       RemoteHighScoresData jtemp5;
       StringMaker jtemp6;
       StringMaker jtemp7;
       StringMaker jtemp8;
       CommonLabels jtemp9;
+      BasicArrayList jtemp10;
         BasicArrayList vector;
-        
-        this.getList().clear();
+        jtemp4 = this.getList();
+        jtemp4.clear();
         jtemp5 = RemoteHighScoresData_getInstance();
         vector = ((BasicArrayList)(hashtable.get_(((JObject)(jtemp5.HIGH_SCORES)))));
         if (vector != null) {
@@ -102,10 +104,10 @@ public:
                 highScoreVector = ((BasicArrayList)(vector.get_(index)));
                 displayName = ((JString)(highScoreVector.get_(0)));
                 score = ((JString)(highScoreVector.get_(1)));
-                longScore = Long_parseLong_1(score);
+                longScore = Long_parseLong(score);
                 highScore = (HighScore { }).jinit_HighScore_4(-1, displayName, null, longScore);
-                
-                this.getList().add(highScore);
+                jtemp10 = this.getList();
+                jtemp10.add(highScore);
             } }
         } else {
             JString NEXT_ELEMENT;
@@ -173,7 +175,7 @@ HighScores RemoteHighScores_getInstancePreload(JObject abeClientInformation, Sof
             highScores = ((HighScores)((RemoteHighScores_jclinit(), RemoteHighScores_hashTable).get_(gameInfo)));
             if (highScores == null) {
                 highScores = (RemoteHighScores { }).jinit_RemoteHighScores_7(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload);
-                (RemoteHighScores_jclinit(), RemoteHighScores_hashTable).put_2_ObjectObject(gameInfo, highScores);
+                (RemoteHighScores_jclinit(), RemoteHighScores_hashTable).put(gameInfo, highScores);
             }
             { HighScores jreturnValue = highScores; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);

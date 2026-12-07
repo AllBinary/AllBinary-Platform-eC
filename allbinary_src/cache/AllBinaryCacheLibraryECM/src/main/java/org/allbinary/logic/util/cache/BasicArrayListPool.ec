@@ -53,9 +53,8 @@ public:
    }
    virtual void addAll(BasicArrayList usedList)
    {
-      int jtemp1;
-        index--; jtemp1 = index;
-        { int index; for (index = usedList.size(); jtemp1 >= 0; ) {
+        
+        { int index; for (index = usedList.size(); --index >= 0; ) {
             JObject anyType;
             anyType = ((JObject)(usedList.objectArray[index]));
             this.add(anyType);
@@ -64,9 +63,8 @@ public:
    }
    virtual void releaseUsedBackToPool(BasicArrayList usedList)
    {
-      int jtemp2;
-        index--; jtemp2 = index;
-        { int index; for (index = usedList.size(); jtemp2 >= 0; ) {
+        
+        { int index; for (index = usedList.size(); --index >= 0; ) {
             BasicArrayListCacheable list;
             list = ((BasicArrayListCacheable)(usedList.objectArray[index]));
             if (list.size() == 0) {

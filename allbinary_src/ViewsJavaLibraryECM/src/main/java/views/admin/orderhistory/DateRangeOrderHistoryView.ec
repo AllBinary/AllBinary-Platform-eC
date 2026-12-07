@@ -92,11 +92,12 @@ public:
    }
    DateRangeOrderHistoryView jinit_DateRangeOrderHistoryView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_DateRangeOrderHistoryView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp1 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp1.getRequest()));
         this.getFormData();
       }
       return this;
@@ -348,7 +349,7 @@ public:
                         jtemp20 = (Long { }).jinit_Long_1(currentTime);
                         rangeDate = jtemp20.toString();
                     }
-                    jtemp25 = (Long { }).jinit_Long_1(rangeDate);
+                    jtemp25 = (Long { }).jinit_Long_1_String(rangeDate);
                     rangeDateLong = jtemp25.longValue();
                     jtemp26 = (Long { }).jinit_Long_1(currentTime - rangeDateLong);
                     this.fromDate = jtemp26.toString();

@@ -43,9 +43,10 @@ public:
    }
    ImageBaseRotationAnimation jinit_ImageBaseRotationAnimation_4(Image image, AngleInfo angleInfo, short totalAngle, AnimationBehavior animationBehavior)
    {
+      AngleIncrementInfo jtemp1;
       {
-        
-        jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(totalAngle / angleInfo.getAngleIncrementInfo().getAngleIncrement()), animationBehavior);
+        jtemp1 = angleInfo.getAngleIncrementInfo();
+        jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(totalAngle / jtemp1.getAngleIncrement()), animationBehavior);
         jfields_ImageBaseRotationAnimation();
         this.image = image;
       }

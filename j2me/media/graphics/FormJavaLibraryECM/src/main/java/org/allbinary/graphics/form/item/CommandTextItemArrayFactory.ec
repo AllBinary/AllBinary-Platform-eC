@@ -87,7 +87,7 @@ public:
                 aBoolean = ((Boolean)(this.visitorInterface.visit(command)));
                 if (aBoolean.booleanValue()) {
                     jtemp3 = StringUtil_getInstance();
-                    textItem = (CommandTextItem { }).jinit_CommandTextItem_5(command, LcduiImageItem_LAYOUT_DEFAULT, jtemp3.EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
+                    textItem = (CommandTextItem { }).jinit_CommandTextItem_5(command, (LcduiImageItem_jclinit(), LcduiImageItem_LAYOUT_DEFAULT), jtemp3.EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
                     this.list.add(textItem);
                 }
             }

@@ -162,7 +162,7 @@ public:
    }
    virtual int64 getNumberOfThreads()
    {
-        return ((int64) Thread_activeCount());
+        return Thread_activeCount();
    }
    virtual Long getNumberOfThreadsLong()
    {

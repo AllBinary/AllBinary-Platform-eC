@@ -77,13 +77,14 @@ public:
    {
       CollidableDestroyableDamageableLayer jtemp2;
       CollidableDestroyableDamageableLayer jtemp3;
+      WeaponProperties jtemp4;
         BasicWeaponPart partInterface;
         jtemp2 = this.getRtsLayer();
         this.setName(jtemp2.getName());
         jtemp3 = this.getRtsLayer();
         partInterface = ((BasicWeaponPart)(jtemp3.getPartInterfaceArray()[0]));
-        
-        this.weaponProperties = partInterface.getWeaponProperties().toStringArray();
+        jtemp4 = partInterface.getWeaponProperties();
+        this.weaponProperties = jtemp4.toStringArray();
         this.myFontProcessor = this.updateMyFontProcessor;
    }
    virtual void paint(Graphics graphics)

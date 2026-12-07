@@ -54,6 +54,7 @@ public:
    }
    virtual void actionPerformed(ActionEvent actionEvent)
    {
+      JObject jtemp2;
       JTreeInterfaceFactory jtemp3;
         ProfileActionScriptItem::actionPerformed(actionEvent);
         
@@ -63,8 +64,8 @@ public:
                 profileActionScriptConditionInterface = ((JObject)(this.getParent()));
                 ((void (*)(void *, void *))JR_method(profileActionScriptConditionInterface, "removeProcessor"))(profileActionScriptConditionInterface, ((JObject)(this)));
                 jtemp3 = JTreeInterfaceFactory_getInstance();
-                
-                ((void (*)(void *))JR_method(jtemp3.getJTreeInterface(), "updateJTree"))(jtemp3.getJTreeInterface());
+                jtemp2 = jtemp3.getJTreeInterface();
+                ((void (*)(void *))JR_method(jtemp2, "updateJTree"))(jtemp2);
             }
         }
    }

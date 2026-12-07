@@ -76,7 +76,7 @@ public:
                 Throwable jrethrow1 = null;
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
-                Integer_parseInt_1(this.textFieldItem.getString());
+                Integer_parseInt(this.textFieldItem.getString());
                 JR_pop(&jtry1);
                 } else {
                 Throwable jcaught1 = jtry1.exception;
@@ -133,7 +133,7 @@ public:
                 JR_push(&jtry2);
                 if (setjmp(jtry2.buf) == 0) {
                 Integer number;
-                number = smallIntegerSingletonFactory.createInstance(Integer_parseInt_1(this.textFieldItem.getString()));
+                number = smallIntegerSingletonFactory.createInstance(Integer_parseInt(this.textFieldItem.getString()));
                 if (number.intValue() > this.min) {
                     stringMaker.delete_(0, stringMaker.length());
                     jtemp13 = stringMaker.append(name);

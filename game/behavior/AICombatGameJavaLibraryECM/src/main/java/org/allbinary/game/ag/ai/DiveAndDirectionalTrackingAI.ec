@@ -270,30 +270,34 @@ public:
    }
    bool isBeyondTarget()
    {
+      AllBinaryLayer jtemp6;
+      AllBinaryLayer jtemp7;
+      AllBinaryLayer jtemp8;
+      AllBinaryLayer jtemp9;
         if (this.directionOfTarget == this.directionFactory.DOWN) {
-            
-            if (this.getOwnerLayerInterface().getYP() > this.lastTrackingLayerInterface.getYP() + this.MIN_DISTANCE) {
+            jtemp9 = this.getOwnerLayerInterface();
+            if (jtemp9.getYP() > this.lastTrackingLayerInterface.getYP() + this.MIN_DISTANCE) {
                 return true;
             } else {
                 return false;
             }
         } else if (this.directionOfTarget == this.directionFactory.UP) {
-            
-            if (this.getOwnerLayerInterface().getYP() < this.lastTrackingLayerInterface.getYP() + this.MIN_DISTANCE) {
+            jtemp8 = this.getOwnerLayerInterface();
+            if (jtemp8.getYP() < this.lastTrackingLayerInterface.getYP() + this.MIN_DISTANCE) {
                 return true;
             } else {
                 return false;
             }
         } else if (this.directionOfTarget == this.directionFactory.RIGHT) {
-            
-            if (this.getOwnerLayerInterface().getXP() > this.lastTrackingLayerInterface.getXP() + this.MIN_DISTANCE) {
+            jtemp7 = this.getOwnerLayerInterface();
+            if (jtemp7.getXP() > this.lastTrackingLayerInterface.getXP() + this.MIN_DISTANCE) {
                 return true;
             } else {
                 return false;
             }
         } else if (this.directionOfTarget == this.directionFactory.LEFT) {
-            
-            if (this.getOwnerLayerInterface().getXP() < this.lastTrackingLayerInterface.getXP() + this.MIN_DISTANCE) {
+            jtemp6 = this.getOwnerLayerInterface();
+            if (jtemp6.getXP() < this.lastTrackingLayerInterface.getXP() + this.MIN_DISTANCE) {
                 return true;
             } else {
                 return false;

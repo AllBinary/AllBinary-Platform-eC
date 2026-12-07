@@ -79,13 +79,15 @@ public:
    }
    JString generateNewPassword()
    {
+      JString jtemp1;
+      JString jtemp2;
         if (this.weblisketSession != null && this.weblisketSession.getId() != null) {
             int startIndex;
-            
-            startIndex = this.weblisketSession.getId().length();
+            jtemp1 = this.weblisketSession.getId();
+            startIndex = jtemp1.length();
             if (startIndex >= 8) {
-                
-                return this.weblisketSession.getId().substring_1(startIndex - 8);
+                jtemp2 = this.weblisketSession.getId();
+                return jtemp2.substring_1(startIndex - 8);
             } else {
                 JR_throw((Exception { }).jinit_Exception_1(JR_lit("Error Generating New Password")));
             }
@@ -96,6 +98,8 @@ public:
    virtual Boolean newPassword()
    {
       LogConfigTypeFactory jtemp3;
+      JString jtemp4;
+      JString jtemp5;
       LogConfigTypeFactory jtemp6;
       UserEntity jtemp7;
       NewPasswordEmail jtemp8;
@@ -120,10 +124,10 @@ public:
             }
             userEntityInterface = UserEntityFactory_getInstance();
             userInterface = ((JObject)((void * (*)(void *, void *))JR_method(userEntityInterface, "getUser"))(userEntityInterface, userName));
-            
-            if (((JString)((void * (*)(void *))JR_method(userInterface, "getMainEmail"))(userInterface)).compareTo(email) != 0) {
-                
-                if (((JString)((void * (*)(void *))JR_method(userInterface, "getSecondaryEmail"))(userInterface)) != null && ((JString)((void * (*)(void *))JR_method(userInterface, "getSecondaryEmail"))(userInterface)).compareTo(email) != 0) {
+            jtemp4 = ((JString)((void * (*)(void *))JR_method(userInterface, "getMainEmail"))(userInterface));
+            if (jtemp4.compareTo(email) != 0) {
+                jtemp5 = ((JString)((void * (*)(void *))JR_method(userInterface, "getSecondaryEmail"))(userInterface));
+                if (((JString)((void * (*)(void *))JR_method(userInterface, "getSecondaryEmail"))(userInterface)) != null && jtemp5.compareTo(email) != 0) {
                     jtemp6 = LogConfigTypeFactory_getInstance();
                     if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp6.TAGHELPER)) {
                         this.logUtil.putF(JR_lit("Requested Email Is Not In User Profile"), this, JR_lit("newPassword()"));
@@ -162,6 +166,7 @@ public:
    virtual Boolean changePassword()
    {
       LogConfigTypeFactory jtemp11;
+      Boolean jtemp12;
       LogConfigTypeFactory jtemp13;
       LogConfigTypeFactory jtemp14;
       LogConfigTypeFactory jtemp15;
@@ -192,8 +197,8 @@ public:
                 this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Changing Password For User: ")), JR_ofString(userName)), this, JR_lit("changePassword()"));
             }
             password = (Password { }).jinit_Password_1(newPassword);
-            
-            if (!password.isValid().booleanValue()) {
+            jtemp12 = password.isValid();
+            if (!jtemp12.booleanValue()) {
                 jtemp13 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.TAGHELPER)) {
                     this.logUtil.putF(JR_lit("New Password Is Not Valid"), this, JR_lit("changePassword()"));
@@ -248,7 +253,10 @@ public:
    virtual Boolean isRoleValid(JString userName, JString password, BasicArrayList roles)
    {
       LogConfigTypeFactory jtemp20;
+      BasicUserRole jtemp21;
+      UserRole jtemp22;
       LogConfigTypeFactory jtemp23;
+      UserRole jtemp24;
       LogConfigTypeFactory jtemp25;
         {
             JR_Frame jtry3;
@@ -273,9 +281,9 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 BasicUserRole nextRole;
                 nextRole = ((BasicUserRole)(basicUserRoleArray[index]));
-                
-                
-                if (((UserRole)((void * (*)(void *))JR_method(userInterface, "getRole"))(userInterface)).getBasicUserRole().equals(nextRole)) {
+                jtemp22 = ((UserRole)((void * (*)(void *))JR_method(userInterface, "getRole"))(userInterface));
+                jtemp21 = jtemp22.getBasicUserRole();
+                if (jtemp21.equals(nextRole)) {
                     ((void (*)(void *, void *))JR_method(userInterface, "validateSession"))(userInterface, ((JObject)(this.weblisketSession)));
                     this.request.removeAttribute((WeblisketSessionData_jclinit(), WeblisketSessionData_REMOVABLEUSERNAME));
                     this.request.removeAttribute((WeblisketSessionData_jclinit(), WeblisketSessionData_REMOVABLEPASSWORD));
@@ -287,8 +295,8 @@ public:
                 StringMaker stringBuffer;
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Role is not valid: "));
-                
-                stringBuffer.append(((UserRole)((void * (*)(void *))JR_method(userInterface, "getRole"))(userInterface)).toString());
+                jtemp24 = ((UserRole)((void * (*)(void *))JR_method(userInterface, "getRole"))(userInterface));
+                stringBuffer.append(jtemp24.toString());
                 stringBuffer.append(JR_lit(" Valid Roles: "));
                 stringBuffer.append(roles.toString());
                 this.logUtil.putF(stringBuffer.toString(), this, JR_lit("isRoleValid()"));

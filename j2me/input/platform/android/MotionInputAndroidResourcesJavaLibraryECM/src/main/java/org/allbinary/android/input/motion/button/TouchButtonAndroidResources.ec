@@ -51,6 +51,7 @@ public:
    virtual void init()
    {
       CommonButtons jtemp1;
+      GenericOperatingSystem jtemp2;
       OperatingSystemFactory jtemp3;
         ResourceUtil resourceUtil;
         AndroidResources androidResources;
@@ -72,9 +73,9 @@ public:
             RESOURCE_ARRAY[7] = androidResources.raw.touch_button_strafe_left_arrow_128_by_128;
             RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_128_by_128;
             jtemp3 = OperatingSystemFactory_getInstance();
-            
-            if (jtemp3.getOperatingSystemInstance().isOverScan()) {
-                resourceUtil.addResource(RESOURCE_STRING_ARRAY[2].HINT, Integer_valueOf_1(androidResources.raw.ouya_o));
+            jtemp2 = jtemp3.getOperatingSystemInstance();
+            if (jtemp2.isOverScan()) {
+                resourceUtil.addResource(RESOURCE_STRING_ARRAY[2].HINT, Integer_valueOf(androidResources.raw.ouya_o));
             }
         } else {
             RESOURCE_ARRAY[0] = androidResources.raw.touch_button_64_by_64;
@@ -88,7 +89,7 @@ public:
             RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_64_by_64;
         }
         { int index; for (index = 0; index < JR_len(RESOURCE_ARRAY); index++) {
-            resourceUtil.addResource(RESOURCE_STRING_ARRAY[index].RESOURCE, Integer_valueOf_1(RESOURCE_ARRAY[index]));
+            resourceUtil.addResource(RESOURCE_STRING_ARRAY[index].RESOURCE, Integer_valueOf(RESOURCE_ARRAY[index]));
         } }
    }
 };

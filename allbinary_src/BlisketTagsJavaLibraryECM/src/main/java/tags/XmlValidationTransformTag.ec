@@ -49,6 +49,7 @@ public:
    }
    bool isValid()
    {
+      JObject jtemp1;
       LogConfigTypeFactory jtemp2;
         {
             JR_Frame jtry1;
@@ -58,8 +59,8 @@ public:
             JClass helperClass;
             Method method;
             Boolean result;
-            
-            helperClass = JR_getClass(this.getHelper());
+            jtemp1 = this.getHelper();
+            helperClass = JR_getClass(jtemp1);
             method = helperClass.getMethod(this.commonStrings.IS_VALID, null);
             result = ((Boolean)(method.invoke(this.getHelper(), null)));
             { bool jreturnValue = result.booleanValue(); JR_pop(&jtry1); return jreturnValue; }

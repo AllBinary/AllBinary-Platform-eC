@@ -59,7 +59,7 @@ public:
         jinit_TextAnimation_2(text, animationBehavior);
         jfields_CustomTextAnimation();
         this.fontSize = fontSize;
-        this.font = Font_getFont_3((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), fontSize);
+        this.font = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), fontSize);
       }
       return this;
    }
@@ -78,7 +78,7 @@ public:
             JR_throw((RuntimeException { }).jinit_RuntimeException_0());
         }
         this.hasChanged = true;
-        this.font = Font_getFont_3((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), ((int) (((float) this.fontSize) * scaleX)));
+        this.font = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), ((int) (((float) this.fontSize) * scaleX)));
    }
    virtual void setTextWithOnMeasure(JString text, TextChangeListener textChangeListener)
    {

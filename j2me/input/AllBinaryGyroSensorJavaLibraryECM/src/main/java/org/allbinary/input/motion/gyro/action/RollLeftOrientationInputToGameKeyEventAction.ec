@@ -32,12 +32,13 @@ public:
    RollLeftOrientationInputToGameKeyEventAction jinit_RollLeftOrientationInputToGameKeyEventAction_0()
    {
       OrientationMotionGestureFactory jtemp3;
+      PersistentInputMapping jtemp4;
       PlatformInputMappingFactory jtemp5;
       {
         jtemp5 = PlatformInputMappingFactory_getInstance();
         jtemp3 = OrientationMotionGestureFactory_getInstance();
-        
-        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Roll Left Action"), jtemp3.ROLL_LEFT, jtemp5.getPersistentInputMappingInstance().getInputMapping());
+        jtemp4 = jtemp5.getPersistentInputMappingInstance();
+        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Roll Left Action"), jtemp3.ROLL_LEFT, jtemp4.getInputMapping());
       }
       return this;
    }

@@ -46,10 +46,11 @@ public:
    }
    virtual Boolean isValid()
    {
+      WeblisketSession jtemp1;
         ShippingAddressesEntity billingAddressesEntity;
         int size;
-        
-        billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(this.getWeblisketSession().getUserName());
+        jtemp1 = this.getWeblisketSession();
+        billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(jtemp1.getUserName());
         this.streetAddressList = billingAddressesEntity.get__0();
         if (this.streetAddressList == null) {
             return false;

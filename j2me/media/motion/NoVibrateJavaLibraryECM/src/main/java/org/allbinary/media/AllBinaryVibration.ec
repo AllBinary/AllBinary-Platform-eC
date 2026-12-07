@@ -58,10 +58,11 @@ AllBinaryVibrationME AllBinaryVibration_getInstance()
 
 void AllBinaryVibration_init()
 {
+      Integer jtemp1;
       GameConfigurationCentral jtemp2;
         jtemp2 = GameConfigurationCentral_getInstance();
-        
-        if (jtemp2.VIBRATION.getValue().intValue() == 0) {
+        jtemp1 = jtemp2.VIBRATION.getValue();
+        if (jtemp1.intValue() == 0) {
             AllBinaryVibration_VIBRATION = (AllBinaryNoVibration_jclinit(), AllBinaryNoVibration_NO_VIBRATION);
         } else {
             AllBinaryVibration_VIBRATION = (AllBinaryVibration { }).jinit_AllBinaryVibration_0();

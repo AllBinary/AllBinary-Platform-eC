@@ -58,18 +58,20 @@ JObject NewUserFactory_getInstance()
 
 JObject NewUserFactory_getInstance1(JObject transformInfoInterface)
 {
+      PageContext jtemp1;
       RequestParams jtemp2;
+      HashMap jtemp3;
         JObject httpTransformInfoInterface;
         HttpServletRequest httpServletRequest;
         HashMap hashMap;
         JString role;
         httpTransformInfoInterface = ((JObject)(transformInfoInterface));
-        
-        httpServletRequest = ((HttpServletRequest)(((PageContext)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPageContext"))(httpTransformInfoInterface)).getRequest()));
+        jtemp1 = ((PageContext)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPageContext"))(httpTransformInfoInterface));
+        httpServletRequest = ((HttpServletRequest)(jtemp1.getRequest()));
         jtemp2 = (RequestParams { }).jinit_RequestParams_1_HttpServletRequest(httpServletRequest);
         hashMap = jtemp2.toHashMap();
-        
-        role = ((JString)(((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).get_((UserRoleData_jclinit(), UserRoleData_NAME).toString())));
+        jtemp3 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
+        role = ((JString)(jtemp3.get_((UserRoleData_jclinit(), UserRoleData_NAME).toString())));
         hashMap.put((UserRoleData_jclinit(), UserRoleData_NAME).toString(), role);
         return CreateUserFactory_getInstance1(hashMap);
 }

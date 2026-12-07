@@ -117,14 +117,17 @@ public:
    }
    void init()
    {
+      JPopupMenu jtemp6;
+      JPopupMenu jtemp7;
+      JPopupMenu jtemp8;
         this.setProfileActionProcessorInterfaceVector((BasicArrayListD { }).jinit_BasicArrayListD_0());
         this.setProfileActionConditionInterfaceVector((BasicArrayListD { }).jinit_BasicArrayListD_0());
-        
-        this.getJPopupMenu().add(this.getConditionJPopupMenu());
-        
-        this.getJPopupMenu().add(this.getInputJPopupMenu());
-        
-        this.getJPopupMenu().add(this.getOutputJPopupMenu());
+        jtemp6 = this.getJPopupMenu();
+        jtemp6.add(this.getConditionJPopupMenu());
+        jtemp7 = this.getJPopupMenu();
+        jtemp7.add(this.getInputJPopupMenu());
+        jtemp8 = this.getJPopupMenu();
+        jtemp8.add(this.getOutputJPopupMenu());
    }
    JMenu getConditionJPopupMenu()
    {
@@ -238,6 +241,7 @@ public:
    }
    virtual void actionPerformed(ActionEvent actionEvent)
    {
+      JObject jtemp20;
       JTreeInterfaceFactory jtemp21;
         {
             JR_Frame jtry1;
@@ -252,8 +256,8 @@ public:
                     profileActionScriptNodeInterface = ((JObject)(this.getParent()));
                     ((void (*)(void *, void *))JR_method(profileActionScriptNodeInterface, "removeCondition"))(profileActionScriptNodeInterface, this);
                     jtemp21 = JTreeInterfaceFactory_getInstance();
-                    
-                    ((void (*)(void *))JR_method(jtemp21.getJTreeInterface(), "updateJTree"))(jtemp21.getJTreeInterface());
+                    jtemp20 = jtemp21.getJTreeInterface();
+                    ((void (*)(void *))JR_method(jtemp20, "updateJTree"))(jtemp20);
                 }
             } else if (actionEvent.getActionCommand().compareTo((ProfileActionScriptItem_jclinit(), ProfileActionScriptItem_NEW_COLOR_AT)) == 0) {
                 this.addCondition((ColorAtActionScriptCondition { }).jinit_ColorAtActionScriptCondition_0());
@@ -296,17 +300,20 @@ public:
    }
    void updateTree()
    {
+      JObject jtemp22;
       JTreeInterfaceFactory jtemp23;
+      JTree jtemp24;
+      JObject jtemp25;
       JTreeInterfaceFactory jtemp26;
         TreePath treePath;
         jtemp23 = JTreeInterfaceFactory_getInstance();
-        
-        ((void (*)(void *))JR_method(jtemp23.getJTreeInterface(), "updateJTree"))(jtemp23.getJTreeInterface());
+        jtemp22 = jtemp23.getJTreeInterface();
+        ((void (*)(void *))JR_method(jtemp22, "updateJTree"))(jtemp22);
         treePath = (TreePath { }).jinit_TreePath_1(this);
         jtemp26 = JTreeInterfaceFactory_getInstance();
-        
-        
-        ((JTree)((void * (*)(void *))JR_method(jtemp26.getJTreeInterface(), "getActionScriptJTree"))(jtemp26.getJTreeInterface())).expandPath(treePath);
+        jtemp25 = jtemp26.getJTreeInterface();
+        jtemp24 = ((JTree)((void * (*)(void *))JR_method(jtemp25, "getActionScriptJTree"))(jtemp25));
+        jtemp24.expandPath(treePath);
    }
    virtual bool shouldProcess(Long frame)
    {

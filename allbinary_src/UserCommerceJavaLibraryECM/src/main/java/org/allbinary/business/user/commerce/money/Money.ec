@@ -79,7 +79,7 @@ public:
    }
    virtual bool isValid()
    {
-        if (this.units != null && this.units.longValue() > 0LL && this.units.longValue() < (Long_jclinit(), Long_MAX_VALUE)) {
+        if (this.units != null && this.units.longValue() > 0 && this.units.longValue() < Long_MAX_VALUE) {
             return true;
         } else {
             return false;
@@ -100,12 +100,12 @@ public:
    virtual void multiply_1_Float(Float multiplier)
    {
       Float jtemp2;
-        jtemp2 = (Float { }).jinit_Float_1_float(((float) this.units.longValue()) * multiplier.floatValue());
+        jtemp2 = (Float { }).jinit_Float_1(this.units.longValue() * multiplier.floatValue());
         this.units = (Long { }).jinit_Long_1(jtemp2.longValue());
    }
    virtual void multiply_1_int(int multiplier)
    {
-        this.units = (Long { }).jinit_Long_1(this.units.longValue() * ((int64) multiplier));
+        this.units = (Long { }).jinit_Long_1(this.units.longValue() * multiplier);
    }
    JString convertUnitsTo(JString currency)
    {
@@ -118,7 +118,7 @@ public:
         if (currency.compareTo(this.DEFAULT_CURRENCY) == 0) {
             int64 dollar;
             int64 cents;
-            dollar = this.units.longValue() / 100LL;
+            dollar = this.units.longValue() / 100;
             cents = this.units.longValue() - (dollar * 100LL);
             jtemp3 = (Long { }).jinit_Long_1(dollar);
             stringBuffer.append(jtemp3.toString());
@@ -157,10 +157,10 @@ public:
             dollarStr = JString_copy(usDollarStr.substring_2(0, index));
             centsStr = JString_copy(usDollarStr.substring_1(index + 1));
         }
-        jtemp9 = (Long { }).jinit_Long_1(dollarStr);
-        jtemp8 = (Long { }).jinit_Long_1(jtemp9.longValue() * 100LL);
+        jtemp9 = (Long { }).jinit_Long_1_String(dollarStr);
+        jtemp8 = (Long { }).jinit_Long_1(jtemp9.longValue() * 100);
         localUnit = jtemp8.longValue();
-        jtemp10 = (Long { }).jinit_Long_1(centsStr);
+        jtemp10 = (Long { }).jinit_Long_1_String(centsStr);
         localUnit += jtemp10.longValue();
         return localUnit;
    }

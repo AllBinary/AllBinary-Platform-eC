@@ -30,10 +30,11 @@ public:
    }
    virtual void setBasicColorP(BasicColor basicColor)
    {
+      BasicColor jtemp1;
         bool changed;
         changed = false;
-        
-        if (this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
+        jtemp1 = this.getBasicColorP();
+        if (this.getBasicColorP() == null || jtemp1.intValue() != basicColor.intValue()) {
             changed = true;
         }
         IndexedAnimation::setBasicColorP(basicColor);
@@ -43,10 +44,11 @@ public:
    }
    virtual void changeBasicColor(BasicColor basicColor)
    {
+      BasicColor jtemp2;
         bool changed;
         changed = false;
-        
-        if (this.getChangeBasicColor() == null || this.getChangeBasicColor().intValue() != basicColor.intValue()) {
+        jtemp2 = this.getChangeBasicColor();
+        if (this.getChangeBasicColor() == null || jtemp2.intValue() != basicColor.intValue()) {
             changed = true;
         }
         IndexedAnimation::changeBasicColor(basicColor);

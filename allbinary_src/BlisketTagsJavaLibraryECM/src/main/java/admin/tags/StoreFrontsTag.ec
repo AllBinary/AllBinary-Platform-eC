@@ -55,6 +55,7 @@ public:
    }
    JString generateSelect()
    {
+      JObject jtemp1;
       LogConfigTypeFactory jtemp3;
         {
             JR_Frame jtry1;
@@ -64,8 +65,8 @@ public:
             JObject anyType;
             Method method;
             JString result;
-            
-            anyType = ((JObject)((void * (*)(void *, void *, void *))JR_method(this.getTagHelperFactoryInterface(), "getInstance2"))(this.getTagHelperFactoryInterface(), this.getPropertiesHashMap(), this.pageContext));
+            jtemp1 = this.getTagHelperFactoryInterface();
+            anyType = ((JObject)((void * (*)(void *, void *, void *))JR_method(jtemp1, "getInstance2"))(jtemp1, this.getPropertiesHashMap(), this.pageContext));
             
             method = JR_getClass(anyType).getMethod(JR_lit("generateSelect"), null);
             result = ((JString)(method.invoke(anyType, null)));
@@ -94,6 +95,7 @@ public:
    }
    JString install()
    {
+      JObject jtemp4;
       LogConfigTypeFactory jtemp6;
         {
             JR_Frame jtry2;
@@ -103,8 +105,8 @@ public:
             JObject anyType;
             Method method;
             JString result;
-            
-            anyType = ((JObject)((void * (*)(void *, void *, void *))JR_method(this.getTagRequestHelperFactoryInterface(), "getInstance2"))(this.getTagRequestHelperFactoryInterface(), this.getPropertiesHashMap(), this.pageContext));
+            jtemp4 = this.getTagRequestHelperFactoryInterface();
+            anyType = ((JObject)((void * (*)(void *, void *, void *))JR_method(jtemp4, "getInstance2"))(jtemp4, this.getPropertiesHashMap(), this.pageContext));
             
             method = JR_getClass(anyType).getMethod(JR_lit("install"), null);
             result = ((JString)(method.invoke(anyType, null)));
@@ -133,6 +135,7 @@ public:
    }
    JString sendStoreCreatedEmails()
    {
+      JObject jtemp7;
       LogConfigTypeFactory jtemp9;
         {
             JR_Frame jtry3;
@@ -142,8 +145,8 @@ public:
             JObject anyType;
             Method method;
             JString result;
-            
-            anyType = ((JObject)((void * (*)(void *, void *, void *))JR_method(this.getTagRequestHelperFactoryInterface(), "getInstance2"))(this.getTagRequestHelperFactoryInterface(), this.getPropertiesHashMap(), this.pageContext));
+            jtemp7 = this.getTagRequestHelperFactoryInterface();
+            anyType = ((JObject)((void * (*)(void *, void *, void *))JR_method(jtemp7, "getInstance2"))(jtemp7, this.getPropertiesHashMap(), this.pageContext));
             
             method = JR_getClass(anyType).getMethod(JR_lit("sendStoreCreatedEmails"), null);
             result = ((JString)(method.invoke(anyType, null)));
@@ -172,6 +175,13 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp10;
+      JString jtemp11;
+      JString jtemp12;
+      HashMap jtemp13;
+      HashMap jtemp14;
+      Integer jtemp15;
+      Integer jtemp16;
         {
             JR_Frame jtry4;
             Throwable jrethrow4 = null;
@@ -181,22 +191,22 @@ public:
                 if (this.getCommand() != null) {
                     StoreFrontData storeFrontData;
                     storeFrontData = StoreFrontData_getInstance();
-                    
-                    if (this.getCommand().compareTo(storeFrontData.SELECT) == 0) {
+                    jtemp10 = this.getCommand();
+                    if (jtemp10.compareTo(storeFrontData.SELECT) == 0) {
                         
                         this.pageContext.getOut().print(this.generateSelect());
-                    } else if (this.getCommand().compareTo(storeFrontData.INSTALL) == 0) {
-                        
-                        this.getPropertiesHashMap().put(JR_lit("current"), this.getCurrent());
-                        
-                        this.getPropertiesHashMap().put(JR_lit("total"), this.getTotal());
-                        
-                        
-                        if (this.getCurrent().intValue() == this.getTotal().intValue()) {
+                    } else if (jtemp11.compareTo(storeFrontData.INSTALL) == 0) {
+                        jtemp13 = this.getPropertiesHashMap();
+                        jtemp13.put(JR_lit("current"), this.getCurrent());
+                        jtemp14 = this.getPropertiesHashMap();
+                        jtemp14.put(JR_lit("total"), this.getTotal());
+                        jtemp15 = this.getCurrent();
+                        jtemp16 = this.getTotal();
+                        if (jtemp15.intValue() == jtemp16.intValue()) {
                             { int jreturnValue = TagSupport_EVAL_BODY_INCLUDE; JR_pop(&jtry4); return jreturnValue; }
                         }
                         this.install();
-                    } else if (this.getCommand().compareTo(storeFrontData.INSTALL_COMPLETE) == 0) {
+                    } else if (jtemp12.compareTo(storeFrontData.INSTALL_COMPLETE) == 0) {
                         this.sendStoreCreatedEmails();
                     } else {
                         { int jreturnValue = TableTag::doStartTag(); JR_pop(&jtry4); return jreturnValue; }

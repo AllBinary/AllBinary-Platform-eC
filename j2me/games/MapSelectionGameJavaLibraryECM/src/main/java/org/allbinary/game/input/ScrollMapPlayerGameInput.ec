@@ -141,36 +141,40 @@ public:
    }
    virtual void up()
    {
+      AllBinaryTiledLayer jtemp7;
         int y;
-        
-        y = this.geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10;
+        jtemp7 = this.geographicMapInterface.getAllBinaryTiledLayer();
+        y = jtemp7.getYP() - 10;
         if (this.keepOnMapMinY(y)) {
             this.move(0, -10);
         }
    }
    virtual void down()
    {
+      AllBinaryTiledLayer jtemp8;
         int y;
-        
-        y = -this.geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10;
+        jtemp8 = this.geographicMapInterface.getAllBinaryTiledLayer();
+        y = -jtemp8.getYP() + 10;
         if (this.keepOnMapMaxY(y)) {
             this.move(0, 10);
         }
    }
    virtual void right()
    {
+      AllBinaryTiledLayer jtemp9;
         int x;
-        
-        x = this.geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10;
+        jtemp9 = this.geographicMapInterface.getAllBinaryTiledLayer();
+        x = jtemp9.getYP() + 10;
         if (this.keepOnMapMinX(x)) {
             this.move(10, 0);
         }
    }
    virtual void left()
    {
+      AllBinaryTiledLayer jtemp10;
         int x;
-        
-        x = -this.geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10;
+        jtemp10 = this.geographicMapInterface.getAllBinaryTiledLayer();
+        x = -jtemp10.getYP() - 10;
         if (this.keepOnMapMaxX(x)) {
             this.move(-10, 0);
         }
@@ -247,9 +251,10 @@ public:
    }
    virtual bool keepOnMapMaxY(int newY)
    {
+      AllBinaryTiledLayer jtemp11;
         int y;
-        
-        y = this.geographicMapInterface.getAllBinaryTiledLayer().getYP();
+        jtemp11 = this.geographicMapInterface.getAllBinaryTiledLayer();
+        y = jtemp11.getYP();
         if (y > this.maxBottom + this.border) {
             return false;
         } else {
@@ -258,9 +263,10 @@ public:
    }
    virtual bool keepOnMapMinY(int newY)
    {
+      AllBinaryTiledLayer jtemp12;
         int y;
-        
-        y = this.geographicMapInterface.getAllBinaryTiledLayer().getYP();
+        jtemp12 = this.geographicMapInterface.getAllBinaryTiledLayer();
+        y = jtemp12.getYP();
         if (y < -this.border) {
             return false;
         } else {
@@ -269,9 +275,10 @@ public:
    }
    virtual bool keepOnMapMaxX(int newX)
    {
+      AllBinaryTiledLayer jtemp13;
         int x;
-        
-        x = this.geographicMapInterface.getAllBinaryTiledLayer().getXP();
+        jtemp13 = this.geographicMapInterface.getAllBinaryTiledLayer();
+        x = jtemp13.getXP();
         if (x < -this.maxRight - this.border) {
             return false;
         } else {
@@ -280,9 +287,10 @@ public:
    }
    virtual bool keepOnMapMinX(int newX)
    {
+      AllBinaryTiledLayer jtemp14;
         int x;
-        
-        x = this.geographicMapInterface.getAllBinaryTiledLayer().getXP();
+        jtemp14 = this.geographicMapInterface.getAllBinaryTiledLayer();
+        x = jtemp14.getXP();
         if (x > this.border) {
             return false;
         } else {

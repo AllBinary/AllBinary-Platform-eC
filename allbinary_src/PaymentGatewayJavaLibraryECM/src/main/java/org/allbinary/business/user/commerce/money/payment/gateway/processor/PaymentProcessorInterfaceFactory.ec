@@ -54,6 +54,7 @@ public:
    virtual JObject getInstance1(JObject transformInfoInterface)
    {
       PaymentTransactionInterfaceRequestFactory jtemp1;
+      OrderHistory jtemp2;
       StringValidationUtil jtemp3;
       PaymentTypeUtil jtemp4;
       LogConfigTypeFactory jtemp5;
@@ -66,8 +67,8 @@ public:
             JString gatewayName;
             jtemp1 = PaymentTransactionInterfaceRequestFactory_getInstance();
             paymentTransactionInterface = jtemp1.getInstance1(transformInfoInterface);
-            
-            gatewayName = ((OrderHistory)((void * (*)(void *))JR_method(paymentTransactionInterface, "getOrderHistory"))(paymentTransactionInterface)).getPaymentMethod();
+            jtemp2 = ((OrderHistory)((void * (*)(void *))JR_method(paymentTransactionInterface, "getOrderHistory"))(paymentTransactionInterface));
+            gatewayName = jtemp2.getPaymentMethod();
             jtemp3 = StringValidationUtil_getInstance();
             if (!jtemp3.isEmpty(gatewayName)) {
                 PaymentType paymentType;

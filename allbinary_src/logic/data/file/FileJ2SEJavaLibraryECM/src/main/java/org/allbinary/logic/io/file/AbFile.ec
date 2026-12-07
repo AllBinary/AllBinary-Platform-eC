@@ -138,23 +138,23 @@ public:
    }
    virtual JString * list()
    {
-        return this.file.list();
+        return this.file.list_0();
    }
    virtual JString * listWithFilter(JObject filter)
    {
-        return this.file.list(filter);
+        return this.file.list_1(filter);
    }
    virtual JObject * listFiles()
    {
-        return ((JObject *)(this.file.listFiles()));
+        return ((JObject *)(this.file.listFiles_0()));
    }
    virtual JObject * listFilesFileNameFilter(JObject filter)
    {
-        return ((JObject *)(this.file.listFiles(filter)));
+        return ((JObject *)(this.file.listFiles_1(filter)));
    }
    virtual JObject * listFilesFileFilter(JObject filter)
    {
-        return ((JObject *)(this.file.listFiles(filter)));
+        return ((JObject *)(this.file.listFiles_1(filter)));
    }
    virtual bool mkdir()
    {
@@ -178,27 +178,27 @@ public:
    }
    virtual bool setWritable_2(bool writable, bool ownerOnly)
    {
-        return this.file.setExecutable(writable, ownerOnly);
+        return this.file.setExecutable_2(writable, ownerOnly);
    }
    virtual bool setWritable_1(bool writable)
    {
-        return this.file.setWritable(writable);
+        return this.file.setWritable_1(writable);
    }
    virtual bool setReadable_2(bool readable, bool ownerOnly)
    {
-        return this.file.setReadable(readable, ownerOnly);
+        return this.file.setReadable_2(readable, ownerOnly);
    }
    virtual bool setReadable_1(bool readable)
    {
-        return this.file.setReadable(readable);
+        return this.file.setReadable_1(readable);
    }
    virtual bool setExecutable_2(bool executable, bool ownerOnly)
    {
-        return this.file.setExecutable(executable, ownerOnly);
+        return this.file.setExecutable_2(executable, ownerOnly);
    }
    virtual bool setExecutable_1(bool executable)
    {
-        return this.file.setExecutable(executable);
+        return this.file.setExecutable_1(executable);
    }
    virtual bool canExecute()
    {

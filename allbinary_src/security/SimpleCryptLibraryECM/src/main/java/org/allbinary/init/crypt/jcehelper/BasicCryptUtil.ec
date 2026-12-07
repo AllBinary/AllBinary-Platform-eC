@@ -62,7 +62,7 @@ public:
             if (ch == -1) {
                 break;
             }
-            buffer.write_1_int(ch);
+            buffer.write(ch);
         }
         decrypted = ((char *)((void * (*)(void *, void *))JR_method(cryptInterface, "decrypt"))(cryptInterface, buffer.toByteArray()));
         decryptedString = JString_fromBytes(decrypted, 0, JR_len(decrypted));

@@ -47,6 +47,7 @@ public:
    }
    virtual JString getStoreName()
    {
+      JObject jtemp1;
       LogConfigTypeFactory jtemp2;
         {
             JR_Frame jtry1;
@@ -56,8 +57,8 @@ public:
             JClass helperClass;
             Method method;
             JString result;
-            
-            helperClass = JR_getClass(this.getWorkFlowObject());
+            jtemp1 = this.getWorkFlowObject();
+            helperClass = JR_getClass(jtemp1);
             method = helperClass.getMethod(JR_lit("getStoreName"), null);
             result = ((JString)(method.invoke(this.getWorkFlowObject(), null)));
             { JString jreturnValue = result; JR_pop(&jtry1); return jreturnValue; }

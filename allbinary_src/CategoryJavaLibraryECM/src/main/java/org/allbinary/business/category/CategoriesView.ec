@@ -47,14 +47,15 @@ public:
    virtual Node toXmlNode(Document document)
    {
       CategoryView jtemp1;
+      BasicArrayList jtemp2;
       CategoriesView jtemp3;
         Node node;
         JObject * childArray;
         int size;
         jtemp1 = (CategoryView { }).jinit_CategoryView_1(this.categoryInterface);
         node = jtemp1.toXmlNode(document);
-        
-        childArray = ((BasicArrayList)((void * (*)(void *))JR_method(this.categoryInterface, "getChildNodes"))(this.categoryInterface)).toArray();
+        jtemp2 = ((BasicArrayList)((void * (*)(void *))JR_method(this.categoryInterface, "getChildNodes"))(this.categoryInterface));
+        childArray = jtemp2.toArray();
         size = JR_len(childArray);
         { int i; for (i = 0; i < size; i++) {
             JObject childCategoryInterface;

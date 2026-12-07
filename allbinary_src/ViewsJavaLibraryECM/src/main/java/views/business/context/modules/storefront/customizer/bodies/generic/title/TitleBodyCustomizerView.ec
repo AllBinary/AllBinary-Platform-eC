@@ -69,13 +69,15 @@ public:
    virtual Node toXmlNode(Document document)
    {
       TransformTemplateCustomizerUtil jtemp1;
+      JObject jtemp2;
+      WeblisketSession jtemp3;
       StringValidationUtil jtemp4;
       PageData jtemp5;
         JString pageName;
-        
-        
+        jtemp2 = this.getTransformInfoInterface();
+        jtemp3 = this.getWeblisketSession();
         jtemp1 = TransformTemplateCustomizerUtil_getInstance();
-        pageName = jtemp1.getPageNameHack(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getName"))(this.getTransformInfoInterface())), this.getWeblisketSession().getStoreName());
+        pageName = jtemp1.getPageNameHack(((JString)((void * (*)(void *))JR_method(jtemp2, "getName"))(jtemp2)), jtemp3.getStoreName());
         jtemp4 = StringValidationUtil_getInstance();
         if (jtemp4.isEmpty(pageName)) {
             pageName = (TitleBodyCustomizerView_jclinit(), TitleBodyCustomizerView_NAME);

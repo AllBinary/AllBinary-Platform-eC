@@ -74,16 +74,17 @@ public:
 
    void jfields_AndroidBasicTitleProgressBar()
    {
+      NullAnimationFactory jtemp1;
     this.showTitleProgressBarRunnable = NullRunnable_getInstance();
     this.dismissTitleProgressBarRunnable = NullRunnable_getInstance();
     this.titleProgressDialogPortionSetProgressRunnable = NullRunnable_getInstance();
     this.titleProgressDialogSetProgressRunnable = NullRunnable_getInstance();
-    this.midletActivity = (AndroidUtil_jclinit(), AndroidUtil_NULL_ACTIVITY);
+    this.midletActivity = AndroidUtil_NULL_ACTIVITY;
     this.portion = 0;
     this.IMAGE = ((Image *) JR_newArray(sizeof(Image), 4));
     this.image = (NullImage_jclinit(), NullImage_NULL_IMAGE);
-    
-    this.animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+    jtemp1 = NullAnimationFactory_getFactoryInstance();
+    this.animation = jtemp1.getInstance1(0);
    }
    AndroidBasicTitleProgressBar jinit_AndroidBasicTitleProgressBar_3(JString title, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
@@ -160,14 +161,16 @@ public:
    }
    void updateCurrent()
    {
+      NullAnimationFactory jtemp5;
+      NullAnimationFactory jtemp6;
         {
             JR_Frame jtry3;
             Throwable jrethrow3 = null;
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
             if (!this.isBackground()) {
-                
-                this.animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+                jtemp6 = NullAnimationFactory_getFactoryInstance();
+                this.animation = jtemp6.getInstance1(0);
             } else if (AndroidBasicTitleProgressBar_background != 0) {
                 DisplayInfoSingleton displayInfo;
                 Image currentImage;
@@ -179,8 +182,8 @@ public:
                     currentImage = this.getImage(2);
                 }
                 if (currentImage == null) {
-                    
-                    this.animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+                    jtemp5 = NullAnimationFactory_getFactoryInstance();
+                    this.animation = jtemp5.getInstance1(0);
                 } else {
                     this.animation = (ImageAnimation { }).jinit_ImageAnimation_2(currentImage, AnimationBehavior_getInstance());
                 }
@@ -206,6 +209,7 @@ public:
    virtual void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent)
    {
       ExceptionUtil jtemp8;
+      NullAnimationFactory jtemp9;
         {
             JR_Frame jtry4;
             Throwable jrethrow4 = null;
@@ -220,8 +224,8 @@ public:
             Exception e = (Exception)jcaught4;
             jtemp8 = ExceptionUtil_getInstance();
             this.logUtil.putF(JR_concat(JR_ofString(this.commonStrings.EXCEPTION_LABEL), JR_ofString(jtemp8.getStackTrace(e))), this, this.canvasStrings.ON_DISPLAY_CHANGE_EVENT);
-            
-            this.animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+            jtemp9 = NullAnimationFactory_getFactoryInstance();
+            this.animation = jtemp9.getInstance1(0);
             }
             else jrethrow4 = jcaught4;
             }
@@ -231,7 +235,9 @@ public:
    void loadProgressImages()
    {
       ExceptionUtil jtemp10;
+      NullAnimationFactory jtemp11;
       ExceptionUtil jtemp12;
+      NullAnimationFactory jtemp13;
         {
             JR_Frame jtry5;
             Throwable jrethrow5 = null;
@@ -255,15 +261,15 @@ public:
             IllegalArgumentException e = (IllegalArgumentException)jcaught5;
             jtemp10 = ExceptionUtil_getInstance();
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("IllegalArgumentException ")), JR_ofString(jtemp10.getStackTrace(e))), this, JR_lit("loadProgressImages"));
-            
-            this.animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+            jtemp11 = NullAnimationFactory_getFactoryInstance();
+            this.animation = jtemp11.getInstance1(0);
             }
             else if (JR_isA(jcaught5, class(Exception))) {
             Exception e = (Exception)jcaught5;
             jtemp12 = ExceptionUtil_getInstance();
             this.logUtil.putF(JR_concat(JR_ofString(this.commonStrings.EXCEPTION_LABEL), JR_ofString(jtemp12.getStackTrace(e))), this, JR_lit("loadProgressImages"));
-            
-            this.animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+            jtemp13 = NullAnimationFactory_getFactoryInstance();
+            this.animation = jtemp13.getInstance1(0);
             }
             else jrethrow5 = jcaught5;
             }
@@ -272,7 +278,7 @@ public:
    }
    virtual bool isInitialized()
    {
-        if (this.midletActivity != (AndroidUtil_jclinit(), AndroidUtil_NULL_ACTIVITY)) {
+        if (this.midletActivity != AndroidUtil_NULL_ACTIVITY) {
             return true;
         } else {
             return false;
@@ -331,7 +337,7 @@ public:
             if (setjmp(jtry8.buf) == 0) {
             this.portion = value;
             ProgressCanvas::addEarlyPortion(value, text, index);
-            if (this.midletActivity != (AndroidUtil_jclinit(), AndroidUtil_NULL_ACTIVITY)) {
+            if (this.midletActivity != AndroidUtil_NULL_ACTIVITY) {
                 this.midletActivity.runOnUiThread(this.titleProgressDialogPortionSetProgressRunnable);
             }
             JR_pop(&jtry8);

@@ -42,7 +42,7 @@ public:
    void jfields_AndroidMediaPlayerWrapper()
    {
     this.logUtil = LogUtil_getInstance();
-    this.mediaPlayer = (NullAndroidCanvas_jclinit(), NullAndroidCanvas_NULL_MEDIA_PLAYER);
+    this.mediaPlayer = NullAndroidCanvas_NULL_MEDIA_PLAYER;
    }
    AndroidMediaPlayerWrapper jinit_AndroidMediaPlayerWrapper_1(JString resource)
    {
@@ -98,7 +98,7 @@ public:
    virtual void setLoopCount(int count)
    {
         BasicPlayer::setLoopCount(count);
-        if (this.mediaPlayer != (NullAndroidCanvas_jclinit(), NullAndroidCanvas_NULL_MEDIA_PLAYER) && this.mediaPlayer != null) {
+        if (this.mediaPlayer != NullAndroidCanvas_NULL_MEDIA_PLAYER && this.mediaPlayer != null) {
             if (count == 0) {
                 this.mediaPlayer.setLooping(false);
             } else {
@@ -129,7 +129,7 @@ public:
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
             this.mediaPlayer.release();
-            this.mediaPlayer = (NullAndroidCanvas_jclinit(), NullAndroidCanvas_NULL_MEDIA_PLAYER);
+            this.mediaPlayer = NullAndroidCanvas_NULL_MEDIA_PLAYER;
             JR_pop(&jtry3);
             } else {
             Throwable jcaught3 = jtry3.exception;

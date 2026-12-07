@@ -56,7 +56,7 @@ public:
       jfields_HttpFilePermissions();
       {
         jtemp1 = FileUploadData_getInstance();
-        this.file = AbFile_createAbFileFromAbPath((AbPath { }).jinit_AbPath_2(fullPath.toFileSystemString(), jtemp1.FILE));
+        this.file = AbFile_createAbFileFromAbPath((AbPath { }).jinit_AbPath_2(fullPath.toFileSystemString(), jtemp1.FILE_));
         jtemp2 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.VIEWERROR)) {
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Loading Privileges: ")), JR_ofString(fullPath.toFileSystemString())), this, this.commonStrings.CONSTRUCTOR);

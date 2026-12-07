@@ -153,28 +153,33 @@ public:
    }
    virtual void reset()
    {
-        
-        this.getConnectedWaypointList().clear();
+      BasicArrayList jtemp8;
+        jtemp8 = this.getConnectedWaypointList();
+        jtemp8.clear();
    }
    virtual void visit(JObject unitLayer)
    {
+      BasicArrayList jtemp9;
+      BasicArrayList jtemp10;
+      BasicArrayList jtemp11;
+      BasicArrayList jtemp12;
         int size;
         if (((Group *)((void * (*)(void *))JR_method(unitLayer, "getGroupInterface"))(unitLayer))[0] != ((Group *)((void * (*)(void *))JR_method(this.ownerLayer, "getGroupInterface"))(this.ownerLayer))[0]) {
             return;
         }
-        
-        size = this.getConnectedWaypointList().size();
+        jtemp9 = this.getConnectedWaypointList();
+        size = jtemp9.size();
         if (size > 0) {
             UnitWaypointBehavior unitWaypointBehavior;
             unitWaypointBehavior = ((UnitWaypointBehavior)(((WaypointBehaviorBase)((void * (*)(void *))JR_method(unitLayer, "getWaypointBehavior"))(unitLayer))));
-            
-            while (this.getConnectedWaypointList().size() > 0) {
+            jtemp12 = this.getConnectedWaypointList();
+            while (jtemp12.size() > 0) {
                 CollidableDestroyableDamageableLayer rtsLayer;
-                
-                rtsLayer = ((CollidableDestroyableDamageableLayer)(this.getConnectedWaypointList().get_(0)));
+                jtemp10 = this.getConnectedWaypointList();
+                rtsLayer = ((CollidableDestroyableDamageableLayer)(jtemp10.get_(0)));
                 if (rtsLayer.isDestroyed()) {
-                    
-                    this.getConnectedWaypointList().remove(rtsLayer);
+                    jtemp11 = this.getConnectedWaypointList();
+                    jtemp11.remove(rtsLayer);
                 } else {
                     ((void (*)(void *, void *))JR_method(unitLayer, "handleCost"))(unitLayer, this.ownerLayer);
                     unitWaypointBehavior.insertWaypoint(0, rtsLayer);

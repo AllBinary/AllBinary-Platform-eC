@@ -41,26 +41,29 @@ public:
    }
    DeleteValidationView jinit_DeleteValidationView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp2;
       {
         JObject httpTransformInfoInterface;
         jinit_ShippingAddressView_1(transformInfoInterface);
         httpTransformInfoInterface = ((JObject)(this.getTransformInfoInterface()));
+        jtemp2 = ((PageContext)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPageContext"))(httpTransformInfoInterface));
         
-        
-        this.value = ((PageContext)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPageContext"))(httpTransformInfoInterface)).getRequest().getParameter((StreetAddressData_jclinit(), StreetAddressData_ID));
+        this.value = jtemp2.getRequest().getParameter((StreetAddressData_jclinit(), StreetAddressData_ID));
       }
       return this;
    }
    virtual Boolean isValid()
    {
+      WeblisketSession jtemp3;
+      WeblisketSession jtemp4;
         ShippingAddressesEntity billingAddressesEntity;
-        
-        if (this.getWeblisketSession().getUserName() != null) {
+        jtemp3 = this.getWeblisketSession();
+        if (jtemp3.getUserName() != null) {
             return false;
         }
-        
-        billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(this.getWeblisketSession().getUserName());
-        this.streetAddress = billingAddressesEntity.get__1((Integer { }).jinit_Integer_1(this.value));
+        jtemp4 = this.getWeblisketSession();
+        billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(jtemp4.getUserName());
+        this.streetAddress = billingAddressesEntity.get__1((Integer { }).jinit_Integer_1_String(this.value));
         if (this.streetAddress == null) {
             return false;
         }

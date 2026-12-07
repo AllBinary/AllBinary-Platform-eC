@@ -77,12 +77,13 @@ public:
    }
    void processRelease(TouchButtonInput touchButtonInput, int deviceId)
    {
+      UpGameKeyEventHandlerBase jtemp3;
         GameKeyEvent gameKeyEvent;
         this.releaseHelper.release(touchButtonInput, deviceId);
         gameKeyEvent = touchButtonInput.getGameKeyEvent();
         this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
-        
-        this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
+        jtemp3 = this.upGameKeyEventHandler.getInstanceForDevice(deviceId);
+        jtemp3.fireEvent(gameKeyEvent);
         this.currentlyPressedTouchButtonSingleton.remove(touchButtonInput);
    }
    virtual bool releaseTouchButtonInput(int x, int y, int deviceId)
@@ -122,6 +123,7 @@ public:
    virtual bool pressTouchButtonInput(int x, int y, int deviceId)
    {
       TouchButtonFactory jtemp6;
+      DownGameKeyEventHandlerBase jtemp7;
         BasicArrayList list;
         Rectangle rectangle;
         GPoint point;
@@ -147,8 +149,8 @@ public:
                     this.currentlyPressedTouchButtonSingleton.add(touchButtonInput);
                     gameKeyEvent = touchButtonInput.getGameKeyEvent();
                     this.downGameKeyEventHandler.fireEvent(gameKeyEvent);
-                    
-                    this.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
+                    jtemp7 = this.downGameKeyEventHandler.getInstanceForDevice(deviceId);
+                    jtemp7.fireEvent(gameKeyEvent);
                 }
                 return true;
             }

@@ -126,6 +126,7 @@ public:
    virtual JString insert()
    {
       Long jtemp8;
+      PermissionItemsEntity jtemp9;
       PermissionItemsEntityFactory jtemp10;
       LogConfigTypeFactory jtemp11;
       LogConfigTypeFactory jtemp12;
@@ -155,8 +156,8 @@ public:
             values.add(time);
             values.add(time);
             jtemp10 = PermissionItemsEntityFactory_getInstance();
-            
-            jtemp10.getPermissionItemsEntityInstance().insert(values);
+            jtemp9 = jtemp10.getPermissionItemsEntityInstance();
+            jtemp9.insert(values);
             success = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Successfully inserted ")), JR_ofString(this.id))), JR_ofString(JR_lit(" into items table")));
             jtemp11 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.SQLTAGS)) {
@@ -183,6 +184,7 @@ public:
    }
    virtual JString delete_()
    {
+      PermissionItemsEntity jtemp13;
       PermissionItemsEntityFactory jtemp14;
       LogConfigTypeFactory jtemp15;
       LogConfigTypeFactory jtemp16;
@@ -193,8 +195,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             JString success;
             jtemp14 = PermissionItemsEntityFactory_getInstance();
-            
-            jtemp14.getPermissionItemsEntityInstance().delete_(this.id);
+            jtemp13 = jtemp14.getPermissionItemsEntityInstance();
+            jtemp13.delete_(this.id);
             success = JR_lit("Successfully deleted");
             jtemp15 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp15.SQLTAGS)) {
@@ -221,6 +223,7 @@ public:
    }
    virtual JString update()
    {
+      PermissionItemsEntity jtemp17;
       PermissionItemsEntityFactory jtemp18;
       LogConfigTypeFactory jtemp19;
       StringMaker jtemp20;
@@ -239,8 +242,8 @@ public:
             success = JR_lit("Update Pricing Successful");
             values = this.getHashMap();
             jtemp18 = PermissionItemsEntityFactory_getInstance();
-            
-            jtemp18.getPermissionItemsEntityInstance().update(values);
+            jtemp17 = jtemp18.getPermissionItemsEntityInstance();
+            jtemp17.update(values);
             jtemp19 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp19.SQLTAGS)) {
                 jtemp24 = CommonSeps_getInstance();

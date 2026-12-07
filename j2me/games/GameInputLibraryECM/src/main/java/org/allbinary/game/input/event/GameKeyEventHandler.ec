@@ -60,12 +60,14 @@ public:
    }
    virtual void addListenerForPlayer(JObject eventListenerInterface, int playerInputId)
    {
+      UpGameKeyEventHandlerBase jtemp1;
+      DownGameKeyEventHandlerBase jtemp2;
         this.logUtil.putF(((JString)((void * (*)(void *))JR_method(eventListenerInterface, "toString"))(eventListenerInterface)), this, this.commonStrings.ADD_LISTENER);
         this.pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface);
-        
-        this.upGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface);
-        
-        this.downGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface);
+        jtemp1 = this.upGameKeyEventHandler.getInstanceForPlayer(playerInputId);
+        jtemp1.addListenerSingleThreaded(eventListenerInterface);
+        jtemp2 = this.downGameKeyEventHandler.getInstanceForPlayer(playerInputId);
+        jtemp2.addListenerSingleThreaded(eventListenerInterface);
    }
    virtual void addListener(JObject eventListenerInterface)
    {

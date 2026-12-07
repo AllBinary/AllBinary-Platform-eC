@@ -53,7 +53,7 @@ public:
    }
    virtual void processBetweenWorkers()
    {
-        Thread_sleep_1(2000);
+        Thread_sleep(2000);
    }
    virtual void process()
    {
@@ -66,7 +66,7 @@ public:
         jtemp1 = InputRobotFactory_getInstance();
         hashtable = jtemp1.get__0();
         set_ = hashtable.keySet();
-        inputTypeNameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        inputTypeNameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         size = JR_len(inputTypeNameArray);
         { int index; for (index = 0; index < size; index++) {
             JString inputTypeNameString;
@@ -74,7 +74,7 @@ public:
             inputTypeNameString = ((JString)(inputTypeNameArray[index]));
             robot = ((JObject)(hashtable.get_(inputTypeNameString)));
             if (this.sleep > 0) {
-                Thread_sleep_1(this.sleep);
+                Thread_sleep(this.sleep);
             }
         } }
    }

@@ -51,6 +51,7 @@ void CreateUserFactory_jclinit()
 JObject CreateUserFactory_getInstance1(HashMap hashMap)
 {
       StringValidationUtil jtemp1;
+      JObject jtemp2;
         if (hashMap != null) {
             JString roleString;
             roleString = ((JString)(hashMap.get_((UserRoleData_jclinit(), UserRoleData_NAME).toString())));
@@ -58,8 +59,8 @@ JObject CreateUserFactory_getInstance1(HashMap hashMap)
             if (!jtemp1.isEmpty(roleString)) {
                 UserRole role;
                 role = UserRoleB_getRole(roleString);
-                
-                return ((JObject)((void * (*)(void *, void *))JR_method(role.getUserFactory(), "getInstance1"))(role.getUserFactory(), hashMap));
+                jtemp2 = role.getUserFactory();
+                return ((JObject)((void * (*)(void *, void *))JR_method(jtemp2, "getInstance1"))(jtemp2, hashMap));
             } else {
                 JR_throw((Exception { }).jinit_Exception_1(JR_lit("No Role Specified")));
             }

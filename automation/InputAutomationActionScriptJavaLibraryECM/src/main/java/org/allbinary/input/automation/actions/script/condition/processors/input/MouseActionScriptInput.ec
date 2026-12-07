@@ -135,8 +135,9 @@ public:
    }
    virtual void showDialog()
    {
-        
-        this.mouseActionScriptInputJPanel.getMouseActionJDialog().setVisible(true);
+      JDialog jtemp4;
+        jtemp4 = this.mouseActionScriptInputJPanel.getMouseActionJDialog();
+        jtemp4.setVisible(true);
    }
    virtual HashMap toHashMap()
    {
@@ -174,6 +175,7 @@ public:
    }
    virtual void log()
    {
+      JObject jtemp9;
         StringMaker buttonStringBuffer;
         BooleanFactory booleanFactory;
         buttonStringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -196,8 +198,8 @@ public:
         } else {
             buttonStringBuffer.append(booleanFactory.FALSE_STRING);
         }
-        
-        this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Input Type: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(this.getInputRobotInterface(), "getName"))(this.getInputRobotInterface()))))), JR_ofString(JR_lit(" Point: ")))), JR_ofObject(this.getPoint()))), JR_ofString(JR_lit(" Buttons Clicked: ")))), JR_ofString(buttonStringBuffer.toString())), this, JR_lit("log"));
+        jtemp9 = this.getInputRobotInterface();
+        this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Input Type: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(jtemp9, "getName"))(jtemp9))))), JR_ofString(JR_lit(" Point: ")))), JR_ofObject(this.getPoint()))), JR_ofString(JR_lit(" Buttons Clicked: ")))), JR_ofString(buttonStringBuffer.toString())), this, JR_lit("log"));
    }
 };
 

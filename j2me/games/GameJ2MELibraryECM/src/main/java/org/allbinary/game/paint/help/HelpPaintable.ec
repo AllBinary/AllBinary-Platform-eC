@@ -100,7 +100,7 @@ public:
         int size;
         this.myFontProcessor.process(graphics);
         halfWidth = this.displayInfo.getLastHalfWidth();
-        graphics.setColor_1(this.basicColor.intValue());
+        graphics.setColor(this.basicColor.intValue());
         graphics.drawString(this.title, halfWidth - this.titleBeginWidth, this.charHeight, this.anchor);
         size = JR_len(this.inputInfo);
         { int index; for (index = 0; index < size; index++) {

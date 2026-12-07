@@ -50,6 +50,7 @@ public:
    }
    virtual JString view()
    {
+      HashMap jtemp1;
       TransformInfoData jtemp2;
       CommonSeps jtemp3;
       TransformInfosData jtemp4;
@@ -65,8 +66,8 @@ public:
             jtemp3 = CommonSeps_getInstance();
             jtemp4 = TransformInfosData_getInstance();
             jtemp2 = TransformInfoData_getInstance();
-            
-            ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).put(jtemp2.PARTIAL, JR_concat(JR_ofString(jtemp3.SPACE), JR_ofString(jtemp4.PREVIEW)));
+            jtemp1 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
+            jtemp1.put(jtemp2.PARTIAL, JR_concat(JR_ofString(jtemp3.SPACE), JR_ofString(jtemp4.PREVIEW)));
             jtemp5 = TransformInfosData_getInstance();
             { JString jreturnValue = this.view_1(jtemp5.PREVIEW); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);

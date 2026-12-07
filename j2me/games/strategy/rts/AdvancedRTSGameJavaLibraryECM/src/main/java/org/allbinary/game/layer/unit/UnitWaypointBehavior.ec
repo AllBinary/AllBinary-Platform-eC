@@ -91,7 +91,7 @@ public:
     this.movingFromStopped = false;
     jtemp2 = BasicArrayListUtil_getInstance();
     this.waypointPathsListP = jtemp2.getImmutableInstance();
-    this.currentTargetDistance = (Integer_jclinit(), Integer_MAX_VALUE);
+    this.currentTargetDistance = Integer_MAX_VALUE;
     this.currentTargetLayerInterfaceP = CollidableDestroyableDamageableLayer_getNullInstance();
     this.repeatedToLong = (TimeDelayHelper { }).jinit_TimeDelayHelper_1(22000);
    }
@@ -192,13 +192,14 @@ public:
    }
    virtual void setGeographicMapCellHistoryPath(BasicArrayList geographicMapCellPositionBasicArrayList)
    {
+      CaptionAnimationHelperBase jtemp7;
       BasicColorFactory jtemp8;
       TimeDelayHelper jtemp9;
         this.lastPathGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
         if (this.associatedAdvancedRTSGameLayer.showMoreCaptionStates) {
             jtemp8 = BasicColorFactory_getInstance();
-            
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.PATHING, jtemp8.GREEN);
+            jtemp7 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
+            jtemp7.update(this.unitWaypointStrings.PATHING, jtemp8.GREEN);
         }
         this.currentGeographicMapCellHistoryP.init();
         this.associatedAdvancedRTSGameLayer.init(this.currentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList);

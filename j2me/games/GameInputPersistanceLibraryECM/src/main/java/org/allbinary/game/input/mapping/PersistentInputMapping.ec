@@ -71,10 +71,11 @@ public:
    }
    virtual int getTotalMapped()
    {
+      ABHashtable jtemp4;
       InputToGameKeyMapping jtemp5;
         jtemp5 = this.getInputMapping();
-        
-        return jtemp5.getHashtable().size();
+        jtemp4 = jtemp5.getHashtable();
+        return jtemp4.size();
    }
    virtual bool isDefaultNew()
    {
@@ -96,7 +97,7 @@ public:
    }
    virtual void update(JObject abeClientInformation)
    {
-        this.inputPersistance.deleteAll_1(abeClientInformation);
+        this.inputPersistance.deleteAll(abeClientInformation);
         this.save(abeClientInformation);
    }
    virtual void save(JObject abeClientInformation)

@@ -64,12 +64,13 @@ public:
    CustomizersView jinit_CustomizersView_1(JObject transformInfoInterface)
    {
       TransformInfoEntity jtemp1;
+      WeblisketSession jtemp2;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_CustomizersView();
-        
+        jtemp2 = this.getWeblisketSession();
         jtemp1 = TransformInfoEntityBuilder_getInstance();
-        this.customizersVector = jtemp1.getNames(this.getWeblisketSession().getStoreName());
+        this.customizersVector = jtemp1.getNames(jtemp2.getStoreName());
       }
       return this;
    }
@@ -78,6 +79,7 @@ public:
       BodyData jtemp3;
       TitleData jtemp4;
       TransformTemplateCustomizerUtil jtemp5;
+      WeblisketSession jtemp6;
       LogConfigTypeFactory jtemp7;
         {
             JR_Frame jtry1;
@@ -106,9 +108,9 @@ public:
                 JString viewName;
                 Node viewNameNode;
                 viewName = ((JString)(objectArray[index]));
-                
+                jtemp6 = this.getWeblisketSession();
                 jtemp5 = TransformTemplateCustomizerUtil_getInstance();
-                viewNameNode = ModDomHelper_createNameValueNodes_4_DocumentStringStringString(document, (TransformTemplateCustomizerData_jclinit(), TransformTemplateCustomizerData_NAME), viewName, jtemp5.getPageNameHack(viewName, this.getWeblisketSession().getStoreName()));
+                viewNameNode = ModDomHelper_createNameValueNodes_4_DocumentStringStringString(document, (TransformTemplateCustomizerData_jclinit(), TransformTemplateCustomizerData_NAME), viewName, jtemp5.getPageNameHack(viewName, jtemp6.getStoreName()));
                 node.appendChild(viewNameNode);
             } }
             { Node jreturnValue = node; JR_pop(&jtry1); return jreturnValue; }

@@ -54,11 +54,12 @@ public:
 
    void jfields_CountedLayerInterfaceFactoryPart()
    {
+      NullAnimationFactory jtemp1;
       NullUtil jtemp2;
     this.updateMyFontProcessor = (UpdateMyFontProcessor { }).jinit_UpdateMyFontProcessor_1(this);
     this.myFontProcessor = this.updateMyFontProcessor;
-    
-    this.animationInterface = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+    jtemp1 = NullAnimationFactory_getFactoryInstance();
+    this.animationInterface = jtemp1.getInstance1(0);
     jtemp2 = NullUtil_getInstance();
     this.totalString = jtemp2.NULL_CHAR_ARRAY;
     this.countedPickedUpLayerInterfaceFactory = (CountedPickedUpLayerInterfaceFactory_jclinit(), CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY);

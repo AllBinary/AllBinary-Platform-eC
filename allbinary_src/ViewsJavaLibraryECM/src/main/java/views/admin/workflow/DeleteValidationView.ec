@@ -50,15 +50,16 @@ public:
    }
    DeleteValidationView jinit_DeleteValidationView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp2;
       WorkFlowData jtemp3;
       LogConfigTypeFactory jtemp4;
       {
         jinit_WorkFlowView_1(transformInfoInterface);
         jfields_DeleteValidationView();
         jtemp3 = WorkFlowData_getInstance();
+        jtemp2 = this.getPageContext();
         
-        
-        this.workFlowName = this.getPageContext().getRequest().getParameter(jtemp3.NAME);
+        this.workFlowName = jtemp2.getRequest().getParameter(jtemp3.NAME);
         jtemp4 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp4.VIEW)) {
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Name: ")), JR_ofString(this.workFlowName)), this, this.commonStrings.CONSTRUCTOR);
@@ -68,7 +69,9 @@ public:
    }
    virtual Boolean isValid()
    {
+      WorkFlowEntity jtemp5;
       WorkFlowEntityFactory jtemp6;
+      WeblisketSession jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
         {
@@ -79,10 +82,10 @@ public:
             if (this.workFlowName == null) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
+            jtemp7 = this.getWeblisketSession();
             jtemp6 = WorkFlowEntityFactory_getInstance();
-            
-            if (jtemp6.create2().get__2(this.workFlowName, this.getWeblisketSession().getStoreName()) == null) {
+            jtemp5 = jtemp6.create2();
+            if (jtemp5.get__2(this.workFlowName, jtemp7.getStoreName()) == null) {
                 jtemp8 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp8.VIEW)) {
                     this.logUtil.putF(JR_lit("WorkFlow does not exist."), this, this.commonStrings.IS_VALID);
@@ -108,7 +111,9 @@ public:
    }
    virtual JString validationInfo()
    {
+      WorkFlowEntity jtemp10;
       WorkFlowEntityFactory jtemp11;
+      WeblisketSession jtemp12;
       LogConfigTypeFactory jtemp13;
       LogConfigTypeFactory jtemp14;
         {
@@ -121,10 +126,10 @@ public:
             if (this.workFlowName == null) {
                 stringBuffer.append(JR_lit("WorkFlow name is invalid<br />"));
             }
-            
+            jtemp12 = this.getWeblisketSession();
             jtemp11 = WorkFlowEntityFactory_getInstance();
-            
-            if (jtemp11.create2().get__2(this.workFlowName, this.getWeblisketSession().getStoreName()) == null) {
+            jtemp10 = jtemp11.create2();
+            if (jtemp10.get__2(this.workFlowName, jtemp12.getStoreName()) == null) {
                 jtemp13 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.VIEW)) {
                     this.logUtil.putF(JR_lit("WorkFlow does not exist."), this, JR_lit("validationInfo()"));

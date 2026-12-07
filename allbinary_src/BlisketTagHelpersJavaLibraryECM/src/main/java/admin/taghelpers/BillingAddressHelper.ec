@@ -231,6 +231,7 @@ public:
    }
    virtual JString insert()
    {
+      BillingAddressesEntityFactory jtemp15;
       BillingAddressesEntityFactory jtemp16;
       LogConfigTypeFactory jtemp17;
       LogConfigTypeFactory jtemp18;
@@ -242,8 +243,8 @@ public:
             JString success;
             success = JR_lit("Successfully Added Billing Address");
             jtemp16 = BillingAddressesEntityFactory_getInstance();
-            
-            jtemp16.getInstance1(this.weblisketSession.getUserName()).add(this.streetAddress);
+            jtemp15 = jtemp16.getInstance1(this.weblisketSession.getUserName());
+            jtemp15.add(this.streetAddress);
             jtemp17 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp17.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("add()"));
@@ -269,6 +270,7 @@ public:
    }
    virtual JString update()
    {
+      BillingAddressesEntityFactory jtemp19;
       BillingAddressesEntityFactory jtemp20;
       LogConfigTypeFactory jtemp21;
       LogConfigTypeFactory jtemp22;
@@ -280,8 +282,8 @@ public:
             JString success;
             success = JR_lit("Successfully Updated Billing Address");
             jtemp20 = BillingAddressesEntityFactory_getInstance();
-            
-            jtemp20.getInstance1(this.weblisketSession.getUserName()).update(this.streetAddress);
+            jtemp19 = jtemp20.getInstance1(this.weblisketSession.getUserName());
+            jtemp19.update(this.streetAddress);
             jtemp21 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp21.SQLTAGS)) {
                 this.logUtil.putF(JR_lit("Successfull update of a user Billing Address table"), this, JR_lit("update()"));
@@ -347,6 +349,7 @@ public:
    }
    virtual JString delete_()
    {
+      BillingAddressesEntityFactory jtemp27;
       BillingAddressesEntityFactory jtemp28;
       LogConfigTypeFactory jtemp29;
       LogConfigTypeFactory jtemp30;
@@ -358,8 +361,8 @@ public:
             JString success;
             success = JR_lit("Successfully Removed Billing Address");
             jtemp28 = BillingAddressesEntityFactory_getInstance();
-            
-            jtemp28.getInstance1(this.weblisketSession.getUserName()).remove((Integer { }).jinit_Integer_1(this.streetAddress.getId()));
+            jtemp27 = jtemp28.getInstance1(this.weblisketSession.getUserName());
+            jtemp27.remove((Integer { }).jinit_Integer_1_String(this.streetAddress.getId()));
             jtemp29 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp29.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("delete()"));
@@ -385,6 +388,7 @@ public:
    }
    virtual JString set_()
    {
+      BillingAddressesEntityFactory jtemp31;
       BillingAddressesEntityFactory jtemp32;
       LogConfigTypeFactory jtemp33;
       LogConfigTypeFactory jtemp34;
@@ -396,8 +400,8 @@ public:
             JString success;
             success = JR_lit("Successfully Set Billing Address");
             jtemp32 = BillingAddressesEntityFactory_getInstance();
-            
-            jtemp32.getInstance1(this.weblisketSession.getUserName()).setDefault(this.streetAddress.getId());
+            jtemp31 = jtemp32.getInstance1(this.weblisketSession.getUserName());
+            jtemp31.setDefault(this.streetAddress.getId());
             jtemp33 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp33.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("set()"));

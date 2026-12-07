@@ -98,6 +98,8 @@ public:
    }
    virtual Image createSpriteImage(Image * bufferedImageArray)
    {
+      Rectangle jtemp1;
+      Rectangle jtemp2;
         int columns;
         int rows;
         int size;
@@ -134,9 +136,9 @@ public:
             }
             nextBufferedImage = bufferedImageArray[index];
             imageData = nextBufferedImage.getImageData();
-            
-            
-            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height);
+            jtemp1 = bufferedImage.getBounds();
+            jtemp2 = bufferedImage.getBounds();
+            gc.drawImage(bufferedImage, 0, 0, jtemp1.width, jtemp2.height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height);
             columnIndex++;
         } }
         gc.dispose();

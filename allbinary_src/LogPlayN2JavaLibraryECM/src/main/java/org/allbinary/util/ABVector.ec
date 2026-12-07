@@ -52,13 +52,13 @@ public:
    {
         return Vector::contains(obj);
    }
-   virtual int indexOf_1(JObject obj)
+   virtual int indexOf(JObject obj)
    {
-        return Vector::indexOf_1(obj);
+        return Vector::indexOf(obj);
    }
-   virtual int lastIndexOf_1(JObject obj)
+   virtual int lastIndexOf(JObject obj)
    {
-        return Vector::lastIndexOf_1(obj);
+        return Vector::lastIndexOf(obj);
    }
    virtual JObject elementAt(int index)
    {

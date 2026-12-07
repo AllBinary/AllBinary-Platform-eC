@@ -55,14 +55,15 @@ public:
    NewView jinit_NewView_1(JObject transformInfoInterface)
    {
       NewWorkFlowFactory jtemp1;
+      HashMap jtemp2;
       {
         JObject httpTransformInfoInterface;
         jinit_WorkFlowView_1(transformInfoInterface);
         jfields_NewView();
         httpTransformInfoInterface = ((JObject)(this.getTransformInfoInterface()));
-        
+        jtemp2 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
         jtemp1 = NewWorkFlowFactory_getInstance();
-        this.workFlowInterface = jtemp1.getInstance2(this.abeClientInformation, ((JString)(((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).get_((DynamicObjectData_jclinit(), DynamicObjectData_NAME)))));
+        this.workFlowInterface = jtemp1.getInstance2(this.abeClientInformation, ((JString)(jtemp2.get_((DynamicObjectData_jclinit(), DynamicObjectData_NAME)))));
       }
       return this;
    }

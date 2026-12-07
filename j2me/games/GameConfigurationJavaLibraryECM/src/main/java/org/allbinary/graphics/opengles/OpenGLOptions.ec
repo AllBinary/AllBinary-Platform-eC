@@ -39,6 +39,9 @@ public:
    virtual void init()
    {
       Features jtemp1;
+      GameFeatureChoiceGroups jtemp2;
+      GameFeatureChoiceGroups jtemp3;
+      GameFeatureChoiceGroups jtemp4;
         OpenGLFeatureFactory openGLFeatureFactory;
         openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
         jtemp1 = Features_getInstance();
@@ -48,18 +51,18 @@ public:
             BasicArrayList openGLImageColorMultipleList;
             openGLMultipleList = (BasicArrayListD { }).jinit_BasicArrayListD_0();
             openGLMultipleList.add(openGLFeatureFactory.OPENGL);
-            
-            GameFeatureChoiceGroups_getMultipleInstance().add(JR_lit("OpenGL (Complete Restart)"), openGLMultipleList);
+            jtemp2 = GameFeatureChoiceGroups_getMultipleInstance();
+            jtemp2.add(JR_lit("OpenGL (Complete Restart)"), openGLMultipleList);
             openGLVersionSelectorMultipleList = (BasicArrayListD { }).jinit_BasicArrayListD_0();
             openGLVersionSelectorMultipleList.add(openGLFeatureFactory.OPENGL_AUTO_SELECT);
             openGLVersionSelectorMultipleList.add(openGLFeatureFactory.OPENGL_MINIMUM);
-            
-            GameFeatureChoiceGroups_getExclusiveInstance().add(JR_lit("OpenGL Version Selector"), openGLVersionSelectorMultipleList);
+            jtemp3 = GameFeatureChoiceGroups_getExclusiveInstance();
+            jtemp3.add(JR_lit("OpenGL Version Selector"), openGLVersionSelectorMultipleList);
             openGLImageColorMultipleList = (BasicArrayListD { }).jinit_BasicArrayListD_0();
             openGLImageColorMultipleList.add(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444);
             openGLImageColorMultipleList.add(openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888);
-            
-            GameFeatureChoiceGroups_getExclusiveInstance().add(JR_lit("OpenGL Image Color RGBA"), openGLImageColorMultipleList);
+            jtemp4 = GameFeatureChoiceGroups_getExclusiveInstance();
+            jtemp4.add(JR_lit("OpenGL Image Color RGBA"), openGLImageColorMultipleList);
         }
    }
 };

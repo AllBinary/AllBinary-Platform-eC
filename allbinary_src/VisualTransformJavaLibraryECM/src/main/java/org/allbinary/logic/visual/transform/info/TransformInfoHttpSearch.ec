@@ -35,14 +35,16 @@ public class TransformInfoHttpSearch : TransformInfoHttp
 public:
    TransformInfoHttpSearch jinit_TransformInfoHttpSearch_1(SearchRequest searchRequest)
    {
+      JObject jtemp1;
       StringUtil jtemp2;
+      JObject jtemp3;
       {
         JString dataFileName;
         jinit_TransformInfoHttp_2(searchRequest.getPropertiesHashMap(), searchRequest.getPageContext());
-        
-        if (((JString)((void * (*)(void *))JR_method(searchRequest.getStoreFront(), "getName"))(searchRequest.getStoreFront())) != null) {
-            
-            this.setStoreName(((JString)((void * (*)(void *))JR_method(searchRequest.getStoreFront(), "getName"))(searchRequest.getStoreFront())));
+        jtemp1 = searchRequest.getStoreFront();
+        if (((JString)((void * (*)(void *))JR_method(jtemp1, "getName"))(jtemp1)) != null) {
+            jtemp3 = searchRequest.getStoreFront();
+            this.setStoreName(((JString)((void * (*)(void *))JR_method(jtemp3, "getName"))(jtemp3)));
         } else {
             jtemp2 = StringUtil_getInstance();
             this.setStoreName(jtemp2.EMPTY_STRING);

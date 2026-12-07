@@ -53,6 +53,7 @@ public:
    }
    virtual void set_(UnitLayer unitLayer, AdvancedRTSGameLayer ownerAdvancedRTSGameLayer)
    {
+      WaypointBehaviorBase jtemp1;
       PrimaryWaypointHelper jtemp2;
         {
             JR_Frame jtry1;
@@ -62,8 +63,8 @@ public:
             BasicArrayList list;
             UnitWaypointBehavior unitWaypointBehavior;
             JObject waypointLayer;
-            
-            list = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList();
+            jtemp1 = ownerAdvancedRTSGameLayer.getWaypointBehavior();
+            list = jtemp1.getOwnedWaypointList();
             unitWaypointBehavior = ((UnitWaypointBehavior)(unitLayer.getWaypointBehavior()));
             { int index; for (index = list.size() - 1; index >= 0; index--) {
                 RTSLayer ownedWaypointLayer;

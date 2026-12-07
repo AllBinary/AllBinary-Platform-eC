@@ -52,6 +52,8 @@ public:
    InputAutomationModuleFactoryFactory jinit_InputAutomationModuleFactoryFactory_2(InputAutomationModuleConfigurations inputAutomationModuleConfigurations, HelpSetListener helpSetListenerInterface)
    {
       StdUtil jtemp1;
+      HashMap jtemp2;
+      ListModel jtemp3;
       jinit_JObject_0();
       jfields_InputAutomationModuleFactoryFactory();
       {
@@ -62,17 +64,17 @@ public:
         this.defaultListModelHelper = (DefaultListModelHelper { }).jinit_DefaultListModelHelper_0();
         jtemp1 = StdUtil_getInstance();
         this.hashMap = jtemp1.createHashMap();
-        
-        collection = inputAutomationModuleConfigurations.getHashMap().values();
+        jtemp2 = inputAutomationModuleConfigurations.getHashMap();
+        collection = jtemp2.values();
         iterator = ((JObject)((void * (*)(void *))JR_method(collection, "iterator"))(collection));
         inputAutomationModuleConfiguration = null;
         while (((bool (*)(void *))JR_method(iterator, "hasNext"))(iterator)) {
-            inputAutomationModuleConfiguration = ((InputAutomationModuleConfiguration)(((E)((void * (*)(void *))JR_method(iterator, "next"))(iterator))));
+            inputAutomationModuleConfiguration = ((InputAutomationModuleConfiguration)(((JObject)((void * (*)(void *))JR_method(iterator, "next"))(iterator))));
             this.add(inputAutomationModuleConfiguration);
         }
         this.defaultListModelHelper.initDefaultModelList();
-        
-        this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Loaded ")), JR_ofInt(this.hashMap.size()))), JR_ofString(JR_lit("/")))), JR_ofObject(this.defaultListModelHelper.getListModel().getSize()))), JR_ofString(JR_lit(" Input Automation Modules"))), this, JR_lit("Contructor"));
+        jtemp3 = this.defaultListModelHelper.getListModel();
+        this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Loaded ")), JR_ofInt(this.hashMap.size()))), JR_ofString(JR_lit("/")))), JR_ofObject(jtemp3.getSize()))), JR_ofString(JR_lit(" Input Automation Modules"))), this, JR_lit("Contructor"));
       }
       return this;
    }

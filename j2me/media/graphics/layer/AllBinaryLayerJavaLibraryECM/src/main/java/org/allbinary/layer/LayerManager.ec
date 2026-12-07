@@ -129,13 +129,12 @@ public:
    }
    virtual void paint(Graphics g, int x, int y)
    {
-      int jtemp1;
         JR_monitorEnter(this.anyType);
         {
             Layer comp;
             comp = null;
-            index--; jtemp1 = index;
-            { int index; for (index = this.list.size(); jtemp1 >= 0; ) {
+            
+            { int index; for (index = this.list.size(); --index >= 0; ) {
                 comp = ((Layer)(this.list.objectArray[index]));
                 if (comp != null && comp.isVisible()) {
                     comp.paint(g);

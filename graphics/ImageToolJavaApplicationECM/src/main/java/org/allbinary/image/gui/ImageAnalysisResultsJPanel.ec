@@ -169,7 +169,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel3).addComponent(this.jLabel2).addComponent(this.jLabel1).addComponent(this.jLabel5).addComponent(this.jLabel6).addComponent(this.jLabel7).addComponent(this.jLabel4)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jComboBox1, GroupLayout_PREFERRED_SIZE, 81, GroupLayout_PREFERRED_SIZE).addComponent(this.avgBlueJTextField, GroupLayout_DEFAULT_SIZE, 81, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.avgGreenJTextField, GroupLayout_DEFAULT_SIZE, 81, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.avgRedJTextField, GroupLayout_DEFAULT_SIZE, 81, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.totalPixelsJTextField, GroupLayout_DEFAULT_SIZE, 81, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.percentMatchingJTextField, GroupLayout_DEFAULT_SIZE, 81, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.matchingPixelsJTextField, GroupLayout_DEFAULT_SIZE, 81, (Short_jclinit(), Short_MAX_VALUE))).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel12).addComponent(this.jLabel13).addComponent(this.jLabel8).addComponent(this.jLabel9).addComponent(this.jLabel10).addComponent(this.jLabel11)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.minRedJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.maxGreenJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.minGreenJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.minBlueJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.maxRedJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.maxBlueJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE)).addContainerGap(18, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel3).addComponent(this.jLabel2).addComponent(this.jLabel1).addComponent(this.jLabel5).addComponent(this.jLabel6).addComponent(this.jLabel7).addComponent(this.jLabel4)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jComboBox1, GroupLayout_PREFERRED_SIZE, 81, GroupLayout_PREFERRED_SIZE).addComponent(this.avgBlueJTextField, GroupLayout_DEFAULT_SIZE, 81, Short_MAX_VALUE).addComponent(this.avgGreenJTextField, GroupLayout_DEFAULT_SIZE, 81, Short_MAX_VALUE).addComponent(this.avgRedJTextField, GroupLayout_DEFAULT_SIZE, 81, Short_MAX_VALUE).addComponent(this.totalPixelsJTextField, GroupLayout_DEFAULT_SIZE, 81, Short_MAX_VALUE).addComponent(this.percentMatchingJTextField, GroupLayout_DEFAULT_SIZE, 81, Short_MAX_VALUE).addComponent(this.matchingPixelsJTextField, GroupLayout_DEFAULT_SIZE, 81, Short_MAX_VALUE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jLabel12).addComponent(this.jLabel13).addComponent(this.jLabel8).addComponent(this.jLabel9).addComponent(this.jLabel10).addComponent(this.jLabel11)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.minRedJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.maxGreenJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.minGreenJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.minBlueJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.maxRedJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE).addComponent(this.maxBlueJTextField, GroupLayout_PREFERRED_SIZE, 82, GroupLayout_PREFERRED_SIZE)).addContainerGap(18, Short_MAX_VALUE)));
         
         
         
@@ -218,14 +218,23 @@ public:
       Long jtemp79;
       Float jtemp80;
       Float jtemp81;
+      ColorAverage jtemp82;
       Float jtemp83;
+      ColorAverage jtemp84;
       Float jtemp85;
+      ColorAverage jtemp86;
       Long jtemp87;
+      ColorRange jtemp88;
       Long jtemp89;
+      ColorRange jtemp90;
       Long jtemp91;
+      ColorRange jtemp92;
       Long jtemp93;
+      ColorRange jtemp94;
       Long jtemp95;
+      ColorRange jtemp96;
       Long jtemp97;
+      ColorRange jtemp98;
         ImageColorRangeResults imageColorRangeResults;
         ImageColorResults imageColorResults;
         imageColorRangeResults = imageAnalysisResults.getImageColorRangeResults();
@@ -233,35 +242,35 @@ public:
         this.matchingPixelsJTextField.setText(jtemp78.toString());
         jtemp79 = (Long { }).jinit_Long_1(imageColorRangeResults.getTotalPixelsChecked());
         this.totalPixelsJTextField.setText(jtemp79.toString());
-        jtemp80 = (Float { }).jinit_Float_1_float(imageColorRangeResults.getPercent());
+        jtemp80 = (Float { }).jinit_Float_1(imageColorRangeResults.getPercent());
         this.percentMatchingJTextField.setText(jtemp80.toString());
         imageColorResults = imageAnalysisResults.getImageColorResults();
-        
-        jtemp81 = (Float { }).jinit_Float_1_float(imageColorResults.getColorAverage().getAvgRed());
+        jtemp82 = imageColorResults.getColorAverage();
+        jtemp81 = (Float { }).jinit_Float_1(jtemp82.getAvgRed());
         this.avgRedJTextField.setText(jtemp81.toString());
-        
-        jtemp83 = (Float { }).jinit_Float_1_float(imageColorResults.getColorAverage().getAvgGreen());
+        jtemp84 = imageColorResults.getColorAverage();
+        jtemp83 = (Float { }).jinit_Float_1(jtemp84.getAvgGreen());
         this.avgGreenJTextField.setText(jtemp83.toString());
-        
-        jtemp85 = (Float { }).jinit_Float_1_float(imageColorResults.getColorAverage().getAvgBlue());
+        jtemp86 = imageColorResults.getColorAverage();
+        jtemp85 = (Float { }).jinit_Float_1(jtemp86.getAvgBlue());
         this.avgBlueJTextField.setText(jtemp85.toString());
-        
-        jtemp87 = (Long { }).jinit_Long_1(imageColorResults.getColorRange().getMinRed());
+        jtemp88 = imageColorResults.getColorRange();
+        jtemp87 = (Long { }).jinit_Long_1(jtemp88.getMinRed());
         this.minRedJTextField.setText(jtemp87.toString());
-        
-        jtemp89 = (Long { }).jinit_Long_1(imageColorResults.getColorRange().getMinGreen());
+        jtemp90 = imageColorResults.getColorRange();
+        jtemp89 = (Long { }).jinit_Long_1(jtemp90.getMinGreen());
         this.minGreenJTextField.setText(jtemp89.toString());
-        
-        jtemp91 = (Long { }).jinit_Long_1(imageColorResults.getColorRange().getMinBlue());
+        jtemp92 = imageColorResults.getColorRange();
+        jtemp91 = (Long { }).jinit_Long_1(jtemp92.getMinBlue());
         this.minBlueJTextField.setText(jtemp91.toString());
-        
-        jtemp93 = (Long { }).jinit_Long_1(imageColorResults.getColorRange().getMaxRed());
+        jtemp94 = imageColorResults.getColorRange();
+        jtemp93 = (Long { }).jinit_Long_1(jtemp94.getMaxRed());
         this.maxRedJTextField.setText(jtemp93.toString());
-        
-        jtemp95 = (Long { }).jinit_Long_1(imageColorResults.getColorRange().getMaxGreen());
+        jtemp96 = imageColorResults.getColorRange();
+        jtemp95 = (Long { }).jinit_Long_1(jtemp96.getMaxGreen());
         this.maxGreenJTextField.setText(jtemp95.toString());
-        
-        jtemp97 = (Long { }).jinit_Long_1(imageColorResults.getColorRange().getMaxBlue());
+        jtemp98 = imageColorResults.getColorRange();
+        jtemp97 = (Long { }).jinit_Long_1(jtemp98.getMaxBlue());
         this.maxBlueJTextField.setText(jtemp97.toString());
    }
 };

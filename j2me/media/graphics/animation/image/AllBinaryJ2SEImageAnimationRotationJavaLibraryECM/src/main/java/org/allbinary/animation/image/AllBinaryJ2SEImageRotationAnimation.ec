@@ -92,10 +92,11 @@ public:
    }
    virtual void setBasicColorP(BasicColor basicColor)
    {
+      BasicColor jtemp2;
         bool changed;
         changed = false;
-        
-        if (this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
+        jtemp2 = this.getBasicColorP();
+        if (this.getBasicColorP() == null || jtemp2.intValue() != basicColor.intValue()) {
             changed = true;
         }
         ImageBaseRotationAnimation::setBasicColorP(basicColor);
@@ -106,10 +107,11 @@ public:
    }
    virtual void changeBasicColor(BasicColor basicColor)
    {
+      BasicColor jtemp3;
         bool changed;
         changed = false;
-        
-        if (this.getChangeBasicColor() == null || this.getChangeBasicColor().intValue() != basicColor.intValue()) {
+        jtemp3 = this.getChangeBasicColor();
+        if (this.getChangeBasicColor() == null || jtemp3.intValue() != basicColor.intValue()) {
             changed = true;
         }
         ImageBaseRotationAnimation::changeBasicColor(basicColor);

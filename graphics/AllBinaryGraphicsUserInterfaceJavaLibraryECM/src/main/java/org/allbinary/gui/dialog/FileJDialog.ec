@@ -86,12 +86,12 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(org_jdesktop.layout.GroupLayout.LEADING).add(org_jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup().addContainerGap(org_jdesktop.layout.GroupLayout.DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE)).add(this.jFileChooser1, org_jdesktop.layout.GroupLayout.PREFERRED_SIZE, org_jdesktop.layout.GroupLayout.DEFAULT_SIZE, org_jdesktop.layout.GroupLayout.PREFERRED_SIZE).addContainerGap()));
+        layout.setHorizontalGroup(layout.createParallelGroup(org_jdesktop.layout.GroupLayout.LEADING).add(org_jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup().addContainerGap(org_jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE).add(this.jFileChooser1, org_jdesktop.layout.GroupLayout.PREFERRED_SIZE, org_jdesktop.layout.GroupLayout.DEFAULT_SIZE, org_jdesktop.layout.GroupLayout.PREFERRED_SIZE).addContainerGap()));
         
         
         
         
-        layout.setVerticalGroup(layout.createParallelGroup(org_jdesktop.layout.GroupLayout.LEADING).add(layout.createSequentialGroup().addContainerGap().add(this.jFileChooser1, org_jdesktop.layout.GroupLayout.PREFERRED_SIZE, 357, org_jdesktop.layout.GroupLayout.PREFERRED_SIZE).addContainerGap(org_jdesktop.layout.GroupLayout.DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setVerticalGroup(layout.createParallelGroup(org_jdesktop.layout.GroupLayout.LEADING).add(layout.createSequentialGroup().addContainerGap().add(this.jFileChooser1, org_jdesktop.layout.GroupLayout.PREFERRED_SIZE, 357, org_jdesktop.layout.GroupLayout.PREFERRED_SIZE).addContainerGap(org_jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE)));
         this.pack();
    }
    void jFileChooser1ActionPerformed(ActionEvent evt)

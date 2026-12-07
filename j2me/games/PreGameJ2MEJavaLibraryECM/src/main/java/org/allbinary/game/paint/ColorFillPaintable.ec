@@ -45,7 +45,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        graphics.setColor_1(this.colorP);
+        graphics.setColor(this.colorP);
         graphics.fillRect(0, 0, this.displayInfoSingleton.getLastWidth(), this.displayInfoSingleton.getLastHeight());
    }
 };

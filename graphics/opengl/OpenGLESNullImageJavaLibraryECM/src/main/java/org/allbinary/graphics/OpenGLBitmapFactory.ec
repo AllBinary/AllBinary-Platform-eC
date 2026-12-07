@@ -25,7 +25,7 @@ public:
    {
       NullUtil jtemp1;
     jtemp1 = NullUtil_getInstance();
-    this.ARGB_8888 = (OpenGLBitmapConfig { }).jinit_OpenGLBitmapConfig_1_Object(jtemp1.NULL_OBJECT);
+    this.ARGB_8888 = (OpenGLBitmapConfig { }).jinit_OpenGLBitmapConfig_1(jtemp1.NULL_OBJECT);
    }
 
    OpenGLBitmapFactory jinit_OpenGLBitmapFactory_0()

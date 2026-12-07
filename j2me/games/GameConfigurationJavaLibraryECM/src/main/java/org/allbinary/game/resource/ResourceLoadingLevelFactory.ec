@@ -36,11 +36,11 @@ public:
 
    void jfields_ResourceLoadingLevelFactory()
    {
-    this.LOAD_EARLY = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Load Early"), (Integer_jclinit(), Integer_MAX_VALUE));
-    this.LOAD_TOUCH = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Load Touch"), (Integer_jclinit(), Integer_MAX_VALUE) - 1);
-    this.LOAD_GAME = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Load Game"), (Integer_jclinit(), Integer_MAX_VALUE) - 2);
-    this.LEVEL = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Level"), (Integer_jclinit(), Integer_MAX_VALUE) - 99);
-    this.MAX_LEVEL = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Max Level"), (Integer_jclinit(), Integer_MAX_VALUE) - 100);
+    this.LOAD_EARLY = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Load Early"), Integer_MAX_VALUE);
+    this.LOAD_TOUCH = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Load Touch"), Integer_MAX_VALUE - 1);
+    this.LOAD_GAME = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Load Game"), Integer_MAX_VALUE - 2);
+    this.LEVEL = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Level"), Integer_MAX_VALUE - 99);
+    this.MAX_LEVEL = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Max Level"), Integer_MAX_VALUE - 100);
     this.LOAD_ALL = (ResourceLoadingLevel { }).jinit_ResourceLoadingLevel_2(JR_lit("Load All"), -1);
     this.RESOURCE_LOADING_LEVEL_ARRAY = ((ResourceLoadingLevel *) JR_arrayOfRef(6, this.LOAD_ALL, this.MAX_LEVEL, this.LEVEL, this.LOAD_GAME, this.LOAD_TOUCH, this.LOAD_EARLY));
    }

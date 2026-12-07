@@ -29,7 +29,7 @@ public:
    GameInputMotionInfoAPI5 jinit_GameInputMotionInfoAPI5_0()
    {
       {
-        jinit_GameInputMotionInfo_2((Integer_jclinit(), Integer_MAX_VALUE), 10);
+        jinit_GameInputMotionInfo_2(Integer_MAX_VALUE, 10);
       }
       return this;
    }

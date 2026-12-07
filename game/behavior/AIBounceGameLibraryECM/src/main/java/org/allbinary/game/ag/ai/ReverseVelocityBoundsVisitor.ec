@@ -65,34 +65,42 @@ public:
    }
    virtual void minX()
    {
-        
-        if (((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityXBasicDecimalP"))(this.velocityInterface)).getUnscaled() < 0LL) {
-            
-        ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityXBasicDecimalP"))(this.velocityInterface)).multiplyint(-1);
+      BasicDecimal jtemp1;
+      BasicDecimal jtemp2;
+        jtemp1 = ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityXBasicDecimalP"))(this.velocityInterface));
+        if (jtemp1.getUnscaled() < 0LL) {
+            jtemp2 = ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityXBasicDecimalP"))(this.velocityInterface));
+        jtemp2.multiplyint(-1);
         }
    }
    virtual void maxX()
    {
-        
-        if (((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityXBasicDecimalP"))(this.velocityInterface)).getUnscaled() > 0LL) {
-            
-        ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityXBasicDecimalP"))(this.velocityInterface)).multiplyint(-1);
+      BasicDecimal jtemp3;
+      BasicDecimal jtemp4;
+        jtemp3 = ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityXBasicDecimalP"))(this.velocityInterface));
+        if (jtemp3.getUnscaled() > 0LL) {
+            jtemp4 = ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityXBasicDecimalP"))(this.velocityInterface));
+        jtemp4.multiplyint(-1);
         }
    }
    virtual void minY()
    {
-        
-        if (((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityYBasicDecimalP"))(this.velocityInterface)).getUnscaled() < 0LL) {
-            
-        ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityYBasicDecimalP"))(this.velocityInterface)).multiplyint(-1);
+      BasicDecimal jtemp5;
+      BasicDecimal jtemp6;
+        jtemp5 = ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityYBasicDecimalP"))(this.velocityInterface));
+        if (jtemp5.getUnscaled() < 0LL) {
+            jtemp6 = ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityYBasicDecimalP"))(this.velocityInterface));
+        jtemp6.multiplyint(-1);
         }
    }
    virtual void maxY()
    {
-        
-        if (((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityYBasicDecimalP"))(this.velocityInterface)).getUnscaled() > 0LL) {
-            
-        ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityYBasicDecimalP"))(this.velocityInterface)).multiplyint(-1);
+      BasicDecimal jtemp7;
+      BasicDecimal jtemp8;
+        jtemp7 = ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityYBasicDecimalP"))(this.velocityInterface));
+        if (jtemp7.getUnscaled() > 0LL) {
+            jtemp8 = ((BasicDecimal)((void * (*)(void *))JR_method(this.velocityInterface, "getVelocityYBasicDecimalP"))(this.velocityInterface));
+        jtemp8.multiplyint(-1);
         }
    }
 };

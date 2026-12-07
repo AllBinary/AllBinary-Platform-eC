@@ -91,16 +91,18 @@ public:
    }
    virtual bool isBuildAttemptValid(JObject rtsPlayerLayerInterface, RTSLayer layerInterface)
    {
+      BasicArrayList jtemp5;
+      JString jtemp6;
       GameNotificationEventHandler jtemp7;
         JObject advancedRTSPlayerLayerInterface;
         AdvancedPlayerOwnedRTSLayers advancedPlayerOwnedRTSLayers;
         int totalHouses;
         advancedRTSPlayerLayerInterface = ((JObject)(rtsPlayerLayerInterface));
         advancedPlayerOwnedRTSLayers = ((AdvancedPlayerOwnedRTSLayers)((void * (*)(void *))JR_method(advancedRTSPlayerLayerInterface, "getAdvancedPlayerOwnedRTSLayers"))(advancedRTSPlayerLayerInterface));
-        
-        totalHouses = advancedPlayerOwnedRTSLayers.getHouseList().size();
-        
-        if (totalHouses < 1 && layerInterface.getName().indexOf_1(JR_lit(" House")) < 0) {
+        jtemp5 = advancedPlayerOwnedRTSLayers.getHouseList();
+        totalHouses = jtemp5.size();
+        jtemp6 = layerInterface.getName();
+        if (totalHouses < 1 && jtemp6.indexOf_1(JR_lit(" House")) < 0) {
             ((void (*)(void *, void *))JR_method(rtsPlayerLayerInterface, "add"))(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!((bool (*)(void *))JR_method(rtsPlayerLayerInterface, "implmentsArtificialIntelligenceCompositeInterface"))(rtsPlayerLayerInterface)) {
                 jtemp7 = GameNotificationEventHandler_getInstance();

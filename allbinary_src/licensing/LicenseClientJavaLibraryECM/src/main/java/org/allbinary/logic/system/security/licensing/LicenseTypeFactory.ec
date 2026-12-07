@@ -48,10 +48,12 @@ public:
    }
    virtual LicenseType getInstance1(JString name)
    {
-        
-        if (this.DEMO.getName().compareTo(name) == 0) {
+      JString jtemp2;
+      JString jtemp3;
+        jtemp2 = this.DEMO.getName();
+        if (jtemp2.compareTo(name) == 0) {
             return this.DEMO;
-        } else if (this.NORMAL.getName().compareTo(name) == 0) {
+        } else if (jtemp3.compareTo(name) == 0) {
             return this.NORMAL;
         }
         return this.UNKNOWN;

@@ -160,6 +160,7 @@ public:
    }
    virtual void initPath()
    {
+      PageContext jtemp11;
       StringUtil jtemp12;
       StringUtil jtemp13;
         JObject transformInfoHttpStoreInterface;
@@ -169,8 +170,8 @@ public:
         transformInfoHttpStoreInterface = ((JObject)(this.transformInfoInterface));
         storeFrontInterface = StoreFrontFactory_getInstance1(((JString)((void * (*)(void *))JR_method(transformInfoHttpStoreInterface, "getStoreName"))(transformInfoHttpStoreInterface)));
         postPath = JR_concat(JR_ofString(((JString)((void * (*)(void *))JR_method(storeFrontInterface, "getCurrentHostNamePath"))(storeFrontInterface))), JR_ofString(((JString)((void * (*)(void *))JR_method(storeFrontInterface, "getCategoryPath"))(storeFrontInterface))));
-        
-        httpServletRequest = ((HttpServletRequest)(((PageContext)((void * (*)(void *))JR_method(transformInfoHttpStoreInterface, "getPageContext"))(transformInfoHttpStoreInterface)).getRequest()));
+        jtemp11 = ((PageContext)((void * (*)(void *))JR_method(transformInfoHttpStoreInterface, "getPageContext"))(transformInfoHttpStoreInterface));
+        httpServletRequest = ((HttpServletRequest)(jtemp11.getRequest()));
         jtemp12 = StringUtil_getInstance();
         this.webAppAbPath = (AbPath { }).jinit_AbPath_2(JR_concat(JR_ofObject(httpServletRequest.getContextPath()), JR_ofString(postPath)), jtemp12.EMPTY_STRING);
         jtemp13 = StringUtil_getInstance();

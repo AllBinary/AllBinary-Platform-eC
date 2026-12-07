@@ -150,7 +150,7 @@ public:
         
         
         
-        newProfileJDialogLayout.setHorizontalGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(80, 80, 80).addComponent(this.newProfileNameJLabel)).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(30, 30, 30).addComponent(this.newProfileNameJTextField, GroupLayout_PREFERRED_SIZE, 180, GroupLayout_PREFERRED_SIZE)).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(100, 100, 100).addComponent(this.okNewProfileJButton))).addContainerGap(35, (Short_jclinit(), Short_MAX_VALUE))));
+        newProfileJDialogLayout.setHorizontalGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(80, 80, 80).addComponent(this.newProfileNameJLabel)).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(30, 30, 30).addComponent(this.newProfileNameJTextField, GroupLayout_PREFERRED_SIZE, 180, GroupLayout_PREFERRED_SIZE)).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(100, 100, 100).addComponent(this.okNewProfileJButton))).addContainerGap(35, Short_MAX_VALUE)));
         
         
         
@@ -211,7 +211,7 @@ public:
         
         
         
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.screenCaptureJRadioButton).addComponent(this.jLabel1).addComponent(this.jLabel2).addComponent(this.savedCaptureJRadioButton).addComponent(this.captureMotionAnalysisJCheckBox).addComponent(this.captureComparisonJCheckBox).addComponent(this.jLabel3)).addContainerGap(22, (Short_jclinit(), Short_MAX_VALUE))));
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.screenCaptureJRadioButton).addComponent(this.jLabel1).addComponent(this.jLabel2).addComponent(this.savedCaptureJRadioButton).addComponent(this.captureMotionAnalysisJCheckBox).addComponent(this.captureComparisonJCheckBox).addComponent(this.jLabel3)).addContainerGap(22, Short_MAX_VALUE)));
         
         
         
@@ -227,7 +227,7 @@ public:
         
         
         
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel2).addGap(7, 7, 7).addComponent(this.screenCaptureJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.savedCaptureJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel3).addGap(7, 7, 7).addComponent(this.captureComparisonJCheckBox).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.captureMotionAnalysisJCheckBox).addContainerGap(106, (Short_jclinit(), Short_MAX_VALUE))));
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel2).addGap(7, 7, 7).addComponent(this.screenCaptureJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.savedCaptureJRadioButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jLabel3).addGap(7, 7, 7).addComponent(this.captureComparisonJCheckBox).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.captureMotionAnalysisJCheckBox).addContainerGap(106, Short_MAX_VALUE)));
         genericProfilesJPanelLayout = (GroupLayout { }).jinit_GroupLayout_1(this.genericProfilesJPanel);
         this.genericProfilesJPanel.setLayout(genericProfilesJPanelLayout);
         
@@ -241,7 +241,7 @@ public:
         
         
         
-        genericProfilesJPanelLayout.setHorizontalGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addComponent(this.newProfileJButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.deleteProfileJButton)).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addComponent(this.genericProfilesJScrollPane, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, 119, (Short_jclinit(), Short_MAX_VALUE)))).addContainerGap()));
+        genericProfilesJPanelLayout.setHorizontalGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addComponent(this.newProfileJButton).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.deleteProfileJButton)).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addComponent(this.genericProfilesJScrollPane, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, 119, Short_MAX_VALUE))).addContainerGap()));
         
         
         
@@ -250,14 +250,14 @@ public:
         
         
         
-        genericProfilesJPanelLayout.setVerticalGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.newProfileJButton).addComponent(this.deleteProfileJButton)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, 246, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.genericProfilesJScrollPane, GroupLayout_DEFAULT_SIZE, 246, (Short_jclinit(), Short_MAX_VALUE)))));
+        genericProfilesJPanelLayout.setVerticalGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.BASELINE).addComponent(this.newProfileJButton).addComponent(this.deleteProfileJButton)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.jPanel1, GroupLayout_DEFAULT_SIZE, 246, Short_MAX_VALUE).addComponent(this.genericProfilesJScrollPane, GroupLayout_DEFAULT_SIZE, 246, Short_MAX_VALUE))));
         this.genericJTabbedPane.addTab(JR_lit("Profiles"), this.genericProfilesJPanel);
         blankGenericProfileActionsJPanelLayout = (GroupLayout { }).jinit_GroupLayout_1(this.blankGenericProfileActionsJPanel);
         this.blankGenericProfileActionsJPanel.setLayout(blankGenericProfileActionsJPanelLayout);
         
-        blankGenericProfileActionsJPanelLayout.setHorizontalGroup(blankGenericProfileActionsJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 395, (Short_jclinit(), Short_MAX_VALUE)));
+        blankGenericProfileActionsJPanelLayout.setHorizontalGroup(blankGenericProfileActionsJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 395, Short_MAX_VALUE));
         
-        blankGenericProfileActionsJPanelLayout.setVerticalGroup(blankGenericProfileActionsJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 275, (Short_jclinit(), Short_MAX_VALUE)));
+        blankGenericProfileActionsJPanelLayout.setVerticalGroup(blankGenericProfileActionsJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 275, Short_MAX_VALUE));
         this.genericJTabbedPane.addTab(JR_lit("Actions"), this.blankGenericProfileActionsJPanel);
         this.add(this.genericJTabbedPane);
    }
@@ -411,10 +411,10 @@ public:
             layout = ((GroupLayout)(jtemp83.getLayout()));
             
             
-            layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 395, (Short_jclinit(), Short_MAX_VALUE)).addComponent(genericProfileActionsJPanel, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
+            layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 395, Short_MAX_VALUE).addComponent(genericProfileActionsJPanel, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
             
             
-            layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 256, (Short_jclinit(), Short_MAX_VALUE)).addComponent(genericProfileActionsJPanel, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
+            layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 256, Short_MAX_VALUE).addComponent(genericProfileActionsJPanel, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
             this.updateProfileOptions();
             this.logUtil.putF(JR_lit("Setting Configuration Profile JPanel"), this, JR_lit("updateProfileUI"));
         } else {
@@ -423,10 +423,11 @@ public:
    }
    void selectFirstElement()
    {
+      DefaultListModelHelper jtemp88;
       GenericProfiles jtemp89;
         jtemp89 = this.getGenericProfiles();
-        
-        this.genericProfilesJList.setModel(jtemp89.getDefaultListModelHelper().getListModel());
+        jtemp88 = jtemp89.getDefaultListModelHelper();
+        this.genericProfilesJList.setModel(jtemp88.getListModel());
         
         if (this.genericProfilesJList.getModel().getSize() > 0) {
             
@@ -552,6 +553,7 @@ public:
    void okNewProfileJButtonActionPerformed(ActionEvent evt)
    {
       GenericProfiles jtemp95;
+      DefaultListModelHelper jtemp96;
       GenericProfiles jtemp97;
         {
             JR_Frame jtry7;
@@ -563,8 +565,8 @@ public:
             jtemp95 = this.getGenericProfiles();
             jtemp95.add(newProfileName);
             jtemp97 = this.getGenericProfiles();
-            
-            this.genericProfilesJList.setModel(jtemp97.getDefaultListModelHelper().getListModel());
+            jtemp96 = jtemp97.getDefaultListModelHelper();
+            this.genericProfilesJList.setModel(jtemp96.getListModel());
             this.genericProfilesJList.setSelectedValue(newProfileName, true);
             this.newProfileJDialog.setVisible(false);
             this.updateProfileUI(newProfileName);

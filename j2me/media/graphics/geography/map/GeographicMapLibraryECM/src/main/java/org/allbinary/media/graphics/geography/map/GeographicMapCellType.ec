@@ -41,7 +41,7 @@ public:
       jfields_GeographicMapCellType();
       {
         this.type = type;
-        if (type != (Integer_jclinit(), Integer_MIN_VALUE)) {
+        if (type != Integer_MIN_VALUE) {
             GeographicMapCellTypeFactory geographicMapCellTypeFactory;
             GeographicMapCellType * geographicMapCellTypeArray;
             geographicMapCellTypeFactory = GeographicMapCellTypeFactory_getInstance();
@@ -63,10 +63,11 @@ public:
    }
    virtual JString toString()
    {
+      Integer jtemp1;
       SmallIntegerSingletonFactory jtemp2;
         jtemp2 = SmallIntegerSingletonFactory_getInstance();
-        
-        return jtemp2.getAt(this.type).toString();
+        jtemp1 = jtemp2.getAt(this.type);
+        return jtemp1.toString();
    }
 };
 
@@ -81,7 +82,7 @@ void GeographicMapCellType_jclinit()
    
    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = ((GeographicMapCellType *) JR_newArray(sizeof(GeographicMapCellType), 0));
    
-   GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE = (GeographicMapCellType { }).jinit_GeographicMapCellType_2((Integer_jclinit(), Integer_MIN_VALUE), 0);
+   GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE = (GeographicMapCellType { }).jinit_GeographicMapCellType_2(Integer_MIN_VALUE, 0);
 }
 
 

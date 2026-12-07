@@ -113,7 +113,7 @@ char * DatabaseEncoder_decode(JString value)
             byteOfData = null;
             { int index; for (index = 0; index < size; index++) {
                 byteOfData = ((JString)(vector.objectArray[index]));
-                decode[index] = Byte_parseByte_1(byteOfData);
+                decode[index] = Byte_parseByte(byteOfData);
             } }
             { char * jreturnValue = decode; JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);

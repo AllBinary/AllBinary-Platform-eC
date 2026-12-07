@@ -82,7 +82,7 @@ public:
         this.myFontProcessor.process(graphics);
         width = this.displayInfoSingleton.getLast()[this.displayInfoSingleton.WIDTH];
         jtemp1 = this.getBasicColorP();
-        graphics.setColor_1(jtemp1.intValue());
+        graphics.setColor(jtemp1.intValue());
         graphics.drawString(this.text, (width >> 1) - this.topScoresWidth, this.fontHeight, this.anchor);
    }
    virtual void setBasicColorP(BasicColor basicColor)

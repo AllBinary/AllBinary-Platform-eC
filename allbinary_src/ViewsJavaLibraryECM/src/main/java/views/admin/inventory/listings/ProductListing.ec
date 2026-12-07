@@ -225,7 +225,7 @@ public:
         JObject * keywordArray;
         int size;
         keywordHashSet = keywordFilenameHashMap.keySet();
-        keywordArray = ((void (*)(void *))JR_method(keywordHashSet, "toArray"))(keywordHashSet);
+        keywordArray = ((JObject *)((void * (*)(void *))JR_method(keywordHashSet, "toArray"))(keywordHashSet));
         size = JR_len(keywordArray);
         { int index; for (index = 0; index < size; index++) {
             BasicArrayList insertVector;

@@ -203,9 +203,9 @@ public:
         
         
         
-        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(this.noModuleSelectedJLabel).addContainerGap(GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE))));
+        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(this.noModuleSelectedJLabel).addContainerGap(GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE)));
         
-        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.noModuleSelectedJLabel, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 48, (Short_jclinit(), Short_MAX_VALUE)));
+        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.noModuleSelectedJLabel, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 48, Short_MAX_VALUE));
         this.setDefaultCloseOperation(WindowConstants_EXIT_ON_CLOSE);
         this.setMinimumSize((Dimension { }).jinit_Dimension_2(325, 215));
         this.setResizable(false);
@@ -220,18 +220,18 @@ public:
         
         
         
-        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout_PREFERRED_SIZE, 199, GroupLayout_PREFERRED_SIZE).addContainerGap(367, (Short_jclinit(), Short_MAX_VALUE))));
+        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout_PREFERRED_SIZE, 199, GroupLayout_PREFERRED_SIZE).addContainerGap(367, Short_MAX_VALUE)));
         
         
         
-        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout_PREFERRED_SIZE, 330, GroupLayout_PREFERRED_SIZE).addContainerGap(GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE))));
+        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout_PREFERRED_SIZE, 330, GroupLayout_PREFERRED_SIZE).addContainerGap(GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE)));
         this.gameRobotJTabbedPane.addTab(JR_lit("Modules"), this.inputAutomationModuleJPanel);
         automationModuleConfigurationJPanelLayout = (GroupLayout { }).jinit_GroupLayout_1(this.automationModuleConfigurationJPanel);
         this.automationModuleConfigurationJPanel.setLayout(automationModuleConfigurationJPanelLayout);
         
-        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 566, (Short_jclinit(), Short_MAX_VALUE)));
+        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 566, Short_MAX_VALUE));
         
-        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 334, (Short_jclinit(), Short_MAX_VALUE)));
+        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 334, Short_MAX_VALUE));
         this.gameRobotJTabbedPane.addTab(JR_lit("Configuration"), this.automationModuleConfigurationJPanel);
         this.processingJMenu.setText(JR_lit("Processing"));
         this.processingJMenu.setToolTipText(JR_lit("Set module processing state"));
@@ -272,9 +272,9 @@ public:
         
         this.getContentPane().setLayout(layout);
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.gameRobotJTabbedPane, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 571, (Short_jclinit(), Short_MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.gameRobotJTabbedPane, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 571, Short_MAX_VALUE));
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.gameRobotJTabbedPane, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 359, (Short_jclinit(), Short_MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.gameRobotJTabbedPane, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 359, Short_MAX_VALUE));
         this.pack();
    }
    void subscriptionJMenuItemActionPerformed(ActionEvent evt)
@@ -399,10 +399,10 @@ public:
                 layout = ((GroupLayout)(jtemp26.getLayout()));
                 
                 
-                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 395, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
+                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 395, Short_MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
                 
                 
-                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 256, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
+                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 256, Short_MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE));
                 this.gameRobotJTabbedPane.setEnabledAt(1, true);
                 this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Setting Module: ")), JR_ofString(gameAutomationRobotModuleNameString))), JR_ofString(JR_lit(" and Configuration JPanel"))), this, JR_lit("gameAutomationRobotModuleJListValueChanged"));
             } else {
@@ -441,8 +441,8 @@ public:
             if (this.inputAutomationModuleInterface != null) {
                 this.runnableInterface = this.inputAutomationModuleInterface.getInstance();
                 if (this.runnableInterface != null) {
-                    this.thread = (Thread { }).jinit_Thread_1_Runnable(this.runnableInterface);
-                    this.thread.setPriority((Thread_jclinit(), Thread_MIN_PRIORITY) + 1);
+                    this.thread = (Thread { }).jinit_Thread_1(this.runnableInterface);
+                    this.thread.setPriority(Thread_MIN_PRIORITY + 1);
                     this.thread.start();
                 } else {
                     this.logUtil.putF(JR_lit("Runnnable was null"), this, JR_lit("startJMenuItemActionPerformed"));
@@ -477,15 +477,16 @@ public:
    virtual void onAdd(InputAutomationRobotChangeEvent inputAutomationRobotChangeEvent)
    {
       InputRobotFactory jtemp33;
+      InputAutomationRobotInterfaceWrapper jtemp34;
         {
             JR_Frame jtry7;
             Throwable jrethrow7 = null;
             JR_push(&jtry7);
             if (setjmp(jtry7.buf) == 0) {
             this.logUtil.putF(this.commonStrings.START, this, JR_lit("onAdd"));
-            
+            jtemp34 = inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper();
             jtemp33 = InputRobotFactory_getInstance();
-            jtemp33.add(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface());
+            jtemp33.add(jtemp34.getInputRobotInterface());
             JR_pop(&jtry7);
             } else {
             Throwable jcaught7 = jtry7.exception;
@@ -501,15 +502,16 @@ public:
    virtual void onRemove(InputAutomationRobotChangeEvent inputAutomationRobotChangeEvent)
    {
       InputRobotFactory jtemp35;
+      InputAutomationRobotInterfaceWrapper jtemp36;
         {
             JR_Frame jtry8;
             Throwable jrethrow8 = null;
             JR_push(&jtry8);
             if (setjmp(jtry8.buf) == 0) {
             this.logUtil.putF(this.commonStrings.START, this, JR_lit("onRemove"));
-            
+            jtemp36 = inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper();
             jtemp35 = InputRobotFactory_getInstance();
-            jtemp35.add(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface());
+            jtemp35.add(jtemp36.getInputRobotInterface());
             JR_pop(&jtry8);
             } else {
             Throwable jcaught8 = jtry8.exception;

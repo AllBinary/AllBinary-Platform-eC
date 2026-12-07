@@ -150,7 +150,7 @@ public:
         int deltaX;
         int deltaY;
         x = 0;
-        if (this.widthP != (Integer_jclinit(), Integer_MIN_VALUE)) {
+        if (this.widthP != Integer_MIN_VALUE) {
             x = ((this.displayInfoSingleton.getLastWidth() - this.widthP) / 2);
         }
         deltaX = 0;

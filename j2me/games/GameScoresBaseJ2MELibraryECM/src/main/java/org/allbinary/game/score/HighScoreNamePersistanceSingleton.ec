@@ -112,7 +112,7 @@ public:
             jtemp4 = jtemp5.append(JR_lit("Deleting: "));
             jtemp3 = jtemp4.appendint(deleteId);
             this.logUtil.putF(jtemp3.toString(), this, this.commonStrings.delete_);
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
             recordStore.deleteRecord(deleteId);
             JR_pop(&jtry1);
             } else {
@@ -160,7 +160,7 @@ public:
                 ByteArrayInputStream byteArrayInputStream;
                 DataInputStream inputStream;
                 LOADING_ID = JR_lit("Loading id: ");
-                recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+                recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
                 recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
                 smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
                 recordAsBytes = null;
@@ -239,9 +239,9 @@ public:
             jtemp15 = jtemp16.append(JR_lit("Saving: "));
             jtemp14 = jtemp15.append(name);
             this.logUtil.putF(jtemp14.toString(), this, this.commonStrings.SAVE);
-            recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
             byteArrayOutputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
-            outputStream = (DataOutputStream { }).jinit_DataOutputStream_1_OutputStream2(byteArrayOutputStream);
+            outputStream = (DataOutputStream { }).jinit_DataOutputStream_1(byteArrayOutputStream);
             outputStream.writeUTF(name);
             savedGameBytes = byteArrayOutputStream.toByteArray();
             recordStore.addRecord(savedGameBytes, 0, JR_len(savedGameBytes));

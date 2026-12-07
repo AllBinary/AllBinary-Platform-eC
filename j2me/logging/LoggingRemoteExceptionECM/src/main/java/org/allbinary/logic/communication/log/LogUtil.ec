@@ -128,7 +128,7 @@ public:
                     this.stringBuffer.append(jtemp9.SPACE);
                     jtemp10 = SpecialMessageUtil_getInstance();
                     this.stringBuffer.append(jtemp10.get_());
-                    hashtable.put_2_ObjectObject(this.MESSAGE, this.stringBuffer.toString());
+                    hashtable.put(this.MESSAGE, this.stringBuffer.toString());
                     jtemp11 = (XmlRpcRemoteLogClient { }).jinit_XmlRpcRemoteLogClient_1(this.abeClientInformation);
                     jtemp11.get_(hashtable);
                     JR_pop(&jtry1);

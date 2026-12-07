@@ -35,7 +35,7 @@ public:
 
    bool jimplements(const char * jname)
    {
-      return !strcmp(jname, "ABCustomItemInterface") || !strcmp(jname, "CustomItemInterface") || ABCustomItem::jimplements(jname);
+      return !strcmp(jname, "ABCustomItemInterface") || ABCustomItem::jimplements(jname);
    }
    TileLayerItem jinit_TileLayerItem_6(JString label, AllBinaryTiledLayer tiledLayer, int layout, JString altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
@@ -45,7 +45,7 @@ public:
       }
       return this;
    }
-   virtual void setOwner_1_Screen(Screen owner)
+   virtual void setOwner(Screen owner)
    {
    }
    virtual int getMinimumWidth()
@@ -74,7 +74,7 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        this.tiledLayer.setPosition_3(x, y, this.tiledLayer.getZP());
+        this.tiledLayer.setPosition(x, y, this.tiledLayer.getZP());
         this.tiledLayer.paint(graphics);
    }
    virtual void paintUnselected(Graphics graphics, int x, int y)

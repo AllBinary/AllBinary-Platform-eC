@@ -100,7 +100,7 @@ public:
         this.version = ((JString)(hashMap.get_((DownloadItemData_jclinit(), DownloadItemData_VERSION))));
         this.changes = ((JString)(hashMap.get_((DownloadItemData_jclinit(), DownloadItemData_CHANGES))));
         this.licenseFile = ((JString)(hashMap.get_((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE))));
-        this.file = ((JString)(hashMap.get_((DownloadItemData_jclinit(), DownloadItemData_FILE))));
+        this.file = ((JString)(hashMap.get_((DownloadItemData_jclinit(), DownloadItemData_FILE_))));
         value = ((JString)(hashMap.get_((DownloadItemData_jclinit(), DownloadItemData_SIZE))));
         jtemp6 = StringValidationUtil_getInstance();
         if (!jtemp6.isEmpty(value)) {
@@ -190,7 +190,7 @@ public:
         values.put((DownloadItemData_jclinit(), DownloadItemData_VERSION), this.getVersion());
         values.put((DownloadItemData_jclinit(), DownloadItemData_CHANGES), this.getChanges());
         values.put((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE), this.getLicenseFile());
-        values.put((DownloadItemData_jclinit(), DownloadItemData_FILE), this.getFile());
+        values.put((DownloadItemData_jclinit(), DownloadItemData_FILE_), this.getFile());
         jtemp15 = this.getSize();
         values.put((DownloadItemData_jclinit(), DownloadItemData_SIZE), jtemp15.toString());
         jtemp16 = this.getValidTime();

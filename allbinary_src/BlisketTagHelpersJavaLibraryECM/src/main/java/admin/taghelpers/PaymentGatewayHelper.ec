@@ -127,6 +127,7 @@ public:
    {
       PaymentGatewayInterfaceFactory jtemp6;
       LogConfigTypeFactory jtemp7;
+      HashMap jtemp8;
       PaymentGatewayEntity jtemp9;
       LogConfigTypeFactory jtemp10;
       LogConfigTypeFactory jtemp11;
@@ -147,8 +148,8 @@ public:
                 stringBuffer.append(JR_lit("Gateway Name: "));
                 stringBuffer.append(((JString)((void * (*)(void *))JR_method(paymentGatewayInterface, "getName"))(paymentGatewayInterface)));
                 stringBuffer.append(JR_lit(" HashMap="));
-                
-                stringBuffer.append(((HashMap)((void * (*)(void *, bool))JR_method(paymentGatewayInterface, "toHashMap"))(paymentGatewayInterface, true)).toString());
+                jtemp8 = ((HashMap)((void * (*)(void *, bool))JR_method(paymentGatewayInterface, "toHashMap"))(paymentGatewayInterface, true));
+                stringBuffer.append(jtemp8.toString());
                 this.logUtil.putF(stringBuffer.toString(), this, JR_lit("update()"));
             }
             jtemp9 = PaymentGatewayEntityFactory_getInstance();

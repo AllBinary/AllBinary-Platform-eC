@@ -50,19 +50,21 @@ public:
    LifePickedUpLayerInterfaceFactory jinit_LifePickedUpLayerInterfaceFactory_0()
    {
       PickedUpLayerTypeFactory jtemp1;
+      JObject jtemp2;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp3;
       LifeResources jtemp4;
+      JObject jtemp5;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp6;
       LifeResources jtemp7;
       {
         jtemp4 = LifeResources_getInstance();
         jtemp3 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         jtemp7 = LifeResources_getInstance();
-        
+        jtemp2 = jtemp3.get_(jtemp4.RESOURCE);
         jtemp6 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         jtemp1 = PickedUpLayerTypeFactory_getInstance();
-        
-        jinit_PickedUpLayerInterfaceFactory_3(jtemp1.LIFE, IconLayerFactory_getInstance3(((Animation)((void * (*)(void *, int))JR_method(jtemp3.get_(jtemp4.RESOURCE), "getInstance1"))(jtemp3.get_(jtemp4.RESOURCE), 0)), 10, 10), ((Animation)((void * (*)(void *, int))JR_method(jtemp6.get_(jtemp7.RESOURCE), "getInstance1"))(jtemp6.get_(jtemp7.RESOURCE), 0)));
+        jtemp5 = jtemp6.get_(jtemp7.RESOURCE);
+        jinit_PickedUpLayerInterfaceFactory_3(jtemp1.LIFE, IconLayerFactory_getInstance3(((Animation)((void * (*)(void *, int))JR_method(jtemp2, "getInstance1"))(jtemp2, 0)), 10, 10), ((Animation)((void * (*)(void *, int))JR_method(jtemp5, "getInstance1"))(jtemp5, 0)));
         jfields_LifePickedUpLayerInterfaceFactory();
       }
       return this;

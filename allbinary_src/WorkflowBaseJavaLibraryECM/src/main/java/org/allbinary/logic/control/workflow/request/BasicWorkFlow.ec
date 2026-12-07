@@ -187,7 +187,7 @@ public:
             keySet = hashMap.keySet();
             jtemp16 = WorkFlowData_getInstance();
             node = document.createElement(jtemp16.WORKFLOW);
-            nameArray = ((void (*)(void *))JR_method(keySet, "toArray"))(keySet);
+            nameArray = ((JObject *)((void * (*)(void *))JR_method(keySet, "toArray"))(keySet));
             size = JR_len(nameArray);
             { int index; for (index = 0; index < size; index++) {
                 JString name;

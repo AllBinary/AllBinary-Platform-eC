@@ -33,7 +33,7 @@ public:
    {
       {
         jinit_ImageComparatorConstraints_1(1);
-        this.setMaxNonMatchingPixelDeltas((Integer_jclinit(), Integer_MAX_VALUE));
+        this.setMaxNonMatchingPixelDeltas(Integer_MAX_VALUE);
       }
       return this;
    }

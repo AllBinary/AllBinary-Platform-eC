@@ -33,19 +33,21 @@ public:
    PaymentGatewayPrimaryKey paymentGatewayPrimaryKey;
    PaymentGatewayViewAbstract jinit_PaymentGatewayViewAbstract_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         jinit_TransformInfoHttpComposite_1(transformInfoInterface);
-        
-        this.getFormData(((HttpServletRequest)(this.getPageContext().getRequest())));
+        jtemp1 = this.getPageContext();
+        this.getFormData(((HttpServletRequest)(jtemp1.getRequest())));
       }
       return this;
    }
    virtual void getFormData(HttpServletRequest request)
    {
+      WeblisketSession jtemp2;
         JString storeName;
         JString gatewayName;
-        
-        storeName = this.getWeblisketSession().getStoreName();
+        jtemp2 = this.getWeblisketSession();
+        storeName = jtemp2.getStoreName();
         gatewayName = request.getParameter((PaymentGatewayData_jclinit(), PaymentGatewayData_NAME).toString());
         this.setPaymentGatewayPrimaryKey((PaymentGatewayPrimaryKey { }).jinit_PaymentGatewayPrimaryKey_2(storeName, gatewayName));
    }

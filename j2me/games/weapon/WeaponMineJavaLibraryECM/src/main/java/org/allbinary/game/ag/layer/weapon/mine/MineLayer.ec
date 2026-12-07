@@ -46,6 +46,7 @@ public:
    MineLayer jinit_MineLayer_1(ViewPositionBase viewPosition)
    {
       NoMovementFactory jtemp1;
+      JObject jtemp2;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp3;
       MineWeaponResources jtemp4;
       PointFactory jtemp5;
@@ -54,8 +55,8 @@ public:
         jtemp5 = PointFactory_getInstance();
         jtemp3 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         jtemp1 = NoMovementFactory_getInstance();
-        
-        jinit_SimpleWeaponLayer_8((MineLayer_jclinit(), MineLayer_NAME), (RemoteInfo_jclinit(), RemoteInfo_REMOTE_INFO), -1, jtemp1.getMovmentInstance(), ((Animation)((void * (*)(void *, int))JR_method(jtemp3.get_(jtemp4.RESOURCE), "getInstance1"))(jtemp3.get_(jtemp4.RESOURCE), 0)), SimpleWeaponLayer_createDestroyed(), (Rectangle { }).jinit_Rectangle_3(jtemp5.ZERO_ZERO, 10, 10), viewPosition);
+        jtemp2 = jtemp3.get_(jtemp4.RESOURCE);
+        jinit_SimpleWeaponLayer_8((MineLayer_jclinit(), MineLayer_NAME), (RemoteInfo_jclinit(), RemoteInfo_REMOTE_INFO), -1, jtemp1.getMovmentInstance(), ((Animation)((void * (*)(void *, int))JR_method(jtemp2, "getInstance1"))(jtemp2, 0)), SimpleWeaponLayer_createDestroyed(), (Rectangle { }).jinit_Rectangle_3(jtemp5.ZERO_ZERO, 10, 10), viewPosition);
         jfields_MineLayer();
       }
       return this;
@@ -63,7 +64,7 @@ public:
    virtual void initXYZ(int x, int y, int z)
    {
       PlayerQueue jtemp6;
-        this.setPosition_3(x + 5, y + 5, z);
+        this.setPosition(x + 5, y + 5, z);
         this.viewPositionEventHandler.addListener(((AllBinaryLayer)(this)));
         jtemp6 = SecondaryPlayerQueueFactory_getInstance();
         jtemp6.add(DropWeaponSound_getInstance());

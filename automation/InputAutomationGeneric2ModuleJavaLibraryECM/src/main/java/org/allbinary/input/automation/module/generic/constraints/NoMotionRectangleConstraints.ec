@@ -35,8 +35,8 @@ public:
       {
         this.setMinDimension((Dimension { }).jinit_Dimension_2(0, 0));
         this.setMinArea(0);
-        this.setMaxDimension((Dimension { }).jinit_Dimension_2((Integer_jclinit(), Integer_MAX_VALUE), (Integer_jclinit(), Integer_MAX_VALUE)));
-        this.setMaxMotionRectangles((Integer_jclinit(), Integer_MAX_VALUE));
+        this.setMaxDimension((Dimension { }).jinit_Dimension_2(Integer_MAX_VALUE, Integer_MAX_VALUE));
+        this.setMaxMotionRectangles(Integer_MAX_VALUE);
       }
       return this;
    }

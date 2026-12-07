@@ -44,6 +44,7 @@ public:
    }
    virtual void init(JObject abeClientInformation)
    {
+      InputToGameKeyMapping jtemp2;
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT);
         PCKeyFactory_getInstance();
         TouchMotionGestureFactory_getInstance();
@@ -51,8 +52,8 @@ public:
         BasicTouchInputFactory_getInstance();
         PersistentInputMapping::init(abeClientInformation);
         if (this.getTotalMapped() == 0 || this.isDefaultNew()) {
-            
-            this.getInputMapping().addMapping(this.getDefault());
+            jtemp2 = this.getInputMapping();
+            jtemp2.addMapping(this.getDefault());
             this.save(abeClientInformation);
         }
    }

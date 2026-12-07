@@ -55,6 +55,7 @@ public:
    virtual int doStartTag()
    {
       LogConfigTypeFactory jtemp2;
+      HashMap jtemp3;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -64,8 +65,8 @@ public:
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.JSPTAG)) {
                 this.logUtil.putF(this.commonStrings.START, this, this.tagStrings.DO_START_TAG);
             }
-            
-            this.getPropertiesHashMap().put((DynamicObjectData_jclinit(), DynamicObjectData_NAME), JR_lit("workflows.template.data.BasicStoreWorkFlow"));
+            jtemp3 = this.getPropertiesHashMap();
+            jtemp3.put((DynamicObjectData_jclinit(), DynamicObjectData_NAME), JR_lit("workflows.template.data.BasicStoreWorkFlow"));
             { int jreturnValue = StoreWorkFlowTag::doStartTag(); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {

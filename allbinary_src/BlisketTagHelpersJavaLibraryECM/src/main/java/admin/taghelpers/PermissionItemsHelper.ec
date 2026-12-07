@@ -52,6 +52,7 @@ public:
    }
    virtual JString create()
    {
+      PermissionItemsEntity jtemp1;
       PermissionItemsEntityFactory jtemp2;
       LogConfigTypeFactory jtemp3;
       LogConfigTypeFactory jtemp4;
@@ -62,8 +63,8 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             JString success;
             jtemp2 = PermissionItemsEntityFactory_getInstance();
-            
-            success = jtemp2.getPermissionItemsEntityInstance().createTable();
+            jtemp1 = jtemp2.getPermissionItemsEntityInstance();
+            success = jtemp1.createTable();
             jtemp3 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("create()"));
@@ -89,6 +90,7 @@ public:
    }
    virtual JString drop()
    {
+      PermissionItemsEntity jtemp5;
       PermissionItemsEntityFactory jtemp6;
       LogConfigTypeFactory jtemp7;
       LogConfigTypeFactory jtemp8;
@@ -99,8 +101,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             JString success;
             jtemp6 = PermissionItemsEntityFactory_getInstance();
-            
-            success = jtemp6.getPermissionItemsEntityInstance().dropTable();
+            jtemp5 = jtemp6.getPermissionItemsEntityInstance();
+            success = jtemp5.dropTable();
             jtemp7 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP);

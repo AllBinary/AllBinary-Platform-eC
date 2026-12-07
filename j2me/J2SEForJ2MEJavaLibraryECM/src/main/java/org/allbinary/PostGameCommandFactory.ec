@@ -37,7 +37,7 @@ public:
    {
       MultiPlayerGameFeatureFactory jtemp1;
         jtemp1 = MultiPlayerGameFeatureFactory_getInstance();
-        jtemp1.addCommands_1_Canvas(canvas);
+        jtemp1.addCommands(canvas);
    }
 };
 

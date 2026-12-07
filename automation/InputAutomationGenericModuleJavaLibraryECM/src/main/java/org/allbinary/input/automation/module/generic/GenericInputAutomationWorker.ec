@@ -58,6 +58,8 @@ public:
    GenericInputAutomationWorker jinit_GenericInputAutomationWorker_4(JObject inputAutomationActionInterface, GenericProfile genericProfile, JObject motionRectangleConstraintsInterface, JObject imageComparatorConstraintsInterface)
    {
       GenericProfile jtemp1;
+      ImageComparisonWorker jtemp2;
+      JObject jtemp3;
       {
         BasicArrayList vector;
         int size;
@@ -77,11 +79,11 @@ public:
             genericProfileDataWorkerType = ((GenericProfileDataWorkerType)(vector.get_(index)));
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Adding Listener: ")), JR_ofObject(genericProfileDataWorkerType)), this, this.commonStrings.CONSTRUCTOR);
             if (genericProfileDataWorkerType == (GenericProfileDataWorkerType_jclinit(), GenericProfileDataWorkerType_COMPARISON)) {
-                
-                ((void (*)(void *, void *))JR_method(this.getCaptureWorker(), "addListenerInterface"))(this.getCaptureWorker(), this.getImageComparisonWorker());
+                jtemp3 = this.getCaptureWorker();
+                ((void (*)(void *, void *))JR_method(jtemp3, "addListenerInterface"))(jtemp3, this.getImageComparisonWorker());
             } else if (genericProfileDataWorkerType == (GenericProfileDataWorkerType_jclinit(), GenericProfileDataWorkerType_MOTION)) {
-                
-                this.getImageComparisonWorker().addListenerInterface(this.getMotionRectanglesWorker());
+                jtemp2 = this.getImageComparisonWorker();
+                jtemp2.addListenerInterface(this.getMotionRectanglesWorker());
             }
         } }
       }
@@ -89,14 +91,16 @@ public:
    }
    virtual void processDataWorkerResults()
    {
+      JObject jtemp4;
+      GenericProfileActions jtemp5;
       GenericProfile jtemp6;
         JObject cacheInterface;
         JObject * keyArray;
         this.logUtil.putF(this.commonStrings.START, this, this.PROCESS_DATA_WORKER_RESULTS);
         this.waitForDataWorkers();
         cacheInterface = ((JObject)(CapturedBufferedImagesCacheSingleton_getInstance()));
-        
-        keyArray = ((void (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface)), "toArray"))(((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface)));
+        jtemp4 = ((JObject)((void * (*)(void *))JR_method(cacheInterface, "keySet"))(cacheInterface));
+        keyArray = ((JObject *)((void * (*)(void *))JR_method(jtemp4, "toArray"))(jtemp4));
         if (JR_len(keyArray) > 0) {
             this.logUtil.putF(JR_lit("Image Available"), this, this.PROCESS_DATA_WORKER_RESULTS);
             this.setFrame(((Long)(keyArray[JR_len(keyArray) - 1])));
@@ -107,11 +111,11 @@ public:
                 int size;
                 this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Processing new frame: ")), JR_ofObject(this.getFrame())), this, this.PROCESS_DATA_WORKER_RESULTS);
                 jtemp6 = this.getGenericProfile();
-                
-                hashMap = jtemp6.getGenericProfileActions().getHashMap();
+                jtemp5 = jtemp6.getGenericProfileActions();
+                hashMap = jtemp5.getHashMap();
                 set_ = hashMap.keySet();
                 this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Processing ")), JR_ofInt(((int (*)(void *))JR_method(set_, "size"))(set_)))), JR_ofString(JR_lit("Actions"))), this, this.PROCESS_DATA_WORKER_RESULTS);
-                actionNameArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+                actionNameArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
                 size = JR_len(actionNameArray);
                 { int index; for (index = 0; index < size; index++) {
                     JString actionNameString;

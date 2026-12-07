@@ -46,13 +46,13 @@ public:
    {
         JObject * objectArray;
         
-        objectArray = ((void (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map)), "toArray"))(((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map)));
+        objectArray = ((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map)).toArray();
         return objectArray;
    }
    virtual JObject * getSetAsArray(JObject set_)
    {
         JObject * objectArray;
-        objectArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+        objectArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
         return objectArray;
    }
 };

@@ -262,6 +262,7 @@ public:
    {
       LogConfigTypeFactory jtemp10;
       UserRoleFactory jtemp11;
+      Boolean jtemp12;
       LogConfigTypeFactory jtemp13;
         {
             JR_Frame jtry4;
@@ -287,8 +288,8 @@ public:
                                     JObject userInterface;
                                     userEntityInterface = UserEntityFactory_getInstance();
                                     userInterface = ((JObject)((void * (*)(void *, void *))JR_method(userEntityInterface, "getUser"))(userEntityInterface, this.sessionUserName));
-                                    
-                                    if (!((Boolean)((void * (*)(void *))JR_method(userInterface, "isSessionValid"))(userInterface)).booleanValue()) {
+                                    jtemp12 = ((Boolean)((void * (*)(void *))JR_method(userInterface, "isSessionValid"))(userInterface));
+                                    if (!jtemp12.booleanValue()) {
                                         { Boolean jreturnValue = false; JR_pop(&jtry4); return jreturnValue; }
                                     }
                                 }
@@ -334,6 +335,7 @@ public:
       LogConfigTypeFactory jtemp14;
       StringUtil jtemp15;
       StringUtil jtemp16;
+      Boolean jtemp17;
       LogConfigTypeFactory jtemp18;
         {
             JR_Frame jtry5;
@@ -355,8 +357,8 @@ public:
                 if (login.compareTo((GLOBALS2_jclinit(), GLOBALS2_LOGINSUCCESS)) == 0) {
                     JObject userInterface;
                     userInterface = ((JObject)((void * (*)(void *, void *))JR_method(userEntityInterface, "getUser"))(userEntityInterface, userName));
-                    
-                    if (((Boolean)((void * (*)(void *))JR_method(userInterface, "isSessionValid"))(userInterface)).booleanValue()) {
+                    jtemp17 = ((Boolean)((void * (*)(void *))JR_method(userInterface, "isSessionValid"))(userInterface));
+                    if (jtemp17.booleanValue()) {
                         this.weblisketSession.setAttempts((Integer { }).jinit_Integer_1(0));
                         { Boolean jreturnValue = true; JR_pop(&jtry5); return jreturnValue; }
                     }
@@ -433,7 +435,7 @@ public:
             timeCreated = this.weblisketSession.getCreationTime();
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             lastAccess = this.weblisketSession.getLastAccessedTime();
-            stringBuffer.append(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Time Since Last Access: ")), JR_ofLong((calendar.getTimeInMillis() - lastAccess)))), JR_ofString(JR_lit("<br/>\n"))));
+            stringBuffer.append(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Time Since Last Access: ")), JR_ofObject((calendar.getTimeInMillis() - lastAccess)))), JR_ofString(JR_lit("<br/>\n"))));
             if (this.role != null) {
                 stringBuffer.append(JR_lit("Auth: "));
                 stringBuffer.append(this.authenticated);
@@ -443,7 +445,7 @@ public:
                 stringBuffer.append(this.role.toString());
                 stringBuffer.append(JR_lit("<br/>\n"));
                 stringBuffer.append(JR_lit("Time Left: "));
-                stringBuffer.appendlong((this.role.getSessionTimeout() - (calendar.getTimeInMillis() - timeCreated)));
+                stringBuffer.appendlong(((int64) (this.role.getSessionTimeout() - (calendar.getTimeInMillis() - timeCreated))));
                 stringBuffer.append(JR_lit("<br/>\n"));
                 stringBuffer.append(JR_lit("Inactivity Time Allowed: "));
                 stringBuffer.appendlong(this.role.getSessionTimeout());

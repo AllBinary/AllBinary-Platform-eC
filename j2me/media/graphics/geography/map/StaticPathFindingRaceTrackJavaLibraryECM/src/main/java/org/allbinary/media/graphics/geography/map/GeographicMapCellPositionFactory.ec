@@ -52,9 +52,11 @@ public:
       StringMaker jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
+      Integer jtemp5;
       StringMaker jtemp6;
       StringMaker jtemp7;
       StringMaker jtemp8;
+      Integer jtemp9;
         CommonStrings commonStrings;
         AllBinaryTiledLayer allBinaryTiledLayer;
         JObject geographicMapCellPositionFactoryCanBeNull;
@@ -62,19 +64,19 @@ public:
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         geographicMapCellPositionFactoryCanBeNull = (GeographicMapCellPositionFactory_jclinit(), GeographicMapCellPositionFactory_hashtable).get_(allBinaryTiledLayer.getDataId());
         if (geographicMapCellPositionFactoryCanBeNull == null) {
-            
+            jtemp9 = allBinaryTiledLayer.getDataId();
             jtemp8 = (StringMaker { }).jinit_StringMaker_0();
             jtemp7 = jtemp8.append(JR_lit("Creating GeographicMapCellPositionFactory for TileLayer: "));
-            jtemp6 = jtemp7.appendint(allBinaryTiledLayer.getDataId().intValue());
+            jtemp6 = jtemp7.appendint(jtemp9.intValue());
             this.logUtil.putF(jtemp6.toString(), this, commonStrings.GET_INSTANCE);
             geographicMapCellPositionFactoryCanBeNull = (BasicGeographicMapCellPositionFactory { }).jinit_BasicGeographicMapCellPositionFactory_1(geographicMapInterface);
-            (GeographicMapCellPositionFactory_jclinit(), GeographicMapCellPositionFactory_hashtable).put_2_ObjectObject(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull);
+            (GeographicMapCellPositionFactory_jclinit(), GeographicMapCellPositionFactory_hashtable).put(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull);
             return ((BasicGeographicMapCellPositionFactory)(geographicMapCellPositionFactoryCanBeNull));
         } else {
-            
+            jtemp5 = allBinaryTiledLayer.getDataId();
             jtemp4 = (StringMaker { }).jinit_StringMaker_0();
             jtemp3 = jtemp4.append(JR_lit("Reusing GeographicMapCellPositionFactory for TileLayer: "));
-            jtemp2 = jtemp3.appendint(allBinaryTiledLayer.getDataId().intValue());
+            jtemp2 = jtemp3.appendint(jtemp5.intValue());
             this.logUtil.putF(jtemp2.toString(), this, commonStrings.GET_INSTANCE);
             return ((BasicGeographicMapCellPositionFactory)(geographicMapCellPositionFactoryCanBeNull));
         }

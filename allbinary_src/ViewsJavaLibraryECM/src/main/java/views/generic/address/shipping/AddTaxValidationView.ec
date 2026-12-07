@@ -65,6 +65,8 @@ public:
    {
       JObject jtemp1;
       TaxFactory jtemp2;
+      WeblisketSession jtemp3;
+      JString jtemp4;
       LogConfigTypeFactory jtemp5;
         {
             JR_Frame jtry1;
@@ -87,8 +89,8 @@ public:
             if (((Boolean)((void * (*)(void *, void *, void *))JR_method(taxInterface, "isValid"))(taxInterface, this.streetAddress, storeFrontInterface)) == false) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(this.getWeblisketSession().getUserName());
+            jtemp3 = this.getWeblisketSession();
+            billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(jtemp3.getUserName());
             streetAddressList = billingAddressesEntity.get__0();
             if (streetAddressList == null) {
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
@@ -97,8 +99,8 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 StreetAddress aStreetAddress;
                 aStreetAddress = ((StreetAddress)(streetAddressList.get_(index)));
-                
-                if (aStreetAddress.getName().compareTo((ShippingAddressData_jclinit(), ShippingAddressData_TAX)) == 0) {
+                jtemp4 = aStreetAddress.getName();
+                if (jtemp4.compareTo((ShippingAddressData_jclinit(), ShippingAddressData_TAX)) == 0) {
                     { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
                 }
             } }
@@ -123,6 +125,8 @@ public:
    {
       JObject jtemp6;
       TaxFactory jtemp7;
+      WeblisketSession jtemp8;
+      JString jtemp9;
       LogConfigTypeFactory jtemp10;
         {
             JR_Frame jtry2;
@@ -147,15 +151,15 @@ public:
                     stringBuffer.append(JR_lit("Unable to validate address with Tax Component<br/>"));
                 }
             }
-            
-            billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(this.getWeblisketSession().getUserName());
+            jtemp8 = this.getWeblisketSession();
+            billingAddressesEntity = (ShippingAddressesEntity { }).jinit_ShippingAddressesEntity_1(jtemp8.getUserName());
             streetAddressList = billingAddressesEntity.get__0();
             size = streetAddressList.size();
             { int index; for (index = 0; index < size; index++) {
                 StreetAddress aStreetAddress;
                 aStreetAddress = ((StreetAddress)(streetAddressList.get_(index)));
-                
-                if (aStreetAddress.getName().compareTo((ShippingAddressData_jclinit(), ShippingAddressData_TAX)) == 0) {
+                jtemp9 = aStreetAddress.getName();
+                if (jtemp9.compareTo((ShippingAddressData_jclinit(), ShippingAddressData_TAX)) == 0) {
                     stringBuffer.append(JR_lit("Not a valid tax location<br/>"));
                 }
             } }

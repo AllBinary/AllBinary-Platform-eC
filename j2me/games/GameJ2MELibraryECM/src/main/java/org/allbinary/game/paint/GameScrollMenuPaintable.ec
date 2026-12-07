@@ -61,6 +61,7 @@ public:
    }
    virtual void setColor(BasicColor basicColor)
    {
+      Paintable jtemp2;
         MainGameDemoStatePaintable mainGameDemoStatePaintable;
         FormPaintable formPaintable;
         ScrollSelectionForm scrollSelectionForm;
@@ -69,8 +70,8 @@ public:
         mainGameDemoStatePaintable = ((MainGameDemoStatePaintable)(this.getMainDemoStatePaintable()));
         formPaintable = ((FormPaintable)(mainGameDemoStatePaintable.getMenuPaintableInterface()));
         scrollSelectionForm = ((ScrollSelectionForm)(formPaintable.getForm()));
-        
-        mainGameDemoStatePaintable.getOwnershipPaintableInterface().setBasicColorP(basicColor);
+        jtemp2 = mainGameDemoStatePaintable.getOwnershipPaintableInterface();
+        jtemp2.setBasicColorP(basicColor);
         scrollSelectionForm.setButtonBasicColor(basicColor);
         item = null;
         stringComponent = null;

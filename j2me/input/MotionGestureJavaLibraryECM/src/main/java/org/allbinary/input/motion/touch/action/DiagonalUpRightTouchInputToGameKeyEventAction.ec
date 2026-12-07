@@ -32,12 +32,13 @@ public:
    DiagonalUpRightTouchInputToGameKeyEventAction jinit_DiagonalUpRightTouchInputToGameKeyEventAction_0()
    {
       TouchMotionGestureFactory jtemp3;
+      PersistentInputMapping jtemp4;
       PlatformInputMappingFactory jtemp5;
       {
         jtemp5 = PlatformInputMappingFactory_getInstance();
         jtemp3 = TouchMotionGestureFactory_getInstance();
-        
-        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Diagonal Up Right Action"), jtemp3.DIAGONAL_UP_RIGHT, jtemp5.getPersistentInputMappingInstance().getInputMapping());
+        jtemp4 = jtemp5.getPersistentInputMappingInstance();
+        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Diagonal Up Right Action"), jtemp3.DIAGONAL_UP_RIGHT, jtemp4.getInputMapping());
       }
       return this;
    }

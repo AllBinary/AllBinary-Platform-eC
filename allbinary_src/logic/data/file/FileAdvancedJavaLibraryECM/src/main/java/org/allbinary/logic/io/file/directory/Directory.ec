@@ -166,6 +166,7 @@ public:
    }
    virtual BasicArrayList search_3_StringAbFileboolean(JString searchValue, AbFile file, bool isRecursiveSearch)
    {
+      JString jtemp4;
         BasicArrayList fileList;
         BasicArrayList recursiveFileList;
         fileList = (BasicArrayListD { }).jinit_BasicArrayListD_0();
@@ -182,8 +183,8 @@ public:
                 return fileList;
             }
             { int index; for (index = 0; index < JR_len(files); index++) {
-                
-                if (files[index].getPath().indexOf_1(searchValue) >= 0) {
+                jtemp4 = files[index].getPath();
+                if (jtemp4.indexOf_1(searchValue) >= 0) {
                     fileList.add(files[index]);
                 }
                 if (isRecursiveSearch) {

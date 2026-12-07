@@ -64,7 +64,7 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            Thread_sleep_1(120);
+            Thread_sleep(120);
             this.fireEvent(this.SHOW_EVENT);
             JR_pop(&jtry1);
             } else {
@@ -85,7 +85,7 @@ public:
             Throwable jrethrow2 = null;
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
-            Thread_sleep_1(120);
+            Thread_sleep(120);
             this.fireEvent(this.HIDE_EVENT);
             JR_pop(&jtry2);
             } else {

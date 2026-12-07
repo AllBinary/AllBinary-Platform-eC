@@ -51,6 +51,7 @@ public:
    virtual Image createRotatedImage(Image originalImage, int rotationInDegrees)
    {
       ImageCreationUtil jtemp1;
+      Graphics jtemp2;
         Image image;
         jtemp1 = ImageCreationUtil_getInstance();
         image = jtemp1.createImageWH(originalImage.getWidth(), originalImage.getHeight());
@@ -59,14 +60,14 @@ public:
             int width;
             int height;
             Canvas canvas;
-            bitmap = ((Bitmap)((void * (*)(void *))JR_method((((JObject)(image))), "getBitmap"))((((JObject)(image)))));
+            bitmap = (((AndroidImageInterface)(image))).getBitmap();
             width = bitmap.getWidth();
             height = bitmap.getHeight();
             this.matrix.setRotate(((float) rotationInDegrees), ((float) (width >> 1)), ((float) (height >> 1)));
-            canvas = ((Canvas)((void * (*)(void *))JR_method((((JObject)(image))), "getCanvas"))((((JObject)(image)))));
+            canvas = (((AndroidImageInterface)(image))).getCanvas();
             canvas.concat(this.matrix);
-            
-            image.getGraphics().drawImage(originalImage, 0, 0, this.anchor);
+            jtemp2 = image.getGraphics();
+            jtemp2.drawImage(originalImage, 0, 0, this.anchor);
             return image;
         } else {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Not Mutable")));

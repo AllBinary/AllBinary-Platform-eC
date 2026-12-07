@@ -42,14 +42,16 @@ public:
    }
    StoreFrontComponent jinit_StoreFrontComponent_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
+      WeblisketSession jtemp2;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_StoreFrontComponent();
-        
-        this.newStoreFrontInterface = ((JObject)((StoreFront { }).jinit_StoreFront_1_HttpServletRequest(((HttpServletRequest)(this.getPageContext().getRequest())))));
+        jtemp1 = this.getPageContext();
+        this.newStoreFrontInterface = ((JObject)((StoreFront { }).jinit_StoreFront_1_HttpServletRequest(((HttpServletRequest)(jtemp1.getRequest())))));
         if (((JString)((void * (*)(void *))JR_method(this.newStoreFrontInterface, "getName"))(this.newStoreFrontInterface)) == null) {
-            
-            ((void (*)(void *, void *))JR_method(this.newStoreFrontInterface, "setName"))(this.newStoreFrontInterface, this.getWeblisketSession().getStoreName());
+            jtemp2 = this.getWeblisketSession();
+            ((void (*)(void *, void *))JR_method(this.newStoreFrontInterface, "setName"))(this.newStoreFrontInterface, jtemp2.getStoreName());
         }
       }
       return this;

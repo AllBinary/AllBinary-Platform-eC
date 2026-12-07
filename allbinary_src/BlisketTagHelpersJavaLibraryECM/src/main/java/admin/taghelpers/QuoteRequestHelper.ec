@@ -78,6 +78,7 @@ public:
    }
    virtual JString insert()
    {
+      QuoteRequestEntity jtemp2;
       QuoteRequestEntityFactory jtemp3;
       LogConfigTypeFactory jtemp4;
       LogConfigTypeFactory jtemp5;
@@ -90,8 +91,8 @@ public:
             JString success;
             values = this.quoteRequest.toVector();
             jtemp3 = QuoteRequestEntityFactory_getInstance();
-            
-            jtemp3.getQuoteRequestEntityInstance().insert(values);
+            jtemp2 = jtemp3.getQuoteRequestEntityInstance();
+            jtemp2.insert(values);
             success = JR_lit("New QuoteRequest Successfully added to the QuoteRequest Table");
             jtemp4 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp4.SQLTAGS)) {
@@ -118,6 +119,7 @@ public:
    }
    virtual JString update()
    {
+      QuoteRequestEntity jtemp6;
       QuoteRequestEntityFactory jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
@@ -130,8 +132,8 @@ public:
             JString success;
             values = this.quoteRequest.toHashMap();
             jtemp7 = QuoteRequestEntityFactory_getInstance();
-            
-            jtemp7.getQuoteRequestEntityInstance().update(this.quoteRequest.getUserName(), values);
+            jtemp6 = jtemp7.getQuoteRequestEntityInstance();
+            jtemp6.update(this.quoteRequest.getUserName(), values);
             success = JR_lit("New QuoteRequest Successfully updated");
             jtemp8 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp8.SQLTAGS)) {

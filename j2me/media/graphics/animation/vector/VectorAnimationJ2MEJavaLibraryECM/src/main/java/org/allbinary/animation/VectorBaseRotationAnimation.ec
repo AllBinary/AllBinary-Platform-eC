@@ -49,9 +49,10 @@ public:
    }
    VectorBaseRotationAnimation jinit_VectorBaseRotationAnimation_4(AngleInfo angleInfo, int * * * currentPoints, BasicColor basicColor, AnimationBehavior animationBehavior)
    {
+      AngleIncrementInfo jtemp2;
       {
-        
-        jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(360 / ((int) angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior);
+        jtemp2 = angleInfo.getAngleIncrementInfo();
+        jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(360 / ((int) jtemp2.getAngleIncrement())), animationBehavior);
         jfields_VectorBaseRotationAnimation();
         this.setPoints(currentPoints);
         this.setBasicColorP(basicColor);
@@ -91,7 +92,6 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-      int jtemp3;
         this.basicSetColorUtil.setBasicColorP(graphics, this.basicColor);
         {
             JR_Frame jtry1;
@@ -112,8 +112,8 @@ public:
             currentPointsFrame = this.currentPoints[this.circularIndexUtil.getIndex()];
             size = JR_len(currentPointsFrame);
             index = size - 2;
-            index--; jtemp3 = index;
-            while (jtemp3 >= 0) {
+            
+            while (--index >= 0) {
                 nextPoint = currentPointsFrame[index];
                 point = currentPointsFrame[index + 1];
                 nextPointX = nextPoint[0];

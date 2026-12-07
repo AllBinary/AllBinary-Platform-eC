@@ -160,7 +160,7 @@ PathFindingInfoFactory PathFindingInfoFactory_getInstance()
 
 void PathFindingInfoFactory_initMax(int max)
 {
-        PathFindingInfoFactory_instance = (PathFindingInfoFactory { }).jinit_PathFindingInfoFactory_2((SimplePathFinderGraphVisitorFactory { }).jinit_SimplePathFinderGraphVisitorFactory_3(1, 1, (Integer_jclinit(), Integer_MAX_VALUE)), max);
+        PathFindingInfoFactory_instance = (PathFindingInfoFactory { }).jinit_PathFindingInfoFactory_2((SimplePathFinderGraphVisitorFactory { }).jinit_SimplePathFinderGraphVisitorFactory_3(1, 1, Integer_MAX_VALUE), max);
 }
 
 

@@ -43,7 +43,7 @@ public:
    virtual void add(int value)
    {
         int max;
-        max = (Integer_jclinit(), Integer_MAX_VALUE);
+        max = Integer_MAX_VALUE;
         if (this.getTotal() + value > max) {
             this.setTotal(max);
         } else {

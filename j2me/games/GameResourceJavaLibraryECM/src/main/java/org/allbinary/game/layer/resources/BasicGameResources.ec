@@ -56,6 +56,7 @@ public:
    }
    virtual void init(JString ROOT, JString * SIZE)
    {
+      Integer jtemp3;
       GameConfigurationCentral jtemp4;
       StringMaker jtemp5;
       StringMaker jtemp6;
@@ -67,8 +68,8 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             int scale;
             jtemp4 = GameConfigurationCentral_getInstance();
-            
-            scale = jtemp4.SCALE.getValue().intValue();
+            jtemp3 = jtemp4.SCALE.getValue();
+            scale = jtemp3.intValue();
             if (scale > 1 && scale - 1 < JR_len(SIZE)) {
                 this.append(ROOT, SIZE[scale - 1]);
             } else {

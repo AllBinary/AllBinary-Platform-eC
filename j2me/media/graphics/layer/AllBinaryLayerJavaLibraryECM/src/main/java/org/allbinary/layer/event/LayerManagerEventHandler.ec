@@ -71,9 +71,8 @@ public:
    virtual void fireEvent(AllBinaryEventObject eventObject)
    {
       EventStrings jtemp1;
-      int jtemp2;
-        index--; jtemp2 = index;
-        { int index; for (index = this.list.size(); jtemp2 >= 0; ) {
+        
+        { int index; for (index = this.list.size(); --index >= 0; ) {
             {
                 JR_Frame jtry1;
                 Throwable jrethrow1 = null;
@@ -100,14 +99,13 @@ public:
    virtual void fireDeleteEvent(AllBinaryEventObject eventObject)
    {
       EventStrings jtemp3;
-      int jtemp4;
       EventStrings jtemp5;
         BasicArrayList eventListenerInterfaceList;
         JObject eventListenerInterface;
         JObject layerManagerEventListenerInterface;
         int listenerIndex;
-        index--; jtemp4 = index;
-        { int index; for (index = this.list.size(); jtemp4 >= 0; ) {
+        
+        { int index; for (index = this.list.size(); --index >= 0; ) {
             {
                 JR_Frame jtry2;
                 Throwable jrethrow2 = null;

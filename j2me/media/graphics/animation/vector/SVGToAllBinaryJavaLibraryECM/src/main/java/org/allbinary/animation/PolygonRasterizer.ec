@@ -25,10 +25,10 @@ public:
         int pointCount;
         pointCount = PathParser_parsePath(svgPath, pathX, pathY, JR_len(pathX));
         { int i; for (i = 0; i < JR_len(pixelBuffer); i++) {
-            pixelBuffer[i] = 0xFFFFFFFF;
+            pixelBuffer[i] = ((int32_t) 0xFFFFFFFFu);
         } }
         jtemp1 = PolygonRasterizer_getInstance();
-        jtemp1.fillPolygon(pathX, pathY, pointCount, pixelBuffer, width, height, 0xFFFF00FF);
+        jtemp1.fillPolygon(pathX, pathY, pointCount, pixelBuffer, width, height, ((int32_t) 0xFFFF00FFu));
         return pixelBuffer;
    }
    virtual void fillPolygon(int * polyX, int * polyY, int numPoints, int * buffer, int width, int height, int colorRGB)

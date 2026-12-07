@@ -197,12 +197,13 @@ public:
       StringMaker jtemp4;
       StringMaker jtemp5;
       StringMaker jtemp6;
+      Integer jtemp7;
       SmallIntegerSingletonFactory jtemp8;
         jtemp8 = SmallIntegerSingletonFactory_getInstance();
-        
+        jtemp7 = jtemp8.getAt(index);
         jtemp6 = (StringMaker { }).jinit_StringMaker_0();
         jtemp5 = jtemp6.append(text);
-        jtemp4 = jtemp5.append(jtemp8.getAt(index).toString());
+        jtemp4 = jtemp5.append(jtemp7.toString());
         this.setText(jtemp4.toString());
         this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / ((float) value));
    }
@@ -211,12 +212,13 @@ public:
       StringMaker jtemp9;
       StringMaker jtemp10;
       StringMaker jtemp11;
+      Integer jtemp12;
       SmallIntegerSingletonFactory jtemp13;
         jtemp13 = SmallIntegerSingletonFactory_getInstance();
-        
+        jtemp12 = jtemp13.getAt(index);
         jtemp11 = (StringMaker { }).jinit_StringMaker_0();
         jtemp10 = jtemp11.append(text);
-        jtemp9 = jtemp10.append(jtemp13.getAt(index).toString());
+        jtemp9 = jtemp10.append(jtemp12.toString());
         this.setText(jtemp9.toString());
         PreLogUtil_put(this.text, this, this.ADD_PORTION);
         this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / ((float) value));
@@ -241,7 +243,7 @@ public:
    virtual void paint2(Graphics graphics)
    {
         this.myFontProcessor.process(graphics);
-        graphics.setColor_1(this.backgroundBasicColor.intValue());
+        graphics.setColor(this.backgroundBasicColor.intValue());
         graphics.fillRect(0, 0, this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight());
         this.gauge.paintXY(graphics, 0, 0);
         this.hasPainted = true;

@@ -85,7 +85,7 @@ public:
    {
       HighScoreNamePersistanceSingleton jtemp2;
         jtemp2 = HighScoreNamePersistanceSingleton_getInstance();
-        jtemp2.save_3(this.abeClientInformation, this.gameInfo, name);
+        jtemp2.save(this.abeClientInformation, this.gameInfo, name);
         this.highScore.setName(name);
    }
    virtual void saveHighScore()

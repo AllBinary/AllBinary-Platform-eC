@@ -40,14 +40,14 @@ public:
    LogUtil logUtil;
    JString registrationCode;
    JString NAME;
-   JString FILE;
+   JString FILE_;
 
    void jfields_RegistrationConfiguration()
    {
     this.logUtil = LogUtil_getInstance();
     this.registrationCode = JR_lit("No Registration Code");
     this.NAME = JR_lit("registrationid");
-    this.FILE = JR_lit("Registration.dat");
+    this.FILE_ = JR_lit("Registration.dat");
    }
    RegistrationConfiguration jinit_RegistrationConfiguration_0()
    {
@@ -61,7 +61,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             jtemp1 = FileFactory_getInstance();
-            if (jtemp1.isFile(this.FILE)) {
+            if (jtemp1.isFile(this.FILE_)) {
                 this.read();
             } else {
                 this.write();
@@ -93,7 +93,7 @@ public:
         DataInputStream dataInputStream;
         fileInputStreamFactory = FileStreamFactory_getInstance();
         jtemp2 = StringUtil_getInstance();
-        fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(jtemp2.EMPTY_STRING, this.FILE);
+        fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(jtemp2.EMPTY_STRING, this.FILE_);
         dataInputStream = (DataInputStream { }).jinit_DataInputStream_1(fileInputStream);
         this.setRegistrationCode(dataInputStream.readUTF());
         jtemp5 = (StringMaker { }).jinit_StringMaker_0();
@@ -123,7 +123,7 @@ public:
             this.logUtil.putF(jtemp7.toString(), this, JR_lit("write"));
             fileInputStreamFactory = FileStreamFactory_getInstance();
             jtemp10 = StringUtil_getInstance();
-            fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(jtemp10.EMPTY_STRING, this.FILE);
+            fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(jtemp10.EMPTY_STRING, this.FILE_);
             dataOutputStream = (AbDataOutputStream { }).jinit_AbDataOutputStream_1(fileOutputStream);
             dataOutputStream.writeUTF(this.getRegistrationCode());
             dataOutputStream.flush();

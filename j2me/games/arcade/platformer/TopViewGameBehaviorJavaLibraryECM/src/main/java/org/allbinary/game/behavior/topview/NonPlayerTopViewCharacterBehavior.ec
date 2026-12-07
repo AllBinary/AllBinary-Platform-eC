@@ -59,13 +59,14 @@ public:
    }
    virtual void terrainEvent(AllBinaryLayer layer, Direction direction, int x, int y, BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
    {
+      AllBinaryTiledLayer jtemp2;
       DirectionFactory jtemp3;
       DirectionFactory jtemp4;
       TerrainEventCircularStaticPool jtemp5;
       TerrainEventHandler jtemp6;
         int maxColumns;
-        
-        maxColumns = geographicMapInterfaceArray[0].getAllBinaryTiledLayer().getColumns();
+        jtemp2 = geographicMapInterfaceArray[0].getAllBinaryTiledLayer();
+        maxColumns = jtemp2.getColumns();
         if (geographicMapCellPosition.getColumn() > 0 && geographicMapCellPosition.getColumn() < maxColumns) {
             GeographicMapCellPosition nextTerrainGeographicMapCellPosition;
             BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;

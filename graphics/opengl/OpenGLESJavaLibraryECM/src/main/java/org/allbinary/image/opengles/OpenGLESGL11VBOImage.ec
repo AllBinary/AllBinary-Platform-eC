@@ -66,8 +66,8 @@ public:
         jinit_OpenGLESImage_3(image, bitmapFactory, textureFactory);
         jfields_OpenGLESGL11VBOImage();
         this.initVertices();
-        this.regionRectangleVertexFloatBuffer.put(FloatBuffer_wrap(this.regionRectangleFloatArray));
-        this.regionTextureVertexFloatBuffer.put(FloatBuffer_wrap(this.regionTextureRectangleFloatArray));
+        this.regionRectangleVertexFloatBuffer.putBuffer(FloatBuffer_wrap(this.regionRectangleFloatArray));
+        this.regionTextureVertexFloatBuffer.putBuffer(FloatBuffer_wrap(this.regionTextureRectangleFloatArray));
       }
       return this;
    }

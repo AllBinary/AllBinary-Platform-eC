@@ -66,7 +66,7 @@ public:
                 return this.BASIC_COLOR_ARRAY[index];
             }
         } }
-        ALPHA_MASK = 0xFF000000;
+        ALPHA_MASK = ((int32_t) 0xFF000000u);
         jtemp2 = StringUtil_getInstance();
         jtemp1 = BasicColorFactory_getInstance();
         basicColor = jtemp1.createInstanceAN(colorAsInt & ALPHA_MASK, colorAsInt & 0x00FFFFFF, jtemp2.EMPTY_STRING);

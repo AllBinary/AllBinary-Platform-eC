@@ -39,7 +39,7 @@ public:
     this.commonStateStrings = CommonStateStrings_getInstance();
     this.ALREADY_PLAYING = JR_lit("This is one song per music service");
     this.WAITING_FOR_MUSIC_TO_END = JR_lit("Waiting for music to end");
-    this.player = (NullAndroidCanvas_jclinit(), NullAndroidCanvas_NULL_MEDIA_PLAYER);
+    this.player = NullAndroidCanvas_NULL_MEDIA_PLAYER;
     this.songId = -1;
     this.leftVolume = -1;
     this.rightVolume = -1;
@@ -63,7 +63,7 @@ public:
    virtual void onDestroy()
    {
         this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.DESTROY);
-        if (this.player != (NullAndroidCanvas_jclinit(), NullAndroidCanvas_NULL_MEDIA_PLAYER)) {
+        if (this.player != NullAndroidCanvas_NULL_MEDIA_PLAYER) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.PAUSE);
             this.player.stop();
             this.player.reset();
@@ -72,14 +72,14 @@ public:
    }
    virtual void pause()
    {
-        if (this.player != (NullAndroidCanvas_jclinit(), NullAndroidCanvas_NULL_MEDIA_PLAYER)) {
+        if (this.player != NullAndroidCanvas_NULL_MEDIA_PLAYER) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.PAUSE);
             this.player.pause();
         }
    }
    virtual void resume()
    {
-        if (this.player != (NullAndroidCanvas_jclinit(), NullAndroidCanvas_NULL_MEDIA_PLAYER) && !this.player.isPlaying()) {
+        if (this.player != NullAndroidCanvas_NULL_MEDIA_PLAYER && !this.player.isPlaying()) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.RESUME);
             this.player.start();
         }
@@ -128,14 +128,14 @@ public:
         }
         if (this.songId != -1) {
             JR_gc();
-            if (this.player != (NullAndroidCanvas_jclinit(), NullAndroidCanvas_NULL_MEDIA_PLAYER) && this.player.isPlaying()) {
+            if (this.player != NullAndroidCanvas_NULL_MEDIA_PLAYER && this.player.isPlaying()) {
                 MediaPlayer player;
                 JObject runnable;
                 Thread thread;
                 player = this.player;
                 this.logUtil.putF(this.ALREADY_PLAYING, this, this.commonStateStrings.ON_START_COMMAND);
                 runnable = (BaseMusicService_MusicRunnable { }).jinit_BaseMusicService_MusicRunnable_3(this, player, intent);
-                thread = (Thread { }).jinit_Thread_1_Runnable(runnable);
+                thread = (Thread { }).jinit_Thread_1(runnable);
                 thread.start();
                 return;
             }
@@ -184,7 +184,7 @@ public:
                 if (setjmp(jtry1.buf) == 0) {
                 while (this.player.isPlaying()) {
                     logUtil.putF(this.baseMusicService.WAITING_FOR_MUSIC_TO_END, this, commonStateStrings.ON_START_COMMAND);
-                    Thread_sleep_1(1200);
+                    Thread_sleep(1200);
                 }
                 this.baseMusicService.onStartCommandIntent(this.intent);
                 JR_pop(&jtry1);

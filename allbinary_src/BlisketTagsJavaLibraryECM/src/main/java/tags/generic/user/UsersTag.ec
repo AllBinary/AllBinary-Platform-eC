@@ -44,6 +44,8 @@ public:
    }
    virtual int doStartTag()
    {
+      HashMap jtemp1;
+      JString jtemp2;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -52,10 +54,10 @@ public:
             this.setName(JR_lit("Generic Users View"));
             this.setObjectFile(JR_lit("views.generic.user.UsersValidationView"));
             if (this.getCommand() != null) {
-                
-                this.getPropertiesHashMap().put((UserRoleData_jclinit(), UserRoleData_NAME), this.role);
-                
-                if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
+                jtemp1 = this.getPropertiesHashMap();
+                jtemp1.put((UserRoleData_jclinit(), UserRoleData_NAME), this.role);
+                jtemp2 = this.getCommand();
+                if (jtemp2.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
                 } else {
                     JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("No Such View Command: ")), JR_ofObject(this.getCommand()))));
                 }

@@ -54,6 +54,7 @@ public:
    }
    virtual void run()
    {
+      TimeDelayHelper jtemp1;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -61,8 +62,8 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             AllBinaryGameCanvas allBinaryGameCanvas;
             allBinaryGameCanvas = this.allBinaryGameCanvas;
-            
-            allBinaryGameCanvas.getLoopTimeHelperP().setStartTime(this.gameTickTimeDelayHelper.setStartTime());
+            jtemp1 = allBinaryGameCanvas.getLoopTimeHelperP();
+            jtemp1.setStartTime(this.gameTickTimeDelayHelper.setStartTime());
             this.gameTickDisplayInfoSingleton.update();
             allBinaryGameCanvas.processGame();
             if (!allBinaryGameCanvas.isRunning() || allBinaryGameCanvas.isPaused()) {

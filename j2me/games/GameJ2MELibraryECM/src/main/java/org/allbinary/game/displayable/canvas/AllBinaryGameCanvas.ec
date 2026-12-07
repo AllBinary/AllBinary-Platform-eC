@@ -341,6 +341,8 @@ public:
    AllBinaryGameCanvas jinit_AllBinaryGameCanvas_5(JObject commandListener, AllBinaryGameLayerManager gameLayerManager, JObject highScoresFactoryInterface, BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface, bool buffered)
    {
       CanvasStrings jtemp2;
+      GameInfo jtemp3;
+      GameInfo jtemp4;
       DisplayChangeEventHandler jtemp5;
       {
         jtemp2 = CanvasStrings_getInstance();
@@ -350,9 +352,9 @@ public:
         this.gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface;
         this.init(gameLayerManager, buffered);
         this.highScoresFactoryInterface = highScoresFactoryInterface;
-        
-        
-        if (this.gameLayerManager.getGameInfo().getGameType() == this.gameTypeFactory.BOT || this.gameLayerManager.getGameInfo().getGameType() == this.gameTypeFactory.NONE) {
+        jtemp3 = this.gameLayerManager.getGameInfo();
+        jtemp4 = this.gameLayerManager.getGameInfo();
+        if (jtemp3.getGameType() == this.gameTypeFactory.BOT || jtemp4.getGameType() == this.gameTypeFactory.NONE) {
             this.gameBehavior = DemoGameBehavior_getInstance();
             this.menuBehavior = BaseMenuBehavior_getInstance();
         } else {
@@ -817,11 +819,12 @@ public:
    }
    virtual void updateTouch2()
    {
+      GameInfo jtemp32;
         Features features;
         features = Features_getInstance();
         if (features.isFeature(this.touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS)) {
-            
-            if (this.gameLayerManager.getGameInfo().getCurrentLevel() - this.getStartLevel() == 1) {
+            jtemp32 = this.gameLayerManager.getGameInfo();
+            if (jtemp32.getCurrentLevel() - this.getStartLevel() == 1) {
                 this.setTouchPaintableP(NullPaintable_getInstance());
             }
         }
@@ -839,6 +842,7 @@ public:
    }
    virtual void addCommands()
    {
+      GenericOperatingSystem jtemp33;
       OperatingSystemFactory jtemp34;
       TouchScreenFactory jtemp35;
       InGameFeatures jtemp36;
@@ -854,8 +858,8 @@ public:
         this.addCommand(myCommandsFactory.PAUSE_COMMAND);
         this.addCommand(gameCommandsFactory.QUIT_COMMAND);
         jtemp34 = OperatingSystemFactory_getInstance();
-        
-        isOverScan = jtemp34.getOperatingSystemInstance().isOverScan();
+        jtemp33 = jtemp34.getOperatingSystemInstance();
+        isOverScan = jtemp33.isOverScan();
         if (J2MEUtil_isHTML()) {
         } else if ((SWTUtil_jclinit(), SWTUtil_isSWT)) {
         } else if (!isOverScan) {
@@ -915,12 +919,13 @@ public:
    }
    virtual void updateScreenButtonPaintable2()
    {
+      GameInfo jtemp40;
         Features features;
         features = Features_getInstance();
         if (features.isFeature(this.touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS)) {
             this.setTouchPaintableP(this.getTouchButtonsPaintable());
-            
-            this.setStartLevel(this.gameLayerManager.getGameInfo().getCurrentLevel());
+            jtemp40 = this.gameLayerManager.getGameInfo();
+            this.setStartLevel(jtemp40.getCurrentLevel());
         } else if (features.isFeature(this.touchFeatureFactory.SHOW_SCREEN_BUTTONS)) {
             this.setTouchPaintableP(this.getTouchButtonsPaintable());
         } else if (features.isFeature(this.touchFeatureFactory.HIDE_SCREEN_BUTTONS)) {
@@ -992,10 +997,11 @@ public:
    }
    virtual void updateGameState()
    {
+      GameInfo jtemp47;
         GameAdState gameAdState;
         gameAdState = this.gameAdStateFactory.getCurrentInstance();
-        
-        gameAdState.processAdState(this.gameState, this.gameLayerManager.getGameInfo().getGameType());
+        jtemp47 = this.gameLayerManager.getGameInfo();
+        gameAdState.processAdState(this.gameState, jtemp47.getGameType());
         if (this.gameState != this.gameStateFactory.PLAYING_GAME_STATE) {
             gameAdState.processPageAdState();
         }
@@ -1208,15 +1214,16 @@ public:
    }
    virtual ABHashtable getCurrentStateHashtable()
    {
+      GameInfo jtemp72;
       StringMaker jtemp73;
       StringMaker jtemp74;
       StringMaker jtemp75;
         ABHashtable hashtable;
         int level;
         hashtable = this.stdUtil.createHashtable();
-        
-        level = this.gameLayerManager.getGameInfo().getCurrentLevel();
-        hashtable.put_2_ObjectObject((GameInfo_jclinit(), GameInfo_LEVEL_NAME).toString(), JR_ofInt(level));
+        jtemp72 = this.gameLayerManager.getGameInfo();
+        level = jtemp72.getCurrentLevel();
+        hashtable.put((GameInfo_jclinit(), GameInfo_LEVEL_NAME).toString(), JR_ofInt(level));
         jtemp75 = (StringMaker { }).jinit_StringMaker_0();
         jtemp74 = jtemp75.append(JR_lit("End: "));
         jtemp73 = jtemp74.append(this.stringUtil.toString1(hashtable));
@@ -1292,6 +1299,7 @@ public:
    }
    virtual int endProgress(bool isProgress)
    {
+      JObject jtemp76;
         int portion;
         portion = 30;
         if (isProgress && this.isMainCanvas()) {
@@ -1300,17 +1308,18 @@ public:
             myCommandsFactory = MyCommandsFactory_getInstance();
             progressCanvas = ProgressCanvasFactory_getInstance();
             progressCanvas.start();
-            
-            ((void (*)(void *, void *, void *))JR_method(this.getCustomCommandListener(), "commandAction"))(this.getCustomCommandListener(), myCommandsFactory.SET_DISPLAYABLE, progressCanvas);
+            jtemp76 = this.getCustomCommandListener();
+            ((void (*)(void *, void *, void *))JR_method(jtemp76, "commandAction"))(jtemp76, myCommandsFactory.SET_DISPLAYABLE, progressCanvas);
             portion = 4;
         }
         return portion;
    }
    virtual void processPlayingGame()
    {
+      AllBinarySensor jtemp77;
         this.cheatProcessor.update();
-        
-        this.sensorGameUpdateProcessor.getInputSensor().update();
+        jtemp77 = this.sensorGameUpdateProcessor.getInputSensor();
+        jtemp77.update();
         this.gameInputProcessor.process();
         this.gameLayerManager.process();
         this.startIntermissionProcessor.process();
@@ -1350,7 +1359,7 @@ public:
                 OpenGLImageSpecificFactory openGLImageSpecificFactory;
                 openGLImageSpecificFactory = OpenGLImageSpecificFactory_getInstance();
                 while (openGLImageSpecificFactory.updating) {
-                    Thread_sleep_1(this.YIELD_SLEEP);
+                    Thread_sleep(this.YIELD_SLEEP);
                 }
             }
         }
@@ -1370,12 +1379,12 @@ public:
             this.setCurrentThread();
             this.setRunning(true);
             if (this.getCustomCommandListener() == (NullCommandListener_jclinit(), NullCommandListener_NULL_COMMAND_LISTENER)) {
-                Thread_sleep_1(this.YIELD_SLEEP);
+                Thread_sleep(this.YIELD_SLEEP);
             }
             this.shouldWait();
             this.threadInit();
             if (this.getCustomCommandListener() == (NullCommandListener_jclinit(), NullCommandListener_NULL_COMMAND_LISTENER)) {
-                Thread_sleep_1(this.YIELD_SLEEP);
+                Thread_sleep(this.YIELD_SLEEP);
             }
             this.open();
             gameAdState = this.gameAdStateFactory.getCurrentInstance();
@@ -1441,6 +1450,7 @@ public:
    }
    virtual void setRunning(bool running)
    {
+      GameInfo jtemp81;
         RunnableCanvas::setRunning(running);
         {
             JR_Frame jtry7;
@@ -1452,8 +1462,8 @@ public:
             if (running) {
             } else {
                 if (features.isDefault(this.openGLFeatureFactory.OPENGL) || (SWTUtil_jclinit(), SWTUtil_isSWT)) {
-                    
-                    if (this.gameLayerManager.getGameInfo().getGameType() != this.gameTypeFactory.BOT) {
+                    jtemp81 = this.gameLayerManager.getGameInfo();
+                    if (jtemp81.getGameType() != this.gameTypeFactory.BOT) {
                         CurrentDisplayableFactory currentDisplayableFactory;
                         currentDisplayableFactory = CurrentDisplayableFactory_getInstance();
                         currentDisplayableFactory.clearRunnable();
@@ -1517,6 +1527,7 @@ public:
    }
    virtual void setHighScore2(JObject abeClientInformation, JString name, int64 score, bool autoSubmit, bool isLast)
    {
+      JObject jtemp89;
       GameCommandsFactory jtemp90;
       ThreadPool jtemp91;
         HighScore highScore;
@@ -1525,8 +1536,8 @@ public:
         textBox = (HighScoreTextBox { }).jinit_HighScoreTextBox_9(this.highScoresFactoryInterface, this.highScoresHelper, abeClientInformation, this.gameLayerManager.getGameInfo(), this.getCustomCommandListener(), name, highScore, this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor());
         if (isLast) {
             jtemp90 = GameCommandsFactory_getInstance();
-            
-            ((void (*)(void *, void *, void *))JR_method(this.getCustomCommandListener(), "commandAction"))(this.getCustomCommandListener(), jtemp90.SET_MENU_DISPLAYABLE, textBox);
+            jtemp89 = this.getCustomCommandListener();
+            ((void (*)(void *, void *, void *))JR_method(jtemp89, "commandAction"))(jtemp89, jtemp90.SET_MENU_DISPLAYABLE, textBox);
         }
         if (autoSubmit) {
             jtemp91 = SecondaryThreadPool_getInstance();

@@ -57,7 +57,7 @@ public:
    {
         this.fileOutputStream.write(buffer, offset, count);
    }
-   virtual void write_1_int(int b)
+   virtual void write_1(int b)
    {
         this.fileOutputStream.write(b);
    }

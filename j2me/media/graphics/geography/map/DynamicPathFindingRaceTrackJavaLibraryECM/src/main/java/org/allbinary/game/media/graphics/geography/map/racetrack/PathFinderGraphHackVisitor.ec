@@ -111,13 +111,14 @@ public:
    }
    void fixOverPassEdges(SimpleWeightedGraph graph)
    {
+      RaceTrackData jtemp1;
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
         RaceTrackGeographicMap raceTrackGeographicMap;
         CellPosition * CellPositionArray;
         geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
         raceTrackGeographicMap = ((RaceTrackGeographicMap)(this.geographicMapInterface));
-        
-        CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
+        jtemp1 = raceTrackGeographicMap.getRaceTrackData();
+        CellPositionArray = jtemp1.getOverPassGeographicMapCellPositionArray();
         { int index; for (index = JR_len(CellPositionArray) - 1; index >= 0; index--) {
             CellPosition overPassGeographicMapCellPosition;
             GeographicMapCellPosition underPassGeographicMapCellPosition;
@@ -155,13 +156,14 @@ public:
    }
    void removeOverPassEdges(BasicArrayList pathList)
    {
+      RaceTrackData jtemp3;
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
         RaceTrackGeographicMap raceTrackGeographicMap;
         CellPosition * CellPositionArray;
         geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
         raceTrackGeographicMap = ((RaceTrackGeographicMap)(this.geographicMapInterface));
-        
-        CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
+        jtemp3 = raceTrackGeographicMap.getRaceTrackData();
+        CellPositionArray = jtemp3.getOverPassGeographicMapCellPositionArray();
         { int index; for (index = JR_len(CellPositionArray) - 1; index >= 0; index--) {
             CellPosition overPassGeographicMapCellPosition;
             GeographicMapCellPosition underPassGeographicMapCellPosition;
@@ -176,8 +178,9 @@ public:
    }
    virtual bool isValid_1_GraphPath(GraphPath graphPath)
    {
-        
-        if (graphPath.getEdgeList().size() > this.edgeMinimum && graphPath.getWeight() < this.maxPathWeight && graphPath.getWeight() > this.minPathWeight) {
+      BasicArrayList jtemp4;
+        jtemp4 = graphPath.getEdgeList();
+        if (jtemp4.size() > this.edgeMinimum && graphPath.getWeight() < this.maxPathWeight && graphPath.getWeight() > this.minPathWeight) {
             return true;
         } else {
             return false;

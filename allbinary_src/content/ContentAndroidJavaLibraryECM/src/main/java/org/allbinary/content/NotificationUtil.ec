@@ -61,7 +61,7 @@ public:
         if (SDK_VERSION > 22) {
             this.notificationBuilder = (NotificationBuilderAPI23 { }).jinit_NotificationBuilderAPI23_0();
         } else {
-            this.notificationBuilder = (NotificationBuilder_jclinit(), NotificationBuilder_NULL_NOTIFICATION_BUILDER);
+            this.notificationBuilder = NotificationBuilder_NULL_NOTIFICATION_BUILDER;
         }
       }
       return this;

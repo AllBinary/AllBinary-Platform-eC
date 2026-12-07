@@ -52,13 +52,12 @@ public:
    }
    virtual void clear()
    {
-      int jtemp2;
         BasicEventHandler displayChangeEventHandler;
         JObject displayChangeEventListener;
         displayChangeEventHandler = DisplayChangeEventHandler_getInstance();
         displayChangeEventListener = null;
-        index--; jtemp2 = index;
-        { int index; for (index = this.list.size(); jtemp2 >= 0; ) {
+        
+        { int index; for (index = this.list.size(); --index >= 0; ) {
             displayChangeEventListener = ((JObject)(this.list.objectArray[index]));
             displayChangeEventHandler.removeListener(displayChangeEventListener);
         } }

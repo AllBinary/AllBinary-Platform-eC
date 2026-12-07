@@ -41,32 +41,39 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp1;
+      JString jtemp2;
+      JString jtemp3;
+      JString jtemp4;
+      JString jtemp5;
+      JString jtemp6;
+      JString jtemp7;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             if (this.getCommand() != null) {
-                
-                if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
+                jtemp1 = this.getCommand();
+                if (jtemp1.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.ViewShippingAddressesView"));
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_EDIT)) == 0) {
+                } else if (jtemp2.compareTo((GLOBALS2_jclinit(), GLOBALS2_EDIT)) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.EditShippingAddressesView"));
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_NEW)) == 0) {
+                } else if (jtemp3.compareTo((GLOBALS2_jclinit(), GLOBALS2_NEW)) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.NewShippingAddressesView"));
-                } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
+                } else if (jtemp4.compareTo(this.commonStrings.INSERT) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.AddShippingAddressesView"));
-                } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
+                } else if (jtemp5.compareTo(this.commonStrings.DELETE) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.DeleteShippingAddressesView"));
-                } else if (this.getCommand().compareTo((ShippingAddressData_jclinit(), ShippingAddressData_SELECT)) == 0) {
+                } else if (jtemp6.compareTo((ShippingAddressData_jclinit(), ShippingAddressData_SELECT)) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.SelectShippingAddressesView"));
-                } else if (this.getCommand().compareTo((ShippingAddressData_jclinit(), ShippingAddressData_SETTOBILLINGADDRESS)) == 0) {
+                } else if (jtemp7.compareTo((ShippingAddressData_jclinit(), ShippingAddressData_SETTOBILLINGADDRESS)) == 0) {
                     this.setName(JR_lit("Basic Shipping Address View"));
                     this.setObjectFile(JR_lit("views.generic.address.shipping.SetShippingAddressesView"));
                 } else {

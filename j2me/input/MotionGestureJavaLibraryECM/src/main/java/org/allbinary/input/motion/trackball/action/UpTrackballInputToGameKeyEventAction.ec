@@ -32,12 +32,13 @@ public:
    UpTrackballInputToGameKeyEventAction jinit_UpTrackballInputToGameKeyEventAction_0()
    {
       TrackballMotionGestureFactory jtemp3;
+      PersistentInputMapping jtemp4;
       PlatformInputMappingFactory jtemp5;
       {
         jtemp5 = PlatformInputMappingFactory_getInstance();
         jtemp3 = TrackballMotionGestureFactory_getInstance();
-        
-        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Up Action"), jtemp3.UP, jtemp5.getPersistentInputMappingInstance().getInputMapping());
+        jtemp4 = jtemp5.getPersistentInputMappingInstance();
+        jinit_GameKeyCompleteMotionGestureInputEvent_3(JR_lit("Up Action"), jtemp3.UP, jtemp4.getInputMapping());
       }
       return this;
    }

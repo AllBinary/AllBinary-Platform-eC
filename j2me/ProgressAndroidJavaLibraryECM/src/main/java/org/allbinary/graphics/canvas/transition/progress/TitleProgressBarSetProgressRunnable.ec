@@ -51,7 +51,7 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            ((void (*)(void *, int, void *))JR_method(this.midletActivity, "onSetProgress"))(this.midletActivity, ((int) this.progressCanvas.getValue()), this.progressCanvas.getText());
+            this.midletActivity.onSetProgress(((int) this.progressCanvas.getValue()), this.progressCanvas.getText());
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

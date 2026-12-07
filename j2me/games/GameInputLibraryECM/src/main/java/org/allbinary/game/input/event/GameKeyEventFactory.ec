@@ -58,17 +58,15 @@ public:
    virtual void init()
    {
       InputFactory jtemp4;
-      int jtemp5;
-      int jtemp6;
         NullUtil nullUtil;
         int size;
         nullUtil = NullUtil_getInstance();
         jtemp4 = InputFactory_getInstance();
         size = jtemp4.MAX;
-        index--; jtemp6 = index;
-        { int index; for (index = this.MAX_SOURCES; jtemp6 >= 0; ) {
-            index2--; jtemp5 = index2;
-            { int index2; for (index2 = size; jtemp5 >= 0; ) {
+        
+        { int index; for (index = this.MAX_SOURCES; --index >= 0; ) {
+            
+            { int index2; for (index2 = size; --index2 >= 0; ) {
                 this.ARRAY[index][index2] = GameKeyEvent_createEvent(nullUtil.NULL_OBJECT, index, index2);
             } }
         } }

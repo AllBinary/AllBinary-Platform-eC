@@ -47,14 +47,15 @@ public:
    }
    virtual Node toXmlNode(Document document)
    {
+      BasicArrayList jtemp1;
         Node node;
         JObject storeThemeCategoryInterface;
         ThemeValidation * themeValidationArray;
         int size;
         node = CategoryView::toXmlNode(document);
         storeThemeCategoryInterface = ((JObject)(this.getCategoryInterface()));
-        
-        themeValidationArray = ((ThemeValidation *)(((BasicArrayList)((void * (*)(void *))JR_method(storeThemeCategoryInterface, "getThemes"))(storeThemeCategoryInterface)).toArray()));
+        jtemp1 = ((BasicArrayList)((void * (*)(void *))JR_method(storeThemeCategoryInterface, "getThemes"))(storeThemeCategoryInterface));
+        themeValidationArray = ((ThemeValidation *)(jtemp1.toArray()));
         Arrays_sort(themeValidationArray, (ThemeComparator { }).jinit_ThemeComparator_0());
         size = JR_len(themeValidationArray);
         { int index; for (index = 0; index < size; index++) {

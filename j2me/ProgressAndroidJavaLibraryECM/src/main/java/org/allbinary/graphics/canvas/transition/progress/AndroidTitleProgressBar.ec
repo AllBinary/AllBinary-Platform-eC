@@ -36,7 +36,7 @@ public:
    AndroidTitleProgressBar_DismissTitleProgressBarRunnable dismissTitleProgressBarRunnable;
    AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable progressDialogPortionSetProgressRunnable;
    AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable progressDialogSetProgressRunnable;
-   JObject progressActivity;
+   ProgressActivityInterface progressActivity;
    int portion;
 
    void jfields_AndroidTitleProgressBar()
@@ -45,7 +45,7 @@ public:
     this.dismissTitleProgressBarRunnable = (AndroidTitleProgressBar_DismissTitleProgressBarRunnable { }).jinit_AndroidTitleProgressBar_DismissTitleProgressBarRunnable_1(this);
     this.progressDialogPortionSetProgressRunnable = (AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable { }).jinit_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable_1(this);
     this.progressDialogSetProgressRunnable = (AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable { }).jinit_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable_1(this);
-    this.progressActivity = (NullProgressActivity_jclinit(), NullProgressActivity_NULL_PROGRESS_ACTIVITY);
+    this.progressActivity = NullProgressActivity_NULL_PROGRESS_ACTIVITY;
     this.portion = 0;
    }
    AndroidTitleProgressBar jinit_AndroidTitleProgressBar_3(JString title, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
@@ -56,13 +56,13 @@ public:
       }
       return this;
    }
-   virtual void init(JObject activity)
+   virtual void init(ProgressActivityInterface activity)
    {
         this.progressActivity = activity;
    }
    virtual bool isInitialized()
    {
-        if (this.progressActivity != (NullProgressActivity_jclinit(), NullProgressActivity_NULL_PROGRESS_ACTIVITY)) {
+        if (this.progressActivity != NullProgressActivity_NULL_PROGRESS_ACTIVITY) {
             return true;
         } else {
             return false;
@@ -77,7 +77,7 @@ public:
             if (setjmp(jtry5.buf) == 0) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START_METHOD_NAME);
             ProgressCanvas::start();
-            ((void (*)(void *, void *))JR_method(this.progressActivity, "runOnUiThread"))(this.progressActivity, this.showTitleProgressBarRunnable);
+            this.progressActivity.runOnUiThread(this.showTitleProgressBarRunnable);
             JR_pop(&jtry5);
             } else {
             Throwable jcaught5 = jtry5.exception;
@@ -98,7 +98,7 @@ public:
             JR_push(&jtry6);
             if (setjmp(jtry6.buf) == 0) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.END_METHOD_NAME);
-            ((void (*)(void *, void *))JR_method(this.progressActivity, "runOnUiThread"))(this.progressActivity, this.dismissTitleProgressBarRunnable);
+            this.progressActivity.runOnUiThread(this.dismissTitleProgressBarRunnable);
             ProgressCanvas::end();
             JR_pop(&jtry6);
             } else {
@@ -121,7 +121,7 @@ public:
             if (setjmp(jtry7.buf) == 0) {
             ProgressCanvas::addPortion(value, text, index);
             this.portion = value;
-            ((void (*)(void *, void *))JR_method(this.progressActivity, "runOnUiThread"))(this.progressActivity, this.progressDialogPortionSetProgressRunnable);
+            this.progressActivity.runOnUiThread(this.progressDialogPortionSetProgressRunnable);
             JR_pop(&jtry7);
             } else {
             Throwable jcaught7 = jtry7.exception;
@@ -143,7 +143,7 @@ public:
             if (setjmp(jtry8.buf) == 0) {
             ProgressCanvas::addNormalPortion(value, text);
             this.portion = value;
-            ((void (*)(void *, void *))JR_method(this.progressActivity, "runOnUiThread"))(this.progressActivity, this.progressDialogPortionSetProgressRunnable);
+            this.progressActivity.runOnUiThread(this.progressDialogPortionSetProgressRunnable);
             JR_pop(&jtry8);
             } else {
             Throwable jcaught8 = jtry8.exception;
@@ -164,7 +164,7 @@ public:
             JR_push(&jtry9);
             if (setjmp(jtry9.buf) == 0) {
             ProgressCanvas::setValue(value);
-            ((void (*)(void *, void *))JR_method(this.progressActivity, "runOnUiThread"))(this.progressActivity, this.progressDialogSetProgressRunnable);
+            this.progressActivity.runOnUiThread(this.progressDialogSetProgressRunnable);
             JR_pop(&jtry9);
             } else {
             Throwable jcaught9 = jtry9.exception;
@@ -223,7 +223,7 @@ public:
                 if (setjmp(jtry1.buf) == 0) {
                 int value;
                 value = ((int) this.androidTitleProgressBar.getValue());
-                ((void (*)(void *, int))JR_method(this.androidTitleProgressBar.progressActivity, "onTitleProgressBarSetProgress"))(this.androidTitleProgressBar.progressActivity, value);
+                this.androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress(value);
                 JR_pop(&jtry1);
                 } else {
                 Throwable jcaught1 = jtry1.exception;
@@ -276,7 +276,7 @@ public:
                 if (setjmp(jtry2.buf) == 0) {
                 int value;
                 value = ((int) (this.androidTitleProgressBar.getValue() + this.androidTitleProgressBar.getMaxValue() / this.androidTitleProgressBar.portion));
-                ((void (*)(void *, int))JR_method(this.androidTitleProgressBar.progressActivity, "onTitleProgressBarSetProgress"))(this.androidTitleProgressBar.progressActivity, value);
+                this.androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress(value);
                 JR_pop(&jtry2);
                 } else {
                 Throwable jcaught2 = jtry2.exception;
@@ -329,7 +329,7 @@ public:
                 if (setjmp(jtry3.buf) == 0) {
                 int maxValue;
                 maxValue = ((int) this.androidTitleProgressBar.getMaxValue());
-                ((void (*)(void *, int, bool))JR_method(this.androidTitleProgressBar.progressActivity, "onShowTitleProgressBar"))(this.androidTitleProgressBar.progressActivity, maxValue, false);
+                this.androidTitleProgressBar.progressActivity.onShowTitleProgressBar(maxValue, false);
                 JR_pop(&jtry3);
                 } else {
                 Throwable jcaught3 = jtry3.exception;
@@ -380,7 +380,7 @@ public:
                 Throwable jrethrow4 = null;
                 JR_push(&jtry4);
                 if (setjmp(jtry4.buf) == 0) {
-                ((void (*)(void *))JR_method(this.androidTitleProgressBar.progressActivity, "onDismissTitleProgressBar"))(this.androidTitleProgressBar.progressActivity);
+                this.androidTitleProgressBar.progressActivity.onDismissTitleProgressBar();
                 JR_pop(&jtry4);
                 } else {
                 Throwable jcaught4 = jtry4.exception;

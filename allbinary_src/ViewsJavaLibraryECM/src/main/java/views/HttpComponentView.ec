@@ -93,6 +93,7 @@ public:
    }
    virtual Document toXmlDoc()
    {
+      Node jtemp2;
       JObject jtemp3;
       LogConfigTypeFactory jtemp4;
         {
@@ -105,8 +106,8 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 JObject domNodeInterface;
                 domNodeInterface = ((JObject)(this.domNodeInterfaceVector.get_(index)));
-                
-                ((Node)((void * (*)(void *))JR_method(this.transformDocumentInterface, "getBaseNode"))(this.transformDocumentInterface)).appendChild(((Node)((void * (*)(void *, void *))JR_method(domNodeInterface, "toXmlNode"))(domNodeInterface, ((Document)((void * (*)(void *))JR_method(this.transformDocumentInterface, "getDoc"))(this.transformDocumentInterface)))));
+                jtemp2 = ((Node)((void * (*)(void *))JR_method(this.transformDocumentInterface, "getBaseNode"))(this.transformDocumentInterface));
+                jtemp2.appendChild(((Node)((void * (*)(void *, void *))JR_method(domNodeInterface, "toXmlNode"))(domNodeInterface, ((Document)((void * (*)(void *))JR_method(this.transformDocumentInterface, "getDoc"))(this.transformDocumentInterface)))));
             } }
             jtemp3 = this.getTransformDocumentInterface();
             { Document jreturnValue = ((Document)((void * (*)(void *))JR_method(jtemp3, "getDoc"))(jtemp3)); JR_pop(&jtry1); return jreturnValue; }
@@ -129,7 +130,9 @@ public:
    virtual Document getDoc()
    {
       JObject jtemp5;
+      Document jtemp6;
       JObject jtemp7;
+      Node jtemp8;
       JObject jtemp9;
       JObject jtemp10;
         Document document;
@@ -140,12 +143,12 @@ public:
         if (node != null) {
             Node dataNode;
             jtemp7 = this.getTransformDocumentInterface();
-            
-            dataNode = ((Document)((void * (*)(void *))JR_method(jtemp7, "getDoc"))(jtemp7)).importNode(node, true);
+            jtemp6 = ((Document)((void * (*)(void *))JR_method(jtemp7, "getDoc"))(jtemp7));
+            dataNode = jtemp6.importNode(node, true);
             if (dataNode != null) {
                 jtemp9 = this.getTransformDocumentInterface();
-                
-                ((Node)((void * (*)(void *))JR_method(jtemp9, "getBaseNode"))(jtemp9)).appendChild(dataNode);
+                jtemp8 = ((Node)((void * (*)(void *))JR_method(jtemp9, "getBaseNode"))(jtemp9));
+                jtemp8.appendChild(dataNode);
             }
         }
         jtemp10 = this.getTransformDocumentInterface();

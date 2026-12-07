@@ -63,6 +63,7 @@ public:
    }
    virtual JString insert()
    {
+      DownloadItemsEntity jtemp1;
       DownloadItemsEntityFactory jtemp2;
       LogConfigTypeFactory jtemp3;
       LogConfigTypeFactory jtemp4;
@@ -75,9 +76,9 @@ public:
             JString success;
             vector = this.downloadableItem.toVector();
             jtemp2 = DownloadItemsEntityFactory_getInstance();
-            
-            jtemp2.getDownloadItemsEntityInstance().insert(vector);
-            success = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Successfully inserted ")), JR_ofString(this.downloadableItem.getId()))), JR_ofString(JR_lit(" into downloaditems table")));
+            jtemp1 = jtemp2.getDownloadItemsEntityInstance();
+            jtemp1.insert(vector);
+            success = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Successfully inserted ")), JR_ofObject(this.downloadableItem.getId()))), JR_ofString(JR_lit(" into downloaditems table")));
             jtemp3 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("insert()"));
@@ -89,7 +90,7 @@ public:
             if (JR_isA(jcaught1, class(Exception))) {
             Exception e = (Exception)jcaught1;
             JString error;
-            error = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Failed to insert ")), JR_ofString(this.downloadableItem.getId()))), JR_ofString(JR_lit(" into downloaditems table")));
+            error = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Failed to insert ")), JR_ofObject(this.downloadableItem.getId()))), JR_ofString(JR_lit(" into downloaditems table")));
             jtemp4 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp4.SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("inserts()"), e);
@@ -103,6 +104,7 @@ public:
    }
    virtual JString delete_()
    {
+      DownloadItemsEntity jtemp5;
       DownloadItemsEntityFactory jtemp6;
       LogConfigTypeFactory jtemp7;
       LogConfigTypeFactory jtemp8;
@@ -113,8 +115,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             JString success;
             jtemp6 = DownloadItemsEntityFactory_getInstance();
-            
-            jtemp6.getDownloadItemsEntityInstance().delete_(this.downloadableItem.getId());
+            jtemp5 = jtemp6.getDownloadItemsEntityInstance();
+            jtemp5.delete_(this.downloadableItem.getId());
             success = JR_lit("Successfully deleted");
             jtemp7 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.SQLTAGS)) {
@@ -141,6 +143,7 @@ public:
    }
    virtual JString update()
    {
+      DownloadItemsEntity jtemp9;
       DownloadItemsEntityFactory jtemp10;
       LogConfigTypeFactory jtemp11;
       CommonSeps jtemp12;
@@ -155,12 +158,12 @@ public:
             success = JR_lit("Update Successful");
             values = this.downloadableItem.toHashMap();
             jtemp10 = DownloadItemsEntityFactory_getInstance();
-            
-            jtemp10.getDownloadItemsEntityInstance().update(values);
+            jtemp9 = jtemp10.getDownloadItemsEntityInstance();
+            jtemp9.update(values);
             jtemp11 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.SQLTAGS)) {
                 jtemp12 = CommonSeps_getInstance();
-                this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(this.downloadableItem.getId()), JR_ofString(jtemp12.SPACE))), JR_ofString(success)), this, JR_lit("update()"));
+                this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofObject(this.downloadableItem.getId()), JR_ofString(jtemp12.SPACE))), JR_ofString(success)), this, JR_lit("update()"));
             }
             { JString jreturnValue = success; JR_pop(&jtry3); return jreturnValue; }
             JR_pop(&jtry3);
@@ -169,7 +172,7 @@ public:
             if (JR_isA(jcaught3, class(Exception))) {
             Exception e = (Exception)jcaught3;
             JString error;
-            error = JR_concat(JR_ofString(JR_lit("Failed to update: ")), JR_ofString(this.downloadableItem.getId()));
+            error = JR_concat(JR_ofString(JR_lit("Failed to update: ")), JR_ofObject(this.downloadableItem.getId()));
             jtemp13 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("update()"), e);

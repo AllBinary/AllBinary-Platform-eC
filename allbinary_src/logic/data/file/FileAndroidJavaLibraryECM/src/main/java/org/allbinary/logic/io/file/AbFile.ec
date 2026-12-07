@@ -138,23 +138,23 @@ public:
    }
    virtual JString * list()
    {
-        return this.file.list();
+        return this.file.list_0();
    }
    virtual JString * listWithFilter(JObject filter)
    {
-        return this.file.list(filter);
+        return this.file.list_1(filter);
    }
    virtual JObject * listFiles()
    {
-        return ((JObject *)(this.file.listFiles()));
+        return ((JObject *)(this.file.listFiles_0()));
    }
    virtual JObject * listFilesFileNameFilter(JObject filter)
    {
-        return ((JObject *)(this.file.listFiles(filter)));
+        return ((JObject *)(this.file.listFiles_1(filter)));
    }
    virtual JObject * listFilesFileFilter(JObject filter)
    {
-        return ((JObject *)(this.file.listFiles(filter)));
+        return ((JObject *)(this.file.listFiles_1(filter)));
    }
    virtual bool mkdir()
    {

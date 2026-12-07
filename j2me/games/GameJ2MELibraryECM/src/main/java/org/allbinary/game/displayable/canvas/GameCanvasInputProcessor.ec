@@ -53,6 +53,7 @@ public:
 
    void jfields_GameCanvasInputProcessor()
    {
+      PersistentInputMapping jtemp1;
       PlatformInputMappingFactory jtemp2;
       GameKeyFactory jtemp3;
     this.logUtil = LogUtil_getInstance();
@@ -61,8 +62,8 @@ public:
     this.downKeyEventHandler = DownKeyEventHandler_getInstance();
     this.smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
     jtemp2 = PlatformInputMappingFactory_getInstance();
-    
-    this.inputToGameKeyMapping = jtemp2.getPersistentInputMappingInstance().getInputMapping();
+    jtemp1 = jtemp2.getPersistentInputMappingInstance();
+    this.inputToGameKeyMapping = jtemp1.getInputMapping();
     jtemp3 = GameKeyFactory_getInstance();
     this.NONE = jtemp3.NONE;
     this.gameKeyEventFactory = GameKeyEventFactory_getInstance();
@@ -82,6 +83,8 @@ public:
       StringMaker jtemp4;
       StringMaker jtemp5;
       StringMaker jtemp6;
+      DownGameKeyEventHandlerBase jtemp7;
+      DownKeyEventHandlerBase jtemp8;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -94,8 +97,8 @@ public:
                 GameKeyEvent gameKeyEvent;
                 gameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this.allBinaryGameCanvas, gameKey);
                 this.downGameKeyEventHandler.fireEvent(gameKeyEvent);
-                
-                this.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
+                jtemp7 = this.downGameKeyEventHandler.getInstanceForDevice(deviceId);
+                jtemp7.fireEvent(gameKeyEvent);
             } else {
                 jtemp6 = (StringMaker { }).jinit_StringMaker_0();
                 jtemp5 = jtemp6.append(this.gameInputStrings.NO_KEY);
@@ -104,8 +107,8 @@ public:
             }
             keyCodeAsInteger = this.smallIntegerSingletonFactory.getAtNoThrow(keyCode);
             this.downKeyEventHandler.fireEventI(keyCodeAsInteger);
-            
-            this.downKeyEventHandler.getInstanceForDevice(deviceId).fireEventI(keyCodeAsInteger);
+            jtemp8 = this.downKeyEventHandler.getInstanceForDevice(deviceId);
+            jtemp8.fireEventI(keyCodeAsInteger);
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -127,6 +130,7 @@ public:
       StringMaker jtemp9;
       StringMaker jtemp10;
       StringMaker jtemp11;
+      UpGameKeyEventHandlerBase jtemp12;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -140,8 +144,8 @@ public:
                 gameKeyEventSourceInterface = ((JObject)(canvas));
                 gameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey);
                 this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
-                
-                this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
+                jtemp12 = this.upGameKeyEventHandler.getInstanceForDevice(deviceId);
+                jtemp12.fireEvent(gameKeyEvent);
             } else {
                 jtemp11 = (StringMaker { }).jinit_StringMaker_0();
                 jtemp10 = jtemp11.append(this.gameInputStrings.NO_KEY);

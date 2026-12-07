@@ -48,7 +48,7 @@ public:
       {
         this.setText(text);
         this.setLabel(label);
-        (GameConfigurationTextInput_jclinit(), GameConfigurationTextInput_hashtable).put_2_ObjectObject(this.getLabel(), this);
+        (GameConfigurationTextInput_jclinit(), GameConfigurationTextInput_hashtable).put(this.getLabel(), this);
       }
       return this;
    }

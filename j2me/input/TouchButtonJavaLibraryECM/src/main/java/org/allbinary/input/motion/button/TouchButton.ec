@@ -162,13 +162,15 @@ void TouchButton_jclinit()
 
 TouchButton TouchButton_createButton(TouchButtonInput touchButtonInput, TouchButtonResource touchButtonResource, Rectangle rawRectangle, CellPosition cellPosition, int xBorder, int yBorder)
 {
+      JObject jtemp1;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp2;
+      JObject jtemp3;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp4;
         jtemp2 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         jtemp4 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
-        
-        
-        return (TouchButton { }).jinit_TouchButton_7(touchButtonInput, ((Animation)((void * (*)(void *, int))JR_method(jtemp2.get_(touchButtonResource.RESOURCE), "getInstance1"))(jtemp2.get_(touchButtonResource.RESOURCE), 0)), ((Animation)((void * (*)(void *, int))JR_method(jtemp4.get_(touchButtonResource.HINT), "getInstance1"))(jtemp4.get_(touchButtonResource.HINT), 0)), rawRectangle, cellPosition, xBorder, yBorder);
+        jtemp1 = jtemp2.get_(touchButtonResource.RESOURCE);
+        jtemp3 = jtemp4.get_(touchButtonResource.HINT);
+        return (TouchButton { }).jinit_TouchButton_7(touchButtonInput, ((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, 0)), ((Animation)((void * (*)(void *, int))JR_method(jtemp3, "getInstance1"))(jtemp3, 0)), rawRectangle, cellPosition, xBorder, yBorder);
 }
 
 

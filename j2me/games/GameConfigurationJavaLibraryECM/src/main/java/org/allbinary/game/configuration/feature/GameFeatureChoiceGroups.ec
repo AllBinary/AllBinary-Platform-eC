@@ -50,7 +50,7 @@ public:
    }
    virtual void add(JString name, BasicArrayList list)
    {
-        this.hashtable.put_2_ObjectObject(name, list);
+        this.hashtable.put(name, list);
    }
 };
 

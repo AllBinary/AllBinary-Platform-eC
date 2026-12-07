@@ -43,13 +43,14 @@ public:
    virtual void init(JObject abeClientInformation)
    {
       J2MEKeyFactory jtemp2;
+      InputToGameKeyMapping jtemp3;
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT);
         jtemp2 = J2MEKeyFactory_getInstance();
         jtemp2.init();
         PersistentInputMapping::init(abeClientInformation);
         if (this.getTotalMapped() == 0 || this.isDefaultNew()) {
-            
-            this.getInputMapping().addMapping(this.getDefault());
+            jtemp3 = this.getInputMapping();
+            jtemp3.addMapping(this.getDefault());
             this.save(abeClientInformation);
         }
    }

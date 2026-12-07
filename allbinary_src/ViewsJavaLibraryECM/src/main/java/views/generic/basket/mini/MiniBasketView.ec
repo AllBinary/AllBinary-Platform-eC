@@ -57,6 +57,11 @@ public:
    }
    virtual Node toXmlNode(Document document)
    {
+      JObject jtemp1;
+      WeblisketSession jtemp2;
+      Integer jtemp3;
+      JString jtemp4;
+      Money jtemp5;
       LogConfigTypeFactory jtemp6;
         {
             JR_Frame jtry1;
@@ -71,21 +76,21 @@ public:
             Node totalWeightTextNode;
             Node subTotalNode;
             Node subTotalTextNode;
-            
-            
-            basketInterface = this.getWeblisketSession().getOrder().getBasket();
+            jtemp2 = this.getWeblisketSession();
+            jtemp1 = jtemp2.getOrder();
+            basketInterface = ((JObject)((void * (*)(void *))JR_method(jtemp1, "getBasket"))(jtemp1));
             basketNode = document.createElement((BasketData_jclinit(), BasketData_BASKET));
             totalNumberNode = document.createElement((SearchData_jclinit(), SearchData_TOTAL_NUMBER_ITEMS));
-            
-            totalNumberTextNode = document.createTextNode(((Integer)((void * (*)(void *))JR_method(basketInterface, "getNumberOfItems"))(basketInterface)).toString());
+            jtemp3 = ((Integer)((void * (*)(void *))JR_method(basketInterface, "getNumberOfItems"))(basketInterface));
+            totalNumberTextNode = document.createTextNode(jtemp3.toString());
             totalNumberNode.appendChild(totalNumberTextNode);
             totalWeightNode = document.createElement((BasketData_jclinit(), BasketData_TOTALWEIGHT));
-            
-            totalWeightTextNode = document.createTextNode(((JString)((void * (*)(void *))JR_method(basketInterface, "getTotalWeight"))(basketInterface)).toString());
+            jtemp4 = ((JString)((void * (*)(void *))JR_method(basketInterface, "getTotalWeight"))(basketInterface));
+            totalWeightTextNode = document.createTextNode(jtemp4.toString());
             totalWeightNode.appendChild(totalWeightTextNode);
             subTotalNode = document.createElement((BasketData_jclinit(), BasketData_SUBTOTAL));
-            
-            subTotalTextNode = document.createTextNode(((Money)((void * (*)(void *))JR_method(basketInterface, "getSubTotal"))(basketInterface)).toString());
+            jtemp5 = ((Money)((void * (*)(void *))JR_method(basketInterface, "getSubTotal"))(basketInterface));
+            subTotalTextNode = document.createTextNode(jtemp5.toString());
             subTotalNode.appendChild(subTotalTextNode);
             basketNode.appendChild(totalNumberNode);
             basketNode.appendChild(totalWeightNode);

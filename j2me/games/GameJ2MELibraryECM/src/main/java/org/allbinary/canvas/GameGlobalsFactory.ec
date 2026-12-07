@@ -35,7 +35,7 @@ public:
    {
       PointFactory jtemp1;
     this.newCanvas = true;
-    this.newDisplaybleTime = ((int64) (Integer_jclinit(), Integer_MIN_VALUE));
+    this.newDisplaybleTime = ((int64) Integer_MIN_VALUE);
     jtemp1 = PointFactory_getInstance();
     this.point = jtemp1.ZERO_ZERO;
    }

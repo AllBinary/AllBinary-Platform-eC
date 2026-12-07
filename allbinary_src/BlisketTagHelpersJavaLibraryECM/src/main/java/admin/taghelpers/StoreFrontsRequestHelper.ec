@@ -83,6 +83,7 @@ public:
    }
    virtual JString update()
    {
+      StoreFrontsEntity jtemp1;
       StoreFrontsEntityFactory jtemp2;
       LogConfigTypeFactory jtemp3;
       LogConfigTypeFactory jtemp4;
@@ -96,8 +97,8 @@ public:
             success = JR_lit("Updated Successfully");
             hashMapData = ((HashMap)((void * (*)(void *))JR_method(this.modifyingStoreFrontInterface, "toHashMap"))(this.modifyingStoreFrontInterface));
             jtemp2 = StoreFrontsEntityFactory_getInstance();
-            
-            jtemp2.getStoreFrontsEntityInstance().update(hashMapData);
+            jtemp1 = jtemp2.getStoreFrontsEntityInstance();
+            jtemp1.update(hashMapData);
             jtemp3 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("update()"));
@@ -165,6 +166,10 @@ public:
    }
    virtual JString install()
    {
+      Integer jtemp7;
+      Integer jtemp8;
+      Integer jtemp9;
+      Integer jtemp10;
       LogConfigTypeFactory jtemp11;
       LogConfigTypeFactory jtemp12;
         {
@@ -176,15 +181,15 @@ public:
             JString success;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             stringBuffer.append(JR_lit("Intall StoreFront Successfully: "));
-            
-            stringBuffer.appendint(this.portion.getCurrent().intValue());
+            jtemp7 = this.portion.getCurrent();
+            stringBuffer.appendint(((int) jtemp7.intValue()));
             stringBuffer.append(JR_lit(" of "));
-            
-            stringBuffer.appendint(this.portion.getTotal().intValue());
+            jtemp8 = this.portion.getTotal();
+            stringBuffer.appendint(((int) jtemp8.intValue()));
             success = stringBuffer.toString();
-            
-            
-            ((void (*)(void *, int, int))JR_method(this.modifyingStoreFrontInterface, "install"))(this.modifyingStoreFrontInterface, this.portion.getCurrent().intValue(), this.portion.getTotal().intValue());
+            jtemp9 = this.portion.getCurrent();
+            jtemp10 = this.portion.getTotal();
+            ((void (*)(void *, int, int))JR_method(this.modifyingStoreFrontInterface, "install"))(this.modifyingStoreFrontInterface, jtemp9.intValue(), jtemp10.intValue());
             jtemp11 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("install()"));
@@ -210,6 +215,7 @@ public:
    }
    virtual JString insert()
    {
+      StoreFrontsEntity jtemp13;
       StoreFrontsEntityFactory jtemp14;
       LogConfigTypeFactory jtemp15;
       LogConfigTypeFactory jtemp16;
@@ -223,8 +229,8 @@ public:
             success = JR_lit("Added Successfully");
             values = ((BasicArrayList)((void * (*)(void *))JR_method(this.modifyingStoreFrontInterface, "toVector"))(this.modifyingStoreFrontInterface));
             jtemp14 = StoreFrontsEntityFactory_getInstance();
-            
-            jtemp14.getStoreFrontsEntityInstance().insert(values);
+            jtemp13 = jtemp14.getStoreFrontsEntityInstance();
+            jtemp13.insert(values);
             jtemp15 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp15.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("insert()"));
@@ -250,6 +256,7 @@ public:
    }
    virtual JString delete_()
    {
+      StoreFrontsEntity jtemp17;
       StoreFrontsEntityFactory jtemp18;
       LogConfigTypeFactory jtemp19;
       LogConfigTypeFactory jtemp20;
@@ -261,8 +268,8 @@ public:
             JString success;
             success = JR_lit("Delete Successfully");
             jtemp18 = StoreFrontsEntityFactory_getInstance();
-            
-            jtemp18.getStoreFrontsEntityInstance().delete_(this.storeName);
+            jtemp17 = jtemp18.getStoreFrontsEntityInstance();
+            jtemp17.delete_(this.storeName);
             jtemp19 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp19.SQLTAGS)) {
                 this.logUtil.putF(success, this, JR_lit("delete()"));

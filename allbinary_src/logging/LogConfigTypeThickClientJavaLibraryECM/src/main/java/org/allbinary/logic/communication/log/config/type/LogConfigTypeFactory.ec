@@ -30,7 +30,7 @@ public:
    JString NO_DESCRIPTION;
    LogConfigType OS;
    LogConfigType FACTORYERROR;
-   LogConfigType FILE;
+   LogConfigType FILE_;
    LogConfigType FILEERROR;
    LogConfigType IDLOGGING;
    LogConfigType REPLACE;
@@ -42,7 +42,7 @@ public:
     this.NO_DESCRIPTION = JR_lit("No Description");
     this.OS = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("Operating System"), this.NO_DESCRIPTION);
     this.FACTORYERROR = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("Factory Error"), this.NO_DESCRIPTION);
-    this.FILE = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("File"), this.NO_DESCRIPTION);
+    this.FILE_ = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("File"), this.NO_DESCRIPTION);
     this.FILEERROR = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("File Error"), this.NO_DESCRIPTION);
     this.IDLOGGING = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("ID Logging"), this.NO_DESCRIPTION);
     this.REPLACE = (LogConfigType { }).jinit_LogConfigType_2(JR_lit("Replace"), this.NO_DESCRIPTION);

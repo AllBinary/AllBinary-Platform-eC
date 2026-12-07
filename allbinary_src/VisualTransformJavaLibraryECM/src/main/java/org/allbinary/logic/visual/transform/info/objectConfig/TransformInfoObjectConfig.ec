@@ -186,6 +186,7 @@ public:
    {
       TransformInfoObjectConfigData jtemp11;
       TransformInfoData jtemp12;
+      JString jtemp13;
         Node objectConfigNode;
         NodeList viewNodeList;
         int numberOfViews;
@@ -202,8 +203,8 @@ public:
             viewAttributes = viewNode.getAttributes();
             jtemp12 = TransformInfoData_getInstance();
             attrNode = ((Attr)(viewAttributes.getNamedItem(jtemp12.NAME)));
-            
-            if (((JString)((void * (*)(void *))JR_method(transformInfoInterface, "getName"))(transformInfoInterface)).compareTo(attrNode.getValue()) == 0) {
+            jtemp13 = ((JString)((void * (*)(void *))JR_method(transformInfoInterface, "getName"))(transformInfoInterface));
+            if (jtemp13.compareTo(attrNode.getValue()) == 0) {
                 return true;
             }
         } }
@@ -418,7 +419,7 @@ public:
         Node node;
         jtemp37 = InputOutputTypeData_getInstance();
         jtemp38 = this.getRootNode();
-        node = DomSearchHelper_getNode(jtemp37.FILE, jtemp38.getChildNodes());
+        node = DomSearchHelper_getNode(jtemp37.FILE_, jtemp38.getChildNodes());
         return DomNodeHelper_getTextNodeValue_1(node);
    }
    virtual JString getImportUriPath()

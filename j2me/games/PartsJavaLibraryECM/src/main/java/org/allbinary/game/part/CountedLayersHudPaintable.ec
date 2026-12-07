@@ -110,9 +110,9 @@ public:
                 pickedUpLayerInterfaceFactoryInterface = countedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory();
                 layerInterface = ((AllBinaryLayer)((void * (*)(void *))JR_method(pickedUpLayerInterfaceFactoryInterface, "getIconLayer"))(pickedUpLayerInterfaceFactoryInterface));
                 y = 40 + (count * this.height);
-                layerInterface.setPosition_3(widthEdge, y, layerInterface.getZP());
+                layerInterface.setPosition(widthEdge, y, layerInterface.getZP());
                 layerInterface.paint(graphics);
-                graphics.setColor_1(this.countedTotalStringColor);
+                graphics.setColor(this.countedTotalStringColor);
                 countedLayerInterfaceFactory.paint(graphics);
                 charArray = countedLayerInterfaceFactory.getTotalString();
                 graphics.drawChars(charArray, 0, JR_len(charArray), widthEdge - countedLayerInterfaceFactory.getXOffset(), y, 0);
@@ -120,7 +120,7 @@ public:
             }
         } }
         if (count > 0) {
-            graphics.setColor_1(this.countedPartsBorder);
+            graphics.setColor(this.countedPartsBorder);
             graphics.drawRect(lastWidth - (CountedLayersHudPaintable_XXStringWidth + this.dropSize), 40, CountedLayersHudPaintable_XXStringWidth + this.dropSize, (count * this.height) + 3);
         }
    }

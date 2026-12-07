@@ -59,7 +59,7 @@ public:
             layerInterfaceCanBeNull = list.objectArray[index];
             if (layerInterfaceCanBeNull != null) {
                 layerInterface = ((AllBinaryLayer)(layerInterfaceCanBeNull));
-                allBinaryLayerManager.remove_1_AllBinaryLayer(layerInterface);
+                allBinaryLayerManager.remove(layerInterface);
                 destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer(layerInterface);
                 destroyedEventHandler.fireEvent(destroyedEvent);
             } else {

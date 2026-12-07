@@ -177,7 +177,9 @@ public:
    }
    virtual Boolean isValid()
    {
+      Boolean jtemp8;
       UserName jtemp9;
+      Boolean jtemp10;
       LogConfigTypeFactory jtemp11;
         {
             JR_Frame jtry1;
@@ -188,12 +190,12 @@ public:
             StringValidationUtil stringValidationUtil;
             valid = true;
             jtemp9 = UserName_getInstance();
-            
-            if (!jtemp9.isValid_1(this.userName).booleanValue()) {
+            jtemp8 = jtemp9.isValid_1(this.userName);
+            if (!jtemp8.booleanValue()) {
                 valid = false;
             }
-            
-            if (!this.password.isValid().booleanValue()) {
+            jtemp10 = this.password.isValid();
+            if (!jtemp10.booleanValue()) {
                 valid = false;
             }
             stringValidationUtil = StringValidationUtil_getInstance();

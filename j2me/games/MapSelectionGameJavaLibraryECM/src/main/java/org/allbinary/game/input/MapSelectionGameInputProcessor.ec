@@ -88,10 +88,12 @@ public:
    }
    virtual void onInput(BasicArrayList list)
    {
+      PreGameScrollSelectionForm jtemp7;
       LockedUtil jtemp8;
       LockedFeatureNotificationUtil jtemp9;
       ThreadObjectUtil jtemp10;
       PlayerQueue jtemp11;
+      PreGameScrollSelectionForm jtemp12;
         int size;
         size = list.size();
         { int index; for (index = 0; index < size; index++) {
@@ -103,14 +105,14 @@ public:
                 if (this.inputTimeHelper.isTimeTNT()) {
                     jtemp11 = SecondaryPlayerQueueFactory_getInstance();
                     jtemp11.add(SelectSound_getInstance());
-                    
-                    this.preGameSelectorPaintable.getPreGameSelectionForm().processInputKey(key);
+                    jtemp12 = this.preGameSelectorPaintable.getPreGameSelectionForm();
+                    jtemp12.processInputKey(key);
                     break;
                 }
             } else if (key == (Canvas_jclinit(), Canvas_KEY_NUM0)) {
                 int selectedIndex;
-                
-                selectedIndex = this.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex();
+                jtemp7 = this.preGameSelectorPaintable.getPreGameSelectionForm();
+                selectedIndex = jtemp7.getSelectedIndex();
                 jtemp8 = LockedUtil_getInstance();
                 if (selectedIndex < this.lockedIndex || !jtemp8.isLocked()) {
                     if (!this.abRunnable.isRunning()) {
@@ -166,6 +168,9 @@ public:
    virtual void run()
    {
       PlayerQueue jtemp1;
+      PreGameScrollSelectionForm jtemp2;
+      GameInfo jtemp3;
+      AllBinaryGameLayerManager jtemp4;
       GameKeyEventHandler jtemp5;
             {
                 JR_Frame jtry1;
@@ -177,12 +182,12 @@ public:
                 this.setRunning(true);
                 jtemp1 = SecondaryPlayerQueueFactory_getInstance();
                 jtemp1.add(SelectSound_getInstance());
-                
-                track = this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex() + 1;
+                jtemp2 = this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm();
+                track = jtemp2.getSelectedIndex() + 1;
                 wave = ((int (*)(void *, int))JR_method(this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface, "getFirstWaveWithTrack"))(this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface, track);
-                
-                
-                this.inputProcessor.gameCanvas.getLayerManager().getGameInfo().setCurrentLevel(wave);
+                jtemp4 = this.inputProcessor.gameCanvas.getLayerManager();
+                jtemp3 = jtemp4.getGameInfo();
+                jtemp3.setCurrentLevel(wave);
                 this.inputProcessor.gameCanvas.buildGameInit(false);
                 jtemp5 = GameKeyEventHandler_getInstance();
                 jtemp5.removeListener(this.inputProcessor.getPlayerGameInput());

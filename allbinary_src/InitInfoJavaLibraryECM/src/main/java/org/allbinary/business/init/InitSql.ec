@@ -192,7 +192,7 @@ public:
             ResultSetMetaData resultSetMetaData;
             result = null;
             set_ = keysAndValues.keySet();
-            keyArray = ((void (*)(void *))JR_method(set_, "toArray"))(set_);
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
             size = JR_len(keyArray);
             { int i; for (i = 0; i < size; i++) {
                 JString key;

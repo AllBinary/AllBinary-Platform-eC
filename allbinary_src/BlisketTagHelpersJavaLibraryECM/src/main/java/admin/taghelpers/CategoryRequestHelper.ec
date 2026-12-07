@@ -121,7 +121,7 @@ public:
             map = this.request.getParameterMap();
             categoryData = CategoryData_getInstance();
             keys = ((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map));
-            keyArray = ((void (*)(void *))JR_method(keys, "toArray"))(keys);
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(keys, "toArray"))(keys));
             size = JR_len(keyArray);
             if (size > 0) {
                 JString xmlRequest;

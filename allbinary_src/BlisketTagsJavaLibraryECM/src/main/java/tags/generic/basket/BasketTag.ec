@@ -38,6 +38,7 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp1;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -46,8 +47,8 @@ public:
             this.setName(JR_lit("Basic Basket View"));
             this.setObjectFile(JR_lit("views.generic.basket.ValidationView"));
             if (this.getCommand() != null) {
-                
-                if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
+                jtemp1 = this.getCommand();
+                if (jtemp1.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
                 } else {
                     JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("No Such View Command: ")), JR_ofObject(this.getCommand()))));
                 }

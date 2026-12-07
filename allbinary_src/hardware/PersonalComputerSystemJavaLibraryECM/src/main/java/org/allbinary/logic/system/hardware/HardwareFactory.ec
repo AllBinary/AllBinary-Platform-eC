@@ -57,6 +57,8 @@ HardwareFactory HardwareFactory_getInstance()
 
 JObject HardwareFactory_getInstance1(GenericOperatingSystem os)
 {
+      JString jtemp1;
+      JString jtemp2;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -64,10 +66,10 @@ JObject HardwareFactory_getInstance1(GenericOperatingSystem os)
             if (setjmp(jtry1.buf) == 0) {
             OperatingSystems operatingSystems;
             operatingSystems = OperatingSystems_getInstance();
-            
-            if (os.getName().compareTo(operatingSystems.LINUX) == 0) {
+            jtemp1 = os.getName();
+            if (jtemp1.compareTo(operatingSystems.LINUX) == 0) {
                 { JObject jreturnValue = ((JObject)((LinuxHardware { }).jinit_LinuxHardware_0())); JR_pop(&jtry1); return jreturnValue; }
-            } else if (os.getName().indexOf_1(operatingSystems.WINDOWS) >= 0) {
+            } else if (jtemp2.indexOf_1(operatingSystems.WINDOWS) >= 0) {
                 { JObject jreturnValue = ((JObject)((WindowsHardware { }).jinit_WindowsHardware_0())); JR_pop(&jtry1); return jreturnValue; }
             }
             JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("No Hardware Imp for: ")), JR_ofString(os.getName()))));

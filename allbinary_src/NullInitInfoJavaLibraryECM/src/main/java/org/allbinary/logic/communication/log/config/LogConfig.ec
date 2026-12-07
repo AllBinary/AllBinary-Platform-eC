@@ -72,7 +72,7 @@ public:
         this.name = DomNodeHelper_getTextNodeValue_1(nameValueNode);
         descriptionValueNode = DomSearchHelper_getNode(logConfigData.DESCRIPTION, node.getChildNodes());
         this.description = DomNodeHelper_getTextNodeValue_1(descriptionValueNode);
-        fileValueNode = DomSearchHelper_getNode(logConfigData.FILE, node.getChildNodes());
+        fileValueNode = DomSearchHelper_getNode(logConfigData.FILE_, node.getChildNodes());
         this.fileName = DomNodeHelper_getTextNodeValue_1(fileValueNode);
       }
       return this;

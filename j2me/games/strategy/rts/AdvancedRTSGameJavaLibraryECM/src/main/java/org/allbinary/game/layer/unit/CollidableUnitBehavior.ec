@@ -71,6 +71,9 @@ public:
    }
    bool steer(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
    {
+      RotationAnimation jtemp8;
+      RotationAnimation jtemp9;
+      BasicArrayList jtemp10;
       GameKeyEventFactory jtemp11;
         UnitLayer ownerUnitLayer;
         UnitLayer unitLayer;
@@ -79,36 +82,39 @@ public:
         int angle;
         ownerUnitLayer = ((UnitLayer)(ownerLayer));
         unitLayer = ((UnitLayer)(collidableInterfaceCompositeInterface));
-        
-        angleInfo2 = unitLayer.getRotationAnimationInterface().getAngleInfoP();
-        
-        angleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP();
+        jtemp8 = unitLayer.getRotationAnimationInterface();
+        angleInfo2 = jtemp8.getAngleInfoP();
+        jtemp9 = ownerUnitLayer.getRotationAnimationInterface();
+        angleInfo = jtemp9.getAngleInfoP();
         angle = angleInfo.getAngle() - angleInfo2.getAngle();
         if (angle < 90 || angle > 270) {
             return true;
         } else if (angle >= 90 || angle <= 270) {
             jtemp11 = GameKeyEventFactory_getInstance();
-            
-            ownerUnitLayer.getGameKeyEventList().add(jtemp11.getInstanceForKey(ownerUnitLayer, (Canvas_jclinit(), Canvas_RIGHT)));
+            jtemp10 = ownerUnitLayer.getGameKeyEventList();
+            jtemp10.add(jtemp11.getInstanceForKey(ownerUnitLayer, (Canvas_jclinit(), Canvas_RIGHT)));
             return false;
         }
         JR_throw((Exception { }).jinit_Exception_1(JR_lit("Error")));
    }
    void chase(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
    {
+      BasicArrayList jtemp12;
+      BasicArrayList jtemp13;
+      UnitWaypointBehavior jtemp14;
         AdvancedRTSGameLayer rtsLayer;
         rtsLayer = ((AdvancedRTSGameLayer)(collidableInterfaceCompositeInterface));
         if (rtsLayer.getType() == UnitLayer_getStaticType()) {
             UnitLayer ownerUnitLayer;
             BasicArrayList list;
-            
-            if (!this.simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface)) {
-                
-                this.simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface);
+            jtemp12 = this.simpleSteeringVisitor.getList();
+            if (!jtemp12.contains(collidableInterfaceCompositeInterface)) {
+                jtemp13 = this.simpleSteeringVisitor.getList();
+                jtemp13.add(collidableInterfaceCompositeInterface);
             }
             ownerUnitLayer = ((UnitLayer)(ownerLayer));
-            
-            list = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList();
+            jtemp14 = ownerUnitLayer.getUnitWaypointBehavior();
+            list = jtemp14.getSteeringVisitorList();
             if (!list.contains(this.simpleSteeringVisitor)) {
                 list.add(this.simpleSteeringVisitor);
             }
@@ -143,7 +149,7 @@ public:
                 y = ownerLayer.getYP();
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth());
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight());
-                ownerLayer.setPosition_3(x, y, ownerLayer.getZP());
+                ownerLayer.setPosition(x, y, ownerLayer.getZP());
             }
             this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) {
@@ -153,7 +159,7 @@ public:
                 y = unitLayer.getYP();
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth());
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight());
-                unitLayer.setPosition_3(x, y, unitLayer.getZP());
+                unitLayer.setPosition(x, y, unitLayer.getZP());
             }
         }
         if (ownerLayer.getYP() < unitLayer.getYP() && ownerLayer.getY2() > unitLayer.getYP()) {
@@ -167,7 +173,7 @@ public:
                 y = unitLayer.getYP() - diff;
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth());
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight());
-                ownerLayer.setPosition_3(x, y, ownerLayer.getZP());
+                ownerLayer.setPosition(x, y, ownerLayer.getZP());
             }
             this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) {
@@ -177,7 +183,7 @@ public:
                 y = unitLayer.getYP() + diff;
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth());
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight());
-                unitLayer.setPosition_3(x, y, unitLayer.getZP());
+                unitLayer.setPosition(x, y, unitLayer.getZP());
             }
         }
    }
@@ -202,6 +208,9 @@ public:
    }
    virtual JObject visit(JObject anyType)
    {
+      BasicArrayList jtemp1;
+      BasicArrayList jtemp2;
+      BasicArrayList jtemp3;
       NullUtil jtemp4;
       BooleanFactory jtemp5;
       NullUtil jtemp6;
@@ -215,16 +224,16 @@ public:
                 if (setjmp(jtry1.buf) == 0) {
                 CollidableCompositeLayer ownerLayer;
                 ownerLayer = ((CollidableCompositeLayer)(anyType));
-                
-                if (this.getList().size() > 0) {
+                jtemp1 = this.getList();
+                if (jtemp1.size() > 0) {
                     CollidableCompositeLayer allbinaryLayer;
                     bool clear;
-                    
-                    allbinaryLayer = ((CollidableCompositeLayer)(this.getList().get_(0)));
+                    jtemp2 = this.getList();
+                    allbinaryLayer = ((CollidableCompositeLayer)(jtemp2.get_(0)));
                     clear = this.steer(ownerLayer, allbinaryLayer);
                     if (clear) {
-                        
-                        this.getList().clear();
+                        jtemp3 = this.getList();
+                        jtemp3.clear();
                         jtemp4 = NullUtil_getInstance();
                         { JObject jreturnValue = jtemp4.NULL_OBJECT; JR_pop(&jtry1); return jreturnValue; }
                     }

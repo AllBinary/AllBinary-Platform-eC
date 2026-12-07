@@ -47,13 +47,12 @@ void RectangleCollisionPointUtil_jclinit()
 
 bool RectangleCollisionPointUtil_allPointsInside(int rectX1, int rectY1, int rectX2, int rectY2, BasicArrayList list)
 {
-      int jtemp1;
         RectangleCollisionUtil rectangleCollisionUtil;
         GPoint point;
         rectangleCollisionUtil = RectangleCollisionUtil_getInstance();
         point = null;
-        index--; jtemp1 = index;
-        { int index; for (index = list.size(); jtemp1 >= 0; ) {
+        
+        { int index; for (index = list.size(); --index >= 0; ) {
             point = ((GPoint)(list.objectArray[index]));
             if (!rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY())) {
                 return false;
@@ -64,13 +63,12 @@ bool RectangleCollisionPointUtil_allPointsInside(int rectX1, int rectY1, int rec
 
 bool RectangleCollisionPointUtil_allPointsInsideCell(int rectX1, int rectY1, int rectX2, int rectY2, BasicArrayList list, int xCellSize, int yCellSize)
 {
-      int jtemp2;
         RectangleCollisionUtil rectangleCollisionUtil;
         GPoint point;
         rectangleCollisionUtil = RectangleCollisionUtil_getInstance();
         point = null;
-        index--; jtemp2 = index;
-        { int index; for (index = list.size(); jtemp2 >= 0; ) {
+        
+        { int index; for (index = list.size(); --index >= 0; ) {
             point = ((GPoint)(list.objectArray[index]));
             if (!rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize)) {
                 return false;

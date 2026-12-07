@@ -69,6 +69,7 @@ public:
    }
    virtual JString view()
    {
+      JObject jtemp5;
       LogConfigTypeFactory jtemp6;
         {
             JR_Frame jtry1;
@@ -76,10 +77,10 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             JString result;
+            jtemp5 = this.getHelper();
             
             
-            
-            result = ((JString)(JR_getClass(this.getHelper()).getMethod(JR_lit("view"), null).invoke(this.getHelper(), null)));
+            result = ((JString)(JR_getClass(jtemp5).getMethod(JR_lit("view"), null).invoke(this.getHelper(), null)));
             { JString jreturnValue = result; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
@@ -100,6 +101,7 @@ public:
    virtual int doStartTag()
    {
       LogConfigTypeFactory jtemp7;
+      HashMap jtemp8;
       LogConfigTypeFactory jtemp9;
       LogConfigTypeFactory jtemp11;
         {
@@ -109,8 +111,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             jtemp7 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.JSPTAG)) {
-                
-                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Creating with: \n")), JR_ofString(this.getPropertiesHashMap().toString())), this, this.tagStrings.DO_START_TAG);
+                jtemp8 = this.getPropertiesHashMap();
+                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Creating with: \n")), JR_ofString(jtemp8.toString())), this, this.tagStrings.DO_START_TAG);
             }
             jtemp9 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.JSPTAG)) {

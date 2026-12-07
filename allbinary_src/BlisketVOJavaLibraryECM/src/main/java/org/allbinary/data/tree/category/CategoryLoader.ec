@@ -69,6 +69,8 @@ public:
    }
    virtual Document getDoc(JObject categoryInterface)
    {
+      JObject jtemp2;
+      JObject jtemp3;
       CategoryData jtemp4;
       CategoryData jtemp5;
       LogConfigTypeFactory jtemp6;
@@ -77,13 +79,13 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            
-            if (((AbPath)((void * (*)(void *, void *))JR_method(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)), "getPath"))(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface)), ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getHierarchy"))(categoryInterface)))) != null) {
+            jtemp2 = ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getProperties"))(categoryInterface));
+            if (((AbPath)((void * (*)(void *, void *))JR_method(jtemp2, "getPath"))(jtemp2, ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getHierarchy"))(categoryInterface)))) != null) {
                 AbPath fileAbPath;
                 CryptFileReader cryptFileReader;
                 Document document;
-                
-                if (((int (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getHierarchy"))(categoryInterface)), "getLevel"))(((JObject)((void * (*)(void *))JR_method(categoryInterface, "getHierarchy"))(categoryInterface))) == 1) {
+                jtemp3 = ((JObject)((void * (*)(void *))JR_method(categoryInterface, "getHierarchy"))(categoryInterface));
+                if (((int (*)(void *))JR_method(jtemp3, "getLevel"))(jtemp3) == 1) {
                     AbFile rootAbFile;
                     rootAbFile = AbFile_createAbFileFromAbPath(((AbPath)((void * (*)(void *))JR_method(categoryInterface, "getRootFilePath"))(categoryInterface)));
                     if (!rootAbFile.isDirectory()) {
@@ -259,6 +261,7 @@ public:
    JObject getAll_2(JObject parentCategoryInterface, NodeList categoryNodeList)
    {
       CategoryData jtemp15;
+      JObject jtemp16;
       LogConfigTypeFactory jtemp17;
         {
             JR_Frame jtry7;
@@ -273,8 +276,8 @@ public:
                     
                     if (categoryNode != null && categoryNode.getNodeName().compareTo(jtemp15.NAME) == 0) {
                         JObject categoryInterface;
-                        
-                        categoryInterface = ((JObject)(((JObject)((void * (*)(void *, void *, void *, void *))JR_method(this.categoryFactoryInterface, "getInstance3"))(this.categoryFactoryInterface, ((JObject)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(parentCategoryInterface, "getHierarchy"))(parentCategoryInterface)), "getRoot"))(((JObject)((void * (*)(void *))JR_method(parentCategoryInterface, "getHierarchy"))(parentCategoryInterface)))), parentCategoryInterface, categoryNode))));
+                        jtemp16 = ((JObject)((void * (*)(void *))JR_method(parentCategoryInterface, "getHierarchy"))(parentCategoryInterface));
+                        categoryInterface = ((JObject)(((JObject)((void * (*)(void *, void *, void *, void *))JR_method(this.categoryFactoryInterface, "getInstance3"))(this.categoryFactoryInterface, ((JObject)((void * (*)(void *))JR_method(jtemp16, "getRoot"))(jtemp16)), parentCategoryInterface, categoryNode))));
                         ((bool (*)(void *, void *))JR_method(parentCategoryInterface, "addChild"))(parentCategoryInterface, categoryInterface);
                     }
                 } }

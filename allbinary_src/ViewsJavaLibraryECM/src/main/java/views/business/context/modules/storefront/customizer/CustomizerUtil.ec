@@ -117,6 +117,7 @@ public:
       LogConfigTypeFactory jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
+      AbPath jtemp10;
       LogConfigTypeFactory jtemp11;
         TransformInfoEntity transformInfoEntityInterface;
         BasicArrayList allViewsToBeModified;
@@ -181,8 +182,8 @@ public:
                     stringBuffer.delete_(0, stringBuffer.length());
                     stringBuffer.append(viewNameOfViewToBeModified);
                     stringBuffer.append(JR_lit(" is changing data in "));
-                    
-                    stringBuffer.append(((AbPath)((void * (*)(void *))JR_method(specifiedTransformInfoInterface, "getDataFilePath"))(specifiedTransformInfoInterface)).toString());
+                    jtemp10 = ((AbPath)((void * (*)(void *))JR_method(specifiedTransformInfoInterface, "getDataFilePath"))(specifiedTransformInfoInterface));
+                    stringBuffer.append(jtemp10.toString());
                     stringBuffer.append(JR_lit(" to the following data:\n"));
                     stringBuffer.append(documentString);
                     this.logUtil.putF(stringBuffer.toString(), this, JR_lit("insert()"));

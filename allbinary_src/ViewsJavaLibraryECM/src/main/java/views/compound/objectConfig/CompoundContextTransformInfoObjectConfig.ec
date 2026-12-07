@@ -80,12 +80,15 @@ public:
    }
    virtual JString get_()
    {
+      JObject jtemp1;
       StringUtil jtemp2;
+      HashMap jtemp3;
       TransformInfoData jtemp4;
       CommonSeps jtemp5;
       TransformFactory jtemp6;
       LogConfigTypeFactory jtemp7;
       TransformFactory jtemp8;
+      JObject jtemp9;
       LogConfigTypeFactory jtemp10;
       LogConfigTypeFactory jtemp11;
         JString storeName;
@@ -98,13 +101,13 @@ public:
         JString startXMLHeader;
         JString endXMLHeader;
         int size;
-        
-        storeName = ((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getStoreName"))(this.getTransformInfoInterface()));
+        jtemp1 = this.getTransformInfoInterface();
+        storeName = ((JString)((void * (*)(void *))JR_method(jtemp1, "getStoreName"))(jtemp1));
         httpTransformInfoInterface = ((JObject)(this.getTransformInfoInterface()));
         jtemp4 = TransformInfoData_getInstance();
-        
+        jtemp3 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
         jtemp2 = StringUtil_getInstance();
-        templateNameOverride = jtemp2.getNonNull(((JString)(((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).get_(jtemp4.PARTIAL))));
+        templateNameOverride = jtemp2.getNonNull(((JString)(jtemp3.get_(jtemp4.PARTIAL))));
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(storeName);
         stringBuffer.append(templateNameOverride);
@@ -131,9 +134,9 @@ public:
             Replace replace;
             objectConfigTransformInfoDomNode = ((TransformInfoDomNode)(viewVector.get_(index)));
             templateKey = objectConfigTransformInfoDomNode.getReplaceKey();
-            
+            jtemp9 = objectConfigTransformInfoDomNode.getTransformInfoInterface();
             jtemp8 = TransformFactory_getInstance();
-            componentInterface = jtemp8.getInstance3(this.abeClientInformation, ((JString)((void * (*)(void *))JR_method(objectConfigTransformInfoDomNode.getTransformInfoInterface(), "getName"))(objectConfigTransformInfoDomNode.getTransformInfoInterface())), this.getTransformInfoInterface());
+            componentInterface = jtemp8.getInstance3(this.abeClientInformation, ((JString)((void * (*)(void *))JR_method(jtemp9, "getName"))(jtemp9)), this.getTransformInfoInterface());
             replacementViewString = ((JString)((void * (*)(void *))JR_method(componentInterface, "view"))(componentInterface));
             replacementViewString = DocumentToNode_convertDocumentToNodeString(replacementViewString);
             stringBuffer.delete_(0, stringBuffer.length());

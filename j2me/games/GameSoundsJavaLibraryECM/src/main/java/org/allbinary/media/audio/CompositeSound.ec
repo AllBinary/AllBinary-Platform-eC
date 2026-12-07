@@ -37,7 +37,7 @@ public:
    }
    virtual void init()
    {
-        this.setPlayerP((PlayerComposite { }).jinit_PlayerComposite_2(AllBinaryMediaManager_createPlayer_1(this.getResource()), 570));
+        this.setPlayerP((PlayerComposite { }).jinit_PlayerComposite_2(AllBinaryMediaManager_createPlayer(this.getResource()), 570));
    }
 };
 

@@ -70,7 +70,7 @@ public:
    }
    virtual void fillRect(Graphics graphics)
    {
-        graphics.setColor_1(this.backgroundColor);
+        graphics.setColor(this.backgroundColor);
         graphics.fillRect(this.x, this.y, this.rectangle.getWidth(), this.rectangle.getHeight());
    }
    virtual void init(Rectangle rectangle, FormType formType)

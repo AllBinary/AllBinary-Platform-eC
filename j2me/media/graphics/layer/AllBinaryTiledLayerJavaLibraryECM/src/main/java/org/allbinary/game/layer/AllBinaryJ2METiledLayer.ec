@@ -37,7 +37,7 @@ public:
 
    void jfields_AllBinaryJ2METiledLayer()
    {
-    this.font2 = Font_getFont_3((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), 4);
+    this.font2 = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), 4);
    }
    AllBinaryJ2METiledLayer jinit_AllBinaryJ2METiledLayer_4(Integer dataId, TiledLayer tiledLayer, int * * mapTwoDArray, int debugColor)
    {
@@ -76,7 +76,7 @@ public:
         StringMaker stringMaker;
         font = graphics.getFont();
         graphics.setFont(this.font2);
-        graphics.setColor_1(this.debugColor);
+        graphics.setColor(this.debugColor);
         x = this.tiledLayerP.getX();
         y = this.tiledLayerP.getY();
         firstColumn = 0;
@@ -116,10 +116,10 @@ public:
         this.tiledLayerP.move(dx, dy);
         AllBinaryTiledLayer::moveDXY(-dx, -dy);
    }
-   virtual void setPosition_3(int x, int y, int z)
+   virtual void setPosition(int x, int y, int z)
    {
-        this.tiledLayerP.setPosition_2(x, y);
-        AllBinaryTiledLayer::setPosition_3(-x, -y, z);
+        this.tiledLayerP.setPosition(x, y);
+        AllBinaryTiledLayer::setPosition(-x, -y, z);
    }
    virtual TiledLayer getTiledLayer()
    {

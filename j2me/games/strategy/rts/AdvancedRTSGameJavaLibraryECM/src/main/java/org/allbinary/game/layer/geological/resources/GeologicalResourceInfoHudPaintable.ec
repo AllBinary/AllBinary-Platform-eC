@@ -57,7 +57,9 @@ public:
    }
    virtual void updateSelectionInfo()
    {
-      int jtemp2;
+      GeologicalResource jtemp1;
+      PrimitiveLongUtil jtemp3;
+      PrimitiveLongUtil jtemp4;
         RTSLayer rtsLayer;
         BasicArrayList list;
         int total;
@@ -65,16 +67,16 @@ public:
         rtsLayer = ((RTSLayer)(this.rtsLayerP));
         list = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
         total = 0;
-        index--; jtemp2 = index;
-        { int index; for (index = list.size(); jtemp2 >= 0; ) {
+        
+        { int index; for (index = list.size(); --index >= 0; ) {
             GeologicalGeographicMapCellPosition geographicMapCellPosition;
             geographicMapCellPosition = ((GeologicalGeographicMapCellPosition)(list.get_(index)));
-            
-            total += geographicMapCellPosition.getGeologicalResource().getTotal();
+            jtemp1 = geographicMapCellPosition.getGeologicalResource();
+            total += jtemp1.getTotal();
         } }
-        
-        
-        this.keyvalueDrawString.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits());
+        jtemp3 = this.getPrimitiveLongUtil();
+        jtemp4 = this.getPrimitiveLongUtil();
+        this.keyvalueDrawString.update(jtemp3.getCharArray(total), jtemp4.getCurrentTotalDigits());
    }
    virtual void paint(Graphics graphics)
    {

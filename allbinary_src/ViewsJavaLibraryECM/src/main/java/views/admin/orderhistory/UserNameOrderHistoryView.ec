@@ -66,11 +66,12 @@ public:
    }
    UserNameOrderHistoryView jinit_UserNameOrderHistoryView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_UserNameOrderHistoryView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp1 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp1.getRequest()));
         this.userName = this.request.getParameter((UserData_jclinit(), UserData_USERNAME));
         this.preprocessing = this.request.getParameter((OrderHistoryData_jclinit(), OrderHistoryData_PREPROCESSINGNAME));
         this.shipped = this.request.getParameter((OrderHistoryData_jclinit(), OrderHistoryData_SHIPPEDNAME));

@@ -89,6 +89,7 @@ public:
    }
    virtual JString validationInfo()
    {
+      WorkFlowEntity jtemp3;
       WorkFlowEntityFactory jtemp4;
       JObject jtemp5;
       LogConfigTypeFactory jtemp6;
@@ -102,8 +103,8 @@ public:
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             jtemp5 = this.getTransformInfoInterface();
             jtemp4 = WorkFlowEntityFactory_getInstance();
-            
-            if (jtemp4.create2().get__2(((JString)((void * (*)(void *))JR_method(this.workFlowInterface, "getName"))(this.workFlowInterface)), ((JString)((void * (*)(void *))JR_method(jtemp5, "getStoreName"))(jtemp5))) != null) {
+            jtemp3 = jtemp4.create2();
+            if (jtemp3.get__2(((JString)((void * (*)(void *))JR_method(this.workFlowInterface, "getName"))(this.workFlowInterface)), ((JString)((void * (*)(void *))JR_method(jtemp5, "getStoreName"))(jtemp5))) != null) {
                 jtemp6 = LogConfigTypeFactory_getInstance();
                 if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp6.VIEW)) {
                     this.logUtil.putF(JR_lit("Workflow already exist"), this, JR_lit("validationInfo()"));

@@ -32,7 +32,7 @@ public:
    bool fullscreen;
    bool showTitleBar;
    bool progressBarView;
-   JString FILE;
+   JString FILE_;
 
    void jfields_ApplicationConfiguration()
    {
@@ -40,7 +40,7 @@ public:
     this.fullscreen = true;
     this.showTitleBar = false;
     this.progressBarView = false;
-    this.FILE = JR_lit("ReloadConfiguration.dat");
+    this.FILE_ = JR_lit("ReloadConfiguration.dat");
    }
    ApplicationConfiguration jinit_ApplicationConfiguration_0()
    {
@@ -54,7 +54,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             jtemp3 = FileFactory_getInstance();
-            if (jtemp3.isFile(this.FILE)) {
+            if (jtemp3.isFile(this.FILE_)) {
                 this.read();
             } else {
                 this.write();
@@ -86,7 +86,7 @@ public:
         int showTitleBar;
         fileInputStreamFactory = FileStreamFactory_getInstance();
         jtemp4 = StringUtil_getInstance();
-        fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(jtemp4.EMPTY_STRING, this.FILE);
+        fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(jtemp4.EMPTY_STRING, this.FILE_);
         dataInputStream = (AbDataInputStream { }).jinit_AbDataInputStream_1(fileInputStream);
         fullScreen = dataInputStream.readInt();
         if (fullScreen == 0) {
@@ -131,7 +131,7 @@ public:
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Write Configuration: ")), JR_ofString(this.toString())), this, JR_lit("write"));
             fileInputStreamFactory = FileStreamFactory_getInstance();
             jtemp6 = StringUtil_getInstance();
-            fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(jtemp6.EMPTY_STRING, this.FILE);
+            fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(jtemp6.EMPTY_STRING, this.FILE_);
             dataOutputStream = (AbDataOutputStream { }).jinit_AbDataOutputStream_1(fileOutputStream);
             closeable = dataOutputStream;
             if (this.isFullscreen()) {

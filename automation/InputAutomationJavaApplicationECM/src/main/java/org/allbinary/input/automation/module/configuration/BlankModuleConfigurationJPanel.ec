@@ -48,12 +48,12 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, layout.createSequentialGroup().addContainerGap(231, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.jLabel1).addGap(225, 225, 225)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(GroupLayout_Alignment.TRAILING, layout.createSequentialGroup().addContainerGap(231, Short_MAX_VALUE).addComponent(this.jLabel1).addGap(225, 225, 225)));
         
         
         
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.jLabel1).addContainerGap(362, (Short_jclinit(), Short_MAX_VALUE))));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.jLabel1).addContainerGap(362, Short_MAX_VALUE)));
    }
 };
 

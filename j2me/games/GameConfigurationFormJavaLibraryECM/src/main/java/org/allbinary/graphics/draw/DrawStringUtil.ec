@@ -49,6 +49,7 @@ public:
    }
    virtual void drawCenterString(Graphics graphics, JString string, int offset, int length, int x, int y)
    {
+      Font jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
       StringMaker jtemp5;
@@ -57,8 +58,8 @@ public:
       StringMaker jtemp8;
       StringMaker jtemp9;
         int width;
-        
-        width = (graphics.getFont().substringWidth(string, offset, length) >> 1);
+        jtemp2 = graphics.getFont();
+        width = (jtemp2.substringWidth(string, offset, length) >> 1);
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -86,6 +87,7 @@ public:
    }
    virtual void drawCenterStrings(Graphics graphics, JString * stringArray, int maxWidth, int charHeight, int x, int y)
    {
+      Font jtemp10;
       int jtemp11;
         int extraLines;
         extraLines = 0;
@@ -99,8 +101,8 @@ public:
                 int offset;
                 int currentLength;
                 int size;
-                
-                width = graphics.getFont().stringWidth(string);
+                jtemp10 = graphics.getFont();
+                width = jtemp10.stringWidth(string);
                 minTotalLines = 1;
                 if (width > maxWidth) {
                     minTotalLines = (width / maxWidth) + 1;

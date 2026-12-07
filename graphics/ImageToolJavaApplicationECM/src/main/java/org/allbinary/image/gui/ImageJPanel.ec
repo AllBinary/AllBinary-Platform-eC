@@ -70,9 +70,9 @@ public:
         layout = (GroupLayout { }).jinit_GroupLayout_1(this);
         this.setLayout(layout);
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 400, (Short_jclinit(), Short_MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 400, Short_MAX_VALUE));
         
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 300, (Short_jclinit(), Short_MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGap(0, 300, Short_MAX_VALUE));
    }
 };
 

@@ -52,7 +52,7 @@ public:
    }
    virtual void add(Command command, JString url)
    {
-        this.hashtable.put_2_ObjectObject(command, url);
+        this.hashtable.put(command, url);
    }
    virtual void process(Command command)
    {

@@ -60,11 +60,12 @@ public:
    }
    OrderHistoryView jinit_OrderHistoryView_1(JObject transformInfoInterface)
    {
+      PageContext jtemp1;
       {
         jinit_HttpStoreComponentView_1(transformInfoInterface);
         jfields_OrderHistoryView();
-        
-        this.request = ((HttpServletRequest)(this.getPageContext().getRequest()));
+        jtemp1 = this.getPageContext();
+        this.request = ((HttpServletRequest)(jtemp1.getRequest()));
         this.preprocessing = this.request.getParameter((OrderHistoryData_jclinit(), OrderHistoryData_PREPROCESSINGNAME));
         this.shipped = this.request.getParameter((OrderHistoryData_jclinit(), OrderHistoryData_SHIPPEDNAME));
         this.partiallyShipped = this.request.getParameter((OrderHistoryData_jclinit(), OrderHistoryData_PARTIALLYSHIPPEDNAME));
@@ -75,6 +76,7 @@ public:
    }
    virtual Node toXmlNode(Document document)
    {
+      WeblisketSession jtemp2;
       LogConfigTypeFactory jtemp3;
       LogConfigTypeFactory jtemp4;
         {
@@ -88,8 +90,8 @@ public:
             int size;
             node = document.createElement((OrderData_jclinit(), OrderData_ORDERS));
             orderHistoryEntity = (OrderHistoryEntity { }).jinit_OrderHistoryEntity_0();
-            
-            orderReviewVector = orderHistoryEntity.getOrders_1(this.getWeblisketSession().getUserName());
+            jtemp2 = this.getWeblisketSession();
+            orderReviewVector = orderHistoryEntity.getOrders_1(jtemp2.getUserName());
             size = orderReviewVector.size();
             { int index; for (index = 0; index < size; index++) {
                 OrderHistory orderHistory;

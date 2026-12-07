@@ -86,11 +86,11 @@ public:
         this.stringBuffer.append(commonStrings.SPACE);
         this.stringBuffer.append(JR_lit("NetworkType"));
         this.stringBuffer.append(commonStrings.EQUALS);
-        this.stringBuffer.appendint(properties.getNetworkType());
+        this.stringBuffer.appendint(((int) properties.getNetworkType()));
         this.stringBuffer.append(commonStrings.SPACE);
         this.stringBuffer.append(JR_lit("PhoneType"));
         this.stringBuffer.append(commonStrings.EQUALS);
-        this.stringBuffer.appendint(properties.getPhoneType());
+        this.stringBuffer.appendint(((int) properties.getPhoneType()));
         this.stringBuffer.append(commonStrings.SPACE);
         this.stringBuffer.append(JR_lit("SimCountryIso"));
         this.stringBuffer.append(commonStrings.EQUALS);

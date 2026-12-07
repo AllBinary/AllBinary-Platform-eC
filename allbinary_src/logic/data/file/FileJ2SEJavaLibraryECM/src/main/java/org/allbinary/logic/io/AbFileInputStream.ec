@@ -49,8 +49,9 @@ void AbFileInputStream_jclinit()
 
 AbFileInputStream AbFileInputStream_createFromAbFile(AbFile file)
 {
-        
-        return (AbFileInputStream { }).jinit_AbFileInputStream_1(AbFileNativeUtil_get_(file).getPath());
+      File jtemp1;
+        jtemp1 = AbFileNativeUtil_get_(file);
+        return (AbFileInputStream { }).jinit_AbFileInputStream_1(jtemp1.getPath());
 }
 
 AbFileInputStream AbFileInputStream_createFromFile(File file)

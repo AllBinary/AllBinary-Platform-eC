@@ -36,12 +36,13 @@ public:
 
    void jfields_LockablePaintable()
    {
+      JObject jtemp1;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp2;
       LockedResources jtemp3;
     jtemp3 = LockedResources_getInstance();
     jtemp2 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
-    
-    this.animation = ((Animation)((void * (*)(void *, int))JR_method(jtemp2.get_(jtemp3.LOCKED_DEMO_GAME_FEATURE_RESOURCE), "getInstance1"))(jtemp2.get_(jtemp3.LOCKED_DEMO_GAME_FEATURE_RESOURCE), 0));
+    jtemp1 = jtemp2.get_(jtemp3.LOCKED_DEMO_GAME_FEATURE_RESOURCE);
+    this.animation = ((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, 0));
    }
    LockablePaintable jinit_LockablePaintable_1(int lockedIndex)
    {

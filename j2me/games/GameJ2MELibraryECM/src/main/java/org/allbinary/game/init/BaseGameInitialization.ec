@@ -83,6 +83,7 @@ public:
    {
       ChangedGameFeatureListener jtemp1;
       InputFeatureFactory jtemp2;
+      PersistentInputMapping jtemp3;
       PlatformInputMappingFactory jtemp4;
       ProgressCanvas jtemp5;
       ChangedGameFeatureListener jtemp6;
@@ -91,8 +92,8 @@ public:
         jtemp1 = ChangedGameFeatureListener_getInstance();
         if (jtemp1.isChangedFeature(jtemp2.INPUT_MAPPING)) {
             jtemp4 = PlatformInputMappingFactory_getInstance();
-            
-            jtemp4.getPersistentInputMappingInstance().init(abeClientInformation);
+            jtemp3 = jtemp4.getPersistentInputMappingInstance();
+            jtemp3.init(abeClientInformation);
             jtemp5 = ProgressCanvasFactory_getInstance();
             jtemp5.addNormalPortion(50, JR_lit("Game Keys"));
             jtemp7 = InputFeatureFactory_getInstance();
@@ -104,6 +105,7 @@ public:
    {
       GameKeyEventFactory jtemp8;
       BasicTouchInputFactory jtemp9;
+      PersistentInputMapping jtemp10;
       PlatformInputMappingFactory jtemp11;
       CompleteMotionGestureInputToGameMotionGestureInput jtemp12;
         ResourceLoadingLevelFactory resourceLoadingLevelFactory;
@@ -123,9 +125,9 @@ public:
             progressCanvas = ProgressCanvasFactory_getInstance();
             progressCanvas.addNormalPortion(localPortion, JR_lit("Game Key Events"));
             jtemp11 = PlatformInputMappingFactory_getInstance();
-            
+            jtemp10 = jtemp11.getPersistentInputMappingInstance();
             jtemp9 = BasicTouchInputFactory_getInstance();
-            jtemp9.init(jtemp11.getPersistentInputMappingInstance().getInputMapping());
+            jtemp9.init(jtemp10.getInputMapping());
             CancelTouchButtonInputFactory_getInstance();
             progressCanvas.addNormalPortion(localPortion, JR_lit("Touch Input"));
             jtemp12 = CompleteMotionGestureInputToGameMotionGestureInput_getInstance();
@@ -138,6 +140,7 @@ public:
    }
    virtual void resourceInitialization(int level)
    {
+      BasicArrayList jtemp13;
       FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp14;
         ResourceLoadingLevelFactory resourceLoadingLevelFactory;
         resourceLoadingLevelFactory = ResourceLoadingLevelFactory_getInstance();
@@ -150,8 +153,8 @@ public:
                 this.clearResources();
             }
             jtemp14 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
-            
-            if (jtemp14.getList().size() == 0) {
+            jtemp13 = jtemp14.getList();
+            if (jtemp13.size() == 0) {
                 this.resourceInitializationArray[this.EARLY_CHANGABLE_RESOURCES].init();
             }
             this.resourceInitializationArray[this.GAME_CHANGABLE_RESOURCES].init();

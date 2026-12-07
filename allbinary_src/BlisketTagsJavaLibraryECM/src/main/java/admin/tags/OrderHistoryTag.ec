@@ -117,6 +117,8 @@ public:
    }
    virtual int doStartTag()
    {
+      HashMap jtemp3;
+      JString jtemp4;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -124,10 +126,10 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    
-                    this.getPropertiesHashMap().put((OrderHistoryData_jclinit(), OrderHistoryData_STATUS), this.status);
-                    
-                    if (this.getCommand().compareTo((OrderHistoryData_jclinit(), OrderHistoryData_SETSTATUS)) == 0) {
+                    jtemp3 = this.getPropertiesHashMap();
+                    jtemp3.put((OrderHistoryData_jclinit(), OrderHistoryData_STATUS), this.status);
+                    jtemp4 = this.getCommand();
+                    if (jtemp4.compareTo((OrderHistoryData_jclinit(), OrderHistoryData_SETSTATUS)) == 0) {
                         this.setOrderStatus();
                     } else {
                         { int jreturnValue = TableTag::doStartTag(); JR_pop(&jtry2); return jreturnValue; }

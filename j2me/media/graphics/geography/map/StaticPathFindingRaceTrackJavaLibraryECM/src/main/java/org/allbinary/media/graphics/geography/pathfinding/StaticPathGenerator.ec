@@ -89,6 +89,7 @@ public:
    }
    virtual BasicArrayList createList(BasicGeographicMap geographicMapInterface, GeographicMapCellHistory geographicMapCellHistory, PathFindingInfo pathFindingInfo, int totalPaths)
    {
+      AllBinaryTiledLayer jtemp2;
       PathData jtemp3;
       StringMaker jtemp4;
       StringMaker jtemp5;
@@ -105,8 +106,8 @@ public:
             Integer mapIdInteger;
             BasicArrayList list;
             pathCacheFactory = PathCacheFactory_getInstance();
-            
-            mapIdInteger = geographicMapInterface.getAllBinaryTiledLayer().getDataId();
+            jtemp2 = geographicMapInterface.getAllBinaryTiledLayer();
+            mapIdInteger = jtemp2.getDataId();
             list = pathCacheFactory.getOrCreate(mapIdInteger);
             if (list == this.basicArrayListUtil.getImmutableInstance()) {
                 SmallIntegerSingletonFactory smallIntegerSingletonFactory;

@@ -71,7 +71,7 @@ Feature Feature_getInstance1(JString name)
 
 void Feature_add(JString name, Feature gameFeature)
 {
-        (Feature_jclinit(), Feature_hashtable).put_2_ObjectObject(name, gameFeature);
+        (Feature_jclinit(), Feature_hashtable).put(name, gameFeature);
 }
 
 

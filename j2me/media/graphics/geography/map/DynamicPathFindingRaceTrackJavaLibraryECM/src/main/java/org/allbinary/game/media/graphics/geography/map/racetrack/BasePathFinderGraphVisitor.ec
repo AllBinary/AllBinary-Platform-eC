@@ -47,7 +47,7 @@ public:
       }
       return this;
    }
-   virtual void visit_3_SimpleWeightedGraphBasicArrayListBasicArrayList(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
+   virtual void visit(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
    {
    }
    virtual void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList)
@@ -59,23 +59,26 @@ public:
             pathList.addAt(0, startPathFindingNode.geographicMapCellPosition);
         } }
    }
-   virtual bool isValid_1_GraphPath(GraphPath graphPath)
+   virtual bool isValid(GraphPath graphPath)
    {
-        
-        if (graphPath.getEdgeList().size() > this.edgeMinimum && graphPath.getWeight() < ((int64) this.maxPathWeight) && graphPath.getWeight() > ((int64) this.minPathWeight)) {
+      BasicArrayList jtemp1;
+        jtemp1 = graphPath.getEdgeList();
+        if (jtemp1.size() > this.edgeMinimum && graphPath.getWeight() < ((int64) this.maxPathWeight) && graphPath.getWeight() > ((int64) this.minPathWeight)) {
             return true;
         } else {
             return false;
         }
    }
-   virtual JString getInvalidReason_1_GraphPath(GraphPath graphPath)
+   virtual JString getInvalidReason(GraphPath graphPath)
    {
+      BasicArrayList jtemp2;
+      BasicArrayList jtemp3;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-        
-        if (graphPath.getEdgeList().size() < this.edgeMinimum) {
-            
-            stringBuffer.append(JR_concat(JR_ofString(JR_lit("Ignoring Small: ")), JR_ofInt(graphPath.getEdgeList().size())));
+        jtemp2 = graphPath.getEdgeList();
+        if (jtemp2.size() < this.edgeMinimum) {
+            jtemp3 = graphPath.getEdgeList();
+            stringBuffer.append(JR_concat(JR_ofString(JR_lit("Ignoring Small: ")), JR_ofInt(jtemp3.size())));
         }
         if (graphPath.getWeight() <= ((int64) this.minPathWeight)) {
             stringBuffer.append(JR_concat(JR_ofString(JR_lit(" Low Weighted Path: ")), JR_ofLong(graphPath.getWeight())));

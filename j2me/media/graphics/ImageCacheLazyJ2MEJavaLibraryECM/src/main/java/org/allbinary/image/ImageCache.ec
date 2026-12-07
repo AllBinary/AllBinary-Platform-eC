@@ -145,7 +145,7 @@ public:
             abToGBUtil = ABToGBUtil_getInstance();
             abCanvas = ((AllBinaryGameCanvas)(abToGBUtil.abCanvas));
             while (this.loadNowList.isEmpty() && (!abCanvas.isInitialized() || (abCanvas.isInitialized() && this.hasAnyLazyAnimationFactories)) && !this.progressEnded) {
-                Thread_sleep_1(120);
+                Thread_sleep(120);
             }
             this.firstTime = false;
         }
@@ -301,7 +301,7 @@ public:
    }
    virtual void init(Image image, Image image2)
    {
-        image.init_1_Object(image2.getImage());
+        image.init(image2.getImage());
    }
    virtual Image creatImage(JString key)
    {
@@ -370,14 +370,14 @@ public:
                 this.tsUtil.gc();
                 this.tsUtil.gc();
                 this.logUtil.putF(Memory_getInfo(), this, this.commonStrings.GET);
-                Thread_sleep_1(100);
+                Thread_sleep(100);
                 image = this.createImageFromInputStream(key, inputStream);
                 }
                 else jrethrow2 = jcaught2;
                 }
                 if (jrethrow2 != null) JR_throw(jrethrow2);
             }
-            this.hashtable.put_2_ObjectObject(key, image);
+            this.hashtable.put(key, image);
         }
         return image;
    }

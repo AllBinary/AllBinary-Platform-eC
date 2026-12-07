@@ -30,7 +30,7 @@ public:
    AbDataOutputStream jinit_AbDataOutputStream_1(OutputStream out)
    {
       {
-        jinit_DataOutputStream_1_OutputStream(out);
+        jinit_DataOutputStream_1(out);
       }
       return this;
    }

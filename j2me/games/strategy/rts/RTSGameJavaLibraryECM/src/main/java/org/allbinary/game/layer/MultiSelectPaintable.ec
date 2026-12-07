@@ -76,14 +76,15 @@ public:
    }
    virtual void update(BasicArrayList list)
    {
+      PrimitiveLongUtil jtemp4;
       CommonSeps jtemp5;
         int size;
         JString COMMA_SEP;
         StringMaker stringBuffer;
         this.clear();
         size = list.size();
-        
-        this.totalCharArray = this.getPrimitiveLongUtil().getCharArray(size);
+        jtemp4 = this.getPrimitiveLongUtil();
+        this.totalCharArray = jtemp4.getCharArray(size);
         { int index; for (index = list.size() - 1; index >= 0; index--) {
             RTSLayer rtsLayer;
             rtsLayer = ((RTSLayer)(list.get_(index)));
@@ -110,12 +111,13 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        graphics.setColor_1(this.backgroundColor);
+      PrimitiveLongUtil jtemp6;
+        graphics.setColor(this.backgroundColor);
         graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());
-        graphics.setColor_1(this.getColor());
+        graphics.setColor(this.getColor());
         graphics.drawString(this.TOTAL, this.textX, this.y, 0);
-        
-        graphics.drawChars(this.totalCharArray, 0, this.getPrimitiveLongUtil().getCurrentTotalDigits(), this.textX + this.totalWidth, this.y, 0);
+        jtemp6 = this.getPrimitiveLongUtil();
+        graphics.drawChars(this.totalCharArray, 0, jtemp6.getCurrentTotalDigits(), this.textX + this.totalWidth, this.y, 0);
         graphics.drawString(this.rootNamesString, this.textX, this.textLine2Y, 0);
    }
 };

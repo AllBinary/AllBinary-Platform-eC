@@ -369,16 +369,35 @@ public:
       LogConfigTypeFactory jtemp19;
       JObject jtemp21;
       LogConfigTypeFactory jtemp22;
+      JString jtemp23;
+      JString jtemp24;
       SqlStrings jtemp25;
+      JString jtemp26;
+      JString jtemp27;
+      JString jtemp28;
       SqlStrings jtemp29;
       JObject jtemp30;
+      JString jtemp31;
+      JString jtemp32;
       SqlStrings jtemp33;
+      JString jtemp34;
+      JString jtemp35;
+      JString jtemp36;
       SqlStrings jtemp37;
+      JString jtemp38;
+      JString jtemp39;
+      JString jtemp40;
+      JString jtemp41;
+      JString jtemp42;
+      JString jtemp43;
+      JString jtemp44;
       LogConfigTypeFactory jtemp45;
       LogConfigTypeFactory jtemp47;
       LogConfigTypeFactory jtemp49;
       LogConfigTypeFactory jtemp51;
       LogConfigTypeFactory jtemp53;
+      HashMap jtemp55;
+      HashMap jtemp56;
       LogConfigTypeFactory jtemp57;
       LogConfigTypeFactory jtemp59;
         {
@@ -420,28 +439,28 @@ public:
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
                     jtemp25 = SqlStrings_getInstance();
-                    
-                    
-                    
+                    jtemp23 = this.getCommand();
+                    jtemp24 = this.getCommand();
+                    jtemp26 = this.getCommand();
                     jtemp29 = SqlStrings_getInstance();
-                    
-                    
-                    if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0 || this.getCommand().compareTo(jtemp25.INSERT_INTO) == 0 || this.getCommand().compareTo(this.commonStrings.DELETE) == 0 || this.getCommand().compareTo(this.commonStrings.UPDATE) == 0 || this.getCommand().compareTo(jtemp29.UPDATE) == 0) {
+                    jtemp27 = this.getCommand();
+                    jtemp28 = this.getCommand();
+                    if (jtemp23.compareTo(this.commonStrings.INSERT) == 0 || jtemp24.compareTo(jtemp25.INSERT_INTO) == 0 || jtemp26.compareTo(this.commonStrings.DELETE) == 0 || jtemp27.compareTo(this.commonStrings.UPDATE) == 0 || jtemp28.compareTo(jtemp29.UPDATE) == 0) {
                         jtemp30 = this.getTagRequestHelperFactoryInterface();
                         this.requestObject = ((JObject)((void * (*)(void *, void *, void *))JR_method(jtemp30, "getInstance2"))(jtemp30, this.getPropertiesHashMap(), this.pageContext));
                     }
                     jtemp33 = SqlStrings_getInstance();
-                    
-                    
-                    if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0 || this.getCommand().compareTo(jtemp33.INSERT_INTO) == 0) {
+                    jtemp31 = this.getCommand();
+                    jtemp32 = this.getCommand();
+                    if (jtemp31.compareTo(this.commonStrings.INSERT) == 0 || jtemp32.compareTo(jtemp33.INSERT_INTO) == 0) {
                         this.insert();
-                    } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
+                    } else if (jtemp34.compareTo(this.commonStrings.DELETE) == 0) {
                         this.delete_();
-                    } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0 || this.getCommand().compareTo(jtemp37.UPDATE) == 0) {
+                    } else if (jtemp35.compareTo(this.commonStrings.UPDATE) == 0 || jtemp36.compareTo(jtemp37.UPDATE) == 0) {
                         this.update();
                     }
-                    
-                    if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_BACKUP)) == 0) {
+                    jtemp38 = this.getCommand();
+                    if (jtemp38.compareTo((GLOBALS2_jclinit(), GLOBALS2_BACKUP)) == 0) {
                         JString output;
                         output = this.backup();
                         jtemp59 = LogConfigTypeFactory_getInstance();
@@ -450,12 +469,12 @@ public:
                             this.pageContext.getOut().print(JR_concat(JR_ofString(output), JR_ofString(JR_lit("<br />"))));
                         }
                         { int jreturnValue = (PropertiesTag_jclinit(), PropertiesTag_SKIP_BODY); JR_pop(&jtry8); return jreturnValue; }
-                    } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_RESTORE)) == 0) {
+                    } else if (jtemp39.compareTo((GLOBALS2_jclinit(), GLOBALS2_RESTORE)) == 0) {
                         JString output;
-                        
-                        this.getPropertiesHashMap().put(JR_lit("current"), this.getCurrent());
-                        
-                        this.getPropertiesHashMap().put(JR_lit("total"), this.getTotal());
+                        jtemp55 = this.getPropertiesHashMap();
+                        jtemp55.put(JR_lit("current"), this.getCurrent());
+                        jtemp56 = this.getPropertiesHashMap();
+                        jtemp56.put(JR_lit("total"), this.getTotal());
                         output = this.restore();
                         jtemp57 = LogConfigTypeFactory_getInstance();
                         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp57.JSPTAGEXTRAOUTPUT)) {
@@ -463,7 +482,7 @@ public:
                             this.pageContext.getOut().print(JR_concat(JR_ofString(output), JR_ofString(JR_lit("<br />"))));
                         }
                         { int jreturnValue = (PropertiesTag_jclinit(), PropertiesTag_SKIP_BODY); JR_pop(&jtry8); return jreturnValue; }
-                    } else if (this.getCommand().compareTo(this.commonStrings.DROP) == 0) {
+                    } else if (jtemp40.compareTo(this.commonStrings.DROP) == 0) {
                         JString output;
                         output = this.drop();
                         jtemp53 = LogConfigTypeFactory_getInstance();
@@ -472,7 +491,7 @@ public:
                             this.pageContext.getOut().print(JR_concat(JR_ofString(output), JR_ofString(JR_lit("<br />"))));
                         }
                         { int jreturnValue = (PropertiesTag_jclinit(), PropertiesTag_SKIP_BODY); JR_pop(&jtry8); return jreturnValue; }
-                    } else if (this.getCommand().compareTo(this.commonStrings.CREATE) == 0) {
+                    } else if (jtemp41.compareTo(this.commonStrings.CREATE) == 0) {
                         JString output;
                         output = this.create();
                         jtemp51 = LogConfigTypeFactory_getInstance();
@@ -481,7 +500,7 @@ public:
                             this.pageContext.getOut().print(JR_concat(JR_ofString(output), JR_ofString(JR_lit("<br />"))));
                         }
                         { int jreturnValue = (PropertiesTag_jclinit(), PropertiesTag_SKIP_BODY); JR_pop(&jtry8); return jreturnValue; }
-                    } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
+                    } else if (jtemp42.compareTo(this.commonStrings.INSERT) == 0) {
                         JString output;
                         output = this.insert();
                         jtemp49 = LogConfigTypeFactory_getInstance();
@@ -489,7 +508,7 @@ public:
                             
                             this.pageContext.getOut().print(JR_concat(JR_ofString(output), JR_ofString(JR_lit("<br />"))));
                         }
-                    } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
+                    } else if (jtemp43.compareTo(this.commonStrings.DELETE) == 0) {
                         JString output;
                         output = this.delete_();
                         jtemp47 = LogConfigTypeFactory_getInstance();
@@ -497,7 +516,7 @@ public:
                             
                             this.pageContext.getOut().print(JR_concat(JR_ofString(output), JR_ofString(JR_lit("<br />"))));
                         }
-                    } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0) {
+                    } else if (jtemp44.compareTo(this.commonStrings.UPDATE) == 0) {
                         JString output;
                         output = this.update();
                         jtemp45 = LogConfigTypeFactory_getInstance();

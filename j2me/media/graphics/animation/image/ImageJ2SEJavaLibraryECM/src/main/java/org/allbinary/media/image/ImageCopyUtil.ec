@@ -58,11 +58,12 @@ public:
    }
    virtual Image createImage(Image originalImage)
    {
+      Graphics jtemp1;
         Image image;
         image = this.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight());
         if (image.isMutable()) {
-            
-            image.getGraphics().drawImage(originalImage, 0, 0, this.anchor);
+            jtemp1 = image.getGraphics();
+            jtemp1.drawImage(originalImage, 0, 0, this.anchor);
             return image;
         } else {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Not Mutable")));

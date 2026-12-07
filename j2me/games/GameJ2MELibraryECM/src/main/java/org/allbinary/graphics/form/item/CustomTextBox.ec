@@ -135,14 +135,15 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        graphics.setColor_1(this.backgroundColor);
+      Font jtemp8;
+        graphics.setColor(this.backgroundColor);
         graphics.fillRect(0, 0, this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight());
-        graphics.setColor_1(this.foregroundColor);
+        graphics.setColor(this.foregroundColor);
         if (!J2MEUtil_isJ2ME()) {
             graphics.drawString(this.getTitle(), 8, 1, 0);
         }
-        
-        this.paintXY(graphics, 8, graphics.getFont().getHeight() + 2);
+        jtemp8 = graphics.getFont();
+        this.paintXY(graphics, 8, jtemp8.getHeight() + 2);
         GameCommandCanvas::paint(graphics);
    }
    virtual void paintXY(Graphics graphics, int x, int y)

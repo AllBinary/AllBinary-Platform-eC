@@ -38,7 +38,7 @@ public:
    }
    virtual Parcelable build(Context context, Command command, JString message, Integer integer, PendingIntent pendingIntent)
    {
-        return (NullParcelable_jclinit(), NullParcelable_NULL_PARCELABLE);
+        return NullParcelable_NULL_PARCELABLE;
    }
 };
 

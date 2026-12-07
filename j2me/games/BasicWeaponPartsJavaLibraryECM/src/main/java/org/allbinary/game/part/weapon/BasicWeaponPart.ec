@@ -51,8 +51,9 @@ public:
 
    void jfields_BasicWeaponPart()
    {
-    
-    this.animationInterface = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+      NullAnimationFactory jtemp2;
+    jtemp2 = NullAnimationFactory_getFactoryInstance();
+    this.animationInterface = jtemp2.getInstance1(0);
     this.ownerLayerInterface = (AllBinaryLayer_jclinit(), AllBinaryLayer_NULL_ALLBINARY_LAYER);
     this.weaponProperties = (WeaponProperties_jclinit(), WeaponProperties_NULL_WEAPON_PROPERTIES);
     this.scoreableInterface = NoScoreable_getInstance();
@@ -131,11 +132,12 @@ BasicWeaponPart BasicWeaponPart_NULL_BASIC_WEAPON_PART;
 void BasicWeaponPart_jclinit()
 {
    static bool jdone = false;
+      NullAnimationFactory jtemp1;
    if (jdone) return;
    jdone = true;
-   
+   jtemp1 = NullAnimationFactory_getFactoryInstance();
     
-   BasicWeaponPart_NULL_BASIC_WEAPON_PART = BasicWeaponPart_createBasicWeaponPart(NullAnimationFactory_getFactoryInstance().getInstance1(0));
+   BasicWeaponPart_NULL_BASIC_WEAPON_PART = BasicWeaponPart_createBasicWeaponPart(jtemp1.getInstance1(0));
 }
 
 BasicWeaponPart BasicWeaponPart_createBasicWeaponPart(Animation animationInterface)

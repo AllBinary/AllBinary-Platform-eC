@@ -96,7 +96,7 @@ public:
         hashtable = ((ABHashtable)(inputRobotFactory.get__0()));
         set_ = hashtable.keySet();
         iterator = ((JObject)((void * (*)(void *))JR_method(set_, "iterator"))(set_));
-        this.setInputRobotInterface(inputRobotFactory.get__1(((JString)(((E)((void * (*)(void *))JR_method(iterator, "next"))(iterator))))));
+        this.setInputRobotInterface(inputRobotFactory.get__1(((JString)(((JObject)((void * (*)(void *))JR_method(iterator, "next"))(iterator))))));
         this.setTime(0);
       }
       return this;

@@ -44,11 +44,12 @@ public:
    void jfields_CaptionAnimationHelper()
    {
       StringUtil jtemp1;
+      NullAnimationFactory jtemp2;
     this.timeHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1(620);
     jtemp1 = StringUtil_getInstance();
     this.textAnimation = (TextAnimation { }).jinit_TextAnimation_2(jtemp1.EMPTY_STRING, AnimationBehavior_getInstance());
-    
-    this.animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+    jtemp2 = NullAnimationFactory_getFactoryInstance();
+    this.animation = jtemp2.getInstance1(0);
    }
    CaptionAnimationHelper jinit_CaptionAnimationHelper_5(Animation captionAnimation, int captionDx, int captionDy, int dx, int dy)
    {
@@ -70,10 +71,11 @@ public:
    virtual void tick()
    {
       GameTickTimeDelayHelper jtemp3;
+      NullAnimationFactory jtemp4;
         jtemp3 = GameTickTimeDelayHelperFactory_getInstance();
         if (this.timeHelper.isTime(jtemp3.startTime)) {
-            
-            this.animation = NullAnimationFactory_getFactoryInstance().getInstance1(0);
+            jtemp4 = NullAnimationFactory_getFactoryInstance();
+            this.animation = jtemp4.getInstance1(0);
         }
    }
    virtual void update(JString message, BasicColor basicColor)

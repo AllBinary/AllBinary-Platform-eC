@@ -86,7 +86,7 @@ public:
             cosine = (((int64) next) * this.noDecimalTrigTable.cos(((int) angle)));
             beamY = -((int) (cosine / ((int64) this.noDecimalTrigTable.SCALE)));
             weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, ((int) angle), ((int) otherAngle), weaponProperties, scoreableInterface);
-            allbinaryLayerManager.append_1_AllBinaryLayer(weaponLayer);
+            allbinaryLayerManager.append(weaponLayer);
             next += increment;
         } }
    }

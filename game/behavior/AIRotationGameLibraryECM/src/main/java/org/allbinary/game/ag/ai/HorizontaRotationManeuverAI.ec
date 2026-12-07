@@ -54,11 +54,12 @@ public:
 
    void jfields_HorizontaRotationManeuverAI()
    {
-    this.circularIndexUtil = CircularIndexUtil_createInstanceAt(10, (Integer_jclinit(), Integer_MAX_VALUE));
+    this.circularIndexUtil = CircularIndexUtil_createInstanceAt(10, Integer_MAX_VALUE);
     this.currentSpeedDivisor = 5;
    }
    HorizontaRotationManeuverAI jinit_HorizontaRotationManeuverAI_2(AllBinaryLayer ownerLayerInterface, GameInput gameInput)
    {
+      AngleInfo jtemp1;
       {
         JObject rotationAnimationInterfaceCompositeInterface;
         JObject velocityInterfaceCompositeInterface;
@@ -72,28 +73,30 @@ public:
         this.baseVelocityInterface = ((BasicVelocityProperties)((void * (*)(void *))JR_method(velocityInterfaceCompositeInterface, "getVelocityProperties"))(velocityInterfaceCompositeInterface));
         this.velocityInterface = ((JObject)(this.baseVelocityInterface));
         rotationAnimationInterface = ((JObject)(this.rotationAnimationInterface));
-        
-        angleIncrementInfo = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface)).getAngleIncrementInfo();
+        jtemp1 = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface));
+        angleIncrementInfo = jtemp1.getAngleIncrementInfo();
         ((void (*)(void *, int))JR_method(rotationAnimationInterfaceCompositeInterface, "setFrame"))(rotationAnimationInterfaceCompositeInterface, angleIncrementInfo.RIGHT_FRAME.intValue());
       }
       return this;
    }
    virtual void transition()
    {
+      AngleInfo jtemp2;
         JObject rotationAnimationInterface;
         AngleIncrementInfo angleIncrementInfo;
         JObject rotationAnimationInterfaceCompositeInterface;
         AllBinaryLayer allbinaryLayer;
         rotationAnimationInterface = ((JObject)(this.rotationAnimationInterface));
-        
-        angleIncrementInfo = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface)).getAngleIncrementInfo();
+        jtemp2 = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface));
+        angleIncrementInfo = jtemp2.getAngleIncrementInfo();
         rotationAnimationInterfaceCompositeInterface = ((JObject)(this.getOwnerLayerInterface()));
         ((void (*)(void *, int))JR_method(rotationAnimationInterfaceCompositeInterface, "setFrame"))(rotationAnimationInterfaceCompositeInterface, angleIncrementInfo.RIGHT_FRAME.intValue());
         allbinaryLayer = this.getOwnerLayerInterface();
-        allbinaryLayer.setPosition_3(allbinaryLayer.getXP(), 1, allbinaryLayer.getZP());
+        allbinaryLayer.setPosition(allbinaryLayer.getXP(), 1, allbinaryLayer.getZP());
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
+      AngleInfo jtemp3;
         JObject rotationAnimationInterface;
         AngleIncrementInfo angleIncrementInfo;
         int frame;
@@ -101,8 +104,8 @@ public:
         DisplayInfoSingleton displayInfo;
         int index;
         rotationAnimationInterface = (((JObject)(this.rotationAnimationInterface)));
-        
-        angleIncrementInfo = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface)).getAngleIncrementInfo();
+        jtemp3 = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface));
+        angleIncrementInfo = jtemp3.getAngleIncrementInfo();
         frame = this.rotationAnimationInterface.getFrame();
         ownerLayerInterface = this.getOwnerLayerInterface();
         if (ownerLayerInterface.getXP() - ownerLayerInterface.getWidth() <= 0 && frame == angleIncrementInfo.LEFT_FRAME.intValue()) {
@@ -129,12 +132,13 @@ public:
    }
    virtual void reverse()
    {
+      AngleInfo jtemp4;
         JObject rotationAnimationInterface;
         AngleIncrementInfo angleIncrementInfo;
         int frame;
         rotationAnimationInterface = ((JObject)(this.rotationAnimationInterface));
-        
-        angleIncrementInfo = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface)).getAngleIncrementInfo();
+        jtemp4 = ((AngleInfo)((void * (*)(void *))JR_method(rotationAnimationInterface, "getAngleInfoP"))(rotationAnimationInterface));
+        angleIncrementInfo = jtemp4.getAngleIncrementInfo();
         frame = this.rotationAnimationInterface.getFrame();
         if (frame == angleIncrementInfo.LEFT_FRAME.intValue()) {
             JObject rotationAnimationInterfaceCompositeInterface;
@@ -167,7 +171,7 @@ public:
         } else {
             y += ownerLayerInterface.getHeight() + 1;
         }
-        ownerLayerInterface.setPosition_3(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP());
+        ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP());
    }
    virtual int getId()
    {

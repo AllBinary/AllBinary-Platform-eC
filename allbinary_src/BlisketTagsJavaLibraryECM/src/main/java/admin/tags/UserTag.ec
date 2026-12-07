@@ -44,17 +44,19 @@ public:
    }
    virtual void setRole(JString value)
    {
+      HashMap jtemp1;
         this.role = value;
-        
-        this.getPropertiesHashMap().put((UserRoleData_jclinit(), UserRoleData_NAME), this.role);
+        jtemp1 = this.getPropertiesHashMap();
+        jtemp1.put((UserRoleData_jclinit(), UserRoleData_NAME), this.role);
    }
    virtual void setEnable(JString value)
    {
+      HashMap jtemp2;
       EntryData jtemp3;
         this.enable = value;
         jtemp3 = EntryData_getInstance();
-        
-        this.getPropertiesHashMap().put(jtemp3.ENABLE, this.enable);
+        jtemp2 = this.getPropertiesHashMap();
+        jtemp2.put(jtemp3.ENABLE, this.enable);
    }
    virtual int doStartTag()
    {

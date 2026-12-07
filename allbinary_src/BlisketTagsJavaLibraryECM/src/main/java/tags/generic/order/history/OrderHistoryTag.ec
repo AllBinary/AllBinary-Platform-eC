@@ -98,6 +98,9 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp3;
+      JString jtemp4;
+      HashMap jtemp5;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -106,13 +109,13 @@ public:
             this.setName(JR_lit("Basic Order History View"));
             this.setObjectFile(JR_lit("views.generic.order.history.ValidationView"));
             if (this.getCommand() != null) {
-                
-                if (this.getCommand().compareTo((OrderHistoryData_jclinit(), OrderHistoryData_SETSTATUS)) == 0) {
-                    
-                    this.getPropertiesHashMap().put((OrderHistoryData_jclinit(), OrderHistoryData_STATUS), this.status);
+                jtemp3 = this.getCommand();
+                if (jtemp3.compareTo((OrderHistoryData_jclinit(), OrderHistoryData_SETSTATUS)) == 0) {
+                    jtemp5 = this.getPropertiesHashMap();
+                    jtemp5.put((OrderHistoryData_jclinit(), OrderHistoryData_STATUS), this.status);
                     
                     this.pageContext.getOut().print(this.setOrderStatus());
-                } else if (this.getCommand().compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
+                } else if (jtemp4.compareTo((GLOBALS2_jclinit(), GLOBALS2_VIEW)) == 0) {
                 } else {
                     JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("No Such View Command: ")), JR_ofObject(this.getCommand()))));
                 }

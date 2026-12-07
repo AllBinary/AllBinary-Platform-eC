@@ -141,6 +141,7 @@ public:
    virtual JString insert()
    {
       Long jtemp6;
+      BasicOptionItemsEntity jtemp7;
       BasicOptionItemsEntityFactory jtemp8;
       LogConfigTypeFactory jtemp9;
       LogConfigTypeFactory jtemp10;
@@ -167,8 +168,8 @@ public:
             values.add(time);
             values.add(time);
             jtemp8 = BasicOptionItemsEntityFactory_getInstance();
-            
-            jtemp8.getBasicOptionItemsEntityInstance().insert(values);
+            jtemp7 = jtemp8.getBasicOptionItemsEntityInstance();
+            jtemp7.insert(values);
             success = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Successfully inserted ")), JR_ofString(this.id))), JR_ofString(JR_lit(" into items table")));
             jtemp9 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.SQLTAGS)) {
@@ -195,6 +196,7 @@ public:
    }
    virtual JString delete_()
    {
+      BasicOptionItemsEntity jtemp11;
       BasicOptionItemsEntityFactory jtemp12;
       LogConfigTypeFactory jtemp13;
       LogConfigTypeFactory jtemp14;
@@ -205,8 +207,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             JString success;
             jtemp12 = BasicOptionItemsEntityFactory_getInstance();
-            
-            jtemp12.getBasicOptionItemsEntityInstance().delete_(this.id);
+            jtemp11 = jtemp12.getBasicOptionItemsEntityInstance();
+            jtemp11.delete_(this.id);
             success = JR_lit("Successfully deleted");
             jtemp13 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.SQLTAGS)) {
@@ -233,6 +235,7 @@ public:
    }
    virtual JString update()
    {
+      BasicOptionItemsEntity jtemp15;
       BasicOptionItemsEntityFactory jtemp16;
       LogConfigTypeFactory jtemp17;
       StringMaker jtemp18;
@@ -251,8 +254,8 @@ public:
             success = JR_lit("Update Pricing Successful");
             values = this.getHashMap();
             jtemp16 = BasicOptionItemsEntityFactory_getInstance();
-            
-            jtemp16.getBasicOptionItemsEntityInstance().update(values);
+            jtemp15 = jtemp16.getBasicOptionItemsEntityInstance();
+            jtemp15.update(values);
             jtemp17 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp17.SQLTAGS)) {
                 jtemp22 = CommonSeps_getInstance();

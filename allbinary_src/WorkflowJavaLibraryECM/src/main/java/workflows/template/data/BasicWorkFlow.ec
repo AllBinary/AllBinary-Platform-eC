@@ -93,19 +93,20 @@ public:
    virtual Integer process()
    {
       LogConfigTypeFactory jtemp5;
+      Boolean jtemp6;
         jtemp5 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp5.WORKFLOW)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);
         }
-        
-        if (((Boolean)((void * (*)(void *))JR_method(this.validationDomNodeInterface, "isValid"))(this.validationDomNodeInterface)).booleanValue()) {
+        jtemp6 = ((Boolean)((void * (*)(void *))JR_method(this.validationDomNodeInterface, "isValid"))(this.validationDomNodeInterface));
+        if (jtemp6.booleanValue()) {
             
             this.pageContext.getOut().print(((JString)((void * (*)(void *))JR_method(this.validationDomNodeInterface, "view"))(this.validationDomNodeInterface)));
-            return Integer_valueOf_1(TagSupport_EVAL_BODY_INCLUDE);
+            return Integer_valueOf(TagSupport_EVAL_BODY_INCLUDE);
         } else {
             
             this.pageContext.getOut().print(((JString)((void * (*)(void *))JR_method(this.validationDomNodeInterface, "validationInfo"))(this.validationDomNodeInterface)));
-            return Integer_valueOf_1(TagSupport_SKIP_BODY);
+            return Integer_valueOf(TagSupport_SKIP_BODY);
         }
    }
 };

@@ -39,6 +39,12 @@ public:
    }
    virtual int doStartTag()
    {
+      JString jtemp1;
+      JString jtemp2;
+      JString jtemp3;
+      JString jtemp4;
+      JString jtemp5;
+      JString jtemp6;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -47,14 +53,14 @@ public:
             this.setName(JR_lit("Basic Payment View"));
             this.setObjectFile(JR_lit("views.generic.payment.ValidationView"));
             if (this.getCommand() != null) {
-                
-                
-                
-                if (this.getCommand().compareTo((PaymentData_jclinit(), PaymentData_VIEW)) == 0 || this.getCommand().compareTo((PaymentData_jclinit(), PaymentData_CHANGE)) == 0 || this.getCommand().compareTo((PaymentData_jclinit(), PaymentData_ADDNEW)) == 0) {
-                } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
-                } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
+                jtemp1 = this.getCommand();
+                jtemp2 = this.getCommand();
+                jtemp3 = this.getCommand();
+                if (jtemp1.compareTo((PaymentData_jclinit(), PaymentData_VIEW)) == 0 || jtemp2.compareTo((PaymentData_jclinit(), PaymentData_CHANGE)) == 0 || jtemp3.compareTo((PaymentData_jclinit(), PaymentData_ADDNEW)) == 0) {
+                } else if (jtemp4.compareTo(this.commonStrings.INSERT) == 0) {
+                } else if (jtemp5.compareTo(this.commonStrings.DELETE) == 0) {
                     { int jreturnValue = this.EVAL_BODY_INCLUDE; JR_pop(&jtry1); return jreturnValue; }
-                } else if (this.getCommand().compareTo((PaymentData_jclinit(), PaymentData_SELECT)) == 0) {
+                } else if (jtemp6.compareTo((PaymentData_jclinit(), PaymentData_SELECT)) == 0) {
                     { int jreturnValue = this.EVAL_BODY_INCLUDE; JR_pop(&jtry1); return jreturnValue; }
                 } else {
                     JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("No Such View Command: ")), JR_ofObject(this.getCommand()))));

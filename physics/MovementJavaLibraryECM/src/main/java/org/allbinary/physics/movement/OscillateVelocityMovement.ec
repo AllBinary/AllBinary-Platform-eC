@@ -44,6 +44,10 @@ public:
    }
    virtual void process(AllBinaryGameLayer layer)
    {
+      BasicDecimal jtemp1;
+      BasicVelocityProperties jtemp2;
+      BasicDecimal jtemp3;
+      BasicVelocityProperties jtemp4;
         BasicConstantVelocityMovement::process(layer);
         if (this.oscillate < this.oscillateMin) {
             this.oscillatePositive = true;
@@ -52,14 +56,14 @@ public:
         }
         if (this.oscillatePositive) {
             this.oscillate++;
-            
-            
-            this.getVelocityProperties().getVelocityXBasicDecimalP().addint(2000);
+            jtemp4 = this.getVelocityProperties();
+            jtemp3 = jtemp4.getVelocityXBasicDecimalP();
+            jtemp3.addint(2000);
         } else {
             this.oscillate--;
-            
-            
-            this.getVelocityProperties().getVelocityXBasicDecimalP().subtractint(2000);
+            jtemp2 = this.getVelocityProperties();
+            jtemp1 = jtemp2.getVelocityXBasicDecimalP();
+            jtemp1.subtractint(2000);
         }
    }
 };

@@ -51,10 +51,10 @@ public:
    {
     this.logUtil = LogUtil_getInstance();
     this.commonStrings = CommonStrings_getInstance();
-    this.minX = (Integer_jclinit(), Integer_MAX_VALUE);
-    this.minY = (Integer_jclinit(), Integer_MAX_VALUE);
-    this.maxX = (Integer_jclinit(), Integer_MIN_VALUE);
-    this.maxY = (Integer_jclinit(), Integer_MIN_VALUE);
+    this.minX = Integer_MAX_VALUE;
+    this.minY = Integer_MAX_VALUE;
+    this.maxX = Integer_MIN_VALUE;
+    this.maxY = Integer_MIN_VALUE;
     this.dx = 0;
     this.dy = 0;
    }
@@ -68,6 +68,7 @@ public:
    }
    virtual void calculate(HashMap hashMap)
    {
+      Points jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
       StringMaker jtemp5;
@@ -92,8 +93,8 @@ public:
             JObject item;
             item = ((JObject)(hashMap.get_(graphicItemArray[index])));
             if (((JString)((void * (*)(void *))JR_method(item, "getName"))(item)) == LinesGraphicItem_getStaticName()) {
-                
-                this.getInstance1(((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item)).getPoints());
+                jtemp2 = ((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item));
+                this.getInstance1(jtemp2.getPoints());
             }
         } }
         this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("minX: ")), JR_ofInt(this.minX))), JR_ofString(JR_lit(" minY: ")))), JR_ofInt(this.minY))), JR_ofString(JR_lit(" maxX: ")))), JR_ofInt(this.maxX))), JR_ofString(JR_lit(" maxY: ")))), JR_ofInt(this.maxY)), this, this.commonStrings.GET_INSTANCE);
@@ -128,6 +129,7 @@ public:
       StringMaker jtemp14;
       StringMaker jtemp15;
       StringMaker jtemp16;
+      Points jtemp18;
         JObject * graphicItemArray;
         int size;
         this.calculate(hashMap);
@@ -145,8 +147,8 @@ public:
             BasicArrayList list;
             Points newPoints;
             item = ((JObject)(hashMap.get_(graphicItemArray[index])));
-            
-            list = VectorCenterGenerator_translate(((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item)).getPoints(), this.dx, this.dy);
+            jtemp18 = ((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item));
+            list = VectorCenterGenerator_translate(jtemp18.getPoints(), this.dx, this.dy);
             newPoints = (Points { }).jinit_Points_0();
             newPoints.addPoints(list);
             ((void (*)(void *, void *))JR_method(item, "setPointsInterface"))(item, newPoints);

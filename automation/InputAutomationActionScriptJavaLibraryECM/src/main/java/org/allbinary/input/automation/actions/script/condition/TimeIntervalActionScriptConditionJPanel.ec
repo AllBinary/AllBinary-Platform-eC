@@ -69,17 +69,19 @@ public:
    void set_()
    {
       JTextField jtemp1;
-        
+      TimeDelayHelper jtemp2;
+        jtemp2 = ((TimeDelayHelper)((void * (*)(void *))JR_method(this.timeIntervalActionScriptConditionInterface, "getTimeDelayHelper"))(this.timeIntervalActionScriptConditionInterface));
         jtemp1 = this.getTimeIntervalJTextField();
-        jtemp1.setText(JR_ofInt(((TimeDelayHelper)((void * (*)(void *))JR_method(this.timeIntervalActionScriptConditionInterface, "getTimeDelayHelper"))(this.timeIntervalActionScriptConditionInterface)).delay));
+        jtemp1.setText(JR_ofInt(jtemp2.delay));
         ((void (*)(void *))JR_method(this.timeIntervalActionScriptConditionInterface, "log"))(this.timeIntervalActionScriptConditionInterface);
    }
    void update()
    {
+      TimeDelayHelper jtemp3;
       JTextField jtemp4;
         jtemp4 = this.getTimeIntervalJTextField();
-        
-        ((TimeDelayHelper)((void * (*)(void *))JR_method(this.timeIntervalActionScriptConditionInterface, "getTimeDelayHelper"))(this.timeIntervalActionScriptConditionInterface)).delay = Integer_valueOf_1(jtemp4.getText());
+        jtemp3 = ((TimeDelayHelper)((void * (*)(void *))JR_method(this.timeIntervalActionScriptConditionInterface, "getTimeDelayHelper"))(this.timeIntervalActionScriptConditionInterface));
+        jtemp3.delay = Integer_valueOfString(jtemp4.getText());
         ((void (*)(void *))JR_method(this.timeIntervalActionScriptConditionInterface, "log"))(this.timeIntervalActionScriptConditionInterface);
    }
    virtual JTextField getTimeIntervalJTextField()
@@ -131,7 +133,7 @@ public:
         
         
         
-        timeIntervalActionJDialogLayout.setHorizontalGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.TRAILING).addGroup(GroupLayout_Alignment.LEADING, timeIntervalActionJDialogLayout.createSequentialGroup().addGap(82, 82, 82).addComponent(this.okJButton)).addGroup(GroupLayout_Alignment.LEADING, timeIntervalActionJDialogLayout.createSequentialGroup().addGap(32, 32, 32).addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addComponent(this.jLabel2).addGap(16, 16, 16).addComponent(this.timeIntervalJTextField, GroupLayout_DEFAULT_SIZE, 85, (Short_jclinit(), Short_MAX_VALUE))).addComponent(this.titleJLabel)))).addContainerGap(36, (Short_jclinit(), Short_MAX_VALUE))));
+        timeIntervalActionJDialogLayout.setHorizontalGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.TRAILING).addGroup(GroupLayout_Alignment.LEADING, timeIntervalActionJDialogLayout.createSequentialGroup().addGap(82, 82, 82).addComponent(this.okJButton)).addGroup(GroupLayout_Alignment.LEADING, timeIntervalActionJDialogLayout.createSequentialGroup().addGap(32, 32, 32).addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addComponent(this.jLabel2).addGap(16, 16, 16).addComponent(this.timeIntervalJTextField, GroupLayout_DEFAULT_SIZE, 85, Short_MAX_VALUE)).addComponent(this.titleJLabel)))).addContainerGap(36, Short_MAX_VALUE)));
         
         
         
@@ -153,7 +155,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.timeIntervalActionJButton)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE).addComponent(this.timeIntervalActionJButton)));
         
         
         

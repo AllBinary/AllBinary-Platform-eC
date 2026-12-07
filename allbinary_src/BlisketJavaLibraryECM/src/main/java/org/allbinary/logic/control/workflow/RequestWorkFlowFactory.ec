@@ -58,6 +58,7 @@ void RequestWorkFlowFactory_jclinit()
 JObject RequestWorkFlowFactory_getInstance4(ServletRequest request, ServletResponse response, ServletConfig servletConfig, ServletContext servletContext)
 {
       AbPathData jtemp1;
+      WorkFlowEntity jtemp2;
       WorkFlowEntityFactory jtemp3;
         HttpServletRequest httpRequest;
         JString requestCommand;
@@ -71,13 +72,14 @@ JObject RequestWorkFlowFactory_getInstance4(ServletRequest request, ServletRespo
         storeName = requestCommand.substring_2(0, index);
         requestName = requestCommand.substring_2(index, requestCommand.length());
         jtemp3 = WorkFlowEntityFactory_getInstance();
-        
-        return jtemp3.create2().get__2(requestName, storeName);
+        jtemp2 = jtemp3.create2();
+        return jtemp2.get__2(requestName, storeName);
 }
 
 JObject RequestWorkFlowFactory_getInstance2(HashMap hashMap, PageContext pageContext)
 {
       WorkFlowData jtemp5;
+      WorkFlowEntity jtemp6;
       WorkFlowEntityFactory jtemp7;
         JString workFlowName;
         WeblisketSession weblisketSession;
@@ -88,8 +90,8 @@ JObject RequestWorkFlowFactory_getInstance2(HashMap hashMap, PageContext pageCon
         weblisketSession = (WeblisketSession { }).jinit_WeblisketSession_2_HashMapPageContext(hashMap, pageContext);
         storeName = weblisketSession.getStoreName();
         jtemp7 = WorkFlowEntityFactory_getInstance();
-        
-        return jtemp7.create2().get__2(workFlowName, storeName);
+        jtemp6 = jtemp7.create2();
+        return jtemp6.get__2(workFlowName, storeName);
 }
 
 

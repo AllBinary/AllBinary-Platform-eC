@@ -76,6 +76,7 @@ public:
    }
    virtual Boolean isValid()
    {
+      HashMap jtemp1;
       StringValidationUtil jtemp2;
       LogConfigTypeFactory jtemp3;
       InventoryEntityFactory jtemp4;
@@ -83,14 +84,22 @@ public:
       LogConfigTypeFactory jtemp6;
       BasicItemValidation jtemp7;
       LogConfigTypeFactory jtemp8;
+      WeblisketSession jtemp9;
       StringMaker jtemp10;
       StringMaker jtemp11;
       StringMaker jtemp12;
       StringMaker jtemp13;
       LogConfigTypeFactory jtemp14;
+      HashMap jtemp15;
       HttpFileUploadUtil jtemp16;
+      HashMap jtemp17;
+      HashMap jtemp18;
+      HashMap jtemp19;
       HttpFileUploadUtil jtemp20;
+      HashMap jtemp21;
+      HashMap jtemp22;
       HttpFileUploadUtil jtemp23;
+      HashMap jtemp24;
       StringUtil jtemp25;
       StringUtil jtemp26;
       LogConfigTypeFactory jtemp27;
@@ -111,8 +120,8 @@ public:
             JObject licenseObject;
             JObject fileObject;
             DownloadableItemValidation downloadableItemValidation;
-            
-            command = ((JString)(this.getRequestHashMap().get_((GLOBALS2_jclinit(), GLOBALS2_ADMINCOMMAND))));
+            jtemp1 = this.getRequestHashMap();
+            command = ((JString)(jtemp1.get_((GLOBALS2_jclinit(), GLOBALS2_ADMINCOMMAND))));
             jtemp2 = StringValidationUtil_getInstance();
             if (jtemp2.isEmpty(command) || (command.compareTo((AddFileValidationView_jclinit(), AddFileValidationView_ADDPRODUCT)) != 0 && command.compareTo((AddFileValidationView_jclinit(), AddFileValidationView_ADDANOTHERDOWNLOADABLE)) != 0)) {
                 jtemp3 = LogConfigTypeFactory_getInstance();
@@ -159,8 +168,8 @@ public:
                 }
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            storeFrontInterface = StoreFrontFactory_getInstance1(this.getWeblisketSession().getStoreName());
+            jtemp9 = this.getWeblisketSession();
+            storeFrontInterface = StoreFrontFactory_getInstance1(jtemp9.getStoreName());
             jtemp13 = (StringMaker { }).jinit_StringMaker_0();
             jtemp12 = jtemp13.append(URLGLOBALS_getWebappPath());
             jtemp11 = jtemp12.append(((JString)((void * (*)(void *))JR_method(storeFrontInterface, "getCurrentHostNamePath"))(storeFrontInterface)));
@@ -174,8 +183,8 @@ public:
                 }
                 { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
             }
-            
-            downloadableFileObject = this.getRequestHashMap().get_((DownloadItemData_jclinit(), DownloadItemData_FILE));
+            jtemp15 = this.getRequestHashMap();
+            downloadableFileObject = jtemp15.get_((DownloadItemData_jclinit(), DownloadItemData_FILE_));
             jtemp16 = HttpFileUploadUtil_getInstance();
             if (jtemp16.isValid(downloadableFileObject)) {
                 FileItem fileItem;
@@ -189,15 +198,15 @@ public:
                     { Boolean jreturnValue = false; JR_pop(&jtry1); return jreturnValue; }
                 } else {
                     this.processFile(fileItem);
-                    
-                    this.getRequestHashMap().put((DownloadItemData_jclinit(), DownloadItemData_SIZE), JR_ofLong(size));
+                    jtemp18 = this.getRequestHashMap();
+                    jtemp18.put((DownloadItemData_jclinit(), DownloadItemData_SIZE), JR_ofLong(size));
                 }
             } else {
-                
-                this.getRequestHashMap().remove((DownloadItemData_jclinit(), DownloadItemData_FILE));
+                jtemp17 = this.getRequestHashMap();
+                jtemp17.remove((DownloadItemData_jclinit(), DownloadItemData_FILE_));
             }
-            
-            licenseFileObject = this.getRequestHashMap().get_((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE));
+            jtemp19 = this.getRequestHashMap();
+            licenseFileObject = jtemp19.get_((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE));
             jtemp20 = HttpFileUploadUtil_getInstance();
             if (jtemp20.isValid(licenseFileObject)) {
                 FileItem fileItem;
@@ -212,11 +221,11 @@ public:
                     this.processFile(fileItem);
                 }
             } else {
-                
-                this.getRequestHashMap().remove((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE));
+                jtemp21 = this.getRequestHashMap();
+                jtemp21.remove((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE));
             }
-            
-            extraFilesObject = this.getRequestHashMap().get_((DownloadItemData_jclinit(), DownloadItemData_EXTRA_FILES));
+            jtemp22 = this.getRequestHashMap();
+            extraFilesObject = jtemp22.get_((DownloadItemData_jclinit(), DownloadItemData_EXTRA_FILES));
             jtemp23 = HttpFileUploadUtil_getInstance();
             if (jtemp23.isValid(extraFilesObject)) {
                 FileItem fileItem;
@@ -232,8 +241,8 @@ public:
                     this.unzip(fileItem);
                 }
             } else {
-                
-                this.getRequestHashMap().remove((DownloadItemData_jclinit(), DownloadItemData_EXTRA_FILES));
+                jtemp24 = this.getRequestHashMap();
+                jtemp24.remove((DownloadItemData_jclinit(), DownloadItemData_EXTRA_FILES));
             }
             hashMap = this.getRequestHashMap();
             hashMap.put(this.basicItemData.ID, ((JString)((void * (*)(void *))JR_method(this.itemInterface, "getId"))(this.itemInterface)));
@@ -244,12 +253,12 @@ public:
                 jtemp25 = StringUtil_getInstance();
                 hashMap.put((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE), jtemp25.EMPTY_STRING);
             }
-            fileObject = hashMap.get_((DownloadItemData_jclinit(), DownloadItemData_FILE));
+            fileObject = hashMap.get_((DownloadItemData_jclinit(), DownloadItemData_FILE_));
             if (fileObject != null) {
-                hashMap.put((DownloadItemData_jclinit(), DownloadItemData_FILE), (((FileItem)(fileObject))).getName());
+                hashMap.put((DownloadItemData_jclinit(), DownloadItemData_FILE_), (((FileItem)(fileObject))).getName());
             } else {
                 jtemp26 = StringUtil_getInstance();
-                hashMap.put((DownloadItemData_jclinit(), DownloadItemData_FILE), jtemp26.EMPTY_STRING);
+                hashMap.put((DownloadItemData_jclinit(), DownloadItemData_FILE_), jtemp26.EMPTY_STRING);
             }
             this.downloadableItem = (DownloadableItem { }).jinit_DownloadableItem_1_HashMap(hashMap);
             downloadableItemValidation = (DownloadableItemValidation { }).jinit_DownloadableItemValidation_1(this.downloadableItem);
@@ -287,16 +296,21 @@ public:
    }
    virtual JString validationInfo()
    {
+      HashMap jtemp29;
       StringValidationUtil jtemp30;
       StringUtil jtemp31;
       LogConfigTypeFactory jtemp32;
+      WeblisketSession jtemp33;
       StringMaker jtemp34;
       StringMaker jtemp35;
       StringMaker jtemp36;
       StringMaker jtemp37;
       LogConfigTypeFactory jtemp38;
+      HashMap jtemp39;
       HttpFileUploadUtil jtemp40;
+      HashMap jtemp41;
       HttpFileUploadUtil jtemp42;
+      HashMap jtemp43;
       HttpFileUploadUtil jtemp44;
       LogConfigTypeFactory jtemp45;
       LogConfigTypeFactory jtemp46;
@@ -315,8 +329,8 @@ public:
             JObject licenseFileObject;
             JObject extraFilesObject;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-            
-            command = ((JString)(this.getRequestHashMap().get_((GLOBALS2_jclinit(), GLOBALS2_ADMINCOMMAND))));
+            jtemp29 = this.getRequestHashMap();
+            command = ((JString)(jtemp29.get_((GLOBALS2_jclinit(), GLOBALS2_ADMINCOMMAND))));
             jtemp30 = StringValidationUtil_getInstance();
             if (jtemp30.isEmpty(command) || (command.compareTo((AddFileValidationView_jclinit(), AddFileValidationView_ADDPRODUCT)) != 0 && command.compareTo((AddFileValidationView_jclinit(), AddFileValidationView_ADDANOTHERDOWNLOADABLE)) != 0)) {
                 jtemp31 = StringUtil_getInstance();
@@ -336,8 +350,8 @@ public:
                 stringBuffer.append(basicItemValidation.validationInfo());
                 stringBuffer.append(JR_lit("<br/>"));
             }
-            
-            storeFrontInterface = StoreFrontFactory_getInstance1(this.getWeblisketSession().getStoreName());
+            jtemp33 = this.getWeblisketSession();
+            storeFrontInterface = StoreFrontFactory_getInstance1(jtemp33.getStoreName());
             jtemp37 = (StringMaker { }).jinit_StringMaker_0();
             jtemp36 = jtemp37.append(URLGLOBALS_getWebappPath());
             jtemp35 = jtemp36.append(((JString)((void * (*)(void *))JR_method(storeFrontInterface, "getCurrentHostNamePath"))(storeFrontInterface)));
@@ -354,8 +368,8 @@ public:
                 stringBuffer.append(JR_lit(" does not exist."));
                 stringBuffer.append(JR_lit("<br />"));
             }
-            
-            downloadableFileObject = this.getRequestHashMap().get_((DownloadItemData_jclinit(), DownloadItemData_FILE));
+            jtemp39 = this.getRequestHashMap();
+            downloadableFileObject = jtemp39.get_((DownloadItemData_jclinit(), DownloadItemData_FILE_));
             jtemp40 = HttpFileUploadUtil_getInstance();
             if (jtemp40.isValid(downloadableFileObject)) {
                 FileItem fileItem;
@@ -369,8 +383,8 @@ public:
                 stringBuffer.append(JR_lit("Download File Missing"));
                 stringBuffer.append(JR_lit("<br/>"));
             }
-            
-            licenseFileObject = this.getRequestHashMap().get_((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE));
+            jtemp41 = this.getRequestHashMap();
+            licenseFileObject = jtemp41.get_((DownloadItemData_jclinit(), DownloadItemData_LICENSE_FILE));
             jtemp42 = HttpFileUploadUtil_getInstance();
             if (jtemp42.isValid(licenseFileObject)) {
                 FileItem fileItem;
@@ -382,8 +396,8 @@ public:
                 this.validationInfo_3(stringBuffer, fileName, size);
             } else {
             }
-            
-            extraFilesObject = this.getRequestHashMap().get_((DownloadItemData_jclinit(), DownloadItemData_EXTRA_FILES));
+            jtemp43 = this.getRequestHashMap();
+            extraFilesObject = jtemp43.get_((DownloadItemData_jclinit(), DownloadItemData_EXTRA_FILES));
             jtemp44 = HttpFileUploadUtil_getInstance();
             if (jtemp44.isValid(extraFilesObject)) {
                 FileItem fileItem;

@@ -69,7 +69,7 @@ public:
         } else if (this.currentRelativeAngle == 180) {
             x -= this.currentSpeed;
         }
-        ownerLayerInterface.setPosition_3(x, ownerLayerInterface.getYP(), ownerLayerInterface.getZP());
+        ownerLayerInterface.setPosition(x, ownerLayerInterface.getYP(), ownerLayerInterface.getZP());
         if (this.currentRelativeAngle == 0) {
             BasicAI::processKeyAI((Canvas_jclinit(), Canvas_KEY_NUM0));
         } else if (this.currentRelativeAngle == 180) {
@@ -103,7 +103,7 @@ public:
         } else {
             y += ownerLayerInterface.getHeight() + 1;
         }
-        ownerLayerInterface.setPosition_3(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP());
+        ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP());
    }
 };
 

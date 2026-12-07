@@ -67,6 +67,7 @@ public:
    }
    virtual void doPickup(JObject pickupProcessorInterface)
    {
+      Health jtemp3;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -74,8 +75,8 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             JObject healthInterfaceCompositeInterface;
             healthInterfaceCompositeInterface = ((JObject)(this.ownerLayerInterface));
-            
-            if (((Health)((void * (*)(void *))JR_method(healthInterfaceCompositeInterface, "getHealthInterface"))(healthInterfaceCompositeInterface)).isAlive()) {
+            jtemp3 = ((Health)((void * (*)(void *))JR_method(healthInterfaceCompositeInterface, "getHealthInterface"))(healthInterfaceCompositeInterface));
+            if (jtemp3.isAlive()) {
                 ((void (*)(void *, void *))JR_method(pickupProcessorInterface, "process"))(pickupProcessorInterface, this.ownerLayerInterface);
             }
             JR_pop(&jtry1);
@@ -148,7 +149,6 @@ public:
    }
    virtual CountedLayerInterfaceFactoryPart getFirstAvailableCountedLayerInterfaceFactory(PickedUpLayerType * pickedUpLayerTypeArray)
    {
-      int jtemp4;
         CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer;
         JObject * partInterfaceArray;
         int size;
@@ -162,8 +162,8 @@ public:
         { int index; for (index = this.countedIndex; index < size; index++) {
             nextCountedLayerInterfaceFactory = ((CountedLayerInterfaceFactoryPart)(collidableDestroyableDamageableLayer.getPartInterfaceArray()[index]));
             countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory();
-            index2--; jtemp4 = index2;
-            { int index2; for (index2 = JR_len(pickedUpLayerTypeArray); jtemp4 >= 0; ) {
+            
+            { int index2; for (index2 = JR_len(pickedUpLayerTypeArray); --index2 >= 0; ) {
                 if (countedPickedUpLayerInterfaceFactory.getPickedUpLayerType() == pickedUpLayerTypeArray[index2]) {
                     if (nextCountedLayerInterfaceFactory.getTotal() > 0) {
                         return nextCountedLayerInterfaceFactory;

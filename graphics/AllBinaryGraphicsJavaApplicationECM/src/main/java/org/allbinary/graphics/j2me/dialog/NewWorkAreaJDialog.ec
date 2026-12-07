@@ -110,8 +110,8 @@ public:
             Integer canvasHeight;
             JString newName;
             WorkAreaJPanel workAreaJPanel;
-            canvasWidth = (Integer { }).jinit_Integer_1(this.xSizeJTextField.getText());
-            canvasHeight = (Integer { }).jinit_Integer_1(this.ySizeJTextField.getText());
+            canvasWidth = (Integer { }).jinit_Integer_1_String(this.xSizeJTextField.getText());
+            canvasHeight = (Integer { }).jinit_Integer_1_String(this.ySizeJTextField.getText());
             newName = this.nameJTextField.getText();
             if (newName == null) {
                 JR_throw((GraphicsException { }).jinit_GraphicsException_3_StringObjectString(JR_lit("No Name"), this, JR_lit("disposeNewDialog")));

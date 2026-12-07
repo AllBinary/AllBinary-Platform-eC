@@ -86,6 +86,8 @@ public:
       InventoryEntityFactory jtemp3;
       OrderItemIdGenerator jtemp4;
       TableDataFactory jtemp5;
+      Integer jtemp6;
+      Money jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
         BasicArrayList vector;
@@ -110,7 +112,7 @@ public:
             EMPTY_STRING = jtemp2.EMPTY_STRING;
             jtemp3 = InventoryEntityFactory_getInstance();
             inventoryEntity = jtemp3.getInventoryEntityInstance();
-            itemsArray = ((void (*)(void *))JR_method(items, "toArray"))(items);
+            itemsArray = ((JObject *)((void * (*)(void *))JR_method(items, "toArray"))(items));
             itemsSize = JR_len(itemsArray);
             { int i; for (i = 0; i < itemsSize; i++) {
                 JString item;
@@ -126,8 +128,8 @@ public:
                 vector.add(userName);
                 vector.add(((JString)((void * (*)(void *))JR_method(order, "getStoreName"))(order)));
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getId"))(itemInterface)));
-                
-                vector.add(((Integer)((void * (*)(void *, void *))JR_method(basket, "getNumberOf"))(basket, item)).toString());
+                jtemp6 = ((Integer)((void * (*)(void *, void *))JR_method(basket, "getNumberOf"))(basket, item));
+                vector.add(jtemp6.toString());
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getNewOrUsed"))(itemInterface)));
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getSummary"))(itemInterface)));
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getDistributor"))(itemInterface)));
@@ -143,8 +145,8 @@ public:
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getMediumImage"))(itemInterface)));
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getLargeImage"))(itemInterface)));
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getWeight"))(itemInterface)));
-                
-                vector.add(((Money)((void * (*)(void *))JR_method(itemInterface, "getPrice"))(itemInterface)).toString());
+                jtemp7 = ((Money)((void * (*)(void *))JR_method(itemInterface, "getPrice"))(itemInterface));
+                vector.add(jtemp7.toString());
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getComment"))(itemInterface)));
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getCustoms"))(itemInterface)));
                 vector.add(((JString)((void * (*)(void *))JR_method(itemInterface, "getDownloads"))(itemInterface)));

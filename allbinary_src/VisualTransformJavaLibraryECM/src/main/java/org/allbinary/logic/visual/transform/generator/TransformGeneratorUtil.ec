@@ -54,6 +54,8 @@ public:
    {
       LogConfigTypeFactory jtemp1;
       TransformFactory jtemp2;
+      HashMap jtemp3;
+      HashMap jtemp4;
       StoreFileGenerator jtemp5;
       LogConfigTypeFactory jtemp6;
         {
@@ -75,11 +77,11 @@ public:
             httpTransformInfoInterface = ((JObject)(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface))));
             inputOutputTypeData = InputOutputTypeData_getInstance();
             if (result.indexOf_1(JR_lit("<HTML>")) >= 0) {
-                
-                ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).put(inputOutputTypeData.NAME, inputOutputTypeData.DEFAULT);
+                jtemp4 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
+                jtemp4.put(inputOutputTypeData.NAME, inputOutputTypeData.DEFAULT);
             } else {
-                
-                ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).put(inputOutputTypeData.NAME, inputOutputTypeData.DEFAULT_FRAGMENT);
+                jtemp3 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
+                jtemp3.put(inputOutputTypeData.NAME, inputOutputTypeData.DEFAULT_FRAGMENT);
             }
             jtemp5 = (StoreFileGenerator { }).jinit_StoreFileGenerator_1(((JObject)((void * (*)(void *))JR_method(componentInterface, "getTransformInfoInterface"))(componentInterface)));
             jtemp5.process(result);

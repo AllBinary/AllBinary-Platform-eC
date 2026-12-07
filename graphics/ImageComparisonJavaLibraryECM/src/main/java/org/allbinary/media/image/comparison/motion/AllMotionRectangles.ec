@@ -53,6 +53,15 @@ public:
    }
    bool addPixelDeltaToExistingMotionRectangle(PixelDelta pixelDelta)
    {
+      GPoint jtemp1;
+      Rectangle jtemp2;
+      GPoint jtemp3;
+      Rectangle jtemp4;
+      Rectangle jtemp5;
+      Rectangle jtemp6;
+      Rectangle jtemp7;
+      Rectangle jtemp8;
+      Rectangle jtemp9;
         BasicArrayList vector;
         int size;
         vector = this.getVector();
@@ -63,24 +72,24 @@ public:
             if (this.shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta)) {
                 int newWidth;
                 int newHeight;
-                
-                
-                newWidth = pixelDelta.getPoint().getX() - motionRectangle.getRectangle().x;
-                
-                
-                newHeight = pixelDelta.getPoint().getY() - motionRectangle.getRectangle().y;
-                
-                if (newWidth < motionRectangle.getRectangle().width) {
-                    
-                    newWidth = motionRectangle.getRectangle().width;
+                jtemp1 = pixelDelta.getPoint();
+                jtemp2 = motionRectangle.getRectangle();
+                newWidth = jtemp1.getX() - jtemp2.x;
+                jtemp3 = pixelDelta.getPoint();
+                jtemp4 = motionRectangle.getRectangle();
+                newHeight = jtemp3.getY() - jtemp4.y;
+                jtemp5 = motionRectangle.getRectangle();
+                if (newWidth < jtemp5.width) {
+                    jtemp6 = motionRectangle.getRectangle();
+                    newWidth = jtemp6.width;
                 }
-                
-                if (newHeight < motionRectangle.getRectangle().height) {
-                    
-                    newHeight = motionRectangle.getRectangle().height;
+                jtemp7 = motionRectangle.getRectangle();
+                if (newHeight < jtemp7.height) {
+                    jtemp8 = motionRectangle.getRectangle();
+                    newHeight = jtemp8.height;
                 }
-                
-                motionRectangle.getRectangle().setSize(newWidth, newHeight);
+                jtemp9 = motionRectangle.getRectangle();
+                jtemp9.setSize(newWidth, newHeight);
                 return true;
             }
         } }
@@ -88,31 +97,39 @@ public:
    }
    void addPixelDeltaToAMotionRectangle(PixelDelta pixelDelta)
    {
+      GPoint jtemp10;
+      GPoint jtemp11;
+      BasicArrayList jtemp12;
+      BasicArrayList jtemp13;
         if (!this.addPixelDeltaToExistingMotionRectangle(pixelDelta)) {
             Rectangle newRectangle;
             MotionRectangle motionRectangle;
-            
-            
-            newRectangle = (Rectangle { }).jinit_Rectangle_4_intintintint(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), 1, 1);
+            jtemp10 = pixelDelta.getPoint();
+            jtemp11 = pixelDelta.getPoint();
+            newRectangle = (Rectangle { }).jinit_Rectangle_4(jtemp10.getX(), jtemp11.getY(), 1, 1);
             motionRectangle = (MotionRectangle { }).jinit_MotionRectangle_1(newRectangle);
-            
-            motionRectangle.getPixelDeltaVector().add(pixelDelta);
-            
-            this.getVector().add(motionRectangle);
+            jtemp12 = motionRectangle.getPixelDeltaVector();
+            jtemp12.add(pixelDelta);
+            jtemp13 = this.getVector();
+            jtemp13.add(motionRectangle);
         }
    }
    bool shouldPixelDeltaPartOfMotionRectangle(MotionRectangle motionRectangle, PixelDelta pixelDelta)
    {
+      Rectangle jtemp14;
+      GPoint jtemp15;
+      Rectangle jtemp16;
+      GPoint jtemp17;
         bool isPixelLeftOfTheRectangle;
         isPixelLeftOfTheRectangle = false;
-        
-        
-        if (motionRectangle.getRectangle().y > pixelDelta.getPoint().getY()) {
+        jtemp14 = motionRectangle.getRectangle();
+        jtemp15 = pixelDelta.getPoint();
+        if (jtemp14.y > jtemp15.getY()) {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("PixelAboveTheRectangle")));
         }
-        
-        
-        if (motionRectangle.getRectangle().x > pixelDelta.getPoint().getX()) {
+        jtemp16 = motionRectangle.getRectangle();
+        jtemp17 = pixelDelta.getPoint();
+        if (jtemp16.x > jtemp17.getX()) {
             isPixelLeftOfTheRectangle = true;
         }
         if (!isPixelLeftOfTheRectangle) {
@@ -122,20 +139,26 @@ public:
    }
    bool isPixelDeltaLikelyPartOfMotionRectangle(MotionRectangle motionRectangle, PixelDelta pixelDelta)
    {
+      Rectangle jtemp18;
+      Rectangle jtemp19;
+      Rectangle jtemp20;
+      Rectangle jtemp21;
+      GPoint jtemp22;
+      GPoint jtemp23;
         int maxX;
         int maxY;
         int horizontalDistance;
         int verticalDistance;
-        
-        
-        maxX = motionRectangle.getRectangle().x + motionRectangle.getRectangle().width;
-        
-        
-        maxY = motionRectangle.getRectangle().y + motionRectangle.getRectangle().height;
-        
-        horizontalDistance = pixelDelta.getPoint().getX() - maxX;
-        
-        verticalDistance = pixelDelta.getPoint().getY() - maxY;
+        jtemp18 = motionRectangle.getRectangle();
+        jtemp19 = motionRectangle.getRectangle();
+        maxX = jtemp18.x + jtemp19.width;
+        jtemp20 = motionRectangle.getRectangle();
+        jtemp21 = motionRectangle.getRectangle();
+        maxY = jtemp20.y + jtemp21.height;
+        jtemp22 = pixelDelta.getPoint();
+        horizontalDistance = jtemp22.getX() - maxX;
+        jtemp23 = pixelDelta.getPoint();
+        verticalDistance = jtemp23.getY() - maxY;
         if (horizontalDistance < this.MAX_PIXEL_DISTANCE_THRESHOLD && verticalDistance < this.MAX_PIXEL_DISTANCE_THRESHOLD) {
             return true;
         }

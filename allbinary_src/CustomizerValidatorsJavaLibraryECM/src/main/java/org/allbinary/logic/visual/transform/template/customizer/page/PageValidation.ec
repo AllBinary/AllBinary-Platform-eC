@@ -90,6 +90,7 @@ public:
    virtual Boolean isValid()
    {
       LogConfigTypeFactory jtemp3;
+      Boolean jtemp4;
       LogConfigTypeFactory jtemp5;
       LogConfigTypeFactory jtemp6;
         {
@@ -103,8 +104,8 @@ public:
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp3.VIEW)) {
                 this.logUtil.putF(JR_lit("PageValidation"), this, this.commonStrings.IS_VALID);
             }
-            
-            if (!this.title.isValid().booleanValue()) {
+            jtemp4 = this.title.isValid();
+            if (!jtemp4.booleanValue()) {
                 valid = false;
             }
             jtemp5 = LogConfigTypeFactory_getInstance();
@@ -130,6 +131,7 @@ public:
    }
    virtual JString validationInfo()
    {
+      Boolean jtemp7;
       LogConfigTypeFactory jtemp8;
         {
             JR_Frame jtry2;
@@ -138,8 +140,8 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-            
-            if (!this.title.isValid().booleanValue()) {
+            jtemp7 = this.title.isValid();
+            if (!jtemp7.booleanValue()) {
                 stringBuffer.append(this.title.validationInfo());
             }
             { JString jreturnValue = stringBuffer.toString(); JR_pop(&jtry2); return jreturnValue; }

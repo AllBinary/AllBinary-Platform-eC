@@ -66,7 +66,7 @@ public:
         File file;
         file = (File { }).jinit_File_1(currentDirPath);
         if (file.exists()) {
-            return file.list();
+            return file.list_0();
         } else {
             jtemp2 = StringUtil_getInstance();
             return jtemp2.getArrayInstance();
@@ -94,7 +94,7 @@ public:
             int size;
             idFile = (FileInputStream { }).jinit_FileInputStream_1(fileName);
             closeable = idFile;
-            size = idFile.read_1(bytes);
+            size = idFile.readBytes(bytes, 0, JR_len(bytes));
             if (size > 0) {
                 { JString jreturnValue = JString_fromBytes(bytes, 0, size); JR_pop(&jtry1); return jreturnValue; }
             }

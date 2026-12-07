@@ -87,6 +87,7 @@ public:
    virtual Document generate_1(Document objectConfigDocument)
    {
       LogConfigTypeFactory jtemp1;
+      JObject jtemp2;
         TransformInfoHttp transformInfoHttpStoreInterface;
         JString objectConfigDocumentString;
         HashMap replaceHashMap;
@@ -96,8 +97,8 @@ public:
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             stringBuffer.append(JR_lit("TransformInfo: "));
             if (this.getTransformInfoInterface() != null) {
-                
-                stringBuffer.append(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getName"))(this.getTransformInfoInterface())));
+                jtemp2 = this.getTransformInfoInterface();
+                stringBuffer.append(((JString)((void * (*)(void *))JR_method(jtemp2, "getName"))(jtemp2)));
             } else {
                 stringBuffer.append(JR_lit("No Owner!?#@"));
             }
@@ -112,6 +113,7 @@ public:
    {
       StoreFrontData jtemp3;
       TransformTemplateCustomizerUtil jtemp4;
+      JObject jtemp5;
       TransformInfoData jtemp6;
         JString storeName;
         HashMap hashMap;
@@ -122,9 +124,9 @@ public:
         transformInfoObjectConfigData = TransformInfoObjectConfigData_getInstance();
         jtemp3 = StoreFrontData_getInstance();
         hashMap.put(JR_concat(JR_ofString(transformInfoObjectConfigData.VARKEY), JR_ofString(jtemp3.NAME)), storeName);
-        
+        jtemp5 = this.getTransformInfoInterface();
         jtemp4 = TransformTemplateCustomizerUtil_getInstance();
-        pageName = jtemp4.getPageNameHack(((JString)((void * (*)(void *))JR_method(this.getTransformInfoInterface(), "getName"))(this.getTransformInfoInterface())), storeName);
+        pageName = jtemp4.getPageNameHack(((JString)((void * (*)(void *))JR_method(jtemp5, "getName"))(jtemp5)), storeName);
         jtemp6 = TransformInfoData_getInstance();
         hashMap.put(JR_concat(JR_ofString(transformInfoObjectConfigData.VARKEY), JR_ofString(jtemp6.PARTIAL)), pageName);
         return hashMap;

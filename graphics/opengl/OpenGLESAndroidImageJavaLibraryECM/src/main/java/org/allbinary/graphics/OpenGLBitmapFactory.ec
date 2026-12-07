@@ -25,7 +25,7 @@ public:
 
    void jfields_OpenGLBitmapFactory()
    {
-    this.ARGB_8888 = (OpenGLBitmapConfig { }).jinit_OpenGLBitmapConfig_1_Object(Bitmap_Config.ARGB_8888);
+    this.ARGB_8888 = (OpenGLBitmapConfig { }).jinit_OpenGLBitmapConfig_1(Bitmap_Config.ARGB_8888);
    }
 
    OpenGLBitmapFactory jinit_OpenGLBitmapFactory_0()
@@ -44,7 +44,7 @@ public:
    }
    virtual PlatformBitmapBase createBitmap(Image image)
    {
-        return (OpenGLBitmap { }).jinit_OpenGLBitmap_1(((Bitmap)((void * (*)(void *))JR_method((((JObject)(image))), "getBitmap"))((((JObject)(image))))));
+        return (OpenGLBitmap { }).jinit_OpenGLBitmap_1((((AndroidImageInterface)(image))).getBitmap());
    }
 };
 

@@ -51,9 +51,10 @@ public:
    }
    ImageArrayBaseRotationAnimation jinit_ImageArrayBaseRotationAnimation_3(Image * originalImageArray, AngleInfo angleInfo, AnimationBehavior animationBehavior)
    {
+      AngleIncrementInfo jtemp1;
       {
-        
-        jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(360 / ((int) angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior);
+        jtemp1 = angleInfo.getAngleIncrementInfo();
+        jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(360 / ((int) jtemp1.getAngleIncrement())), animationBehavior);
         jfields_ImageArrayBaseRotationAnimation();
         this.originalImageArray = originalImageArray;
         this.setImageArray(this.imageModifierUtil.getImageArray(originalImageArray));

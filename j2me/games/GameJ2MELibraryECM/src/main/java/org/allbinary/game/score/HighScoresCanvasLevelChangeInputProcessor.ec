@@ -86,6 +86,11 @@ public:
    }
    virtual void update()
    {
+      GameInfo jtemp3;
+      HighScoresCanvas jtemp4;
+      GameInfo jtemp5;
+      HighScoresCanvas jtemp6;
+      HighScoresCanvas jtemp7;
         BasicArrayList list;
         int size;
         list = this.getGameKeyEventList();
@@ -96,27 +101,28 @@ public:
             anyType = list.objectArray[index];
             key = GameKeyEventUtil_getKey(anyType);
             if (key == (Canvas_jclinit(), Canvas_RIGHT)) {
-                
-                
-                this.getHighScoresCanvas().getGameInfo().nextGameLevel();
+                jtemp6 = this.getHighScoresCanvas();
+                jtemp5 = jtemp6.getGameInfo();
+                jtemp5.nextGameLevel();
             } else if (key == (Canvas_jclinit(), Canvas_LEFT)) {
-                
-                
-                this.getHighScoresCanvas().getGameInfo().previousGameLevel();
+                jtemp4 = this.getHighScoresCanvas();
+                jtemp3 = jtemp4.getGameInfo();
+                jtemp3.previousGameLevel();
             }
-            
-            this.getHighScoresCanvas().executeUpdate();
+            jtemp7 = this.getHighScoresCanvas();
+            jtemp7.executeUpdate();
         } }
         list.clear();
    }
    virtual void paint(Graphics graphics)
    {
+      Font jtemp8;
         int width;
         int topScoresWidth;
         this.myFontProcessor.process(graphics);
         width = this.displayInfoSingleton.getLastWidth();
-        
-        topScoresWidth = (graphics.getFont().stringWidth(this.INSTRUCTIONS) >> 1);
+        jtemp8 = graphics.getFont();
+        topScoresWidth = (jtemp8.stringWidth(this.INSTRUCTIONS) >> 1);
         graphics.drawString(this.INSTRUCTIONS, (width >> 1) - topScoresWidth, this.fontHeight * 2, this.anchor);
    }
 };

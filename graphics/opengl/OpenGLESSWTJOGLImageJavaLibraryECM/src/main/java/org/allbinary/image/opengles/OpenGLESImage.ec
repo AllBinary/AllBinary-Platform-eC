@@ -71,7 +71,7 @@ public:
    {
       ImageCache jtemp1;
       {
-        jinit_Image_2(image.getName(), (PostLoadImageProcessor_jclinit(), PostLoadImageProcessor_NULL_POST_LOAD_IMAGE_PROCESSOR));
+        jinit_Image_2(image.getName(), PostLoadImageProcessor_NULL_POST_LOAD_IMAGE_PROCESSOR);
         jfields_OpenGLESImage();
         this.openGLBitmap = bitmapFactory.createBitmap(image);
         this.textureFactory = textureFactory;

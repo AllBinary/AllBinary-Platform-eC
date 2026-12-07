@@ -62,10 +62,10 @@ public:
             rgb1 = imageComparisonInfo.getBufferedImages()[0].getRGB(point.getX(), point.getY());
             rgb2 = imageComparisonInfo.getBufferedImages()[1].getRGB(point.getX(), point.getY());
             automaticCacheInterface = ColorCacheFactory_getInstance();
-            colorInteger = Integer_valueOf_1(rgb1);
+            colorInteger = Integer_valueOf(rgb1);
             colorCacheable = ((ColorCacheable)(((JObject)((void * (*)(void *, void *))JR_method(automaticCacheInterface, "get_"))(automaticCacheInterface, colorInteger))));
             color = colorCacheable.getColor();
-            colorInteger2 = Integer_valueOf_1(rgb2);
+            colorInteger2 = Integer_valueOf(rgb2);
             colorCacheable2 = ((ColorCacheable)(((JObject)((void * (*)(void *, void *))JR_method(automaticCacheInterface, "get_"))(automaticCacheInterface, colorInteger))));
             color2 = colorCacheable.getColor();
             if (((bool (*)(void *, int, void *, void *))JR_method(this.imageComparatorConstraintsInterface, "isColorAllowed"))(this.imageComparatorConstraintsInterface, 0, point, color) || ((bool (*)(void *, int, void *, void *))JR_method(this.imageComparatorConstraintsInterface, "isColorAllowed"))(this.imageComparatorConstraintsInterface, 1, point, color2)) {
@@ -88,6 +88,7 @@ public:
    virtual ImageComparisonResult compare_6(BufferedImage bufferedImage1, BufferedImage bufferedImage2, Long frameOne, Long frameTwo, int tolerance, JString name)
    {
       PointFactory jtemp2;
+      BasicArrayList jtemp3;
         ImageComparisonResult imageComparisonInfo;
         if (bufferedImage1 == null || bufferedImage2 == null) {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Input images must not be null.")));
@@ -97,8 +98,8 @@ public:
             { int indexX; for (indexX = 0; indexX < imageComparisonInfo.imageWidth; indexX++) {
                 jtemp2 = PointFactory_getInstance();
                 this.process(imageComparisonInfo, jtemp2.createXY(indexX, indexY));
-                
-                if (imageComparisonInfo.getNonMatchingPixelVector().size() > ((int (*)(void *))JR_method(this.imageComparatorConstraintsInterface, "getMaxNonMatchingPixelDeltas"))(this.imageComparatorConstraintsInterface)) {
+                jtemp3 = imageComparisonInfo.getNonMatchingPixelVector();
+                if (jtemp3.size() > ((int (*)(void *))JR_method(this.imageComparatorConstraintsInterface, "getMaxNonMatchingPixelDeltas"))(this.imageComparatorConstraintsInterface)) {
                     break;
                 }
             } }

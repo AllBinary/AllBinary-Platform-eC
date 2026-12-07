@@ -60,8 +60,9 @@ public:
    }
    virtual void land(VelocityProperties velocityProperties)
    {
-        
-        velocityProperties.getVelocityYBasicDecimalP().setint(0);
+      BasicDecimal jtemp1;
+        jtemp1 = velocityProperties.getVelocityYBasicDecimalP();
+        jtemp1.setint(0);
         this.landReset();
    }
    virtual void landReset()
@@ -73,12 +74,13 @@ public:
    }
    virtual void up(VelocityProperties velocityProperties, BasicAccelerationProperties acceleration, InitialJumpBehavior jumpBehavior, int accelerationMultiplier)
    {
+      BasicDecimal jtemp2;
         if (!this.isJumpOver) {
             if (this.gravityActionIndex < this.maxGravityActionIndex) {
                 int acceleration2;
                 acceleration2 = -acceleration.getForward() * accelerationMultiplier;
-                
-                velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2);
+                jtemp2 = velocityProperties.getVelocityYBasicDecimalP();
+                jtemp2.addint(acceleration2);
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity();
                 this.gravityActionIndex++;
             } else {
@@ -92,8 +94,9 @@ public:
    }
    virtual void inputFrames(VelocityProperties velocityProperties)
    {
-        
-        if (this.gravityActionIndex > 0 && velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0LL) {
+      BasicDecimal jtemp3;
+        jtemp3 = velocityProperties.getVelocityYBasicDecimalP();
+        if (this.gravityActionIndex > 0 && jtemp3.getUnscaled() > 0LL) {
             this.isJumpOver = true;
         }
    }

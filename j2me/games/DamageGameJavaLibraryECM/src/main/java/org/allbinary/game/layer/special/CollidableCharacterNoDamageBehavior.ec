@@ -42,16 +42,18 @@ public:
    }
    virtual void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
    {
+      CollidableBaseBehavior jtemp1;
+      PickupBehavior jtemp2;
         CollisionTypeFactory collisionTypeFactory;
         CollisionType collisionType;
         collisionTypeFactory = CollisionTypeFactory_getInstance();
-        
-        collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
+        jtemp1 = collidableInterfaceCompositeInterface.getCollidableInferface();
+        collisionType = jtemp1.getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
             CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer;
             collidableDestroyableDamageableLayer = ((CollidableDestroyableDamageableLayer)(ownerLayer));
-            
-            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(((JObject)(collidableInterfaceCompositeInterface)));
+            jtemp2 = collidableDestroyableDamageableLayer.getPickupBehavior();
+            jtemp2.doPickupLayer(((JObject)(collidableInterfaceCompositeInterface)));
         } else {
         }
    }

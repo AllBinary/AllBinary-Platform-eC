@@ -103,6 +103,8 @@ public:
    virtual Boolean isValid()
    {
       LogConfigTypeFactory jtemp5;
+      Boolean jtemp6;
+      Boolean jtemp7;
       LogConfigTypeFactory jtemp8;
       LogConfigTypeFactory jtemp9;
         {
@@ -120,12 +122,12 @@ public:
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp5.VIEW)) {
                 this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID);
             }
-            
-            if (!this.title.isValid().booleanValue()) {
+            jtemp6 = this.title.isValid();
+            if (!jtemp6.booleanValue()) {
                 titleValid = false;
             }
-            
-            if (!this.logo.isValid().booleanValue()) {
+            jtemp7 = this.logo.isValid();
+            if (!jtemp7.booleanValue()) {
                 logoValid = false;
             } else {
                 this.logo.processLogoFile();
@@ -156,6 +158,8 @@ public:
    }
    virtual JString validationInfo()
    {
+      Boolean jtemp10;
+      Boolean jtemp11;
       LogConfigTypeFactory jtemp12;
         {
             JR_Frame jtry2;
@@ -170,12 +174,12 @@ public:
             titleValid = true;
             logoValid = true;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-            
-            if (!this.title.isValid().booleanValue()) {
+            jtemp10 = this.title.isValid();
+            if (!jtemp10.booleanValue()) {
                 titleValid = false;
             }
-            
-            if (!this.logo.isValid().booleanValue()) {
+            jtemp11 = this.logo.isValid();
+            if (!jtemp11.booleanValue()) {
                 logoValid = false;
             }
             if (!titleValid.booleanValue() && !logoValid.booleanValue()) {

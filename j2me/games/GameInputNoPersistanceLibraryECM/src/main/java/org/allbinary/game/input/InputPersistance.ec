@@ -66,7 +66,7 @@ public:
         StringMaker stringBuffer;
         SmallIntegerSingletonFactory smallIntegerSingletonFactory;
         int id;
-        recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+        recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
         recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
         hashtable = null;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -102,7 +102,7 @@ public:
         jtemp5 = jtemp6.append(this.persistanceStrings.NOT_SAVING);
         jtemp4 = jtemp5.append(jtemp7.toString1(hashtable));
         PreLogUtil_put(jtemp4.toString(), this, this.commonStrings.SAVE);
-        recordStore = RecordStore_openRecordStore_2(this.getRecordId(abeClientInformation), true);
+        recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
         gameActionInput = null;
         list = null;
         input = null;

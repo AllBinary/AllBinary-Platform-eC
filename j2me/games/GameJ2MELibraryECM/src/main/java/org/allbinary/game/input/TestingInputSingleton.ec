@@ -99,9 +99,10 @@ public:
    }
    virtual void processInput(AllBinaryLayerManager allbinaryLayerManager)
    {
+      BasicArrayList jtemp3;
         this.processInputList(allbinaryLayerManager, this.getGameKeyEventList());
-        
-        this.getGameKeyEventList().clear();
+        jtemp3 = this.getGameKeyEventList();
+        jtemp3.clear();
    }
    virtual void paint(Graphics graphics)
    {

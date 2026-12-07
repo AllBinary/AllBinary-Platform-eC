@@ -51,6 +51,7 @@ void RaceTrackStartPointUtil_jclinit()
 GPoint RaceTrackStartPointUtil_get_(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int index)
 {
       PointFactory jtemp1;
+      AllBinaryTiledLayer jtemp2;
         BasicArrayList list;
         PathFindingNode startPathFindingNode;
         GeographicMapCellPosition geographicMapCellPosition;
@@ -59,9 +60,9 @@ GPoint RaceTrackStartPointUtil_get_(BasicGeographicMap geographicMapInterface, P
         startPathFindingNode = ((PathFindingNode)(list.get_(index)));
         geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition;
         point = geographicMapCellPosition.getPoint();
-        
+        jtemp2 = geographicMapInterface.getAllBinaryTiledLayer();
         jtemp1 = PointFactory_getInstance();
-        return jtemp1.createXY(point.getX(), point.getY() + geographicMapInterface.getAllBinaryTiledLayer().getHalfCellHeight());
+        return jtemp1.createXY(point.getX(), point.getY() + jtemp2.getHalfCellHeight());
 }
 
 

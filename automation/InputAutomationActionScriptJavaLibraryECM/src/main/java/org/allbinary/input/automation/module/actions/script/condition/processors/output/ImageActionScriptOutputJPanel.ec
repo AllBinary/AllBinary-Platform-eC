@@ -193,7 +193,7 @@ public:
         
         
         
-        capturedImageActionJDialogLayout.setHorizontalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(61, 61, 61).addComponent(this.titleJLabel)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.displayJCheckBox).addComponent(this.saveJCheckBox, GroupLayout_Alignment.TRAILING)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(84, 84, 84).addComponent(this.okJButton)))).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(this.jScrollPane1, GroupLayout_DEFAULT_SIZE, 216, (Short_jclinit(), Short_MAX_VALUE)))).addContainerGap()));
+        capturedImageActionJDialogLayout.setHorizontalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(61, 61, 61).addComponent(this.titleJLabel)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addComponent(this.displayJCheckBox).addComponent(this.saveJCheckBox, GroupLayout_Alignment.TRAILING)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(84, 84, 84).addComponent(this.okJButton)))).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(this.jScrollPane1, GroupLayout_DEFAULT_SIZE, 216, Short_MAX_VALUE))).addContainerGap()));
         
         
         
@@ -205,7 +205,7 @@ public:
         
         
         
-        capturedImageActionJDialogLayout.setVerticalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addGap(5, 5, 5).addComponent(this.jScrollPane1, GroupLayout_DEFAULT_SIZE, 105, (Short_jclinit(), Short_MAX_VALUE)).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.saveJCheckBox).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.displayJCheckBox).addGap(9, 9, 9).addComponent(this.okJButton).addContainerGap()));
+        capturedImageActionJDialogLayout.setVerticalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addGap(5, 5, 5).addComponent(this.jScrollPane1, GroupLayout_DEFAULT_SIZE, 105, Short_MAX_VALUE).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.saveJCheckBox).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED).addComponent(this.displayJCheckBox).addGap(9, 9, 9).addComponent(this.okJButton).addContainerGap()));
         this.setMinimumSize((Dimension { }).jinit_Dimension_2(100, 0));
         this.capturedImageActionJButton.setText(JR_lit("Edit"));
         this.capturedImageActionJButton.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
@@ -216,7 +216,7 @@ public:
         
         
         
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, (Short_jclinit(), Short_MAX_VALUE)).addComponent(this.capturedImageActionJButton)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout_Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE).addComponent(this.capturedImageActionJButton)));
         
         
         

@@ -629,8 +629,8 @@ public:
       JObject jtemp13;
         Integer angleIncrementInteger;
         Integer totalRotationInteger;
-        angleIncrementInteger = ((Integer)(hashMap.get_(Integer_valueOf_1(0))));
-        totalRotationInteger = ((Integer)(hashMap.get_(Integer_valueOf_1(1))));
+        angleIncrementInteger = ((Integer)(hashMap.get_(Integer_valueOf(0))));
+        totalRotationInteger = ((Integer)(hashMap.get_(Integer_valueOf(1))));
         jtemp13 = this.getSelectedWorkArea();
         ((void (*)(void *, int, int))JR_method(jtemp13, "autoRotate"))(jtemp13, angleIncrementInteger.intValue(), totalRotationInteger.intValue());
    }
@@ -667,7 +667,7 @@ public:
             }
             this.jTabbedPane.addTab(((JString)((void * (*)(void *))JR_method(newCanvasInterface, "getName"))(newCanvasInterface)), ((JPanel)(newCanvasInterface)));
             this.jTabbedPane.setSelectedComponent(((JPanel)(newCanvasInterface)));
-            animationThread = (Thread { }).jinit_Thread_1_Runnable(((JObject)(newCanvasInterface)));
+            animationThread = (Thread { }).jinit_Thread_1(((JObject)(newCanvasInterface)));
             animationThread.start();
             this.updateSelectedWorkArea();
             JR_pop(&jtry10);

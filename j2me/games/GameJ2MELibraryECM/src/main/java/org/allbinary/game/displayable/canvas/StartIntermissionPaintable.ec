@@ -107,6 +107,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
+      Font jtemp3;
         Font existingFont;
         DisplayInfoSingleton displayInfo;
         int beginWidth;
@@ -118,8 +119,8 @@ public:
         beginWidth = 0;
         { int index; for (index = JR_len(this.lineYOffsetArray) - 1; index >= 0; index--) {
             if (this.hasChanged) {
-                
-                this.lastWidth[index] = (graphics.getFont().stringWidth(this.stringArray[index]) >> 1);
+                jtemp3 = graphics.getFont();
+                this.lastWidth[index] = (jtemp3.stringWidth(this.stringArray[index]) >> 1);
             }
             beginWidth = this.lastWidth[index];
             graphics.drawString(this.stringArray[index], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - this.lineYOffsetArray[index], this.anchor);
@@ -129,13 +130,15 @@ public:
    }
    virtual void update()
    {
+      GameInfo jtemp5;
+      AllBinaryGameLayerManager jtemp6;
       StringMaker jtemp7;
       StringMaker jtemp8;
       StringMaker jtemp9;
         int level;
-        
-        
-        level = this.gameCanvas.getLayerManager().getGameInfo().getCurrentLevel();
+        jtemp6 = this.gameCanvas.getLayerManager();
+        jtemp5 = jtemp6.getGameInfo();
+        level = jtemp5.getCurrentLevel();
         jtemp9 = (StringMaker { }).jinit_StringMaker_0();
         jtemp8 = jtemp9.append(this.BEGIN_LEVEL);
         jtemp7 = jtemp8.appendint(level);

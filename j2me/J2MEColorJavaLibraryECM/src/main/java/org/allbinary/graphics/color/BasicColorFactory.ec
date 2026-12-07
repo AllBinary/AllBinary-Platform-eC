@@ -143,7 +143,7 @@ public:
    {
       StringUtil jtemp4;
         int ALPHA_MASK;
-        ALPHA_MASK = 0xFF000000;
+        ALPHA_MASK = ((int32_t) 0xFF000000u);
         jtemp4 = StringUtil_getInstance();
         return (BasicColor { }).jinit_BasicColor_3(alphaValue, ((alphaValue << 24) & ALPHA_MASK) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF), jtemp4.EMPTY_STRING);
    }

@@ -71,13 +71,14 @@ public:
    }
    virtual void update()
    {
+      MotionGestureInput jtemp2;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            
-            this.setGameKey(this.inputToGameKeyMapping.getInstance1(this.getMotionGestureInput().getId()));
+            jtemp2 = this.getMotionGestureInput();
+            this.setGameKey(this.inputToGameKeyMapping.getInstance1(jtemp2.getId()));
             this.setGameKeyEvent(this.gameKeyEventFactory.getInstanceForInput(this, this.getGameKey()));
             JR_pop(&jtry1);
             } else {

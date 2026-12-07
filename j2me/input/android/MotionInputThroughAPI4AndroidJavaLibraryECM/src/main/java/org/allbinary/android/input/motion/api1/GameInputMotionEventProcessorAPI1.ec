@@ -57,8 +57,8 @@ public:
             int x;
             int y;
             int action;
-            x = ((int) motionEvent.getX());
-            y = ((int) motionEvent.getY());
+            x = motionEvent.getX();
+            y = motionEvent.getY();
             action = motionEvent.getAction();
             if (action == MotionEvent_ACTION_DOWN) {
                 this.motionRecognizer.processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0);

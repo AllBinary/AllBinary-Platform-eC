@@ -59,13 +59,15 @@ public:
    }
    virtual Animation * createArray(int size)
    {
-        
-        return NullAnimationFactory_getFactoryInstance().EMPTY_ARRAY;
+      NullAnimationFactory jtemp1;
+        jtemp1 = NullAnimationFactory_getFactoryInstance();
+        return jtemp1.EMPTY_ARRAY;
    }
    virtual Animation createAnimation(Animation * animationInterfaceArray)
    {
-        
-        return NullAnimationFactory_getFactoryInstance().getInstance1(0);
+      NullAnimationFactory jtemp2;
+        jtemp2 = NullAnimationFactory_getFactoryInstance();
+        return jtemp2.getInstance1(0);
    }
    virtual JObject * getBasicAnimationInterfaceFactoryInterfaceArray()
    {

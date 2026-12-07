@@ -51,6 +51,7 @@ public:
    }
    UsersValidationView jinit_UsersValidationView_1(JObject transformInfoInterface)
    {
+      HashMap jtemp1;
       UserEntity jtemp2;
       {
         JObject httpTransformInfoInterface;
@@ -59,8 +60,8 @@ public:
         jinit_UsersView_1(transformInfoInterface);
         jfields_UsersValidationView();
         httpTransformInfoInterface = ((JObject)(this.getTransformInfoInterface()));
-        
-        role = ((JString)(((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface)).get_((UserRoleData_jclinit(), UserRoleData_NAME).toString())));
+        jtemp1 = ((HashMap)((void * (*)(void *))JR_method(httpTransformInfoInterface, "getPropertiesHashMap"))(httpTransformInfoInterface));
+        role = ((JString)(jtemp1.get_((UserRoleData_jclinit(), UserRoleData_NAME).toString())));
         userRole = UserRoleB_getRole(role);
         jtemp2 = UserEntityFactory_getInstance();
         this.userVector = jtemp2.getUsersWithRole(userRole);

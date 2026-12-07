@@ -43,7 +43,7 @@ public:
         jtemp1 = RTSLayerUtil_getInstance();
         hashtable = jtemp1.createFakeRTSLayerHashtable(baseRaceTrackGeographicMap);
         jtemp2 = SmallIntegerSingletonFactory_getInstance();
-        hashtable.put_2_ObjectObject((WorkWaypoint_jclinit(), WorkWaypoint_ID), jtemp2.getAt(50));
+        hashtable.put((WorkWaypoint_jclinit(), WorkWaypoint_ID), jtemp2.getAt(50));
         return hashtable;
    }
 };

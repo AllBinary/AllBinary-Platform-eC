@@ -132,7 +132,7 @@ public:
         if (mappingInputCanBeNullList == null) {
             BasicArrayList list;
             list = (BasicArrayListD { }).jinit_BasicArrayListD_0();
-            this.hashtable.put_2_ObjectObject(id, list);
+            this.hashtable.put(id, list);
             return list;
         }
         return ((BasicArrayList)(mappingInputCanBeNullList));

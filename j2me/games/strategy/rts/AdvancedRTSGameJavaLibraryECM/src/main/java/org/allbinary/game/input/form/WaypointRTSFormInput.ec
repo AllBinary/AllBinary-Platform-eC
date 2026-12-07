@@ -192,13 +192,14 @@ public:
    }
    virtual void processStickyGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, JObject rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index)
    {
+      ABHashtable jtemp15;
         this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Set Sticking Item: ")), JR_ofObject(item)), this, JR_lit("processSticky"));
         this.setSelectedStickyItem(item);
         this.setSelectedStickyItemIndex(index);
         this.setStickyItemSelected(true);
         this.stickyAssociatedRtsLayer = ((RTSLayer)(associatedRtsLayer));
-        
-        this.getHashtable().put_2_ObjectObject((Layer_jclinit(), Layer_ID), associatedRtsLayer);
+        jtemp15 = this.getHashtable();
+        jtemp15.put((Layer_jclinit(), Layer_ID), associatedRtsLayer);
    }
    virtual bool attemptBuild(JObject rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, RTSLayer layerInterface, int itemIndex)
    {
@@ -206,9 +207,11 @@ public:
       WaypointCellPositionHistory jtemp17;
       GameNotificationEventHandler jtemp18;
       GameNotificationEventHandler jtemp19;
-      int jtemp20;
       GameNotificationEventHandler jtemp21;
       WaypointCellPositionHistory jtemp22;
+      AdvancedPlayerOwnedRTSLayers jtemp23;
+      WaypointBase jtemp24;
+      WaypointBehaviorBase jtemp25;
       GameNotificationEventHandler jtemp26;
         GeographicMapCellPositionAreaBase geographicMapCellPositionArea;
         BasicArrayList list;
@@ -240,8 +243,8 @@ public:
         geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
         raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory)(geographicMapInterface.getGeographicMapCellTypeFactory()));
         geographicMapCellType = null;
-        index--; jtemp20 = index;
-        { int index; for (index = list.size(); jtemp20 >= 0; ) {
+        
+        { int index; for (index = list.size(); --index >= 0; ) {
             geographicMapCellType = geographicMapInterface.getCellTypeAt(((GeographicMapCellPosition)(list.get_(index))));
             if (raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)) {
                 ((void (*)(void *, void *))JR_method(rtsPlayerLayerInterface, "add"))(rtsPlayerLayerInterface, ErrorSound_getInstance());
@@ -279,13 +282,13 @@ public:
             rtsPlayerGameInput = ((RTSPlayerGameInput)(((PlayerGameInput)((void * (*)(void *))JR_method(rtsPlayerLayerInterface, "getPlayerGameInput"))(rtsPlayerLayerInterface))));
             rtsPlayerGameInput.setSelectedRTSLayer(layerInterface, geographicMapCellPosition);
             advancedRTSPlayerLayerInterface = ((JObject)(rtsPlayerLayerInterface));
-            
-            ((AdvancedPlayerOwnedRTSLayers)((void * (*)(void *))JR_method(advancedRTSPlayerLayerInterface, "getAdvancedPlayerOwnedRTSLayers"))(advancedRTSPlayerLayerInterface)).addWaypoint(layerInterface);
-            layerManager.append_1_AllBinaryLayer(layerInterface);
+            jtemp23 = ((AdvancedPlayerOwnedRTSLayers)((void * (*)(void *))JR_method(advancedRTSPlayerLayerInterface, "getAdvancedPlayerOwnedRTSLayers"))(advancedRTSPlayerLayerInterface));
+            jtemp23.addWaypoint(layerInterface);
+            layerManager.append(layerInterface);
             waypointAvancedRTSGameLayer = ((AdvancedRTSGameLayer)(waypointLayer));
-            
-            
-            ((void (*)(void *, void *))JR_method(rtsPlayerLayerInterface, "add"))(rtsPlayerLayerInterface, waypointAvancedRTSGameLayer.getWaypointBehavior().getWaypoint().getSound());
+            jtemp25 = waypointAvancedRTSGameLayer.getWaypointBehavior();
+            jtemp24 = jtemp25.getWaypoint();
+            ((void (*)(void *, void *))JR_method(rtsPlayerLayerInterface, "add"))(rtsPlayerLayerInterface, jtemp24.getSound());
             if (!((bool (*)(void *))JR_method(rtsPlayerLayerInterface, "implmentsArtificialIntelligenceCompositeInterface"))(rtsPlayerLayerInterface)) {
                 jtemp26 = GameNotificationEventHandler_getInstance();
                 jtemp26.fireEvent(this.newWaypointGameNotificationEvent);
@@ -302,14 +305,15 @@ public:
    }
    void addWayPoint(WaypointLayer layerInterface)
    {
+      WaypointBehaviorBase jtemp27;
       RTSLayerUtil jtemp28;
       PrimaryWaypointHelper jtemp29;
       WaypointEventHandler jtemp30;
         AdvancedRTSGameLayer stickyAssociatedAdvandedRtsLayer;
         BasicArrayList list;
         stickyAssociatedAdvandedRtsLayer = ((AdvancedRTSGameLayer)(this.stickyAssociatedRtsLayer));
-        
-        list = stickyAssociatedAdvandedRtsLayer.getWaypointBehavior().getOwnedWaypointList();
+        jtemp27 = stickyAssociatedAdvandedRtsLayer.getWaypointBehavior();
+        list = jtemp27.getOwnedWaypointList();
         jtemp28 = RTSLayerUtil_getInstance();
         jtemp28.destroyAndClear(list);
         list.add(layerInterface);

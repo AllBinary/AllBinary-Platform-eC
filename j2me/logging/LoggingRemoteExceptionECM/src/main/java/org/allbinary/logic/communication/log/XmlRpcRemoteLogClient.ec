@@ -53,6 +53,7 @@ public:
    }
    virtual JObject get_(JObject anyType)
    {
+      JObject jtemp1;
       StringUtil jtemp2;
       StringUtil jtemp3;
       CommonLabels jtemp4;
@@ -69,8 +70,8 @@ public:
             ABHashtable hashtable;
             JObject result;
             param = (BasicArrayListD { }).jinit_BasicArrayListD_0();
-            
-            serverUrl = ((JString)((void * (*)(void *, int))JR_method(this.getClientInfo(), "getLicenseServer"))(this.getClientInfo(), this.getServer()));
+            jtemp1 = this.getClientInfo();
+            serverUrl = ((JString)((void * (*)(void *, int))JR_method(jtemp1, "getLicenseServer"))(jtemp1, this.getServer()));
             index = serverUrl.lastIndexOf_1(JR_lit("/"));
             serverUrl = JR_concat(JR_ofString(serverUrl.substring_2(0, index + 1)), JR_ofString(JR_lit("logservssl.php")));
             xmlRpcClient = (XmlRpcClient { }).jinit_XmlRpcClient_1_String(serverUrl);
@@ -95,7 +96,7 @@ public:
             if (!e.getMessage().startsWith_1(this.HOST_NOT_RESOLVED)) {
                 return this.tryAnother(anyType);
             } else {
-                JR_throw((Exception { }).jinit_Exception_1(this.HOST_NOT_RESOLVED_MSG));
+                JR_throw((Exception { }).jinit_Exception_1_Throwable(this.HOST_NOT_RESOLVED_MSG));
             }
             }
             else if (JR_isA(jcaught1, class(XmlRpcException))) {

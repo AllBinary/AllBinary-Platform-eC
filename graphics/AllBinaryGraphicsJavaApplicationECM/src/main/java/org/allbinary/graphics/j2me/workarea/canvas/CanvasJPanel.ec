@@ -132,6 +132,8 @@ public:
    }
    CanvasJPanel jinit_CanvasJPanel_3(WorkAreaJTreeJPanel workAreaJTreeJPanel, Dimension dimension, CanvasDom canvasDom)
    {
+      IntegerDimension jtemp3;
+      IntegerDimension jtemp4;
       jinit_JPanel_0();
       jfields_CanvasJPanel();
       {
@@ -147,9 +149,9 @@ public:
             this.initComponents();
             this.initMyComponents();
             this.setSize(dimension);
-            
-            
-            this.setCanvasSize(canvasDom.getDimension().getWidth(), canvasDom.getDimension().getHeight());
+            jtemp3 = canvasDom.getDimension();
+            jtemp4 = canvasDom.getDimension();
+            this.setCanvasSize(jtemp3.getWidth(), jtemp4.getHeight());
             this.graphicItemHashMap = canvasDom.getGraphicItemHashMap();
             
             graphicItemArray = this.graphicItemHashMap.keySet().toArray();
@@ -298,7 +300,9 @@ public:
    {
       HashMap jtemp17;
       HashMap jtemp18;
+      GraphicItemFactory jtemp19;
       GraphicItemFactory jtemp20;
+      Points jtemp21;
       HashMap jtemp22;
         BasicArrayList newPoints;
         JObject * graphicItemArray;
@@ -316,14 +320,14 @@ public:
             jtemp18 = this.getGraphicItemHashMap();
             graphicItem = ((JObject)(jtemp18.get_(graphicItemNode)));
             if (((JString)((void * (*)(void *))JR_method(graphicItem, "getName"))(graphicItem)) == LinesGraphicItem_getStaticName()) {
-                
-                while (((Points)((void * (*)(void *))JR_method(graphicItem, "getPointsInterface"))(graphicItem)).getSize() > 2) {
+                jtemp21 = ((Points)((void * (*)(void *))JR_method(graphicItem, "getPointsInterface"))(graphicItem));
+                while (jtemp21.getSize() > 2) {
                     JObject newGraphicItem;
                     GPoint pointOne;
                     GPoint pointTwo;
                     jtemp20 = GraphicItemFactory_getInstance();
-                    
-                    newGraphicItem = jtemp20.getInstance1(((JString)((void * (*)(void *))JR_method(graphicItem, "getName"))(graphicItem))).getInstance1(this);
+                    jtemp19 = jtemp20.getInstance1(((JString)((void * (*)(void *))JR_method(graphicItem, "getName"))(graphicItem)));
+                    newGraphicItem = jtemp19.getInstance1(this);
                     pointOne = GPoint_getInstance1(((GPoint)((void * (*)(void *))JR_method(graphicItem, "removePoint"))(graphicItem)));
                     pointTwo = GPoint_getInstance1(((GPoint)((void * (*)(void *))JR_method(graphicItem, "removePoint"))(graphicItem)));
                     if (pointOne != null && pointTwo != null) {
@@ -351,6 +355,7 @@ public:
       HashMap jtemp24;
       HashMap jtemp25;
       VectorExplosionGenerator jtemp26;
+      Points jtemp27;
       VectorExplosionGenerator jtemp28;
       RandomRotationFactory jtemp29;
         JObject * graphicItemArray;
@@ -366,10 +371,10 @@ public:
             int angleDelta;
             jtemp25 = this.getGraphicItemHashMap();
             item = ((JObject)(jtemp25.get_(graphicItemArray[index])));
-            
+            jtemp27 = ((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item));
             jtemp28 = VectorExplosionGenerator_getInstance();
             jtemp26 = VectorExplosionGenerator_getInstance();
-            basicArrayList = jtemp26.createList(((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item)).getPoints(), howMuch, jtemp28.RANDOM);
+            basicArrayList = jtemp26.createList(jtemp27.getPoints(), howMuch, jtemp28.RANDOM);
             newPoints = (Points { }).jinit_Points_0();
             newPoints.addPoints(basicArrayList);
             ((void (*)(void *, void *))JR_method(item, "setPointsInterface"))(item, newPoints);
@@ -385,6 +390,7 @@ public:
       HashMap jtemp32;
       HashMap jtemp33;
       VectorMirrorGenerator jtemp34;
+      Points jtemp35;
         int width;
         JObject * graphicItemArray;
         int size;
@@ -400,9 +406,9 @@ public:
             Points newPoints;
             jtemp33 = this.getGraphicItemHashMap();
             item = ((JObject)(jtemp33.get_(graphicItemArray[index])));
-            
+            jtemp35 = ((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item));
             jtemp34 = VectorMirrorGenerator_getInstance();
-            basicArrayList = jtemp34.getInstance2(((Points)((void * (*)(void *))JR_method(item, "getPointsInterface"))(item)).getPoints(), width);
+            basicArrayList = jtemp34.getInstance2(jtemp35.getPoints(), width);
             newPoints = (Points { }).jinit_Points_0();
             newPoints.addPoints(basicArrayList);
             ((void (*)(void *, void *))JR_method(item, "setPointsInterface"))(item, newPoints);
@@ -419,6 +425,7 @@ public:
    virtual void setNewTool()
    {
       StatusFactory jtemp37;
+      JObject jtemp38;
       ToolFactory jtemp39;
       HashMap jtemp40;
         {
@@ -430,8 +437,8 @@ public:
             jtemp37 = StatusFactory_getInstance();
             jtemp37.setStatus(JR_lit("Tool Selected"));
             jtemp39 = ToolFactory_getInstance();
-            
-            this.selectedTool = ((JObject)((void * (*)(void *, void *))JR_method(jtemp39.getSelectedToolFactory(), "getInstance1"))(jtemp39.getSelectedToolFactory(), this));
+            jtemp38 = jtemp39.getSelectedToolFactory();
+            this.selectedTool = ((JObject)((void * (*)(void *, void *))JR_method(jtemp38, "getInstance1"))(jtemp38, this));
             newNode = ((MutableTreeNode)((void * (*)(void *))JR_method(this.selectedTool, "getTreeNode"))(this.selectedTool));
             jtemp40 = this.getGraphicItemHashMap();
             jtemp40.put(newNode, this.selectedTool);
@@ -547,7 +554,7 @@ public:
         yUpper = yAdjust;
         xRight = this.getWidth() - xAdjust;
         yLower = this.getHeight() - yAdjust;
-        graphics.setColor_1((CanvasJPanel_jclinit(), CanvasJPanel_gridColor));
+        graphics.setColor((CanvasJPanel_jclinit(), CanvasJPanel_gridColor));
         { int value; for (value = yAdjust; value <= this.getHeight() - yAdjust; value += this.getYPixelsPerWorkAreaPixel()) {
             graphics.drawLine(xLeft, value, xRight, value);
         } }
@@ -569,7 +576,7 @@ public:
             if (setjmp(jtry5.buf) == 0) {
             jtemp52 = this.getGrid();
             if (jtemp52.isChanged) {
-                graphics.setColor_1((CanvasJPanel_jclinit(), CanvasJPanel_backgroundColor));
+                graphics.setColor((CanvasJPanel_jclinit(), CanvasJPanel_backgroundColor));
                 graphics.fillRect(0, 0, this.getWidth(), this.getHeight());
                 jtemp53 = this.getGrid();
                 jtemp54 = this.getGrid();

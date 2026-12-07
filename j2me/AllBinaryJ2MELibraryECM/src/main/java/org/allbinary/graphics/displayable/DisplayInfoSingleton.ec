@@ -326,7 +326,7 @@ public:
             jtemp21.fireEvent(this.displayChangeEvent);
             jtemp22 = LastDisplayChangeEventHandler_getInstance();
             jtemp22.fireEvent(this.displayChangeEvent);
-            swtJOGLProcessor.onSurfaceChanged_0();
+            swtJOGLProcessor.onSurfaceChanged();
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

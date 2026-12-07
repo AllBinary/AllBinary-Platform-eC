@@ -138,18 +138,18 @@ public:
         genericOperatingSystem = this.getOperatingSystemInterface();
         jtemp8 = StdUtil_getInstance();
         clientInfoHashtable = jtemp8.createHashtable();
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.NAME, this.name);
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.VERSION, this.version);
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.SPECIALNAME, this.specialName);
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.LICENSEID, this.getLicenseId());
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.OSNAME, genericOperatingSystem.getName());
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.OSARCH, genericOperatingSystem.getArch());
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.OSVERSION, genericOperatingSystem.getVersion());
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.OS, genericOperatingSystem.toString());
+        clientInfoHashtable.put(abeClientInformationData.NAME, this.name);
+        clientInfoHashtable.put(abeClientInformationData.VERSION, this.version);
+        clientInfoHashtable.put(abeClientInformationData.SPECIALNAME, this.specialName);
+        clientInfoHashtable.put(abeClientInformationData.LICENSEID, this.getLicenseId());
+        clientInfoHashtable.put(abeClientInformationData.OSNAME, genericOperatingSystem.getName());
+        clientInfoHashtable.put(abeClientInformationData.OSARCH, genericOperatingSystem.getArch());
+        clientInfoHashtable.put(abeClientInformationData.OSVERSION, genericOperatingSystem.getVersion());
+        clientInfoHashtable.put(abeClientInformationData.OS, genericOperatingSystem.toString());
         jtemp9 = SystemHardwareFactory_getInstance();
         hardwareInterface = jtemp9.getInstance1(genericOperatingSystem);
         hardwareString = ((JString)((void * (*)(void *))JR_method(hardwareInterface, "toString"))(hardwareInterface));
-        clientInfoHashtable.put_2_ObjectObject(abeClientInformationData.HARDWARE, hardwareString);
+        clientInfoHashtable.put(abeClientInformationData.HARDWARE, hardwareString);
         return clientInfoHashtable;
    }
    virtual bool isSameId(JString alicenseId)

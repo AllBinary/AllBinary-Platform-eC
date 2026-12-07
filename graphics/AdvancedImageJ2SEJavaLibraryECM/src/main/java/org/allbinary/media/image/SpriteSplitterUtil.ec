@@ -137,9 +137,9 @@ public:
                 } }
                 this.logUtil.putF(JR_lit("Processing Rows from Cells"), this, this.commonStrings.RUN);
                 imageUnifierProperties = (ImageUnifierProperties { }).jinit_ImageUnifierProperties_0();
-                imageUnifierProperties.setRows(Integer_valueOf_1(1));
-                imageUnifierProperties.setColumns(Integer_valueOf_1(columns));
-                imageUnifierCell = (ImageUnifierCell { }).jinit_ImageUnifierCell_2(Integer_valueOf_1(cellWidth - (2 * widthReduction)), Integer_valueOf_1(cellHeight - (2 * heightReduction)));
+                imageUnifierProperties.setRows(Integer_valueOf(1));
+                imageUnifierProperties.setColumns(Integer_valueOf(columns));
+                imageUnifierCell = (ImageUnifierCell { }).jinit_ImageUnifierCell_2(Integer_valueOf(cellWidth - (2 * widthReduction)), Integer_valueOf(cellHeight - (2 * heightReduction)));
                 imageUnifierProperties.setImageUnifierCell(imageUnifierCell);
                 { int index2; for (index2 = 0; index2 < rows; index2++) {
                     BufferedImage * tempBufferedImageArray;
@@ -199,9 +199,9 @@ public:
                     } }
                 } }
                 imageUnifierProperties = (ImageUnifierProperties { }).jinit_ImageUnifierProperties_0();
-                imageUnifierProperties.setRows(Integer_valueOf_1(1));
-                imageUnifierProperties.setColumns(Integer_valueOf_1(columns));
-                imageUnifierCell = (ImageUnifierCell { }).jinit_ImageUnifierCell_2(Integer_valueOf_1(cellWidth - (2 * widthReduction)) + increaseWidth, Integer_valueOf_1(cellHeight - (2 * heightReduction) + increaseHeight));
+                imageUnifierProperties.setRows(Integer_valueOf(1));
+                imageUnifierProperties.setColumns(Integer_valueOf(columns));
+                imageUnifierCell = (ImageUnifierCell { }).jinit_ImageUnifierCell_2(Integer_valueOf(cellWidth - (2 * widthReduction)) + increaseWidth, Integer_valueOf(cellHeight - (2 * heightReduction) + increaseHeight));
                 imageUnifierProperties.setImageUnifierCell(imageUnifierCell);
                 this.logUtil.putF(JR_lit("Processing Rows from Cells for each Direction"), this, this.commonStrings.RUN);
                 { int index2; for (index2 = 0; index2 < rows; index2++) {
