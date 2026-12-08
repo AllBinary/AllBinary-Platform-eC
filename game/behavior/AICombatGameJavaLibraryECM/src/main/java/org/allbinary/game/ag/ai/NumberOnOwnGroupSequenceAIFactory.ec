@@ -86,7 +86,7 @@ public:
         { int index; for (index = 0; index < JR_len(numberOnSameTeam); index++) {
             numberOnSameTeam[index] = ((Integer)(list.objectArray[index]));
         } }
-        return (NumberOnOwnGroupSequenceAI { }).jinit_NumberOnOwnGroupSequenceAI_4(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+        return (NumberOnOwnGroupSequenceAI { }).jinit_NumberOnOwnGroupSequenceAI_4((void *)(numberOnSameTeam), (void *)(artificialIntelligenceInterface), ownerLayerInterface, gameInput);
    }
 };
 

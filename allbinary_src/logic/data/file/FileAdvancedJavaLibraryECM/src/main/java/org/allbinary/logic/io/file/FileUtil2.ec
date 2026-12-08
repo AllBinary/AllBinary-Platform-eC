@@ -73,7 +73,7 @@ public:
             if (jrethrow1 != null) JR_throw(jrethrow1);
         }
         jtemp1 = SimpleFileUtil_getInstance();
-        return jtemp1.loadFileAsList(inputStream, max, byteArray1);
+        return jtemp1.loadFileAsList(inputStream, max, (void *)(byteArray1));
    }
 };
 

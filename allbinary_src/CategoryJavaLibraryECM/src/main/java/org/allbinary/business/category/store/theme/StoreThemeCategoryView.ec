@@ -56,7 +56,7 @@ public:
         storeThemeCategoryInterface = ((JObject)(this.getCategoryInterface()));
         jtemp1 = ((BasicArrayList)((void * (*)(void *))JR_method(storeThemeCategoryInterface, "getThemes"))(storeThemeCategoryInterface));
         themeValidationArray = ((ThemeValidation *)(jtemp1.toArray()));
-        Arrays_sort(themeValidationArray, (ThemeComparator { }).jinit_ThemeComparator_0());
+        Arrays_sort((void *)(themeValidationArray), (ThemeComparator { }).jinit_ThemeComparator_0());
         size = JR_len(themeValidationArray);
         { int index; for (index = 0; index < size; index++) {
             ThemeValidation themeValidation;

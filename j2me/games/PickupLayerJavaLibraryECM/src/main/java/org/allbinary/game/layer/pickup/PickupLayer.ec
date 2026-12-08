@@ -63,7 +63,7 @@ public:
       CollidableAlwaysPickupNeverCollideBehaviorFactory jtemp3;
       {
         jtemp2 = BasicGroupFactory_getInstance();
-        jinit_MultiPlayerGameLayer_5(remoteInfo, jtemp2.NONE_ARRAY, name, rectangle, viewPosition);
+        jinit_MultiPlayerGameLayer_5(remoteInfo, (void *)(jtemp2.NONE_ARRAY), name, rectangle, viewPosition);
         jfields_PickupLayer();
         jtemp3 = CollidableAlwaysPickupNeverCollideBehaviorFactory_getInstance();
         this.setCollidableInferface(jtemp3.createBehavior());

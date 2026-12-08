@@ -59,7 +59,7 @@ public:
         sourceWidth = image.getWidth();
         sourceHeight = image.getHeight();
         originalData = ((int *) JR_newArray(sizeof(int), image.getWidth() * image.getHeight()));
-        image.getRGB(originalData, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight());
+        image.getRGB((void *)(originalData), 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight());
         scaledData = ((int *) JR_newArray(sizeof(int), width * height));
         heightRatioFactor = (8 * sourceHeight) / height;
         widthRatioFactor = (8 * sourceWidth) / width;
@@ -76,7 +76,7 @@ public:
                 scaledData[jtemp2] = originalData[(sourceWidth * dy) + dx];
             } }
         } }
-        scaledImage = Image_createRGBImage(scaledData, width, height, true);
+        scaledImage = Image_createRGBImage((void *)(scaledData), width, height, true);
         return scaledImage;
    }
 };

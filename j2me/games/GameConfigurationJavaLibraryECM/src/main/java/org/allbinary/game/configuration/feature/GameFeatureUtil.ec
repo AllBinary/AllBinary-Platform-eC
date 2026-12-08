@@ -73,7 +73,7 @@ public:
         SELECTED_ARRAY_RETURN = JR_lit("selectedArray_return[");
         SELECTED_SEP = JR_lit("] = ");
         selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size()));
-        total = choiceGroup.getSelectedFlags(selectedArray_return);
+        total = choiceGroup.getSelectedFlags((void *)(selectedArray_return));
         stringBuffer.append(JR_lit("Multiple Total Choices: "));
         stringBuffer.appendint(total);
         this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
@@ -114,7 +114,7 @@ public:
         SELECTED_ARRAY_RETURN = JR_lit("selectedArray_return[");
         SELECTED_SEP = JR_lit("] = ");
         selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size()));
-        total = choiceGroup.getSelectedFlags(selectedArray_return);
+        total = choiceGroup.getSelectedFlags((void *)(selectedArray_return));
         stringBuffer.append(JR_lit("Multiple Total Choices: "));
         stringBuffer.appendint(total);
         this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
@@ -152,7 +152,7 @@ public:
         SELECTED_ARRAY_RETURN = JR_lit("selectedArray_return[");
         SELECTED_SEP = JR_lit("] = ");
         selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size()));
-        total = choiceGroup.getSelectedFlags(selectedArray_return);
+        total = choiceGroup.getSelectedFlags((void *)(selectedArray_return));
         stringBuffer.append(JR_lit("Exclusive Total Choices: 1=="));
         stringBuffer.appendint(total);
         this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);

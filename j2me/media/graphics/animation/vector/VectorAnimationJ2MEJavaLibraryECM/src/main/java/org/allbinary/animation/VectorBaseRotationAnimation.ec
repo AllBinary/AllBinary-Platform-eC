@@ -54,7 +54,7 @@ public:
         jtemp2 = angleInfo.getAngleIncrementInfo();
         jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(360 / ((int) jtemp2.getAngleIncrement())), animationBehavior);
         jfields_VectorBaseRotationAnimation();
-        this.setPoints(currentPoints);
+        this.setPoints((void *)(currentPoints));
         this.setBasicColorP(basicColor);
       }
       return this;

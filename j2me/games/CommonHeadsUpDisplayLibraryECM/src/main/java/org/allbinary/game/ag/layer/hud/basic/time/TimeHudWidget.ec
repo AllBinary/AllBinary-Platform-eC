@@ -83,7 +83,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        BasicHud::paintDX(graphics, this.TIME_CHAR_ARRAY, 0, JR_len(this.TIME_CHAR_ARRAY), this.string, 0, this.totalDigits, this.offset);
+        BasicHud::paintDX(graphics, (void *)(this.TIME_CHAR_ARRAY), 0, JR_len(this.TIME_CHAR_ARRAY), (void *)(this.string), 0, this.totalDigits, this.offset);
    }
 };
 

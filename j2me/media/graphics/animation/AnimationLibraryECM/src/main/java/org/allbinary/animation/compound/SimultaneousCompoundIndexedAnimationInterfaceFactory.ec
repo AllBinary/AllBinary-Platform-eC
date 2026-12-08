@@ -33,7 +33,7 @@ public:
    SimultaneousCompoundIndexedAnimationInterfaceFactory jinit_SimultaneousCompoundIndexedAnimationInterfaceFactory_2(JObject * basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+        jinit_CompoundAnimationInterfaceFactory_2((void *)(basicAnimationInterfaceFactoryInterfaceArray), animationBehaviorFactory);
       }
       return this;
    }
@@ -43,7 +43,7 @@ public:
    }
    virtual Animation createAnimation(Animation * animationArray)
    {
-        return (SimultaneousCompoundIndexedAnimation { }).jinit_SimultaneousCompoundIndexedAnimation_2(animationArray, this.animationBehaviorFactory.getOrCreateInstance());
+        return (SimultaneousCompoundIndexedAnimation { }).jinit_SimultaneousCompoundIndexedAnimation_2((void *)(animationArray), this.animationBehaviorFactory.getOrCreateInstance());
    }
 };
 

@@ -144,11 +144,15 @@ public:
       Node jtemp18;
       Integer jtemp19;
       Integer jtemp20;
-      Integer jtemp21;
+      Node jtemp21;
       Integer jtemp22;
-      StoreTransformer jtemp23;
-      StoreTransformer jtemp24;
-      LogConfigTypeFactory jtemp25;
+      Node jtemp23;
+      Integer jtemp24;
+      Node jtemp25;
+      Node jtemp26;
+      StoreTransformer jtemp27;
+      StoreTransformer jtemp28;
+      LogConfigTypeFactory jtemp29;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -280,10 +284,12 @@ public:
                         Document tempDocument;
                         JString success;
                         tempDocument = documents[index];
-                        jtemp21 = (Integer { }).jinit_Integer_1(lastPage + 1);
-                        inventoryNodes[index].appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(tempDocument, (SearchData_jclinit(), SearchData_TOTAL_NUMBER_PAGES), jtemp21.toString()));
-                        jtemp22 = (Integer { }).jinit_Integer_1(numberOfResults);
-                        inventoryNodes[index].appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(tempDocument, (SearchData_jclinit(), SearchData_TOTAL_NUMBER_ITEMS), jtemp22.toString()));
+                        jtemp22 = (Integer { }).jinit_Integer_1(lastPage + 1);
+                        jtemp21 = inventoryNodes[index];
+                        jtemp21.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(tempDocument, (SearchData_jclinit(), SearchData_TOTAL_NUMBER_PAGES), jtemp22.toString()));
+                        jtemp24 = (Integer { }).jinit_Integer_1(numberOfResults);
+                        jtemp23 = inventoryNodes[index];
+                        jtemp23.appendChild(ModDomHelper_createNameValueNodes_3_DocumentStringString(tempDocument, (SearchData_jclinit(), SearchData_TOTAL_NUMBER_ITEMS), jtemp24.toString()));
                         { int pageIndex; for (pageIndex = 0; pageIndex <= lastPage; pageIndex++) {
                             stringBuffer.delete_(0, stringBuffer.length());
                             stringBuffer.append(searchRequest.getFileBaseName());
@@ -291,21 +297,23 @@ public:
                                 if (pageIndex != 0) {
                                     stringBuffer.append(JR_ofInt(pageIndex));
                                 }
-                                inventoryNodes[index].appendChild(ModDomHelper_createNameValueNodes_4_DocumentStringStringString(tempDocument, (SearchData_jclinit(), SearchData_PAGE_INFO), JR_ofInt(pageIndex), stringBuffer.toString()));
+                                jtemp26 = inventoryNodes[index];
+                                jtemp26.appendChild(ModDomHelper_createNameValueNodes_4_DocumentStringStringString(tempDocument, (SearchData_jclinit(), SearchData_PAGE_INFO), JR_ofInt(pageIndex), stringBuffer.toString()));
                             } else {
-                                inventoryNodes[index].appendChild(ModDomHelper_createNameValueNodes_4_DocumentStringStringString(tempDocument, (SearchData_jclinit(), SearchData_PAGE_INFO), JR_ofInt(pageIndex), (SearchData_jclinit(), SearchData_SEARCH)));
+                                jtemp25 = inventoryNodes[index];
+                                jtemp25.appendChild(ModDomHelper_createNameValueNodes_4_DocumentStringStringString(tempDocument, (SearchData_jclinit(), SearchData_PAGE_INFO), JR_ofInt(pageIndex), (SearchData_jclinit(), SearchData_SEARCH)));
                             }
                         } }
                         success = XmlDocumentHelper_toString1(tempDocument);
-                        jtemp23 = (StoreTransformer { }).jinit_StoreTransformer_2(abeClientInformation, ((JObject)((TransformInfoHttpSearch { }).jinit_TransformInfoHttpSearch_1(searchRequest))));
-                        productListingPages[index] = jtemp23.translate(success);
+                        jtemp27 = (StoreTransformer { }).jinit_StoreTransformer_2(abeClientInformation, ((JObject)((TransformInfoHttpSearch { }).jinit_TransformInfoHttpSearch_1(searchRequest))));
+                        productListingPages[index] = jtemp27.translate(success);
                     }
                 } }
                 if (savedPagesInRange == 0) {
                     JString result;
                     result = this.getNoResults(viewDocumentInterface, inventoryNode);
-                    jtemp24 = (StoreTransformer { }).jinit_StoreTransformer_2(abeClientInformation, (TransformInfoHttpSearch { }).jinit_TransformInfoHttpSearch_1(searchRequest));
-                    productListingPages[0] = jtemp24.translate(result);
+                    jtemp28 = (StoreTransformer { }).jinit_StoreTransformer_2(abeClientInformation, (TransformInfoHttpSearch { }).jinit_TransformInfoHttpSearch_1(searchRequest));
+                    productListingPages[0] = jtemp28.translate(result);
                 }
                 { JString * jreturnValue = productListingPages; JR_pop(&jtry1); return jreturnValue; }
             } else {
@@ -316,8 +324,8 @@ public:
             Throwable jcaught1 = jtry1.exception;
             if (JR_isA(jcaught1, class(Exception))) {
             Exception e = (Exception)jcaught1;
-            jtemp25 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp25.PRODUCTSEARCHLOGGINGERROR)) {
+            jtemp29 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp29.PRODUCTSEARCHLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.FAILURE, this, JR_lit("search"), e);
             }
             return null;

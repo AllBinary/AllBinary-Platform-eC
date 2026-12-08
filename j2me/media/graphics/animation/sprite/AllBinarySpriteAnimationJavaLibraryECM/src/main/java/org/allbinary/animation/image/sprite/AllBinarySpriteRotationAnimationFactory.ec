@@ -50,7 +50,7 @@ public:
    AllBinarySpriteRotationAnimationFactory jinit_AllBinarySpriteRotationAnimationFactory_7(Image image, int * sequenceArray, int width, int height, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(sequenceArray), width, height, dx, dy, animationBehaviorFactory);
         jfields_AllBinarySpriteRotationAnimationFactory();
         if (animationBehaviorFactory == AnimationBehaviorFactory_getInstance()) {
             ForcedLogUtil_log(JR_lit("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), this);
@@ -96,7 +96,7 @@ void AllBinarySpriteRotationAnimationFactory_jclinit()
 AllBinarySpriteRotationAnimationFactory AllBinarySpriteRotationAnimationFactory_createWHDY(Image image, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
 {
         AllBinarySpriteRotationAnimationFactory spriteRotationAnimationFactory;
-        spriteRotationAnimationFactory = (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory);
+        spriteRotationAnimationFactory = (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory);
         spriteRotationAnimationFactory.initWH(dx, dy);
         return spriteRotationAnimationFactory;
 }
@@ -109,7 +109,7 @@ AllBinarySpriteRotationAnimationFactory AllBinarySpriteRotationAnimationFactory_
 AllBinarySpriteRotationAnimationFactory AllBinarySpriteRotationAnimationFactory_createDXY(Image image, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
 {
         AllBinarySpriteRotationAnimationFactory spriteRotationAnimationFactory;
-        spriteRotationAnimationFactory = (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        spriteRotationAnimationFactory = (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
         spriteRotationAnimationFactory.init(dx, dy);
         return spriteRotationAnimationFactory;
 }
@@ -117,19 +117,19 @@ AllBinarySpriteRotationAnimationFactory AllBinarySpriteRotationAnimationFactory_
 AllBinarySpriteRotationAnimationFactory AllBinarySpriteRotationAnimationFactory_createDXYQ(Image image, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
 {
         AllBinarySpriteRotationAnimationFactory spriteRotationAnimationFactory;
-        spriteRotationAnimationFactory = (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory);
+        spriteRotationAnimationFactory = (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory);
         spriteRotationAnimationFactory.init(dx, dy);
         return spriteRotationAnimationFactory;
 }
 
 AllBinarySpriteRotationAnimationFactory AllBinarySpriteRotationAnimationFactory_createQ(Image image, AnimationBehaviorFactory animationBehaviorFactory)
 {
-        return (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory);
+        return (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory);
 }
 
 AllBinarySpriteRotationAnimationFactory AllBinarySpriteRotationAnimationFactory_createWHF(Image image, AnimationBehaviorFactory animationBehaviorFactory)
 {
-        return (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        return (AllBinarySpriteRotationAnimationFactory { }).jinit_AllBinarySpriteRotationAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
 }
 
 

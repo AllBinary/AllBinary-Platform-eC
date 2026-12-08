@@ -93,7 +93,7 @@ public:
    }
    virtual void init(JObject gl)
    {
-        this.programHandle = this.shaderInitializer.init(gl, this.shaderArray, this.compositeShaderUpdater.attributeArray);
+        this.programHandle = this.shaderInitializer.init(gl, (void *)(this.shaderArray), (void *)(this.compositeShaderUpdater.attributeArray));
    }
 };
 

@@ -29,6 +29,12 @@ public:
    }
    virtual BufferedImage createSpriteImage(BufferedImage * bufferedImageArray)
    {
+      BufferedImage jtemp1;
+      BufferedImage jtemp2;
+      BufferedImage jtemp3;
+      BufferedImage jtemp4;
+      BufferedImage jtemp5;
+      BufferedImage jtemp6;
         int columns;
         int max;
         int rows;
@@ -46,7 +52,9 @@ public:
         if (JR_len(bufferedImageArray) % columns != 0) {
             rows++;
         }
-        bufferedImage = this.imageUtil.create(bufferedImageArray[0].getWidth(null) * columns, bufferedImageArray[0].getHeight(null) * rows);
+        jtemp1 = bufferedImageArray[0];
+        jtemp2 = bufferedImageArray[0];
+        bufferedImage = this.imageUtil.create(jtemp1.getWidth(null) * columns, jtemp2.getHeight(null) * rows);
         g = bufferedImage.createGraphics();
         columnIndex = 0;
         rowIndex = 0;
@@ -55,7 +63,11 @@ public:
                 rowIndex++;
                 columnIndex = 0;
             }
-            g.drawImage(bufferedImageArray[index], bufferedImageArray[index].getWidth(null) * columnIndex, bufferedImageArray[index].getHeight(null) * rowIndex, bufferedImageArray[index].getWidth(null), bufferedImageArray[index].getHeight(null), null);
+            jtemp3 = bufferedImageArray[index];
+            jtemp4 = bufferedImageArray[index];
+            jtemp5 = bufferedImageArray[index];
+            jtemp6 = bufferedImageArray[index];
+            g.drawImage(bufferedImageArray[index], jtemp3.getWidth(null) * columnIndex, jtemp4.getHeight(null) * rowIndex, jtemp5.getWidth(null), jtemp6.getHeight(null), null);
             columnIndex++;
         } }
         g.dispose();

@@ -43,7 +43,7 @@ public:
    }
    virtual VectorAnimation getInstance2(int * * * points, BasicColor basicColor)
    {
-        return (TimedVectorAnimation { }).jinit_TimedVectorAnimation_3(points, basicColor, AnimationBehavior_getInstance());
+        return (TimedVectorAnimation { }).jinit_TimedVectorAnimation_3((void *)(points), basicColor, AnimationBehavior_getInstance());
    }
 };
 

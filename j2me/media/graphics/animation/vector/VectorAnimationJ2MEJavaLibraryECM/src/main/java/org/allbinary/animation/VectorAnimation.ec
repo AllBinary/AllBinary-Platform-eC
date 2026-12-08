@@ -53,7 +53,7 @@ public:
       {
         jinit_IndexedAnimation_1(animationBehavior);
         jfields_VectorAnimation();
-        this.setPoints(currentPoints);
+        this.setPoints((void *)(currentPoints));
         this.setBasicColorP(basicColor);
       }
       return this;
@@ -221,7 +221,7 @@ VectorAnimation VectorAnimation_createVectorAnimation(int * * currentPoints2, Ba
             currentPoints[0][index][0] = currentPoints2[index][0];
             currentPoints[0][index][1] = currentPoints2[index][1];
         } }
-        return (VectorAnimation { }).jinit_VectorAnimation_3(currentPoints, basicColor, animationBehavior);
+        return (VectorAnimation { }).jinit_VectorAnimation_3((void *)(currentPoints), basicColor, animationBehavior);
 }
 
 

@@ -57,8 +57,8 @@ public:
         
         this.loader = (NativeLibraryClassLoader { }).jinit_NativeLibraryClassLoader_1(JR_getClass(this).getClassLoader());
         myClass = this.loader.loadClass(JR_lit("dynamic.NativeLibraryHelper"));
-        constructor = myClass.getConstructor(classes);
-        this.anyType = constructor.newInstance(params);
+        constructor = myClass.getConstructor((void *)(classes));
+        this.anyType = constructor.newInstance((void *)(params));
         commonStrings = CommonStrings_getInstance();
         
         method = JR_getClass(this.anyType).getMethod(commonStrings.LOAD, null);

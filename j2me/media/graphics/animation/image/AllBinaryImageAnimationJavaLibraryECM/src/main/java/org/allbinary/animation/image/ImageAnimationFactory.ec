@@ -36,7 +36,7 @@ public:
    ImageAnimationFactory jinit_ImageAnimationFactory_6(Image image, int width, int height, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), width, height, dx, dy, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), width, height, dx, dy, animationBehaviorFactory);
       }
       return this;
    }

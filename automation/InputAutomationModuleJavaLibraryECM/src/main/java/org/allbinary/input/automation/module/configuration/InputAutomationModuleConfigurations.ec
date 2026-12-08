@@ -60,8 +60,8 @@ public:
         this.setHashMap((HashMap { }).jinit_HashMap_0());
         bytes = ((char *) JR_newArray(sizeof(char), 100000));
         idFile = (FileInputStream { }).jinit_FileInputStream_1(file);
-        length = idFile.read(bytes);
-        data = JString_fromBytes(bytes, 0, JR_len(bytes));
+        length = idFile.read((void *)(bytes));
+        data = JString_fromBytes((void *)(bytes), 0, JR_len((void *)(bytes)));
         endIndex = data.lastIndexOfChar_1(((uint16) '>'));
         document = DomDocumentHelper_create_1_String(data.substring_2(0, endIndex + 1));
         nodeList = document.getElementsByTagName((NewInputAutomationModulesData_jclinit(), NewInputAutomationModulesData_NAME));

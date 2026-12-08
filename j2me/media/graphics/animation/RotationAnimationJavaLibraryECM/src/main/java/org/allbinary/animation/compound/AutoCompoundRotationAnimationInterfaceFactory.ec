@@ -34,7 +34,7 @@ public:
    AutoCompoundRotationAnimationInterfaceFactory jinit_AutoCompoundRotationAnimationInterfaceFactory_2(JObject * basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+        jinit_CompoundAnimationInterfaceFactory_2((void *)(basicAnimationInterfaceFactoryInterfaceArray), animationBehaviorFactory);
       }
       return this;
    }
@@ -44,7 +44,7 @@ public:
    }
    virtual Animation createAnimation(Animation * animationInterfaceArray)
    {
-        return (AutoCompoundRotationAnimation { }).jinit_AutoCompoundRotationAnimation_2(((RotationAnimation *)(animationInterfaceArray)), this.animationBehaviorFactory.getOrCreateInstance());
+        return (AutoCompoundRotationAnimation { }).jinit_AutoCompoundRotationAnimation_2((void *)(((RotationAnimation *)(animationInterfaceArray))), this.animationBehaviorFactory.getOrCreateInstance());
    }
 };
 

@@ -109,7 +109,7 @@ public:
         this.okJButton.setText(JR_lit("OK"));
         this.okJButton.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
         this.jLabel2.setText(JR_lit("On:"));
-        this.alwaysJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(((JString *) JR_arrayOfRef(2, JR_lit("true"), JR_lit("false")))));
+        this.alwaysJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(((JString *) JR_arrayOfRef(2, JR_lit("true"), JR_lit("false"))))));
         alwaysActionJDialogLayout = (GroupLayout { }).jinit_GroupLayout_1(this.alwaysActionJDialog.getContentPane());
         
         this.alwaysActionJDialog.getContentPane().setLayout(alwaysActionJDialogLayout);

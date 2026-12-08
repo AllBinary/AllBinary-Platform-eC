@@ -51,14 +51,14 @@ public:
    }
    virtual char * encrypt(char * array)
    {
-        array = this.mutilate(array);
+        array = this.mutilate((void *)(array));
         this.cipher.init(Cipher_ENCRYPT_MODE, this.secretKey);
-        return this.cipher.doFinal(array);
+        return this.cipher.doFinal((void *)(array));
    }
    virtual char * decrypt(char * array)
    {
         this.cipher.init(Cipher_DECRYPT_MODE, this.secretKey);
-        return this.mutilate(this.cipher.doFinal(array));
+        return this.mutilate(this.cipher.doFinal((void *)(array)));
    }
    char * mutilate(char * array)
    {
@@ -66,7 +66,7 @@ public:
             char value;
             value = this.key[index];
             if (((int) value) < 8 && ((int) value) > 0) {
-                array = this.byteUtil.xorByte(array, ((int) value));
+                array = this.byteUtil.xorByte((void *)(array), ((int) value));
             }
         } }
         return array;

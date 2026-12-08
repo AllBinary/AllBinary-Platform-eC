@@ -313,7 +313,7 @@ public:
             width = originalImage.getWidth();
             height = originalImage.getHeight();
             { int i; for (i = 0; i < height; i++) {
-                originalImageData.getPixels_5_intintintintAint(0, i, width, originalPixelArray, (i * width));
+                originalImageData.getPixels_5_intintintintAint(0, i, width, (void *)(originalPixelArray), (i * width));
             } }
             { int index; for (index = halfWidthDelta; index < width; index++) {
                 { int index2; for (index2 = halfHeightDelta; index2 < height; index2++) {
@@ -321,7 +321,7 @@ public:
                 } }
             } }
             
-            (((Image)(mutableImage2.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            (((Image)(mutableImage2.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), (void *)(newPixelArray), 0);
             return image;
         } else {
             SwtImmutableImage originalImmutableImage;
@@ -341,7 +341,7 @@ public:
             width = originalImage.getWidth();
             height = originalImage.getHeight();
             { int i; for (i = 0; i < height; i++) {
-                originalImageData.getPixels_5_intintintintAint(0, i, width, originalPixelArray, (i * width));
+                originalImageData.getPixels_5_intintintintAint(0, i, width, (void *)(originalPixelArray), (i * width));
             } }
             { int index; for (index = halfWidthDelta; index < width; index++) {
                 { int index2; for (index2 = halfHeightDelta; index2 < height; index2++) {
@@ -349,7 +349,7 @@ public:
                 } }
             } }
             
-            (((Image)(originalImmutableImage.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            (((Image)(originalImmutableImage.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), (void *)(newPixelArray), 0);
             return image;
         }
    }

@@ -97,7 +97,7 @@ public:
       {
         SmallIntegerSingletonFactory smallIntegerSingletonFactory;
         BasicColorFactory basicColorFactory;
-        jinit_RTSFormInput_1(groupInterface);
+        jinit_RTSFormInput_1((void *)(groupInterface));
         jfields_WaypointRTSFormInput();
         this.isPrimaryWaypointCreator = isPrimaryWaypointCreator;
         smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();

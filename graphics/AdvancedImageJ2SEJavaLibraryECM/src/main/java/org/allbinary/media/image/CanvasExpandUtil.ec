@@ -60,7 +60,7 @@ public:
         bufferedImage = null;
         { int index; for (index = 0; index < size; index++) {
             bufferedImage = bufferedImageArray[index];
-            subBufferedImageArray[index] = imageUtil.createBufferedImage_4(bufferedImage, bufferedImage.getWidth() + increaseX, bufferedImage.getHeight() + increaseY, false);
+            subBufferedImageArray[index] = imageUtil.createBufferedImage(bufferedImage, bufferedImage.getWidth() + increaseX, bufferedImage.getHeight() + increaseY, false);
             ((void (*)(void *, void *, void *, int))JR_method(visitor, "visit"))(visitor, subBufferedImageArray[index], this.stringUtil.EMPTY_STRING, index);
         } }
    }

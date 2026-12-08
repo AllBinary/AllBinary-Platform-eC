@@ -35,7 +35,7 @@ public:
    NumberOnOwnGroupSequenceAI jinit_NumberOnOwnGroupSequenceAI_4(Integer * numberOnSameTeam, JObject * artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput)
    {
       {
-        jinit_SequenceAI_3(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+        jinit_SequenceAI_3((void *)(artificialIntelligenceInterface), ownerLayerInterface, gameInput);
         this.numberOnSameTeam = numberOnSameTeam;
       }
       return this;
@@ -43,6 +43,7 @@ public:
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
       GroupLayerManagerListener jtemp1;
+      Integer jtemp2;
         AllBinaryLayer layerInterface;
         int index;
         layerInterface = this.getOwnerLayerInterface();
@@ -51,7 +52,8 @@ public:
             int size;
             jtemp1 = GroupLayerManagerListener_getInstance();
             size = jtemp1.getGroupSizeFromInterface(layerInterface);
-            if (this.numberOnSameTeam[index].intValue() > size) {
+            jtemp2 = this.numberOnSameTeam[index];
+            if (jtemp2.intValue() > size) {
                 this.next();
             }
         }

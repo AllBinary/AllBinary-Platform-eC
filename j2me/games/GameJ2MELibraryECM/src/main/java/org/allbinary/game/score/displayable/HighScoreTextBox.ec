@@ -88,7 +88,7 @@ public:
       PostGameCommandFactory jtemp5;
         this.removeAllCommands();
         jtemp5 = PostGameCommandFactory_getInstance();
-        jtemp5.addCommands_1_MyCanvas(this);
+        jtemp5.addCommands(this);
         this.addCommand((HighScoreUtil_jclinit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
         this.setCommandListener(cmdListener);
    }

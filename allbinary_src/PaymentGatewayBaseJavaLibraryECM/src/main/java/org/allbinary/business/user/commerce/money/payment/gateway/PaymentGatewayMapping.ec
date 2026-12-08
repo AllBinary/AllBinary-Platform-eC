@@ -45,11 +45,11 @@ public:
    }
    virtual HashMap toHashMap()
    {
-        return ((HashMap)((void * (*)(void *, bool))JR_method(this.paymentGatewayInterface, "toHashMap"))(this.paymentGatewayInterface, false));
+        return ((HashMap)((void * (*)(void *, bool))JR_method(this.paymentGatewayInterface, "toHashMap_1"))(this.paymentGatewayInterface, false));
    }
    virtual BasicArrayList toVector()
    {
-        return ((BasicArrayList)((void * (*)(void *, bool))JR_method(this.paymentGatewayInterface, "toVector"))(this.paymentGatewayInterface, false));
+        return ((BasicArrayList)((void * (*)(void *, bool))JR_method(this.paymentGatewayInterface, "toVector_1"))(this.paymentGatewayInterface, false));
    }
    virtual JObject getKey()
    {

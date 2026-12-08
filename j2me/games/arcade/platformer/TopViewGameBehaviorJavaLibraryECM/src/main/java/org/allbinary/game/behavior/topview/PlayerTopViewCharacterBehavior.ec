@@ -61,7 +61,7 @@ public:
    {
         BasicGeographicMapUtil basicGeographicMapUtil;
         basicGeographicMapUtil = BasicGeographicMapUtil_getInstance();
-        basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y);
+        basicGeographicMapUtil.setPosition((void *)(geographicMapInterfaceArray), x, y);
    }
    void moveIfOnScreen(AllBinaryLayer layer, int ax, int ay)
    {

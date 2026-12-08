@@ -63,7 +63,7 @@ public:
    {
         char * bytes;
         bytes = ((char *) JR_newArray(sizeof(char), 1000000));
-        return this.readAsString_2(fileName, bytes);
+        return this.readAsString_2(fileName, (void *)(bytes));
    }
    virtual JString readAsString_2(JString fileName, char * bytes)
    {

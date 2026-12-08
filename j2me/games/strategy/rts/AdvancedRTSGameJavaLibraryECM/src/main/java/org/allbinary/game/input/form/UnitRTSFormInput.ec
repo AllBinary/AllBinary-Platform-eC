@@ -67,7 +67,7 @@ public:
       {
         SmallIntegerSingletonFactory smallIntegerSingletonFactory;
         BasicColorFactory basicColorFactory;
-        jinit_RTSFormInput_1(groupInterface);
+        jinit_RTSFormInput_1((void *)(groupInterface));
         smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
         basicColorFactory = BasicColorFactory_getInstance();
         jtemp2 = RTSGameStrings_getInstance();

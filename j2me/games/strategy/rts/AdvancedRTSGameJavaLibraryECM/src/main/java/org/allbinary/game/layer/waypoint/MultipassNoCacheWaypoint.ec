@@ -112,7 +112,7 @@ public:
         customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
         customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
         jtemp1 = PathFindingInfoFactory_getInstance();
-        pathFindingInfo = jtemp1.getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray);
+        pathFindingInfo = jtemp1.getInstancePathFindingInfo(raceTrackGeographicMap, (void *)(customMapArray));
         return pathFindingInfo;
    }
    virtual BasicArrayList getPathsList(GeographicMapCellPosition geographicMapCellPosition, PathFindingInfo pathFindingInfo, MultipassState multipassState)

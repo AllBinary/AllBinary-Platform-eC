@@ -171,10 +171,10 @@ public:
         ByteArrayInputStream bais;
         jtemp12 = this.get_();
         completeTemplateViewBytes = jtemp12.getBytes();
-        bais = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(completeTemplateViewBytes);
+        bais = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(completeTemplateViewBytes));
         jtemp13 = LogConfigTypeFactory_getInstance();
         if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.VIEW)) {
-            jtemp14 = JString_fromBytes(completeTemplateViewBytes, 0, JR_len(completeTemplateViewBytes));
+            jtemp14 = JString_fromBytes((void *)(completeTemplateViewBytes), 0, JR_len((void *)(completeTemplateViewBytes)));
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Template: ")), JR_ofString(jtemp14.toString())), this, JR_lit("createInputStream()"));
         }
         return bais;

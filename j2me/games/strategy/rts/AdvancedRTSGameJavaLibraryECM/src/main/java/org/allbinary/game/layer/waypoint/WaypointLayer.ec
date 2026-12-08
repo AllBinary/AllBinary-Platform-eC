@@ -47,7 +47,7 @@ public:
    {
       WaypointBehaviorBase jtemp1;
       {
-        jinit_AdvancedRTSGameLayer_18(remoteInfo, parentLayer, AdvancedRTSProperties_createProperties(), groupInterface, rootName, name, (Health { }).jinit_Health_1(1000), NullRTSFormInputFactory_getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, (TileLayerPositionIntoViewPosition { }).jinit_TileLayerPositionIntoViewPosition_0());
+        jinit_AdvancedRTSGameLayer_18(remoteInfo, parentLayer, AdvancedRTSProperties_createProperties(), (void *)(groupInterface), rootName, name, (Health { }).jinit_Health_1(1000), NullRTSFormInputFactory_getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, (TileLayerPositionIntoViewPosition { }).jinit_TileLayerPositionIntoViewPosition_0());
         this.setCollidableInferface((CollidableWaypointBehavior { }).jinit_CollidableWaypointBehavior_1(true));
         jtemp1 = this.getWaypointBehavior();
         jtemp1.setWaypoint((Waypoint { }).jinit_Waypoint_2(this, AttackSound_getInstance()));

@@ -83,8 +83,8 @@ public:
             jtemp8 = (WeakCrypt { }).jinit_WeakCrypt_1(2);
             jtemp7 = jtemp8.encrypt(this.getPassword());
             cryptedPassword = jtemp7.getBytes();
-            dataOutputStream.writeUTF(DatabaseEncoder_encode(cryptedUserName));
-            dataOutputStream.writeUTF(DatabaseEncoder_encode(cryptedPassword));
+            dataOutputStream.writeUTF(DatabaseEncoder_encode((void *)(cryptedUserName)));
+            dataOutputStream.writeUTF(DatabaseEncoder_encode((void *)(cryptedPassword)));
             InstallerInfo_hasRead = false;
             JR_pop(&jtry1);
             } else {
@@ -124,8 +124,8 @@ public:
                 JString decryptedPassword;
                 iFile = (AbFileLocalInputStream { }).jinit_AbFileLocalInputStream_1(file);
                 iData = (AbDataInputStream { }).jinit_AbDataInputStream_1(iFile);
-                decryptedUserName = JString_fromBytes(DatabaseEncoder_decode(iData.readUTF()), 0, JR_len(DatabaseEncoder_decode(iData.readUTF())));
-                decryptedPassword = JString_fromBytes(DatabaseEncoder_decode(iData.readUTF()), 0, JR_len(DatabaseEncoder_decode(iData.readUTF())));
+                decryptedUserName = JString_fromBytes((void *)(DatabaseEncoder_decode(iData.readUTF())), 0, JR_len((void *)(DatabaseEncoder_decode(iData.readUTF()))));
+                decryptedPassword = JString_fromBytes((void *)(DatabaseEncoder_decode(iData.readUTF())), 0, JR_len((void *)(DatabaseEncoder_decode(iData.readUTF()))));
                 jtemp11 = (WeakCrypt { }).jinit_WeakCrypt_1(1);
                 this.setUserName(jtemp11.decrypt(decryptedUserName));
                 jtemp12 = (WeakCrypt { }).jinit_WeakCrypt_1(2);

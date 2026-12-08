@@ -74,7 +74,7 @@ public:
             params[0] = ((JObject)(propertiesHashMap));
             params[1] = ((JObject)(pageContext));
             jtemp2 = AbeFactory_getInstance();
-            { JObject jreturnValue = ((JObject)(jtemp2.getInstance4(abeClientInformation, workFlowClassName, classes, params))); JR_pop(&jtry1); return jreturnValue; }
+            { JObject jreturnValue = ((JObject)(jtemp2.getInstance4(abeClientInformation, workFlowClassName, (void *)(classes), (void *)(params)))); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

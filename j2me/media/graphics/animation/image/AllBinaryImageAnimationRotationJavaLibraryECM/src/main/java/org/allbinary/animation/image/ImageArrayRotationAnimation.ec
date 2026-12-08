@@ -34,8 +34,8 @@ public:
    ImageArrayRotationAnimation jinit_ImageArrayRotationAnimation_4(Image * imageArray, AngleInfo angleInfo, int totalAngle, AnimationBehavior animationBehavior)
    {
       {
-        jinit_ImageArrayBaseRotationAnimation_3(imageArray, angleInfo, animationBehavior);
-        this.initImageArray(imageArray, angleInfo, totalAngle);
+        jinit_ImageArrayBaseRotationAnimation_3((void *)(imageArray), angleInfo, animationBehavior);
+        this.initImageArray((void *)(imageArray), angleInfo, totalAngle);
       }
       return this;
    }
@@ -51,7 +51,7 @@ public:
    }
    virtual void setImageArray(Image * imageArray)
    {
-        ImageArrayBaseRotationAnimation::setImageArray(imageArray);
+        ImageArrayBaseRotationAnimation::setImageArray((void *)(imageArray));
         this.angleInfo.adjustAngle(0);
    }
 };
@@ -68,7 +68,7 @@ ImageArrayRotationAnimation ImageArrayRotationAnimation_createAnimation(JObject 
 {
         ImageArrayRotationAnimationInfo imageRotationAnimationInfo;
         imageRotationAnimationInfo = ((ImageArrayRotationAnimationInfo)(anyType));
-        return (ImageArrayRotationAnimation { }).jinit_ImageArrayRotationAnimation_4(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), animationBehavior);
+        return (ImageArrayRotationAnimation { }).jinit_ImageArrayRotationAnimation_4((void *)(imageRotationAnimationInfo.getImageArray()), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), animationBehavior);
 }
 
 

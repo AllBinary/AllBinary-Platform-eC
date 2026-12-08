@@ -80,7 +80,7 @@ public:
         jtemp13 = StringUtil_getInstance();
         jtemp12 = (StringMaker { }).jinit_StringMaker_0();
         jtemp11 = jtemp12.append(JR_lit("ColorDelta: "));
-        jtemp10 = jtemp11.append(jtemp13.toString1(ColorDelta_getKey()));
+        jtemp10 = jtemp11.append(jtemp13.toString1(this.getKey()));
         jtemp9 = jtemp10.append(JR_lit(" RGB1: "));
         jtemp8 = jtemp9.appendint(this.getRgb1());
         jtemp7 = jtemp8.append(JR_lit(" RGB2: "));

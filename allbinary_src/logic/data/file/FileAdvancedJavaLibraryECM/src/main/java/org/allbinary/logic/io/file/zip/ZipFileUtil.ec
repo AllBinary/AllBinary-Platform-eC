@@ -98,7 +98,7 @@ public:
                         if (setjmp(jtry2.buf) == 0) {
                         fileInputStream = AbFileInputStream_createFromAbFile(file);
                         outputStream.putNextEntry((ZipEntry { }).jinit_ZipEntry_1(file.getPath()));
-                        streamUtil.get_(fileInputStream, outputStream, byteArray);
+                        streamUtil.get_(fileInputStream, outputStream, (void *)(byteArray));
                         outputStream.closeEntry();
                         streamUtil.close(fileInputStream);
                         JR_pop(&jtry2);
@@ -168,7 +168,7 @@ public:
                     this.logUtil.putF(stringBuffer.toString(), this, JR_lit("unzip"));
                     jtemp2 = DataOutputStreamFactory_getInstance();
                     dataOutputStream = jtemp2.getInstanceForAbFile(entryFile);
-                    fileUtil.write_3(inputStream, dataOutputStream, buffer);
+                    fileUtil.write_3(inputStream, dataOutputStream, (void *)(buffer));
                 }
                 inputStream.closeEntry();
             }

@@ -80,7 +80,7 @@ public:
    }
    virtual void scale2(Image originalImage, Image * originalImageArray, Image * ximageToShowArray, int unused, float scaleX, float scaleY, float maxScaleX, float maxScaleY)
    {
-        this.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true);
+        this.scale(originalImage, (void *)(originalImageArray), (void *)(ximageToShowArray), unused, scaleX, scaleY, maxScaleX, maxScaleY, true);
    }
    virtual void scale(Image originalImage, Image * originalImageArray, Image * ximageToShowArray, int unused, float scaleX, float scaleY, float maxScaleX, float maxScaleY, bool mutable)
    {

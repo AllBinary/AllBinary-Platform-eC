@@ -48,26 +48,28 @@ public:
    }
    virtual Animation getInstance1(int instanceId)
    {
+      JObject jtemp1;
         int size;
         Animation * animationInterfaceArray;
         size = JR_len(this.basicAnimationInterfaceFactoryInterfaceArrayP);
         animationInterfaceArray = this.createArray(size);
         { int index; for (index = 0; index < size; index++) {
-            animationInterfaceArray[index] = ((Animation)((void * (*)(void *, int))JR_method(this.basicAnimationInterfaceFactoryInterfaceArrayP[index], "getInstance1"))(this.basicAnimationInterfaceFactoryInterfaceArrayP[index], instanceId));
+            jtemp1 = this.basicAnimationInterfaceFactoryInterfaceArrayP[index];
+            animationInterfaceArray[index] = ((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, instanceId));
         } }
-        return this.createAnimation(animationInterfaceArray);
+        return this.createAnimation((void *)(animationInterfaceArray));
    }
    virtual Animation * createArray(int size)
    {
-      NullAnimationFactory jtemp1;
-        jtemp1 = NullAnimationFactory_getFactoryInstance();
-        return jtemp1.EMPTY_ARRAY;
+      NullAnimationFactory jtemp2;
+        jtemp2 = NullAnimationFactory_getFactoryInstance();
+        return jtemp2.EMPTY_ARRAY;
    }
    virtual Animation createAnimation(Animation * animationInterfaceArray)
    {
-      NullAnimationFactory jtemp2;
-        jtemp2 = NullAnimationFactory_getFactoryInstance();
-        return jtemp2.getInstance1(0);
+      NullAnimationFactory jtemp3;
+        jtemp3 = NullAnimationFactory_getFactoryInstance();
+        return jtemp3.getInstance1(0);
    }
    virtual JObject * getBasicAnimationInterfaceFactoryInterfaceArray()
    {
@@ -75,10 +77,12 @@ public:
    }
    virtual void setInitialScale(ScaleProperties scaleProperties)
    {
+      JObject jtemp4;
         int size;
         size = JR_len(this.basicAnimationInterfaceFactoryInterfaceArrayP);
         { int index; for (index = 0; index < size; index++) {
-            ((void (*)(void *, void *))JR_method(this.basicAnimationInterfaceFactoryInterfaceArrayP[index], "setInitialScale"))(this.basicAnimationInterfaceFactoryInterfaceArrayP[index], scaleProperties);
+            jtemp4 = this.basicAnimationInterfaceFactoryInterfaceArrayP[index];
+            ((void (*)(void *, void *))JR_method(jtemp4, "setInitialScale"))(jtemp4, scaleProperties);
         } }
    }
 };

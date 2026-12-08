@@ -63,7 +63,7 @@ public:
         jtemp2 = StringUtil_getInstance();
         jinit_AllBinaryGameLayer_3(jtemp2.EMPTY_STRING, (RectangleFactory_jclinit(), RectangleFactory_SINGLETON), ViewPosition_getInstanceD());
         jfields_TestingInputSingleton();
-        GameInputProcessorUtil_init(this.inputProcessorArray);
+        GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
       }
       return this;
    }
@@ -81,10 +81,11 @@ public:
         this.inputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)] = null /* Java anonymous class of GameInputProcessor: not converted */;
         this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM7)] = null /* Java anonymous class of GameInputProcessor: not converted */;
         this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM9)] = null /* Java anonymous class of GameInputProcessor: not converted */;
-        GameInputProcessorUtil_init(this.inputProcessorArray);
+        GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
    }
    virtual void processInputList(AllBinaryLayerManager allbinaryLayerManager, BasicArrayList list)
    {
+      GameInputProcessor jtemp3;
         int key;
         GameKeyEvent gameKeyEvent;
         int size;
@@ -94,15 +95,16 @@ public:
         { int index; for (index = 0; index < size; index++) {
             gameKeyEvent = (((GameKeyEvent)(list.objectArray[index])));
             key = gameKeyEvent.getKey();
-            this.inputProcessorArray[key].processEvent(allbinaryLayerManager, (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
+            jtemp3 = this.inputProcessorArray[key];
+            jtemp3.processEvent(allbinaryLayerManager, (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
         } }
    }
    virtual void processInput(AllBinaryLayerManager allbinaryLayerManager)
    {
-      BasicArrayList jtemp3;
+      BasicArrayList jtemp4;
         this.processInputList(allbinaryLayerManager, this.getGameKeyEventList());
-        jtemp3 = this.getGameKeyEventList();
-        jtemp3.clear();
+        jtemp4 = this.getGameKeyEventList();
+        jtemp4.clear();
    }
    virtual void paint(Graphics graphics)
    {

@@ -50,12 +50,12 @@ public:
         int len;
         len = 0;
         while (true) {
-            len = inputStream.readBytes(buffer, 0, JR_len(buffer));
+            len = inputStream.readBytes((void *)(buffer), 0, JR_len(buffer));
             if (len != -1) {
             } else {
                 break;
             }
-            outputStream.writeBytes(buffer, 0, len);
+            outputStream.writeBytes((void *)(buffer), 0, len);
         }
         return outputStream;
    }
@@ -68,7 +68,7 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            this.get_(inputStream, outputStream, byteArray);
+            this.get_(inputStream, outputStream, (void *)(byteArray));
             { char * jreturnValue = outputStream.toByteArray(); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {

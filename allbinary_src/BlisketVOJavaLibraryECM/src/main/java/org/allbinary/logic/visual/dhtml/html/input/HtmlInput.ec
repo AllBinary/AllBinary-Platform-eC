@@ -66,7 +66,7 @@ public:
         stringUtil = StringUtil_getInstance();
         result = stringUtil.EMPTY_STRING;
         
-        attributeKeys = this.otherAttributes.keySet().toArray();
+        attributeKeys = ((JObject *)((void * (*)(void *))JR_method(this.otherAttributes.keySet(), "toArray"))(this.otherAttributes.keySet()));
         attributeSize = JR_len(attributeKeys);
         result = this.before;
         result = JR_concat(JR_ofString(result), JR_ofString(this.STARTINPUT));

@@ -54,7 +54,7 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            this.imageScaleUtil.scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY);
+            this.imageScaleUtil.scale2(originalImage, (void *)(originalImageArray), (void *)(ximageToShowArray), unused, scaleX, scaleY, maxScaleX, maxScaleY);
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

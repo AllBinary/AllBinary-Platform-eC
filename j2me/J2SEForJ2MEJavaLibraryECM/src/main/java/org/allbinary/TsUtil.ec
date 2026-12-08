@@ -67,7 +67,7 @@ public:
         JR_monitorEnter(this);
         {
             data = ((char *) JR_newArray(sizeof(char), recordStore.getRecordSize(recordId)));
-            recordStore.getRecord(recordId, data, 0);
+            recordStore.getRecord(recordId, (void *)(data), 0);
         }
         JR_monitorExit(this);
         jtemp1 = NullUtil_getInstance();

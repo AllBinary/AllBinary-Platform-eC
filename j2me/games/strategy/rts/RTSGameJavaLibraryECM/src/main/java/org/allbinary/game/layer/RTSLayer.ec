@@ -155,7 +155,7 @@ public:
       NullAnimationFactory jtemp6;
       {
         Animation animation;
-        jinit_MultiPlayerGameLayer_5(remoteInfo, groupInterface, name, rectangle, viewPosition);
+        jinit_MultiPlayerGameLayer_5(remoteInfo, (void *)(groupInterface), name, rectangle, viewPosition);
         jfields_RTSLayer();
         this.initInputProcessors();
         this.rootName = rootName;
@@ -240,7 +240,7 @@ public:
    }
    virtual void initInputProcessors()
    {
-        GameInputProcessorUtil_init(this.inputProcessorArray);
+        GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
    }
    virtual void processBuiltTick(AllBinaryLayerManager allBinaryLayerManager)
    {
@@ -585,7 +585,7 @@ RTSLayer RTSLayer_createSimulatedInstance(RemoteInfo remoteInfo)
         jtemp1 = GroupFactory_getInstance();
         jtemp2 = StringUtil_getInstance();
         jtemp3 = StringUtil_getInstance();
-        return (RTSLayer { }).jinit_RTSLayer_16((RemoteInfo_jclinit(), RemoteInfo_REMOTE_INFO), jtemp1.NULL_GROUP_ARRAY, jtemp2.EMPTY_STRING, jtemp3.EMPTY_STRING, (Health_jclinit(), Health_NULL_HEALTH), NullRTSFormInputFactory_getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_getFactoryInstance(), (RectangleFactory_jclinit(), RectangleFactory_SINGLETON), 0, 0, (TileLayerPositionIntoViewPosition { }).jinit_TileLayerPositionIntoViewPosition_0());
+        return (RTSLayer { }).jinit_RTSLayer_16((RemoteInfo_jclinit(), RemoteInfo_REMOTE_INFO), (void *)(jtemp1.NULL_GROUP_ARRAY), jtemp2.EMPTY_STRING, jtemp3.EMPTY_STRING, (Health_jclinit(), Health_NULL_HEALTH), NullRTSFormInputFactory_getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_getFactoryInstance(), (RectangleFactory_jclinit(), RectangleFactory_SINGLETON), 0, 0, (TileLayerPositionIntoViewPosition { }).jinit_TileLayerPositionIntoViewPosition_0());
 }
 
 int RTSLayer_getMinStaticType()

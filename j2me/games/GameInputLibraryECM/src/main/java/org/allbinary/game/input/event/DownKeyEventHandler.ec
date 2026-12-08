@@ -54,23 +54,29 @@ public:
    }
    virtual void removeAllListeners()
    {
+      DownKeyEventHandlerBase jtemp1;
         DownKeyEventHandlerBase::removeAllListeners();
         { int index; for (index = JR_len((DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)) - 1; index >= 0; index--) {
-            (DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)[index].removeAllListeners();
+            jtemp1 = (DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)[index];
+            jtemp1.removeAllListeners();
         } }
    }
    virtual void removeListenerSingleThreaded(JObject eventListenerInterface)
    {
+      DownKeyEventHandlerBase jtemp2;
         DownKeyEventHandlerBase::removeListenerSingleThreaded(eventListenerInterface);
         { int index; for (index = JR_len((DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)) - 1; index >= 0; index--) {
-            (DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)[index].removeListenerSingleThreaded(eventListenerInterface);
+            jtemp2 = (DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)[index];
+            jtemp2.removeListenerSingleThreaded(eventListenerInterface);
         } }
    }
    virtual void removeListener(JObject eventListenerInterface)
    {
+      DownKeyEventHandlerBase jtemp3;
         DownKeyEventHandlerBase::removeListener(eventListenerInterface);
         { int index; for (index = JR_len((DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)) - 1; index >= 0; index--) {
-            (DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)[index].removeListener(eventListenerInterface);
+            jtemp3 = (DownKeyEventHandler_jclinit(), DownKeyEventHandler_instanceArray)[index];
+            jtemp3.removeListener(eventListenerInterface);
         } }
    }
 };

@@ -436,7 +436,7 @@ public:
         jtemp25 = jtemp26.append(this.displayInfo.toString());
         PreLogUtil_put(jtemp25.toString(), this, JR_lit("initMenu"));
         jtemp28 = StringUtil_getInstance();
-        scrollSelectionForm = CommandCurrentSelectionFormFactory_getInstance8(jtemp28.EMPTY_STRING, items, rectangle, formType, 15, true, this.basicColorFactory.BLACK, this.basicColorFactory.WHITE);
+        scrollSelectionForm = CommandCurrentSelectionFormFactory_getInstance8(jtemp28.EMPTY_STRING, (void *)(items), rectangle, formType, 15, true, this.basicColorFactory.BLACK, this.basicColorFactory.WHITE);
         this.setMenuForm(scrollSelectionForm);
         jtemp29 = FormTypeFactory_getInstance();
         formType2 = jtemp29.getFormType();

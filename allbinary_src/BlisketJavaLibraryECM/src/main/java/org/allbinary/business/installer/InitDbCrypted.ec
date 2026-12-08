@@ -291,7 +291,7 @@ public:
             jtemp21 = jtemp22.getInventoryEntityInstance();
             stringBuffer.append(jtemp21.createTable());
             jtemp23 = (InitInfoEntity { }).jinit_InitInfoEntity_0();
-            stringBuffer.append(jtemp23.createTable());
+            stringBuffer.append(jtemp23.createTable_0());
             jtemp25 = LogTableEntityFactory_getInstance();
             jtemp24 = jtemp25.getLogTableEntityInstance();
             stringBuffer.append(jtemp24.createTable());

@@ -36,7 +36,7 @@ public:
    {
       NullUtil jtemp1;
         this.stringBuilder.delete_(0, this.stringBuilder.length());
-        this.print_2(this.data, this.stringBuilder);
+        this.print_2((void *)(this.data), this.stringBuilder);
         jtemp1 = NullUtil_getInstance();
         return jtemp1.NULL_OBJECT;
    }
@@ -44,7 +44,7 @@ public:
    {
         StringMaker stringBuilder;
         stringBuilder = (StringMaker { }).jinit_StringMaker_0();
-        this.print_2(data, stringBuilder);
+        this.print_2((void *)(data), stringBuilder);
    }
    virtual void print_2(JObject * data, StringMaker stringBuilder)
    {

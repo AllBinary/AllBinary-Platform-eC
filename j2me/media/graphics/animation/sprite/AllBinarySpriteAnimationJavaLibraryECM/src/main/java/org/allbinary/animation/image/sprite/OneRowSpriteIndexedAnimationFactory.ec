@@ -44,7 +44,7 @@ public:
    OneRowSpriteIndexedAnimationFactory jinit_OneRowSpriteIndexedAnimationFactory_7(Image image, int * sequenceArray, int width, int height, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(sequenceArray), width, height, dx, dy, animationBehaviorFactory);
         jfields_OneRowSpriteIndexedAnimationFactory();
       }
       return this;
@@ -67,10 +67,10 @@ public:
         sprite = this.animationFactorySpriteScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
         if (this.animationFactoryInitializationVisitor.dx != 0 || this.animationFactoryInitializationVisitor.dy != 0) {
             jtemp2 = BasicColorUtil_getInstance();
-            return (AdjustedSpriteIndexedAnimation { }).jinit_AdjustedSpriteIndexedAnimation_6(sprite, this.getImage(), jtemp2.ZERO_ARRAY, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
+            return (AdjustedSpriteIndexedAnimation { }).jinit_AdjustedSpriteIndexedAnimation_6(sprite, this.getImage(), (void *)(jtemp2.ZERO_ARRAY), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
         } else {
             jtemp1 = BasicColorUtil_getInstance();
-            return (SpriteIndexedAnimation { }).jinit_SpriteIndexedAnimation_4(sprite, this.getImage(), jtemp1.ZERO_ARRAY, this.animationBehaviorFactory.getOrCreateInstance());
+            return (SpriteIndexedAnimation { }).jinit_SpriteIndexedAnimation_4(sprite, this.getImage(), (void *)(jtemp1.ZERO_ARRAY), this.animationBehaviorFactory.getOrCreateInstance());
         }
    }
 };
@@ -86,7 +86,7 @@ void OneRowSpriteIndexedAnimationFactory_jclinit()
 OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFactoryDX(Image image, int dx, AnimationBehaviorFactory animationBehaviorFactory)
 {
         OneRowSpriteIndexedAnimationFactory oneRowSpriteIndexedAnimationFactory;
-        oneRowSpriteIndexedAnimationFactory = (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        oneRowSpriteIndexedAnimationFactory = (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
         oneRowSpriteIndexedAnimationFactory.initW(dx);
         return oneRowSpriteIndexedAnimationFactory;
 }
@@ -94,19 +94,19 @@ OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFa
 OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFactoryDXY(Image image, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
 {
         OneRowSpriteIndexedAnimationFactory oneRowSpriteIndexedAnimationFactory;
-        oneRowSpriteIndexedAnimationFactory = (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        oneRowSpriteIndexedAnimationFactory = (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
         oneRowSpriteIndexedAnimationFactory.init(dx, dy);
         return oneRowSpriteIndexedAnimationFactory;
 }
 
 OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFactoryWH(Image image, int width, int height, AnimationBehaviorFactory animationBehaviorFactory)
 {
-        return (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+        return (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), width, height, 0, 0, animationBehaviorFactory);
 }
 
 OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFactory(Image image, AnimationBehaviorFactory animationBehaviorFactory)
 {
-        return (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        return (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
 }
 
 

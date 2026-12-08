@@ -172,10 +172,10 @@ public:
         this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed);
         if (this.isWaypointListEmptyOrOnlyTargets() && this.isInSensorRange(layerInterface, anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed)) {
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processSetTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
-            this.setTarget(layerInterface, anotherTargetDistance);
+            this.setTarget_2(layerInterface, anotherTargetDistance);
         } else if (this.isCloseRange(layerInterface, anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed)) {
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTargetCloser(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
-            this.setTarget(layerInterface, anotherTargetDistance);
+            this.setTarget_2(layerInterface, anotherTargetDistance);
         }
    }
    void teleportIfNoProgress()
@@ -197,7 +197,7 @@ public:
             }
         }
    }
-   void setTarget(AdvancedRTSGameLayer layerInterface, int anotherTargetDistance)
+   void setTarget_2(AdvancedRTSGameLayer layerInterface, int anotherTargetDistance)
    {
       CaptionAnimationHelperBase jtemp4;
       BasicColorFactory jtemp5;

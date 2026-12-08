@@ -39,14 +39,18 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
+      JObject jtemp1;
         { int index; for (index = JR_len(this.paintableArray) - 1; index >= 0; index--) {
-            ((void (*)(void *, void *))JR_method(this.paintableArray[index], "paint"))(this.paintableArray[index], graphics);
+            jtemp1 = this.paintableArray[index];
+            ((void (*)(void *, void *))JR_method(jtemp1, "paint"))(jtemp1, graphics);
         } }
    }
    virtual void paintThreed(Graphics graphics)
    {
+      JObject jtemp2;
         { int index; for (index = JR_len(this.paintableArray) - 1; index >= 0; index--) {
-            ((void (*)(void *, void *))JR_method(this.paintableArray[index], "paintThreed"))(this.paintableArray[index], graphics);
+            jtemp2 = this.paintableArray[index];
+            ((void (*)(void *, void *))JR_method(jtemp2, "paintThreed"))(jtemp2, graphics);
         } }
    }
 };

@@ -129,7 +129,7 @@ void SetLicenseInitInfo_jclinit()
 void SetLicenseInitInfo_main_(JString * args)
 {
         SetLicenseInitInfo initInfo;
-        initInfo = (SetLicenseInitInfo { }).jinit_SetLicenseInitInfo_1(args);
+        initInfo = (SetLicenseInitInfo { }).jinit_SetLicenseInitInfo_1((void *)(args));
         initInfo.createNewLicenseInitInfo((BasicArrayListD { }).jinit_BasicArrayListD_0());
 }
 

@@ -317,7 +317,7 @@ void LazyImageRotationAnimation_ActualRotationAnimation_jclinit()
    }
    virtual void setSequence(int * sequence)
    {
-        this.animation.setSequence(sequence);
+        this.animation.setSequence((void *)(sequence));
    }
    virtual int * getSequence()
    {

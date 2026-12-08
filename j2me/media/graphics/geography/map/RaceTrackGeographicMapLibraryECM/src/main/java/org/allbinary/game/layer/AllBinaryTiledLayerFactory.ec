@@ -55,8 +55,8 @@ public:
         jtemp1 = (TiledLayerFactory { }).jinit_TiledLayerFactory_0();
         tiledLayer = jtemp1.getInstance1(raceTrackData);
         jtemp2 = BasicColorFactory_getInstance();
-        allbinaryTiledLayer = (AllBinaryJ2METiledLayer { }).jinit_AllBinaryJ2METiledLayer_4(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), jtemp2.RED.intValue());
-        allbinaryTiledLayer.setCells(raceTrackData.getMapArray());
+        allbinaryTiledLayer = (AllBinaryJ2METiledLayer { }).jinit_AllBinaryJ2METiledLayer_4(raceTrackData.getId(), tiledLayer, (void *)(raceTrackData.getMapArray()), jtemp2.RED.intValue());
+        allbinaryTiledLayer.setCells((void *)(raceTrackData.getMapArray()));
         return allbinaryTiledLayer;
    }
    virtual AllBinaryTiledLayer getMiniInstance(RaceTrackData raceTrackData)
@@ -72,8 +72,8 @@ public:
         tiledLayer = jtemp3.getMiniInstance(raceTrackData);
         jtemp4 = raceTrackData.getId();
         jtemp5 = BasicColorFactory_getInstance();
-        allbinaryTiledLayer = (AllBinaryJ2METiledLayer { }).jinit_AllBinaryJ2METiledLayer_4(smallIntegerSingletonFactory.getAt(jtemp4.intValue() + 100 + 1), tiledLayer, raceTrackData.getMapArray(), jtemp5.RED.intValue());
-        allbinaryTiledLayer.setCells(raceTrackData.getMapArray());
+        allbinaryTiledLayer = (AllBinaryJ2METiledLayer { }).jinit_AllBinaryJ2METiledLayer_4(smallIntegerSingletonFactory.getAt(jtemp4.intValue() + 100 + 1), tiledLayer, (void *)(raceTrackData.getMapArray()), jtemp5.RED.intValue());
+        allbinaryTiledLayer.setCells((void *)(raceTrackData.getMapArray()));
         return allbinaryTiledLayer;
    }
 };

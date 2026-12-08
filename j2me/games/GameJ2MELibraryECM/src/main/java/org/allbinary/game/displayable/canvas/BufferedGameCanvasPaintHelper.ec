@@ -62,9 +62,11 @@ public:
    }
    virtual void process()
    {
+      Image jtemp1;
         MyCanvas myCanvas;
         myCanvas = (((MyCanvas)(this.gameCanvas)));
-        myCanvas.draw(this.offScreenImage[this.circularIndexUtil.getIndex()].getGraphics());
+        jtemp1 = this.offScreenImage[this.circularIndexUtil.getIndex()];
+        myCanvas.draw(jtemp1.getGraphics());
         this.circularIndexUtil.next();
         this.drawCircularIndexUtil.next();
    }

@@ -51,11 +51,11 @@ public:
    }
    virtual void write_1_byteA(char * buffer)
    {
-        this.fileOutputStream.write(buffer);
+        this.fileOutputStream.write((void *)(buffer));
    }
    virtual void write_3(char * buffer, int offset, int count)
    {
-        this.fileOutputStream.write(buffer, offset, count);
+        this.fileOutputStream.write((void *)(buffer), offset, count);
    }
    virtual void write_1(int b)
    {

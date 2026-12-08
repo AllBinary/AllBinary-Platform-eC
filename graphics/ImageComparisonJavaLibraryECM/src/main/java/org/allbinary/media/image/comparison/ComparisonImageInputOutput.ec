@@ -81,6 +81,8 @@ public:
    {
       MediaDataFactory jtemp1;
       MediaDataFactory jtemp2;
+      BufferedImageCacheable jtemp3;
+      BufferedImageCacheable jtemp4;
         CommonStrings commonStrings;
         StringMaker filePathStringBuffer;
         StringMaker filePathStringBuffer1;
@@ -111,8 +113,10 @@ public:
         this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Comparison Image File Path 1: ")), JR_ofString(filePath1)), this, commonStrings.SAVE);
         this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Comparison Image File Path 2: ")), JR_ofString(filePath2)), this, commonStrings.SAVE);
         bufferedImageArray = ((BufferedImage *) JR_newArray(sizeof(BufferedImage), 2));
-        bufferedImageArray[0] = bufferedImageCacheables[0].getBufferedImage();
-        bufferedImageArray[1] = bufferedImageCacheables[1].getBufferedImage();
+        jtemp3 = bufferedImageCacheables[0];
+        bufferedImageArray[0] = jtemp3.getBufferedImage();
+        jtemp4 = bufferedImageCacheables[1];
+        bufferedImageArray[1] = jtemp4.getBufferedImage();
         imagePersistanceUtil = ImagePersistanceUtil_getInstance();
         imagePersistanceUtil.saveWithImageIO_2_StringBufferedImage(filePath1, bufferedImageArray[0]);
         imagePersistanceUtil.saveWithImageIO_2_StringBufferedImage(filePath2, bufferedImageArray[1]);

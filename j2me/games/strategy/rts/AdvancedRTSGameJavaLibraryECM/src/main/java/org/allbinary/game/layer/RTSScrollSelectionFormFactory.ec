@@ -73,7 +73,7 @@ ScrollSelectionForm RTSScrollSelectionFormFactory_getInstance2(JString formLabel
         jtemp3 = CommonButtons_getInstance();
         menuRectangle = (Rectangle { }).jinit_Rectangle_3(jtemp2.createXY(menuX, 16), width, jtemp3.STANDARD_BUTTON_SIZE);
         jtemp4 = FormTypeFactory_getInstance();
-        return MultipleScrollSelectionHorizontalForm_createForm(formLabel, items, menuRectangle, jtemp4.HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE);
+        return MultipleScrollSelectionHorizontalForm_createForm_7(formLabel, (void *)(items), menuRectangle, jtemp4.HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE);
 }
 
 

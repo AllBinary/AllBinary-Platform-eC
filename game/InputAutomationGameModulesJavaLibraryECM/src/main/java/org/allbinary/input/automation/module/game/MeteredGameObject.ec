@@ -56,10 +56,13 @@ public:
    }
    MeteredGameObject jinit_MeteredGameObject_4(BufferedImage * bufferedImage, Integer minX, Integer maxX, Integer y)
    {
+      Double jtemp1;
+      Double jtemp2;
+      Double jtemp3;
       jinit_JObject_0();
       jfields_MeteredGameObject();
       {
-        this.setRatios(((Double *) JR_newArray(sizeof(Double), JR_len(bufferedImage))));
+        this.setRatios((void *)(((Double *) JR_newArray(sizeof(Double), JR_len(bufferedImage)))));
         this.setMinX(minX);
         this.setMaxX(maxX);
         this.setY(y);
@@ -69,12 +72,15 @@ public:
             nominator = GraphicsAnalysisUtil_getNominator(bufferedImage[index], this.getMinX(), this.getMaxX(), this.getY());
             this.getRatios()[index] = (Double { }).jinit_Double_1(nominator / this.getSize());
         } }
-        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() > 0.93f) {
+        jtemp1 = this.getRatios()[JR_len(bufferedImage) - 1];
+        if (jtemp1.doubleValue() > 0.93f) {
             this.setGood(true);
         } else {
             this.setGood(false);
         }
-        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() < this.getRatios()[0].doubleValue()) {
+        jtemp2 = this.getRatios()[JR_len(bufferedImage) - 1];
+        jtemp3 = this.getRatios()[0];
+        if (jtemp2.doubleValue() < jtemp3.doubleValue()) {
             this.setDropping(true);
         } else {
             this.setDropping(false);
@@ -104,6 +110,7 @@ public:
    }
    virtual JString toString()
    {
+      Double jtemp4;
         StringMaker stringBuffer;
         CommonSeps commonSeps;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -112,7 +119,8 @@ public:
         stringBuffer.append(this.RATIOS_LABEL);
         
         { int index; for (index = 0; index < JR_len(this.getRatios()); index++) {
-            stringBuffer.append(this.getRatios()[index].toString());
+            jtemp4 = this.getRatios()[index];
+            stringBuffer.append(jtemp4.toString());
             
             if (index < JR_len(this.getRatios()) - 1) {
                 stringBuffer.append(commonSeps.COMMA_SEP);

@@ -76,7 +76,7 @@ public:
         } }
         jtemp3 = this.getPrimitiveLongUtil();
         jtemp4 = this.getPrimitiveLongUtil();
-        this.keyvalueDrawString.update(jtemp3.getCharArray(total), jtemp4.getCurrentTotalDigits());
+        this.keyvalueDrawString.update((void *)(jtemp3.getCharArray(total)), jtemp4.getCurrentTotalDigits());
    }
    virtual void paint(Graphics graphics)
    {

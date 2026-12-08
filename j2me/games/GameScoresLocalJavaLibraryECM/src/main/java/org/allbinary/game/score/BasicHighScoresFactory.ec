@@ -61,7 +61,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             this.highScoresArray[0] = RecordStoreHighScores_getInstance6(this.abeClientInformation, gameInfo, this.TOP, this.PERSONAL_HIGH_SCORES, this.SCORES, (ScoreComparator { }).jinit_ScoreComparator_1(true));
-            ((void (*)(void *, void *))JR_method(highScoresResultsListener, "setHighScoresArray"))(highScoresResultsListener, this.highScoresArray);
+            ((void (*)(void *, void *))JR_method(highScoresResultsListener, "setHighScoresArray"))(highScoresResultsListener, (void *)(this.highScoresArray));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

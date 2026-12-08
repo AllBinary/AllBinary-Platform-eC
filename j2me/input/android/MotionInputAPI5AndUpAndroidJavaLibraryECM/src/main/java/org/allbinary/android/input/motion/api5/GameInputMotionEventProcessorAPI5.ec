@@ -75,6 +75,9 @@ public:
    }
    virtual void process(MotionEvent motionEvent)
    {
+      MotionRecognizer jtemp4;
+      MotionRecognizer jtemp5;
+      MotionRecognizer jtemp6;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -104,7 +107,8 @@ public:
                         scalableListener = this.displayInfo.getScalableListener();
                         x = ((int) ((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()) / ((float (*)(void *, float))JR_method(scalableListener, "getRatio"))(scalableListener, this.displayInfo.getRatio())));
                         y = ((int) ((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()) / ((float (*)(void *, float))JR_method(scalableListener, "getRatio"))(scalableListener, this.displayInfo.getRatio())));
-                        this.motionRecognizerArray[pointerId].processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0);
+                        jtemp6 = this.motionRecognizerArray[pointerId];
+                        jtemp6.processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0);
                     }
                 } }
             } else if (action == MotionEvent_ACTION_UP || action == MotionEvent_ACTION_CANCEL) {
@@ -118,7 +122,8 @@ public:
                         scalableListener = this.displayInfo.getScalableListener();
                         x = ((int) ((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()) / ((float (*)(void *, float))JR_method(scalableListener, "getRatio"))(scalableListener, this.displayInfo.getRatio())));
                         y = ((int) ((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()) / ((float (*)(void *, float))JR_method(scalableListener, "getRatio"))(scalableListener, this.displayInfo.getRatio())));
-                        this.motionRecognizerArray[pointerId].processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0);
+                        jtemp5 = this.motionRecognizerArray[pointerId];
+                        jtemp5.processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0);
                     }
                 } }
             } else if (action == MotionEvent_ACTION_MOVE) {
@@ -132,7 +137,8 @@ public:
                         scalableListener = this.displayInfo.getScalableListener();
                         x = ((int) ((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()) / ((float (*)(void *, float))JR_method(scalableListener, "getRatio"))(scalableListener, this.displayInfo.getRatio())));
                         y = ((int) ((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()) / ((float (*)(void *, float))JR_method(scalableListener, "getRatio"))(scalableListener, this.displayInfo.getRatio())));
-                        this.motionRecognizerArray[pointerId].processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0);
+                        jtemp4 = this.motionRecognizerArray[pointerId];
+                        jtemp4.processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0);
                     }
                 } }
             }

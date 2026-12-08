@@ -59,6 +59,7 @@ public:
    }
    virtual void initialize(int value)
    {
+      Long jtemp1;
       LogConfigTypeFactory jtemp2;
         {
             JR_Frame jtry1;
@@ -68,8 +69,8 @@ public:
             BasicArrayList vector;
             vector = (BasicArrayListD { }).jinit_BasicArrayListD_0();
             vector.add(this.name);
-            
-            vector.add(Long_valueOf(value).toString());
+            jtemp1 = Long_valueOf(value);
+            vector.add(jtemp1.toString());
             this.idGeneratorEntity.insert(vector);
             JR_pop(&jtry1);
             } else {

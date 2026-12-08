@@ -55,7 +55,7 @@ public:
       }
       return this;
    }
-   virtual JObject get_(JObject anyType, JObject cryptInterface)
+   virtual JObject get__2(JObject anyType, JObject cryptInterface)
    {
       JObject jtemp1;
       StringUtil jtemp2;

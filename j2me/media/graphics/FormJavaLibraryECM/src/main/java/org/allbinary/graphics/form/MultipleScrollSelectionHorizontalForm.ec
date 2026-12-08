@@ -59,7 +59,7 @@ public:
    MultipleScrollSelectionHorizontalForm jinit_MultipleScrollSelectionHorizontalForm_6(JString title, ABCustomItem * items, ItemPaintableFactory formPaintableFactory, int border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
       {
-        jinit_ScrollSelectionForm_7(title, items, formPaintableFactory, border, 3, backgroundBasicColor, foregroundBasicColor);
+        jinit_ScrollSelectionForm_7(title, (void *)(items), formPaintableFactory, border, 3, backgroundBasicColor, foregroundBasicColor);
         jfields_MultipleScrollSelectionHorizontalForm();
         if (J2MEUtil_isJ2ME() || J2MEUtil_isHTML()) {
         } else {
@@ -171,10 +171,10 @@ void MultipleScrollSelectionHorizontalForm_jclinit()
    jdone = true;
 }
 
-ScrollSelectionForm MultipleScrollSelectionHorizontalForm_createForm(JString title, ABCustomItem * items, Rectangle rectangle, FormType formType, int border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
+ScrollSelectionForm MultipleScrollSelectionHorizontalForm_createForm_7(JString title, ABCustomItem * items, Rectangle rectangle, FormType formType, int border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
 {
         ScrollSelectionForm scrollSelectionForm;
-        scrollSelectionForm = (MultipleScrollSelectionHorizontalForm { }).jinit_MultipleScrollSelectionHorizontalForm_6(title, items, ItemPaintableFactory_getInstance(), border, backgroundBasicColor, foregroundBasicColor);
+        scrollSelectionForm = (MultipleScrollSelectionHorizontalForm { }).jinit_MultipleScrollSelectionHorizontalForm_6(title, (void *)(items), ItemPaintableFactory_getInstance(), border, backgroundBasicColor, foregroundBasicColor);
         scrollSelectionForm.init(rectangle, formType);
         return scrollSelectionForm;
 }

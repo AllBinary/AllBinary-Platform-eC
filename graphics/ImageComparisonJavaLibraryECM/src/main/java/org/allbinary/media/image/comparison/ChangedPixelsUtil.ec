@@ -61,14 +61,17 @@ void ChangedPixelsUtil_jclinit()
 BufferedImageCacheable * ChangedPixelsUtil_generateBufferedImageChacheables(ImageComparisonResult imageComparisonInfo)
 {
       BufferedImage jtemp1;
-      BufferedImage jtemp2;
-      GPoint jtemp3;
-      GPoint jtemp4;
-      ColorDelta jtemp5;
-      BufferedImage jtemp6;
-      GPoint jtemp7;
-      GPoint jtemp8;
-      ColorDelta jtemp9;
+      BufferedImageCacheable jtemp2;
+      BufferedImage jtemp3;
+      BufferedImageCacheable jtemp4;
+      GPoint jtemp5;
+      GPoint jtemp6;
+      ColorDelta jtemp7;
+      BufferedImage jtemp8;
+      BufferedImageCacheable jtemp9;
+      GPoint jtemp10;
+      GPoint jtemp11;
+      ColorDelta jtemp12;
         BufferedImageCacheable * bufferedImageCacheables;
         BufferedImage originalBufferedImage;
         BufferedImageInfo bufferedImageInfo;
@@ -84,8 +87,9 @@ BufferedImageCacheable * ChangedPixelsUtil_generateBufferedImageChacheables(Imag
             BufferedImageCacheable bufferedImageCacheable;
             bufferedImageCacheable = ((BufferedImageCacheable)(((JObject)((void * (*)(void *, void *))JR_method(poolInterface, "remove"))(poolInterface, bufferedImageInfo))));
             bufferedImageCacheables[index] = bufferedImageCacheable;
-            jtemp1 = bufferedImageCacheables[index].getBufferedImage();
-            jtemp1.setRGB(ChangedPixelsUtil_START_X, ChangedPixelsUtil_START_Y, bufferedImageInfo.getWidth(), bufferedImageInfo.getHeight(), (ChangedPixelsUtil_jclinit(), ChangedPixelsUtil_CLEAR_INT_ARRAY), ChangedPixelsUtil_OFFSET, ChangedPixelsUtil_SCAN_SIZE);
+            jtemp2 = bufferedImageCacheables[index];
+            jtemp1 = jtemp2.getBufferedImage();
+            jtemp1.setRGB(ChangedPixelsUtil_START_X, ChangedPixelsUtil_START_Y, bufferedImageInfo.getWidth(), bufferedImageInfo.getHeight(), (void *)((ChangedPixelsUtil_jclinit(), ChangedPixelsUtil_CLEAR_INT_ARRAY)), ChangedPixelsUtil_OFFSET, ChangedPixelsUtil_SCAN_SIZE);
         } }
         vector = imageComparisonInfo.getNonMatchingPixelVector();
         size = vector.size();
@@ -96,16 +100,18 @@ BufferedImageCacheable * ChangedPixelsUtil_generateBufferedImageChacheables(Imag
                 JR_print(JR_ofString(JR_lit("ColorDelta")));
                 JR_exit(0);
             }
-            jtemp3 = pixelDelta.getPoint();
-            jtemp4 = pixelDelta.getPoint();
-            jtemp5 = pixelDelta.getColorDelta();
-            jtemp2 = bufferedImageCacheables[0].getBufferedImage();
-            jtemp2.setRGB(jtemp3.getX(), jtemp4.getY(), jtemp5.getRgb1());
-            jtemp7 = pixelDelta.getPoint();
-            jtemp8 = pixelDelta.getPoint();
-            jtemp9 = pixelDelta.getColorDelta();
-            jtemp6 = bufferedImageCacheables[1].getBufferedImage();
-            jtemp6.setRGB(jtemp7.getX(), jtemp8.getY(), jtemp9.getRgb2());
+            jtemp5 = pixelDelta.getPoint();
+            jtemp6 = pixelDelta.getPoint();
+            jtemp7 = pixelDelta.getColorDelta();
+            jtemp4 = bufferedImageCacheables[0];
+            jtemp3 = jtemp4.getBufferedImage();
+            jtemp3.setRGB(jtemp5.getX(), jtemp6.getY(), jtemp7.getRgb1());
+            jtemp10 = pixelDelta.getPoint();
+            jtemp11 = pixelDelta.getPoint();
+            jtemp12 = pixelDelta.getColorDelta();
+            jtemp9 = bufferedImageCacheables[1];
+            jtemp8 = jtemp9.getBufferedImage();
+            jtemp8.setRGB(jtemp10.getX(), jtemp11.getY(), jtemp12.getRgb2());
         } }
         return bufferedImageCacheables;
 }

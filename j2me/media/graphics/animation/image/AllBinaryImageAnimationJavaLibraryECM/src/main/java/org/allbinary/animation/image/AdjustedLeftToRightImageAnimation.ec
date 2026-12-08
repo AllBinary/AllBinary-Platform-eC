@@ -34,7 +34,7 @@ public:
    AdjustedLeftToRightImageAnimation jinit_AdjustedLeftToRightImageAnimation_5(Image image, int * sequenceArray, int dx, int dy, AnimationBehavior animationBehavior)
    {
       {
-        jinit_LeftToRightImageAnimation_3(image, sequenceArray, animationBehavior);
+        jinit_LeftToRightImageAnimation_3(image, (void *)(sequenceArray), animationBehavior);
         this.init(dx, dy);
       }
       return this;

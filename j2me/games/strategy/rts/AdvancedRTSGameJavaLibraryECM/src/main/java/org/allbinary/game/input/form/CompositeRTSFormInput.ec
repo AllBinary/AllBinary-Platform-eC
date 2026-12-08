@@ -46,7 +46,7 @@ public:
    CompositeRTSFormInput jinit_CompositeRTSFormInput_3(Group * groupInterface, bool isPrimaryWaypointCreator, int * itemIndex)
    {
       {
-        jinit_RTSFormInput_1(groupInterface);
+        jinit_RTSFormInput_1((void *)(groupInterface));
         this.itemIndex = itemIndex;
         this.isPrimaryWaypointCreator = isPrimaryWaypointCreator;
         this.rtsFormInputArray = ((RTSFormInput *) JR_newArray(sizeof(RTSFormInput), 2));
@@ -57,6 +57,7 @@ public:
    }
    virtual void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager)
    {
+      RTSFormInput jtemp1;
         JObject geographicMapCompositeInterface;
         BasicGeographicMap geographicMapInterface;
         int size;
@@ -65,65 +66,88 @@ public:
         geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
         size = JR_len(this.rtsFormInputArray);
         { int index; for (index = 0; index < size; index++) {
-            this.rtsFormInputArray[index].setAllBinaryGameLayerManager(allBinaryGameLayerManager);
+            jtemp1 = this.rtsFormInputArray[index];
+            jtemp1.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
         } }
    }
    virtual void processAtPoint(CollidableDestroyableDamageableLayer associatedRtsLayer, JObject rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point)
    {
+      RTSFormInput jtemp2;
+      RTSFormInput jtemp3;
         ScrollSelectionForm scrollSelectionForm;
         int index;
         scrollSelectionForm = ((ScrollSelectionForm)((void * (*)(void *))JR_method(rtsPlayerLayerInterface, "getCurrentScrollSelectionForm"))(rtsPlayerLayerInterface));
         index = scrollSelectionForm.getSelectedIndexForPoint(point);
         if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer_getNullInstance()) {
             if (this.getSelectedStickyItemIndex() <= this.itemIndex[0]) {
-                this.rtsFormInputArray[0].processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
+                jtemp3 = this.rtsFormInputArray[0];
+                jtemp3.processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
             }
         } else if (index > this.itemIndex[0]) {
-            this.rtsFormInputArray[1].processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
+            jtemp2 = this.rtsFormInputArray[1];
+            jtemp2.processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
         }
    }
    virtual void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, JObject rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index)
    {
-      CommonLabels jtemp1;
+      CommonLabels jtemp4;
+      RTSFormInput jtemp5;
+      RTSFormInput jtemp6;
         CommonStrings commonStrings;
         commonStrings = CommonStrings_getInstance();
-        jtemp1 = CommonLabels_getInstance();
-        this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(jtemp1.INDEX_LABEL), JR_ofInt(index))), JR_ofString(JR_lit(" > ")))), JR_ofInt(this.itemIndex[0])), this, commonStrings.PROCESS);
+        jtemp4 = CommonLabels_getInstance();
+        this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(jtemp4.INDEX_LABEL), JR_ofInt(index))), JR_ofString(JR_lit(" > ")))), JR_ofInt(this.itemIndex[0])), this, commonStrings.PROCESS);
         if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer_getNullInstance()) {
             if (this.getSelectedStickyItemIndex() <= this.itemIndex[0]) {
-                this.rtsFormInputArray[0].processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
+                jtemp6 = this.rtsFormInputArray[0];
+                jtemp6.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
             }
         } else if (index > this.itemIndex[0]) {
-            this.rtsFormInputArray[1].processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
+            jtemp5 = this.rtsFormInputArray[1];
+            jtemp5.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
         }
    }
    virtual bool processSticky(CollidableDestroyableDamageableLayer associatedRtsLayer, JObject rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point)
    {
-        return this.rtsFormInputArray[0].processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
+      RTSFormInput jtemp7;
+        jtemp7 = this.rtsFormInputArray[0];
+        return jtemp7.processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
    }
    virtual void processStickyGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, JObject rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index)
    {
-        this.rtsFormInputArray[0].processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
+      RTSFormInput jtemp8;
+        jtemp8 = this.rtsFormInputArray[0];
+        jtemp8.processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
    }
    virtual int getSelectedStickyItemIndex()
    {
-        return this.rtsFormInputArray[0].getSelectedStickyItemIndex();
+      RTSFormInput jtemp9;
+        jtemp9 = this.rtsFormInputArray[0];
+        return jtemp9.getSelectedStickyItemIndex();
    }
    virtual bool isStickyItemSelected()
    {
-        return this.rtsFormInputArray[0].isStickyItemSelected();
+      RTSFormInput jtemp10;
+        jtemp10 = this.rtsFormInputArray[0];
+        return jtemp10.isStickyItemSelected();
    }
    virtual void setStickyItemSelected(bool stickyItemSelected)
    {
-        this.rtsFormInputArray[0].setStickyItemSelected(stickyItemSelected);
+      RTSFormInput jtemp11;
+        jtemp11 = this.rtsFormInputArray[0];
+        jtemp11.setStickyItemSelected(stickyItemSelected);
    }
    virtual ABCustomItem getSelectedStickyItem()
    {
-        return this.rtsFormInputArray[0].getSelectedStickyItem();
+      RTSFormInput jtemp12;
+        jtemp12 = this.rtsFormInputArray[0];
+        return jtemp12.getSelectedStickyItem();
    }
    virtual void setSelectedStickyItem(ABCustomItem selectedStickyItem)
    {
-        this.rtsFormInputArray[0].setSelectedStickyItem(selectedStickyItem);
+      RTSFormInput jtemp13;
+        jtemp13 = this.rtsFormInputArray[0];
+        jtemp13.setSelectedStickyItem(selectedStickyItem);
    }
 };
 

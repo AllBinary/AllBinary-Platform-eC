@@ -45,7 +45,7 @@ public:
    CommonGameInitialization jinit_CommonGameInitialization_2(ResourceInitialization * resourceInitializationArray, int portion)
    {
       {
-        jinit_BaseGameInitialization_2(resourceInitializationArray, portion);
+        jinit_BaseGameInitialization_2((void *)(resourceInitializationArray), portion);
         jfields_CommonGameInitialization();
       }
       return this;
@@ -70,6 +70,7 @@ public:
             AngleFactory_getInstance();
             progressCanvas.addNormalPortion(50, JR_lit("Angles"));
             this.initGame();
+            
             this.resourceInitializationArray[this.GAME_RESOURCES].init();
         }
         BaseGameInitialization::resourceInitialization(level);

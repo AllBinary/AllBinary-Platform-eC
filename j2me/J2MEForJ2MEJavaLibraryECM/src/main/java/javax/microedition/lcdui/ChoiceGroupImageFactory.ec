@@ -49,10 +49,10 @@ public:
     this.radioOff = ((char *) JR_arrayOfInt(sizeof(char), 120, ((char) (-119)), 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 11, 0, 0, 0, 11, 2, 3, 0, 0, 0, ((char) (-44)), ((char) (-62)), ((char) (-97)), ((char) (-75)), 0, 0, 0, 9, 80, 76, 84, 69, ((char) (-1)), ((char) (-1)), ((char) (-1)), ((char) (-69)), ((char) (-69)), ((char) (-69)), 106, 106, 106, ((char) (-44)), 13, ((char) (-1)), ((char) (-24)), 0, 0, 0, 42, 73, 68, 65, 84, 120, ((char) (-38)), 99, 96, 90, ((char) (-59)), ((char) (-64)), 32, ((char) (-63)), 48, ((char) (-127)), 65, ((char) (-127)), 65, ((char) (-127)), 41, ((char) (-127)), ((char) (-31)), 5, 19, 3, 3, 3, 50, 102, 80, 96, 80, 96, ((char) (-6)), ((char) (-63)), 80, ((char) (-64)), ((char) (-64)), ((char) (-76)), ((char) (-118)), 1, 0, 113, 24, 5, 61, 73, ((char) (-68)), ((char) (-100)), 98, 0, 0, 0, 0, 73, 69, 78, 68, ((char) (-82)), 66, 96, ((char) (-126))));
     this.radioOn = ((char *) JR_arrayOfInt(sizeof(char), 131, ((char) (-119)), 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 11, 0, 0, 0, 11, 2, 3, 0, 0, 0, ((char) (-44)), ((char) (-62)), ((char) (-97)), ((char) (-75)), 0, 0, 0, 12, 80, 76, 84, 69, ((char) (-1)), ((char) (-1)), ((char) (-1)), ((char) (-69)), ((char) (-69)), ((char) (-69)), 106, 106, 106, 2, 2, 2, 106, ((char) (-103)), 14, ((char) (-47)), 0, 0, 0, 50, 73, 68, 65, 84, 120, ((char) (-38)), 5, ((char) (-63)), 65, 13, 0, 32, 12, 4, ((char) (-63)), ((char) (-19)), ((char) (-11)), ((char) (-117)), 1, 18, 68, ((char) (-100)), 10, 52, 19, 94, 72, 64, 17, 101, ((char) (-122)), 44, ((char) (-44)), ((char) (-29)), 98, ((char) (-52)), 89, 77, ((char) (-102)), 40, 2, 85, ((char) (-95)), ((char) (-73)), ((char) (-63)), ((char) (-104)), ((char) (-63)), 37, ((char) (-117)), 15, ((char) (-40)), 119, 10, 41, 78, 26, ((char) (-79)), 59, 0, 0, 0, 0, 73, 69, 78, 68, ((char) (-82)), 66, 96, ((char) (-126))));
     this.midpUtil = MIDPUtil_getInstance();
-    this.imgMultiOffO = this.midpUtil.createImageFromByteArray(this.multiOff, 0, JR_len(this.multiOff));
-    this.imgMultiOnO = this.midpUtil.createImageFromByteArray(this.multiOn, 0, JR_len(this.multiOn));
-    this.imgRadioOffO = this.midpUtil.createImageFromByteArray(this.radioOff, 0, JR_len(this.radioOff));
-    this.imgRadioOnO = this.midpUtil.createImageFromByteArray(this.radioOn, 0, JR_len(this.radioOn));
+    this.imgMultiOffO = this.midpUtil.createImageFromByteArray((void *)(this.multiOff), 0, JR_len(this.multiOff));
+    this.imgMultiOnO = this.midpUtil.createImageFromByteArray((void *)(this.multiOn), 0, JR_len(this.multiOn));
+    this.imgRadioOffO = this.midpUtil.createImageFromByteArray((void *)(this.radioOff), 0, JR_len(this.radioOff));
+    this.imgRadioOnO = this.midpUtil.createImageFromByteArray((void *)(this.radioOn), 0, JR_len(this.radioOn));
     this.imgMultiOff = this.imgMultiOffO;
     this.imgMultiOn = this.imgMultiOnO;
     this.imgRadioOff = this.imgRadioOffO;

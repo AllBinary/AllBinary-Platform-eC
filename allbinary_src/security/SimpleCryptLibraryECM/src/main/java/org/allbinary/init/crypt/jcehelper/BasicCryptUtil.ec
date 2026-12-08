@@ -65,12 +65,12 @@ public:
             buffer.write(ch);
         }
         decrypted = ((char *)((void * (*)(void *, void *))JR_method(cryptInterface, "decrypt"))(cryptInterface, buffer.toByteArray()));
-        decryptedString = JString_fromBytes(decrypted, 0, JR_len(decrypted));
+        decryptedString = JString_fromBytes((void *)(decrypted), 0, JR_len((void *)(decrypted)));
         index = decryptedString.indexOf_1(this.XML_START);
         if (index > 0) {
             decryptedString = decryptedString.substring_1(index);
         }
-        return (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(this.tsUtil.getByteArray(decryptedString));
+        return (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(this.tsUtil.getByteArray(decryptedString)));
    }
 };
 

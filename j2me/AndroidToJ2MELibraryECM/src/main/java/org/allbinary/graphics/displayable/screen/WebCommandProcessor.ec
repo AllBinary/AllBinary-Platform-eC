@@ -70,7 +70,7 @@ public:
             jtemp2 = TsUtil_getInstance();
             jtemp1 = jtemp2.getClassClassLoader(this);
             intent = (Intent { }).jinit_Intent_2(context, jtemp1.loadClass(this.WEB_VIEW_ACTIVITY));
-            intent.putExtra(this.aboutCommandProcessor.URL, ((JString)(this.list.removeAt(0))));
+            intent.putExtra(this.aboutCommandProcessor.URL_, ((JString)(this.list.removeAt(0))));
             intent.setFlags(Intent_FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
             JR_pop(&jtry1);

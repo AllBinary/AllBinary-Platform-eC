@@ -101,7 +101,7 @@ void PrintLicenseInitInfo_jclinit()
 void PrintLicenseInitInfo_main_(JString * args)
 {
         PrintLicenseInitInfo initInfo;
-        initInfo = (PrintLicenseInitInfo { }).jinit_PrintLicenseInitInfo_1(args);
+        initInfo = (PrintLicenseInitInfo { }).jinit_PrintLicenseInitInfo_1((void *)(args));
         initInfo.printInitInfo();
 }
 

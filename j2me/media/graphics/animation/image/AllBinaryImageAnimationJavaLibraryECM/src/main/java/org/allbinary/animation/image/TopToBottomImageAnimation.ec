@@ -41,7 +41,7 @@ public:
    TopToBottomImageAnimation jinit_TopToBottomImageAnimation_3(Image image, int * sequenceArray, AnimationBehavior animationBehavior)
    {
       {
-        jinit_ImageSegmentAnimation_3(image, sequenceArray, animationBehavior);
+        jinit_ImageSegmentAnimation_3(image, (void *)(sequenceArray), animationBehavior);
         jfields_TopToBottomImageAnimation();
         this.currentHeight = 0;
         if (this.getSequence()[0] == -1) {

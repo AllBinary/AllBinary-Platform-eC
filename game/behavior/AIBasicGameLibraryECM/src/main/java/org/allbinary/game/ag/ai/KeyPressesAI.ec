@@ -58,9 +58,11 @@ public:
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
+      Integer jtemp2;
         if (this.on) {
             { int index; for (index = 0; index < JR_len(this.keys); index++) {
-                BasicAI::processKeyAI(this.keys[index].intValue());
+                jtemp2 = this.keys[index];
+                BasicAI::processKeyAI(jtemp2.intValue());
             } }
         }
    }

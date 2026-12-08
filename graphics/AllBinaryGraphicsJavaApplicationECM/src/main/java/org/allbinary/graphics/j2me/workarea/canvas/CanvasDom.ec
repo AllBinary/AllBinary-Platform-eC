@@ -316,7 +316,7 @@ public:
         graphicItemNode = ((Node)(document.createElement((CanvasDom_jclinit(), CanvasDom_GRAPHICITEMS))));
         jtemp37 = this.getGraphicItemHashMap();
         
-        graphicItemArray = jtemp37.keySet().toArray();
+        graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(jtemp37.keySet(), "toArray"))(jtemp37.keySet()));
         size = JR_len(graphicItemArray);
         { int index; for (index = 0; index < size; index++) {
             JObject item;

@@ -36,7 +36,7 @@ public:
    AdjustedSpriteIndexedAnimation jinit_AdjustedSpriteIndexedAnimation_6(Sprite sprite, Image image, BasicColor * basicColorArray, int dx, int dy, AnimationBehavior animationBehavior)
    {
       {
-        jinit_SpriteIndexedAnimation_4(sprite, image, basicColorArray, animationBehavior);
+        jinit_SpriteIndexedAnimation_4(sprite, image, (void *)(basicColorArray), animationBehavior);
         this.dx = dx;
         this.dy = dy;
       }

@@ -46,6 +46,7 @@ void InterfaceUtil_jclinit()
 
 JString InterfaceUtil_viewAll(JClass myClass, JString lineBreak)
 {
+      JClass jtemp1;
         StringMaker stringBuffer;
         JClass * interfaces;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -55,7 +56,8 @@ JString InterfaceUtil_viewAll(JClass myClass, JString lineBreak)
         stringBuffer.append(lineBreak);
         { int index; for (index = 0; index < JR_len(interfaces); index++) {
             stringBuffer.append(JR_lit("Interface: "));
-            stringBuffer.append(interfaces[index].getName());
+            jtemp1 = interfaces[index];
+            stringBuffer.append(jtemp1.getName());
             stringBuffer.append(lineBreak);
         } }
         return stringBuffer.toString();
@@ -63,10 +65,12 @@ JString InterfaceUtil_viewAll(JClass myClass, JString lineBreak)
 
 JClass InterfaceUtil_getClass(JString interfaceName, JClass * interfaces)
 {
+      JClass jtemp3;
         if (interfaceName != null && interfaces != null && JR_len(interfaces) > 0) {
             { int index; for (index = 0; index < JR_len(interfaces); index++) {
+                jtemp3 = interfaces[index];
                 
-                if (interfaces[index].getName().indexOf_1(interfaceName) >= 0) {
+                if (jtemp3.getName().indexOf_1(interfaceName) >= 0) {
                     return interfaces[index];
                 }
             } }
@@ -76,12 +80,14 @@ JClass InterfaceUtil_getClass(JString interfaceName, JClass * interfaces)
 
 bool InterfaceUtil_isImplemented_2_ClassObject(JClass clazz, JObject anyType)
 {
+      JClass jtemp6;
         JClass * classes;
         
         classes = JR_getClass(anyType).getInterfaces();
         { int index; for (index = 0; index < JR_len(classes); index++) {
+            jtemp6 = classes[index];
             
-            if (clazz.getName().compareTo(classes[index].getName()) == 0) {
+            if (clazz.getName().compareTo(jtemp6.getName()) == 0) {
                 return true;
             }
         } }
@@ -90,12 +96,14 @@ bool InterfaceUtil_isImplemented_2_ClassObject(JClass clazz, JObject anyType)
 
 bool InterfaceUtil_isImplemented_2_StringObject(JString className, JObject anyType)
 {
+      JClass jtemp9;
         JClass * classes;
         
         classes = JR_getClass(anyType).getInterfaces();
         { int index; for (index = 0; index < JR_len(classes); index++) {
+            jtemp9 = classes[index];
             
-            if (classes[index].getName().indexOf_1(className) == 0) {
+            if (jtemp9.getName().indexOf_1(className) == 0) {
                 return true;
             }
         } }
@@ -104,7 +112,9 @@ bool InterfaceUtil_isImplemented_2_StringObject(JString className, JObject anyTy
 
 JString InterfaceUtil_isImplementedView(JClass clazz, JObject anyType)
 {
-      CommonSeps jtemp7;
+      JClass jtemp11;
+      JClass jtemp12;
+      CommonSeps jtemp13;
         StringMaker stringBuffer;
         JClass * classes;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -114,10 +124,12 @@ JString InterfaceUtil_isImplementedView(JClass clazz, JObject anyType)
         { int index; for (index = 0; index < JR_len(classes); index++) {
             stringBuffer.append(clazz.getName());
             stringBuffer.append(JR_lit(" should be = "));
-            stringBuffer.append(classes[index].getName());
-            stringBuffer.append(classes[index].getName());
-            jtemp7 = CommonSeps_getInstance();
-            stringBuffer.append(jtemp7.NEW_LINE);
+            jtemp11 = classes[index];
+            stringBuffer.append(jtemp11.getName());
+            jtemp12 = classes[index];
+            stringBuffer.append(jtemp12.getName());
+            jtemp13 = CommonSeps_getInstance();
+            stringBuffer.append(jtemp13.NEW_LINE);
         } }
         return stringBuffer.toString();
 }

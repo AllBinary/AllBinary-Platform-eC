@@ -51,15 +51,19 @@ public:
    }
    HitPointGameObject jinit_HitPointGameObject_4(BufferedImage * bufferedImage, Integer minX, Integer maxX, Integer y)
    {
+      Double jtemp1;
+      Double jtemp2;
       {
-        jinit_MeteredGameObject_4(bufferedImage, minX, maxX, y);
+        jinit_MeteredGameObject_4((void *)(bufferedImage), minX, maxX, y);
         jfields_HitPointGameObject();
-        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() < 1.0f) {
+        jtemp1 = this.getRatios()[JR_len(bufferedImage) - 1];
+        if (jtemp1.doubleValue() < 1.0f) {
             this.setDamaged(true);
         } else {
             this.setDamaged(false);
         }
-        if (this.getRatios()[JR_len(bufferedImage) - 1].doubleValue() > 0.25f) {
+        jtemp2 = this.getRatios()[JR_len(bufferedImage) - 1];
+        if (jtemp2.doubleValue() > 0.25f) {
             this.closeDeath = false;
         } else {
             this.closeDeath = true;
@@ -69,8 +73,10 @@ public:
    }
    virtual bool isMoreThan(float aFloat)
    {
+      Double jtemp3;
         
-        if (this.getRatios()[JR_len(this.getRatios()) - 1].doubleValue() > aFloat) {
+        jtemp3 = this.getRatios()[JR_len(this.getRatios()) - 1];
+        if (jtemp3.doubleValue() > aFloat) {
             return true;
         } else {
             return false;

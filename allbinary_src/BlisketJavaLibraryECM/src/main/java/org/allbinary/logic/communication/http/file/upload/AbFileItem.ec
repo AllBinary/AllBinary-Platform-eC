@@ -94,7 +94,7 @@ public:
    }
    virtual JString getString_1(JString encoding)
    {
-        return JString_fromChars(this.byteArray, encoding);
+        return JString_fromChars((void *)(this.byteArray), encoding);
    }
    virtual JString getString_0()
    {
@@ -107,7 +107,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             jtemp1 = FileItemUtil_getInstance();
-            { JString jreturnValue = jtemp1.getString_1_byteA(this.byteArray); JR_pop(&jtry1); return jreturnValue; }
+            { JString jreturnValue = jtemp1.getString_1_byteA((void *)(this.byteArray)); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

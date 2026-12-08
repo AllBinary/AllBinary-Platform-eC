@@ -49,15 +49,23 @@ public:
    }
    virtual bool isEqual(BufferedImage * bufferedImageArray, int totalImages)
    {
+      BufferedImage jtemp1;
+      BufferedImage jtemp2;
+      BufferedImage jtemp3;
+      BufferedImage jtemp4;
         int end;
         double ratio;
         end = totalImages;
         if (JR_len(bufferedImageArray) < totalImages) {
             end = JR_len(bufferedImageArray);
         }
-        ratio = (((double) bufferedImageArray[0].getWidth()) / ((double) bufferedImageArray[0].getHeight()));
+        jtemp1 = bufferedImageArray[0];
+        jtemp2 = bufferedImageArray[0];
+        ratio = (((double) jtemp1.getWidth()) / ((double) jtemp2.getHeight()));
         { int index; for (index = 1; index < end; index++) {
-            if (ratio != (((double) bufferedImageArray[index].getWidth()) / ((double) bufferedImageArray[index].getHeight()))) {
+            jtemp3 = bufferedImageArray[index];
+            jtemp4 = bufferedImageArray[index];
+            if (ratio != (((double) jtemp3.getWidth()) / ((double) jtemp4.getHeight()))) {
                 return false;
             }
         } }
@@ -65,6 +73,8 @@ public:
    }
    virtual double getAverage(BufferedImage * bufferedImageArray, int totalImages)
    {
+      BufferedImage jtemp5;
+      BufferedImage jtemp6;
         double ratio;
         int end;
         ratio = 0.0;
@@ -73,7 +83,9 @@ public:
             end = JR_len(bufferedImageArray);
         }
         { int index; for (index = 0; index < end; index++) {
-            ratio += (((double) bufferedImageArray[index].getWidth()) / ((double) bufferedImageArray[index].getHeight()));
+            jtemp5 = bufferedImageArray[index];
+            jtemp6 = bufferedImageArray[index];
+            ratio += (((double) jtemp5.getWidth()) / ((double) jtemp6.getHeight()));
         } }
         return (ratio / ((double) end));
    }

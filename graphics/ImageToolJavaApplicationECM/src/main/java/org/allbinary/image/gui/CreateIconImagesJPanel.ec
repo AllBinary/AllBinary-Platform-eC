@@ -61,6 +61,7 @@ public:
    }
    CreateIconImagesJPanel jinit_CreateIconImagesJPanel_1(ImageProcessorInput imageProcessorInput)
    {
+      BufferedImage jtemp1;
       {
         JString * numberStringArray;
         Raster araster;
@@ -73,7 +74,8 @@ public:
         { int index; for (index = 1; index < 100; index++) {
             numberStringArray[index] = JR_ofInt(index);
         } }
-        araster = this.imageProcessorInput.getBufferedImageArray()[0].getAlphaRaster();
+        jtemp1 = this.imageProcessorInput.getBufferedImageArray()[0];
+        araster = jtemp1.getAlphaRaster();
         if (araster == null) {
             JR_println(JR_ofString(JR_lit("there is no Alpha channel!!!!!!!!!")));
         } else {
@@ -84,9 +86,9 @@ public:
    }
    virtual void process()
    {
-      Thread jtemp1;
-        jtemp1 = null /* Java anonymous class of Thread: not converted */;
-        jtemp1.start();
+      Thread jtemp2;
+        jtemp2 = null /* Java anonymous class of Thread: not converted */;
+        jtemp2.start();
    }
    virtual ImageProcessorInput getImageProcessorInput()
    {

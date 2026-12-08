@@ -102,9 +102,10 @@ void AllBinaryMediaManager_init(JObject soundsFactoryInterface)
 void AllBinaryMediaManager_shutdown(JObject soundsFactoryInterface)
 {
       Sounds jtemp4;
-      MediaPlayerUtil jtemp6;
-      Sounds jtemp7;
-      TsUtil jtemp8;
+      Sound jtemp5;
+      MediaPlayerUtil jtemp7;
+      Sounds jtemp8;
+      TsUtil jtemp9;
         LogUtil logUtil;
         CommonStrings commonString;
         logUtil = LogUtil_getInstance();
@@ -123,13 +124,14 @@ void AllBinaryMediaManager_shutdown(JObject soundsFactoryInterface)
             androidMediaPlayerWrapper = null;
             { int i; for (i = 0; i < JR_len(soundInterfaceArray); i++) {
                 if (soundInterfaceArray[i] != null) {
-                    player = soundInterfaceArray[i].getPlayerP();
+                    jtemp5 = soundInterfaceArray[i];
+                    player = jtemp5.getPlayerP();
                     if (player != null) {
                         player2 = (((PlayerComposite)(player))).getPlayerP();
                         if (JR_isA(player2, class(AndroidMediaPlayerWrapper))) {
                             androidMediaPlayerWrapper = ((AndroidMediaPlayerWrapper)(player2));
-                            jtemp6 = MediaPlayerUtil_getInstance();
-                            jtemp6.waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer());
+                            jtemp7 = MediaPlayerUtil_getInstance();
+                            jtemp7.waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer());
                         } else {
                             
                             JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Unknown Property Player: ")), JR_ofString(JR_getClass(player).getName()))));
@@ -137,10 +139,10 @@ void AllBinaryMediaManager_shutdown(JObject soundsFactoryInterface)
                     }
                 }
             } }
-            jtemp7 = (Sounds { }).jinit_Sounds_1(soundsFactoryInterface);
-            jtemp7.closeAll();
-            jtemp8 = TsUtil_getInstance();
-            jtemp8.gc();
+            jtemp8 = (Sounds { }).jinit_Sounds_1(soundsFactoryInterface);
+            jtemp8.closeAll();
+            jtemp9 = TsUtil_getInstance();
+            jtemp9.gc();
             ((void (*)(void *, bool))JR_method(soundsFactoryInterface, "setInitialized"))(soundsFactoryInterface, false);
             AllBinaryMediaManager_mostUsedTotal = 0;
         }
@@ -149,15 +151,15 @@ void AllBinaryMediaManager_shutdown(JObject soundsFactoryInterface)
 
 JObject AllBinaryMediaManager_createPlayer(JString resource)
 {
-      Features jtemp9;
-      GameFeatureFactory jtemp10;
-      CommonLabels jtemp11;
+      Features jtemp10;
+      GameFeatureFactory jtemp11;
+      CommonLabels jtemp12;
         LogUtil logUtil;
         AllBinaryMediaManager_mostUsedTotal++;
         logUtil = LogUtil_getInstance();
-        jtemp10 = GameFeatureFactory_getInstance();
-        jtemp9 = Features_getInstance();
-        if (jtemp9.isFeature(jtemp10.SOUND)) {
+        jtemp11 = GameFeatureFactory_getInstance();
+        jtemp10 = Features_getInstance();
+        if (jtemp10.isFeature(jtemp11.SOUND)) {
             {
                 JR_Frame jtry1;
                 Throwable jrethrow1 = null;
@@ -169,8 +171,8 @@ JObject AllBinaryMediaManager_createPlayer(JString resource)
                 Throwable jcaught1 = jtry1.exception;
                 if (JR_isA(jcaught1, class(Exception))) {
                 Exception e = (Exception)jcaught1;
-                jtemp11 = CommonLabels_getInstance();
-                logUtil.put(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Could not create AndroidMediaPlayerWrapper using NoPlayer at ")), JR_ofString(jtemp11.TOTAL_LABEL))), JR_ofInt(AllBinaryMediaManager_mostUsedTotal)), (AllBinaryMediaManager_jclinit(), AllBinaryMediaManager_THIS), JR_lit("createPlayer"), e);
+                jtemp12 = CommonLabels_getInstance();
+                logUtil.put(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Could not create AndroidMediaPlayerWrapper using NoPlayer at ")), JR_ofString(jtemp12.TOTAL_LABEL))), JR_ofInt(AllBinaryMediaManager_mostUsedTotal)), (AllBinaryMediaManager_jclinit(), AllBinaryMediaManager_THIS), JR_lit("createPlayer"), e);
                 return (NoPlayer_jclinit(), NoPlayer_NO_PLAYER);
                 }
                 else jrethrow1 = jcaught1;

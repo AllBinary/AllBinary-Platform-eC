@@ -40,9 +40,11 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
+      Layer jtemp1;
         
         { int index; for (index = JR_len(this.paintableArray); --index >= 0; ) {
-            this.paintableArray[index].paint(graphics);
+            jtemp1 = this.paintableArray[index];
+            jtemp1.paint(graphics);
         } }
    }
    virtual void paintThreed(Graphics graphics)

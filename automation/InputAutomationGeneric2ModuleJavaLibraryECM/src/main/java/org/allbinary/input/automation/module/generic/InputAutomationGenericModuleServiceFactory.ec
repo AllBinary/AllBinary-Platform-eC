@@ -48,7 +48,7 @@ public:
             InputAutomationModuleFactoryInterface * inputAutomationModuleInterfaceArray;
             inputAutomationModuleInterfaceArray = ((InputAutomationModuleFactoryInterface *) JR_newArray(sizeof(InputAutomationModuleFactoryInterface), 1));
             inputAutomationModuleInterfaceArray[0] = (GenericModuleFactory { }).jinit_GenericModuleFactory_0();
-            this.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray);
+            this.setInputAutomationModuleInterfaceArray((void *)(inputAutomationModuleInterfaceArray));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

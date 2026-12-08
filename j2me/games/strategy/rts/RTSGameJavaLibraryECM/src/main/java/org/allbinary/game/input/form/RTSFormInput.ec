@@ -83,7 +83,7 @@ public:
         jtemp3 = DirectionFactory_getInstance();
         this.hashtable.put(jtemp2.NAME, jtemp3.DOWN);
         if (groupInterfaceArray != null) {
-            this.hashtable.put(this.groupCommonFactory.ID, groupInterfaceArray);
+            this.hashtable.put(this.groupCommonFactory.ID, (void *)(groupInterfaceArray));
         }
       }
       return this;

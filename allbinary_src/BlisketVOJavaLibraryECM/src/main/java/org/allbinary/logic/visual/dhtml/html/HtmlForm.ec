@@ -81,6 +81,7 @@ public:
    }
    virtual JString toString()
    {
+      JObject jtemp1;
         StringUtil stringUtil;
         JString result;
         JObject * inputArray;
@@ -98,7 +99,8 @@ public:
         result = JR_concat(JR_ofString(result), JR_ofString(JR_lit("\" ")));
         result = JR_concat(JR_ofString(result), JR_ofString(this.END));
         { int i; for (i = 0; i < inputSize; i++) {
-            result = JR_concat(JR_ofString(result), JR_ofString(inputArray[i].toString()));
+            jtemp1 = inputArray[i];
+            result = JR_concat(JR_ofString(result), JR_ofString(jtemp1.toString()));
             result = JR_concat(JR_ofString(result), JR_ofString(JR_lit(" ")));
         } }
         result = JR_concat(JR_ofString(result), JR_ofString(this.FORMEND));

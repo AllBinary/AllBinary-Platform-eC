@@ -102,6 +102,7 @@ public:
    }
    virtual void stopAll()
    {
+      Sound jtemp5;
         Sound * soundInterfaceArray;
         ProgressCanvas progressCanvas;
         JObject player;
@@ -111,7 +112,8 @@ public:
         player = null;
         { int index; for (index = 0; index < JR_len(soundInterfaceArray); index++) {
             if (soundInterfaceArray[index] != null) {
-                player = soundInterfaceArray[index].getPlayerP();
+                jtemp5 = soundInterfaceArray[index];
+                player = jtemp5.getPlayerP();
                 if (player != null) {
                     ((void (*)(void *))JR_method(player, "stop"))(player);
                     progressCanvas.addPortion(100, this.soundStrings.STOPPING_SOUND, index);
@@ -121,6 +123,7 @@ public:
    }
    virtual void closeAll()
    {
+      Sound jtemp6;
         Sound * soundInterfaceArray;
         ProgressCanvas progressCanvas;
         JObject player;
@@ -130,7 +133,8 @@ public:
         player = null;
         { int index; for (index = 0; index < JR_len(soundInterfaceArray); index++) {
             if (soundInterfaceArray[index] != null) {
-                player = soundInterfaceArray[index].getPlayerP();
+                jtemp6 = soundInterfaceArray[index];
+                player = jtemp6.getPlayerP();
                 if (player != null) {
                     ((void (*)(void *))JR_method(player, "close"))(player);
                     progressCanvas.addPortion(100, this.soundStrings.CLOSING_SOUND, index);

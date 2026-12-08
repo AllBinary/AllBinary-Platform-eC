@@ -49,7 +49,7 @@ public:
       {
         jinit_IndexedAnimation_1(animationBehavior);
         jfields_ImageArrayAnimation();
-        this.setImageArray(imageArray);
+        this.setImageArray((void *)(imageArray));
       }
       return this;
    }

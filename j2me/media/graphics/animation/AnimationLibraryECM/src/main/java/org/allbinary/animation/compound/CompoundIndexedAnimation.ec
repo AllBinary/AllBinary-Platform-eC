@@ -82,15 +82,21 @@ public:
    }
    virtual void nextFrame()
    {
-        this.animationInterfaceArray[this.circularIndexUtil.getIndex()].nextFrame();
+      Animation jtemp1;
+        jtemp1 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp1.nextFrame();
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        this.animationInterfaceArray[this.circularIndexUtil.getIndex()].paintXY(graphics, x, y);
+      Animation jtemp2;
+        jtemp2 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp2.paintXY(graphics, x, y);
    }
    virtual void paintThreedXYZ(Graphics graphics, int x, int y, int z)
    {
-        this.animationInterfaceArray[this.circularIndexUtil.getIndex()].paintThreedXYZ(graphics, x, y, z);
+      Animation jtemp3;
+        jtemp3 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp3.paintThreedXYZ(graphics, x, y, z);
    }
    virtual IndexedAnimation getCurrentAnimation()
    {
@@ -127,9 +133,11 @@ public:
    }
    virtual void set_(JObject gl)
    {
+      Animation jtemp4;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            this.animationInterfaceArray[index].set_(gl);
+            jtemp4 = this.animationInterfaceArray[index];
+            jtemp4.set_(gl);
         } }
    }
 };

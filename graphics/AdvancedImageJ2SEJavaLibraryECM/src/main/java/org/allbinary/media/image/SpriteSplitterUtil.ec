@@ -156,7 +156,7 @@ public:
                         nameEnding = jtemp16.toString();
                     } }
                     jtemp21 = ImageUnifierUtil_getInstance();
-                    generatedBufferedImage = jtemp21.getImage(tempBufferedImageArray, imageUnifierProperties);
+                    generatedBufferedImage = jtemp21.getImage((void *)(tempBufferedImageArray), imageUnifierProperties);
                     ((void (*)(void *, void *, void *, int))JR_method(visitor, "visit"))(visitor, generatedBufferedImage, nameEnding, index);
                 } }
             } else if (spriteType == this.HORIZONTAL_ANIMATIONS) {
@@ -219,7 +219,7 @@ public:
                         nameEnding = jtemp6.toString();
                     } }
                     jtemp11 = ImageUnifierUtil_getInstance();
-                    generatedBufferedImage = jtemp11.getImage(tempBufferedImageArray, imageUnifierProperties);
+                    generatedBufferedImage = jtemp11.getImage((void *)(tempBufferedImageArray), imageUnifierProperties);
                     ((void (*)(void *, void *, void *, int))JR_method(visitor, "visit"))(visitor, generatedBufferedImage, nameEnding, index);
                 } }
             }

@@ -121,7 +121,7 @@ public:
                 jtemp3 = InputRobotFactory_getInstance();
                 robotHashtable = jtemp3.get__0();
                 
-                inputTypeNameArray = robotHashtable.keySet().toArray();
+                inputTypeNameArray = ((JObject *)((void * (*)(void *))JR_method(robotHashtable.keySet(), "toArray"))(robotHashtable.keySet()));
                 size = JR_len(inputTypeNameArray);
                 { int index; for (index = 0; index < size; index++) {
                     JString inputTypeNameString;

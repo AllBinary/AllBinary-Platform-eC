@@ -65,7 +65,7 @@ public:
    }
    virtual BasicArrayList loadFileAsList(InputStream inputStream, int max, char * byteArray1)
    {
-        return this.loadFileAsListReturnLine(inputStream, max, byteArray1, 0);
+        return this.loadFileAsListReturnLine(inputStream, max, (void *)(byteArray1), 0);
    }
    virtual BasicArrayList loadFileAsListReturnLine(InputStream inputStream, int max, char * byteArray1, int includeReturnLine)
    {
@@ -87,7 +87,7 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             ByteArrayOutputStream outputStream2;
             outputStream2 = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_1(max);
-            byteArray = this.streamUtil.getByteArray(inputStream, outputStream2, byteArray1);
+            byteArray = this.streamUtil.getByteArray(inputStream, outputStream2, (void *)(byteArray1));
             this.streamUtil.close(inputStream);
             JR_pop(&jtry1);
             } else {
@@ -121,7 +121,7 @@ public:
                     returnLine = 0;
                 }
             }
-            s = JString_fromBytes(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex));
+            s = JString_fromBytes((void *)(byteArray), startIndex, (index + includeReturnLine - returnLine - startIndex));
             stringList.add(s);
             index++;
         }

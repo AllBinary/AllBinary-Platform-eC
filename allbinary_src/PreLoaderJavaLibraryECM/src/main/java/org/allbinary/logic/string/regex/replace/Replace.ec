@@ -58,7 +58,7 @@ public:
       {
         jtemp1 = StdUtil_getInstance();
         this.hashMap = jtemp1.createHashMap();
-        this.hashMap.put(((JString *) JR_arrayOfRef(1, key)), ((JString *) JR_arrayOfRef(1, value)));
+        this.hashMap.put((void *)(((JString *) JR_arrayOfRef(1, key))), (void *)(((JString *) JR_arrayOfRef(1, value))));
       }
       return this;
    }
@@ -70,7 +70,7 @@ public:
       {
         jtemp2 = StdUtil_getInstance();
         this.hashMap = jtemp2.createHashMap();
-        this.hashMap.put(keys, values);
+        this.hashMap.put((void *)(keys), (void *)(values));
       }
       return this;
    }
@@ -110,7 +110,7 @@ public:
             JString nextSecondKey;
             int begin2;
             keys = ((JString *)(keyArray[index2]));
-            values = ((JString *)(this.hashMap.get_(keys)));
+            values = ((JString *)(this.hashMap.get_((void *)(keys))));
             foundTotal = 0LL;
             index = 0;
             nextKey = null;

@@ -54,7 +54,7 @@ public:
         GroupLayout layout;
         this.inputAutomationTypeJComboBox = (JComboBox { }).jinit_JComboBox_0();
         this.jLabel1 = (JLabel { }).jinit_JLabel_0();
-        this.inputAutomationTypeJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(((JString *) JR_arrayOfRef(4, JR_lit("DirectX"), JR_lit("DirectX 8"), JR_lit("Low Level"), JR_lit("Java Robot")))));
+        this.inputAutomationTypeJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(((JString *) JR_arrayOfRef(4, JR_lit("DirectX"), JR_lit("DirectX 8"), JR_lit("Low Level"), JR_lit("Java Robot"))))));
         this.jLabel1.setText(JR_lit("Input Type:"));
         layout = (GroupLayout { }).jinit_GroupLayout_1(this);
         this.setLayout(layout);

@@ -91,7 +91,7 @@ public:
         if (index == 7) {
             mask = ((char) (-127));
         }
-        return this.xor(array, mask);
+        return this.xor((void *)(array), mask);
    }
    virtual bool compare(char * newByteArray, char * oldByteArray)
    {

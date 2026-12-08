@@ -56,7 +56,7 @@ public:
    SpriteIndexedAnimationFactory jinit_SpriteIndexedAnimationFactory_8(Image image, BasicColor * basicColorArray, int * sequenceArray, int width, int height, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(sequenceArray), width, height, dx, dy, animationBehaviorFactory);
         jfields_SpriteIndexedAnimationFactory();
         this.basicColorArray = basicColorArray;
       }
@@ -75,9 +75,9 @@ public:
         Sprite sprite;
         sprite = this.animationFactorySpriteScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
         if (this.animationFactoryInitializationVisitor.dx != 0 || this.animationFactoryInitializationVisitor.dy != 0) {
-            return (AdjustedSpriteIndexedAnimation { }).jinit_AdjustedSpriteIndexedAnimation_6(sprite, this.getImage(), this.basicColorArray, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
+            return (AdjustedSpriteIndexedAnimation { }).jinit_AdjustedSpriteIndexedAnimation_6(sprite, this.getImage(), (void *)(this.basicColorArray), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
         } else {
-            return (SpriteIndexedAnimation { }).jinit_SpriteIndexedAnimation_4(sprite, this.getImage(), this.basicColorArray, this.animationBehaviorFactory.getOrCreateInstance());
+            return (SpriteIndexedAnimation { }).jinit_SpriteIndexedAnimation_4(sprite, this.getImage(), (void *)(this.basicColorArray), this.animationBehaviorFactory.getOrCreateInstance());
         }
    }
    virtual Animation getInstanceAnimation(Animation animationInterface)
@@ -96,13 +96,13 @@ void SpriteIndexedAnimationFactory_jclinit()
 
 SpriteIndexedAnimationFactory SpriteIndexedAnimationFactory_createCWHDXY(Image image, BasicColor * basicColorArray, int width, int height, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
 {
-        return (SpriteIndexedAnimationFactory { }).jinit_SpriteIndexedAnimationFactory_8(image, basicColorArray, PrimitiveIntUtil_getArrayInstance(), width, height, dx, dy, animationBehaviorFactory);
+        return (SpriteIndexedAnimationFactory { }).jinit_SpriteIndexedAnimationFactory_8(image, (void *)(basicColorArray), (void *)(PrimitiveIntUtil_getArrayInstance()), width, height, dx, dy, animationBehaviorFactory);
 }
 
 SpriteIndexedAnimationFactory SpriteIndexedAnimationFactory_createCWH(Image image, BasicColor * basicColorArray, int width, int height, AnimationBehaviorFactory animationBehaviorFactory)
 {
         SpriteIndexedAnimationFactory spriteIndexedAnimationFactory;
-        spriteIndexedAnimationFactory = (SpriteIndexedAnimationFactory { }).jinit_SpriteIndexedAnimationFactory_8(image, basicColorArray, PrimitiveIntUtil_getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+        spriteIndexedAnimationFactory = (SpriteIndexedAnimationFactory { }).jinit_SpriteIndexedAnimationFactory_8(image, (void *)(basicColorArray), (void *)(PrimitiveIntUtil_getArrayInstance()), width, height, 0, 0, animationBehaviorFactory);
         spriteIndexedAnimationFactory.initHWH();
         return spriteIndexedAnimationFactory;
 }
@@ -111,7 +111,7 @@ SpriteIndexedAnimationFactory SpriteIndexedAnimationFactory_createWH(Image image
 {
       BasicColorUtil jtemp1;
         jtemp1 = BasicColorUtil_getInstance();
-        return (SpriteIndexedAnimationFactory { }).jinit_SpriteIndexedAnimationFactory_8(image, jtemp1.ZERO_ARRAY, PrimitiveIntUtil_getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+        return (SpriteIndexedAnimationFactory { }).jinit_SpriteIndexedAnimationFactory_8(image, (void *)(jtemp1.ZERO_ARRAY), (void *)(PrimitiveIntUtil_getArrayInstance()), width, height, 0, 0, animationBehaviorFactory);
 }
 
 

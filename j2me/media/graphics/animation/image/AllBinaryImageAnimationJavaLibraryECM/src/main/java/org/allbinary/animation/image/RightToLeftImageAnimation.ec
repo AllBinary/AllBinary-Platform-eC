@@ -43,7 +43,7 @@ public:
    RightToLeftImageAnimation jinit_RightToLeftImageAnimation_2(Image image, AnimationBehavior animationBehavior)
    {
       {
-        jinit_ImageSegmentAnimation_3(image, PrimitiveIntUtil_getArrayInstance(), animationBehavior);
+        jinit_ImageSegmentAnimation_3(image, (void *)(PrimitiveIntUtil_getArrayInstance()), animationBehavior);
         jfields_RightToLeftImageAnimation();
         this.setFrame(this.getSize() - 1);
       }

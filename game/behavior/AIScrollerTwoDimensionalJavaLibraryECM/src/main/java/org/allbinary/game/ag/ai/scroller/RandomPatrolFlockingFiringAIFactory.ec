@@ -50,7 +50,7 @@ public:
         artificialIntelligenceInterface = ((JObject *) JR_newArray(sizeof(JObject), 2));
         artificialIntelligenceInterface[0] = (RandomPatrolAI { }).jinit_RandomPatrolAI_3(hashtable, ownerLayerInterface, gameInput);
         artificialIntelligenceInterface[1] = (TimedFireAI { }).jinit_TimedFireAI_3(1800, ownerLayerInterface, gameInput);
-        return (ArrayAI { }).jinit_ArrayAI_3(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+        return (ArrayAI { }).jinit_ArrayAI_3((void *)(artificialIntelligenceInterface), ownerLayerInterface, gameInput);
    }
 };
 

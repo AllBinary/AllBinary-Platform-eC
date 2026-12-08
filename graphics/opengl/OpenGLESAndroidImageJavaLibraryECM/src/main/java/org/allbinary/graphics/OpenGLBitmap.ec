@@ -24,11 +24,11 @@ public:
    }
    virtual void getPixels(int * pixels, int offset, int stride, int x, int y, int width, int height)
    {
-        this.bitmap.getPixels(pixels, offset, stride, x, y, width, height);
+        this.bitmap.getPixels((void *)(pixels), offset, stride, x, y, width, height);
    }
    virtual void setPixels(int * pixels, int offset, int stride, int x, int y, int width, int height)
    {
-        this.bitmap.setPixels(pixels, offset, stride, x, y, width, height);
+        this.bitmap.setPixels((void *)(pixels), offset, stride, x, y, width, height);
    }
    virtual int getWidth()
    {

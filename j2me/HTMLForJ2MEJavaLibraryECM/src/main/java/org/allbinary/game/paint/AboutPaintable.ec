@@ -125,7 +125,7 @@ void AboutPaintable_jclinit()
 
 AboutPaintable AboutPaintable_getInstance2(JString * info, JString * developers)
 {
-        return (AboutPaintable { }).jinit_AboutPaintable_2(info, developers);
+        return (AboutPaintable { }).jinit_AboutPaintable_2((void *)(info), (void *)(developers));
 }
 
 

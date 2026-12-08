@@ -183,7 +183,7 @@ void BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVis
 }
 
         jtemp15 = geographicMapInterface.getGeographicMapCellPositionFactory();
-        jtemp15.visit((BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor { }).jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray));
+        jtemp15.visit((BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor { }).jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, (void *)(mapArray)));
    }
    void addStartPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition startGeographicMapCellPosition)
    {

@@ -37,7 +37,7 @@ public:
    AdjustedImageArrayRotationAnimation jinit_AdjustedImageArrayRotationAnimation_6(Image * imageArray, AngleInfo angleInfo, int totalAngle, int dx, int dy, AnimationBehavior animationBehavior)
    {
       {
-        jinit_ImageArrayRotationAnimation_4(imageArray, angleInfo, totalAngle, animationBehavior);
+        jinit_ImageArrayRotationAnimation_4((void *)(imageArray), angleInfo, totalAngle, animationBehavior);
         this.init(dx, dy);
       }
       return this;
@@ -81,12 +81,16 @@ AdjustedImageArrayRotationAnimation AdjustedImageArrayRotationAnimation_createAd
 {
         ImageArrayRotationAnimationInfo imageRotationAnimationInfo;
         imageRotationAnimationInfo = ((ImageArrayRotationAnimationInfo)(anyType));
-        return (AdjustedImageArrayRotationAnimation { }).jinit_AdjustedImageArrayRotationAnimation_6(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), imageRotationAnimationInfo.getDx(), imageRotationAnimationInfo.getDy(), animationBehavior);
+        return (AdjustedImageArrayRotationAnimation { }).jinit_AdjustedImageArrayRotationAnimation_6((void *)(imageRotationAnimationInfo.getImageArray()), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), imageRotationAnimationInfo.getDx(), imageRotationAnimationInfo.getDy(), animationBehavior);
 }
 
-AdjustedImageArrayRotationAnimation AdjustedImageArrayRotationAnimation_createAnimation(Image * imageArray, AngleInfo angleInfo, int totalAngle, AnimationBehavior animationBehavior)
+AdjustedImageArrayRotationAnimation AdjustedImageArrayRotationAnimation_createAnimation_4(Image * imageArray, AngleInfo angleInfo, int totalAngle, AnimationBehavior animationBehavior)
 {
-        return (AdjustedImageArrayRotationAnimation { }).jinit_AdjustedImageArrayRotationAnimation_6(imageArray, angleInfo, totalAngle, -(imageArray[0].getWidth() >> 2), -(imageArray[0].getHeight() >> 2), animationBehavior);
+      Image jtemp1;
+      Image jtemp2;
+        jtemp1 = imageArray[0];
+        jtemp2 = imageArray[0];
+        return (AdjustedImageArrayRotationAnimation { }).jinit_AdjustedImageArrayRotationAnimation_6((void *)(imageArray), angleInfo, totalAngle, -(jtemp1.getWidth() >> 2), -(jtemp2.getHeight() >> 2), animationBehavior);
 }
 
 

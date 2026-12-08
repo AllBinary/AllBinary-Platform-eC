@@ -72,7 +72,7 @@ public:
    ScrollSelectionForm jinit_ScrollSelectionForm_7(JString title, ABCustomItem * items, ItemPaintableFactory formPaintableFactory, int border, int adjustedExtraBorder, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
       {
-        jinit_PaintableForm_4(title, items, backgroundBasicColor, foregroundBasicColor);
+        jinit_PaintableForm_4(title, (void *)(items), backgroundBasicColor, foregroundBasicColor);
         jfields_ScrollSelectionForm();
         this.adjustedExtraBorder = adjustedExtraBorder;
         this.buttonBasicColor = foregroundBasicColor;
@@ -359,7 +359,7 @@ PaintableForm ScrollSelectionForm_createForm(JString title, ABCustomItem * items
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             if (formPaintableFactory == ItemPaintableFactory_getInstance()) {
-                { PaintableForm jreturnValue = (ScrollSelectionForm { }).jinit_ScrollSelectionForm_7(title, items, formPaintableFactory, border, -3, backgroundBasicColor, foregroundBasicColor); JR_pop(&jtry1); return jreturnValue; }
+                { PaintableForm jreturnValue = (ScrollSelectionForm { }).jinit_ScrollSelectionForm_7(title, (void *)(items), formPaintableFactory, border, -3, backgroundBasicColor, foregroundBasicColor); JR_pop(&jtry1); return jreturnValue; }
             } else {
                 CommonStrings commonStrings;
                 LogUtil logUtil;
@@ -397,7 +397,7 @@ ScrollSelectionForm ScrollSelectionForm_getNullScrollSelectionForm()
             jtemp3 = StringUtil_getInstance();
             jtemp4 = BasicColorFactory_getInstance();
             jtemp5 = BasicColorFactory_getInstance();
-            ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM = ScrollSelectionForm_createForm(jtemp3.EMPTY_STRING, ((ABCustomItem *) JR_newArray(sizeof(ABCustomItem), 0)), ItemPaintableFactory_getInstance(), 0, jtemp4.BLACK, jtemp5.WHITE);
+            ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM = ScrollSelectionForm_createForm(jtemp3.EMPTY_STRING, (void *)(((ABCustomItem *) JR_newArray(sizeof(ABCustomItem), 0))), ItemPaintableFactory_getInstance(), 0, jtemp4.BLACK, jtemp5.WHITE);
         }
         return ((ScrollSelectionForm)((ScrollSelectionForm_jclinit(), ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM)));
 }
@@ -413,7 +413,7 @@ ScrollSelectionForm ScrollSelectionForm_getNullScrollSelectionFormHorizontal()
             jtemp8 = StringUtil_getInstance();
             jtemp9 = BasicColorFactory_getInstance();
             jtemp10 = BasicColorFactory_getInstance();
-            ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = ScrollSelectionForm_createForm(jtemp8.EMPTY_STRING, ((ABCustomItem *) JR_newArray(sizeof(ABCustomItem), 0)), ItemPaintableFactory_getInstance(), 0, jtemp9.BLACK, jtemp10.WHITE);
+            ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = ScrollSelectionForm_createForm(jtemp8.EMPTY_STRING, (void *)(((ABCustomItem *) JR_newArray(sizeof(ABCustomItem), 0))), ItemPaintableFactory_getInstance(), 0, jtemp9.BLACK, jtemp10.WHITE);
         }
         return ((ScrollSelectionForm)((ScrollSelectionForm_jclinit(), ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM)));
 }

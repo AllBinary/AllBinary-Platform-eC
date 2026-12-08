@@ -53,9 +53,13 @@ public:
    }
    virtual JString getLevelString(int level)
    {
+      ResourceLoadingLevel jtemp1;
+      ResourceLoadingLevel jtemp2;
         { int index; for (index = 0; index < JR_len(this.RESOURCE_LOADING_LEVEL_ARRAY); index++) {
-            if (level == this.RESOURCE_LOADING_LEVEL_ARRAY[index].getLevel()) {
-                return this.RESOURCE_LOADING_LEVEL_ARRAY[index].getName();
+            jtemp1 = this.RESOURCE_LOADING_LEVEL_ARRAY[index];
+            if (level == jtemp1.getLevel()) {
+                jtemp2 = this.RESOURCE_LOADING_LEVEL_ARRAY[index];
+                return jtemp2.getName();
             }
         } }
         return JR_ofInt(level);

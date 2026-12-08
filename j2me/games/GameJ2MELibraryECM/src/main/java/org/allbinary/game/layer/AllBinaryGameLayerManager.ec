@@ -106,7 +106,7 @@ public:
         { int index; for (index = 0; index < size; index++) {
             layerProcessorInterfaceArray[index] = ((LayerProcessor)(list.objectArray[index]));
         } }
-        this.setLayerProcessorArray(layerProcessorInterfaceArray);
+        this.setLayerProcessorArray((void *)(layerProcessorInterfaceArray));
    }
    virtual void setPlayerGameInputCompositeInterface(JObject playerGameInputCompositeInterface)
    {

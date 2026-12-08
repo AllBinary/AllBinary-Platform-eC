@@ -26,7 +26,7 @@ public:
         int stringLength;
         stringLength = string.length();
         this.ensureCapacity(this.currentLength + stringLength);
-        string.getChars(0, stringLength, this.charArray, this.currentLength);
+        string.getChars(0, stringLength, (void *)(this.charArray), this.currentLength);
         this.currentLength += stringLength;
         return this;
    }
@@ -123,7 +123,7 @@ public:
             }
             copy = ((uint16 *) JR_newArray(sizeof(uint16), newCapacity));
             min = this.min(JR_len(this.charArray), newCapacity);
-            JR_arraycopy(this.charArray, 0, copy, 0, min);
+            JR_arraycopy((void *)(this.charArray), 0, (void *)(copy), 0, min);
             this.charArray = copy;
         }
    }
@@ -142,7 +142,7 @@ public:
    }
    virtual JString toString()
    {
-        return JString_fromChars(this.charArray, 0, this.currentLength);
+        return JString_fromChars((void *)(this.charArray), 0, this.currentLength);
    }
 };
 

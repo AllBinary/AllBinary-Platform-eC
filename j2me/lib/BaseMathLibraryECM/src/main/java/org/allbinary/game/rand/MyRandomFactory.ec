@@ -70,7 +70,7 @@ public:
    }
    virtual void shuffle(int * intArray)
    {
-        this.shuffleTotal(intArray, JR_len(intArray) * 7);
+        this.shuffleTotal((void *)(intArray), JR_len(intArray) * 7);
    }
    virtual void shuffleTotal(int * intArray, int shuffleTotal)
    {
@@ -92,7 +92,7 @@ public:
    }
    virtual void shuffle2(int * intArray, int * intArray2)
    {
-        this.shuffle2Total(intArray, intArray2, JR_len(intArray) * 7);
+        this.shuffle2Total((void *)(intArray), (void *)(intArray2), JR_len(intArray) * 7);
    }
    virtual void shuffle2Total(int * intArray, int * intArray2, int shuffleTotal)
    {
@@ -165,7 +165,7 @@ void MyRandomFactory_main_(JString * args)
             intArray[index] = index;
             intArray2[index] = index;
         } }
-        randomFactory.shuffle2(intArray, intArray2);
+        randomFactory.shuffle2((void *)(intArray), (void *)(intArray2));
         { int index; for (index = 0; index < size; index++) {
             jtemp2 = stringBuilder.appendint(intArray[index]);
             jtemp2.append(commonSeps.COMMA);

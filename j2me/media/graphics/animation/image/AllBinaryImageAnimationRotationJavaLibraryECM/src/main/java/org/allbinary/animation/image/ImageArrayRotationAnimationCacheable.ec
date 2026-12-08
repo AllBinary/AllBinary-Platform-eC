@@ -39,7 +39,7 @@ public:
    ImageArrayRotationAnimationCacheable jinit_ImageArrayRotationAnimationCacheable_2(JObject anyType, AnimationBehavior animationBehavior)
    {
       {
-        jinit_AdjustedImageArrayRotationAnimation_6((((ImageArrayRotationAnimationInfo)(anyType))).getImageArray(), (((ImageArrayRotationAnimationInfo)(anyType))).getAngleInfoP(), (((ImageArrayRotationAnimationInfo)(anyType))).getTotalAngle(), (((ImageArrayRotationAnimationInfo)(anyType))).getDx(), (((ImageArrayRotationAnimationInfo)(anyType))).getDy(), animationBehavior);
+        jinit_AdjustedImageArrayRotationAnimation_6((void *)((((ImageArrayRotationAnimationInfo)(anyType))).getImageArray()), (((ImageArrayRotationAnimationInfo)(anyType))).getAngleInfoP(), (((ImageArrayRotationAnimationInfo)(anyType))).getTotalAngle(), (((ImageArrayRotationAnimationInfo)(anyType))).getDx(), (((ImageArrayRotationAnimationInfo)(anyType))).getDy(), animationBehavior);
       }
       return this;
    }

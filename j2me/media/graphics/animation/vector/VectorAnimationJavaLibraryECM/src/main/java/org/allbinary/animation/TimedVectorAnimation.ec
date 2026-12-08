@@ -39,7 +39,7 @@ public:
    TimedVectorAnimation jinit_TimedVectorAnimation_3(int * * * currentPoints, BasicColor basicColor, AnimationBehavior animationBehavior)
    {
       {
-        jinit_VectorAnimation_3(currentPoints, basicColor, animationBehavior);
+        jinit_VectorAnimation_3((void *)(currentPoints), basicColor, animationBehavior);
         jfields_TimedVectorAnimation();
       }
       return this;

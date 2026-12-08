@@ -41,10 +41,12 @@ public:
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
+      JObject jtemp1;
         int size;
         size = JR_len(this.artificialIntelligenceInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
-            ((void (*)(void *, void *))JR_method(this.artificialIntelligenceInterfaceArray[index], "processAI"))(this.artificialIntelligenceInterfaceArray[index], allBinaryLayerManager);
+            jtemp1 = this.artificialIntelligenceInterfaceArray[index];
+            ((void (*)(void *, void *))JR_method(jtemp1, "processAI"))(jtemp1, allBinaryLayerManager);
         } }
    }
    virtual JObject * getArtificialIntelligenceInterface()

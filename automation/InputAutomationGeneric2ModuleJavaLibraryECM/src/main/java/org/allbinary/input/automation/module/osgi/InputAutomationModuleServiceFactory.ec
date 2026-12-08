@@ -57,7 +57,7 @@ public:
    virtual JObject getService(JObject bundle, JObject registration)
    {
         this.logUtil.putF(this.commonStrings.START, this, JR_lit("getService"));
-        return (InputAutomationModuleService { }).jinit_InputAutomationModuleService_1(this.getInputAutomationModuleInterfaceArray());
+        return (InputAutomationModuleService { }).jinit_InputAutomationModuleService_1((void *)(this.getInputAutomationModuleInterfaceArray()));
    }
    virtual void ungetService(JObject bundle, JObject registration, JObject service)
    {

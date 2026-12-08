@@ -105,7 +105,7 @@ public:
             indexPropertyValueHashMap.put(indexValue, propertyValue);
         } }
         
-        size2 = indexPropertyValueHashMap.keySet().size();
+        size2 = ((int (*)(void *))JR_method(indexPropertyValueHashMap.keySet(), "size"))(indexPropertyValueHashMap.keySet());
         { int index; for (index = 0; index < size2; index++) {
             Integer indexInt;
             JString propertyValue;

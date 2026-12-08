@@ -122,7 +122,7 @@ public:
             jtemp7 = jtemp8.append(highScoresAsString);
             this.logUtil.putF(jtemp7.toString(), this, JR_lit("saveHighScore"));
         } }
-        ((void (*)(void *, void *))JR_method(this.highScoresHelper, "setHighScoresArray"))(this.highScoresHelper, this.highScoresArray);
+        ((void (*)(void *, void *))JR_method(this.highScoresHelper, "setHighScoresArray"))(this.highScoresHelper, (void *)(this.highScoresArray));
    }
    virtual void submit(MyCanvas myCanvas)
    {

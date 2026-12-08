@@ -37,7 +37,7 @@ public:
    NullShaderComposite jinit_NullShaderComposite_8(JString requiresOpenGLVersion, Shader * shaderArray, CompositeShaderUpdater compositeShaderUpdater, ShaderInitializer shaderInitializer, ModelViewProjection modelViewProjection, OpenGLProcessor colorOpenGLProcessor, OpenGLProcessor vertexOpenGLProcessor, OpenGLProcessor disableProgramShaderOpenGLProcessor)
    {
       {
-        jinit_ShaderComposite_8(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor);
+        jinit_ShaderComposite_8(requiresOpenGLVersion, (void *)(shaderArray), compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor);
         this.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory_getInstance();
       }
       return this;

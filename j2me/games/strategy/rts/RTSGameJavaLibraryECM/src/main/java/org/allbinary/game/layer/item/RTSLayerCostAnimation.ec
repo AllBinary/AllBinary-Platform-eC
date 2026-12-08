@@ -130,7 +130,7 @@ public:
         adjustedCostY = this.image.getHeight() - this.fontHeight;
         xa = x + 2;
         graphics.drawString(this.DOLLAR, xa, y + adjustedCostY, 0);
-        graphics.drawChars(this.costString, 0, this.len, x + this.adjustedCostX, y + adjustedCostY, 0);
+        graphics.drawChars((void *)(this.costString), 0, this.len, x + this.adjustedCostX, y + adjustedCostY, 0);
    }
 };
 

@@ -84,15 +84,15 @@ public:
             char * decrypted;
             outputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
             inputStream = AbFileInputStream_createFromAbFile(file);
-            outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, outputStream, ((char *) JR_newArray(sizeof(char), 16384)))));
+            outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, outputStream, (void *)(((char *) JR_newArray(sizeof(char), 16384))))));
             jtemp1 = AbKeys_getInstance();
             abCrypt = (AbCrypt { }).jinit_AbCrypt_2((KeySpecFactory_jclinit(), KeySpecFactory_DESEDE), jtemp1.getKey(this.abeClientInformation, file.getAbsolutePath()));
             decrypted = abCrypt.decrypt(outputStream.toByteArray());
             jtemp2 = LogConfigTypeFactory_getInstance();
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.TAGHELPERFACTORY)) {
-                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Decrypted Template: \n")), JR_ofObject(JString_fromBytes(decrypted, 0, JR_len(decrypted)))), this, JR_lit("setEncryptedTemplateFileAsInputStream(file)"));
+                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Decrypted Template: \n")), JR_ofObject(JString_fromBytes((void *)(decrypted), 0, JR_len((void *)(decrypted))))), this, JR_lit("setEncryptedTemplateFileAsInputStream(file)"));
             }
-            this.setInputStream(((InputStream)((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(decrypted))));
+            this.setInputStream(((InputStream)((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(decrypted)))));
             jtemp3 = TransformInfoTemplateData_getInstance();
             this.setURIResolver(((URIResolver)((BasicUriResolver { }).jinit_BasicUriResolver_1(jtemp3.ENCRYPTED_EXTENSION))));
             JR_pop(&jtry1);
@@ -144,7 +144,7 @@ public:
             jtemp6 = this.getTransformInfoInterface();
             jtemp5 = ((JString)((void * (*)(void *))JR_method(jtemp6, "getTemplate"))(jtemp6));
             inputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(jtemp5.getBytes());
-            outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, outputStream, ((char *) JR_newArray(sizeof(char), 16384)))));
+            outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, outputStream, (void *)(((char *) JR_newArray(sizeof(char), 16384))))));
             jtemp8 = this.getTransformInfoInterface();
             jtemp7 = AbKeys_getInstance();
             abCrypt = (AbCrypt { }).jinit_AbCrypt_2((KeySpecFactory_jclinit(), KeySpecFactory_DESEDE), jtemp7.getKey(this.abeClientInformation, ((JString)((void * (*)(void *))JR_method(jtemp8, "getName"))(jtemp8))));
@@ -153,7 +153,7 @@ public:
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.TAGHELPERFACTORY)) {
                 this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Decrypted Template: \n")), JR_ofString(decrypted.toString())), this, JR_lit("setEncryptedTemplateAsInputStream()"));
             }
-            this.setInputStream(((InputStream)((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(decrypted))));
+            this.setInputStream(((InputStream)((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(decrypted)))));
             jtemp10 = TransformInfoTemplateData_getInstance();
             this.setURIResolver(((URIResolver)((BasicUriResolver { }).jinit_BasicUriResolver_1(jtemp10.ENCRYPTED_EXTENSION))));
             JR_pop(&jtry2);
@@ -269,7 +269,7 @@ public:
                         if (file.isFile()) {
                             inputStream = AbFileInputStream_createFromAbFile(file);
                             outputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
-                            outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, outputStream, ((char *) JR_newArray(sizeof(char), 16384)))));
+                            outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, outputStream, (void *)(((char *) JR_newArray(sizeof(char), 16384))))));
                             jtemp30 = LogConfigTypeFactory_getInstance();
                             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp30.TAGHELPERFACTORY)) {
                                 this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Template: ")), JR_ofString(outputStream.toString())), this, JR_lit("getTemplateAsInputStream()"));

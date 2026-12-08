@@ -179,9 +179,10 @@ public:
    }
    virtual void onCreateLayerManagerEvent(LayerManagerEvent layerManagerEvent)
    {
-      StringMaker jtemp6;
+      Group jtemp6;
       StringMaker jtemp7;
       StringMaker jtemp8;
+      StringMaker jtemp9;
         AllBinaryLayer layerInterface;
         Group * groupInterfaceArray;
         int size;
@@ -193,13 +194,14 @@ public:
         id = 0;
         groupList = null;
         { int index; for (index = 0; index < size; index++) {
-            id = ((int) groupInterfaceArray[index].getGroupId());
+            jtemp6 = groupInterfaceArray[index];
+            id = ((int) jtemp6.getGroupId());
             groupList = ((BasicArrayList)(this.list.objectArray[id]));
             if (groupList == null) {
-                jtemp8 = (StringMaker { }).jinit_StringMaker_0();
-                jtemp7 = jtemp8.append(JR_lit("id: "));
-                jtemp6 = jtemp7.appendint(id);
-                this.logUtil.putF(jtemp6.toString(), this, JR_lit("onCreateLayerManagerEvent"));
+                jtemp9 = (StringMaker { }).jinit_StringMaker_0();
+                jtemp8 = jtemp9.append(JR_lit("id: "));
+                jtemp7 = jtemp8.appendint(id);
+                this.logUtil.putF(jtemp7.toString(), this, JR_lit("onCreateLayerManagerEvent"));
             }
             if (!groupList.contains(layerInterface)) {
                 groupList.add(layerInterface);
@@ -209,6 +211,7 @@ public:
    }
    virtual void onDeleteLayerManagerEvent(LayerManagerEvent layerManagerEvent)
    {
+      Group jtemp10;
         AllBinaryLayer layerInterface;
         Group * groupInterfaceArray;
         int size;
@@ -220,15 +223,16 @@ public:
         id = 0;
         groupList = null;
         { int index; for (index = 0; index < size; index++) {
-            id = ((int) groupInterfaceArray[index].getGroupId());
+            jtemp10 = groupInterfaceArray[index];
+            id = ((int) jtemp10.getGroupId());
             groupList = ((BasicArrayList)(this.list.objectArray[id]));
             groupList.remove(layerInterface);
         } }
    }
    virtual void log()
    {
-      CommonSeps jtemp9;
-      CommonLabels jtemp10;
+      CommonSeps jtemp11;
+      CommonLabels jtemp12;
         StringMaker stringBuffer;
         JString GROUP;
         JString SPACE;
@@ -236,10 +240,10 @@ public:
         int size;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         GROUP = JR_lit("Group: ");
-        jtemp9 = CommonSeps_getInstance();
-        SPACE = jtemp9.SPACE;
-        jtemp10 = CommonLabels_getInstance();
-        TOTAL_LABEL = jtemp10.TOTAL_LABEL;
+        jtemp11 = CommonSeps_getInstance();
+        SPACE = jtemp11.SPACE;
+        jtemp12 = CommonLabels_getInstance();
+        TOTAL_LABEL = jtemp12.TOTAL_LABEL;
         size = this.list.size();
         { int index; for (index = size - 1; index >= 0; index--) {
             BasicArrayList groupList;

@@ -108,6 +108,7 @@ public:
       PersistentInputMapping jtemp10;
       PlatformInputMappingFactory jtemp11;
       CompleteMotionGestureInputToGameMotionGestureInput jtemp12;
+      ResourceInitialization jtemp13;
         ResourceLoadingLevelFactory resourceLoadingLevelFactory;
         resourceLoadingLevelFactory = ResourceLoadingLevelFactory_getInstance();
         if (!this.isInitialized() && (level == resourceLoadingLevelFactory.LOAD_ALL.getLevel() || level == resourceLoadingLevelFactory.LOAD_EARLY.getLevel())) {
@@ -135,36 +136,43 @@ public:
             progressCanvas.addNormalPortion(localPortion, JR_lit("Motion Input"));
             GameFeatureImageCacheFactory_init();
             progressCanvas.addNormalPortion(localPortion, JR_lit("Image Cache"));
-            this.resourceInitializationArray[this.EARLY_RESOURCES].init();
+            jtemp13 = this.resourceInitializationArray[this.EARLY_RESOURCES];
+            jtemp13.init();
         }
    }
    virtual void resourceInitialization(int level)
    {
-      BasicArrayList jtemp13;
-      FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp14;
+      ResourceInitialization jtemp14;
+      BasicArrayList jtemp15;
+      FeaturedAnimationInterfaceFactoryInterfaceFactory jtemp16;
+      ResourceInitialization jtemp17;
+      ResourceInitialization jtemp18;
         ResourceLoadingLevelFactory resourceLoadingLevelFactory;
         resourceLoadingLevelFactory = ResourceLoadingLevelFactory_getInstance();
         if (this.resourceAnimationChange() && level == resourceLoadingLevelFactory.LOAD_EARLY.getLevel()) {
             this.clearResources();
-            this.resourceInitializationArray[this.EARLY_CHANGABLE_RESOURCES].init();
+            jtemp14 = this.resourceInitializationArray[this.EARLY_CHANGABLE_RESOURCES];
+            jtemp14.init();
         }
         if (this.resourceAnimationChange() && level == resourceLoadingLevelFactory.LOAD_ALL.getLevel()) {
             if (this.allLoaded) {
                 this.clearResources();
             }
-            jtemp14 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
-            jtemp13 = jtemp14.getList();
-            if (jtemp13.size() == 0) {
-                this.resourceInitializationArray[this.EARLY_CHANGABLE_RESOURCES].init();
+            jtemp16 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
+            jtemp15 = jtemp16.getList();
+            if (jtemp15.size() == 0) {
+                jtemp17 = this.resourceInitializationArray[this.EARLY_CHANGABLE_RESOURCES];
+                jtemp17.init();
             }
-            this.resourceInitializationArray[this.GAME_CHANGABLE_RESOURCES].init();
+            jtemp18 = this.resourceInitializationArray[this.GAME_CHANGABLE_RESOURCES];
+            jtemp18.init();
             this.allLoaded = true;
         }
    }
    virtual bool resourceAnimationChange()
    {
-      ChangedGameFeatureListener jtemp15;
-      MainFeatureFactory jtemp16;
+      ChangedGameFeatureListener jtemp19;
+      MainFeatureFactory jtemp20;
         ChangedGameFeatureListener changedGameFeatureListener;
         GameConfigurationCentral gameConfigurationCentral;
         changedGameFeatureListener = ChangedGameFeatureListener_getInstance();
@@ -172,23 +180,23 @@ public:
         if (changedGameFeatureListener.isChangedGameConfiguration(gameConfigurationCentral.SCALE)) {
             return true;
         }
-        jtemp16 = MainFeatureFactory_getInstance();
-        jtemp15 = ChangedGameFeatureListener_getInstance();
-        if (jtemp15.isChangedFeature(jtemp16.STATIC)) {
+        jtemp20 = MainFeatureFactory_getInstance();
+        jtemp19 = ChangedGameFeatureListener_getInstance();
+        if (jtemp19.isChangedFeature(jtemp20.STATIC)) {
             return true;
         }
         return false;
    }
    void clearResources()
    {
-      FeaturedResourceRelativeRelationshipFactory jtemp17;
+      FeaturedResourceRelativeRelationshipFactory jtemp21;
         FeaturedAnimationInterfaceFactoryInterfaceFactory featuredAnimationInterfaceFactoryInterfaceFactory;
         this.allLoaded = false;
         GameFeatureImageCacheFactory_releaseAll();
         featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         featuredAnimationInterfaceFactoryInterfaceFactory.clear();
-        jtemp17 = FeaturedResourceRelativeRelationshipFactory_getInstance();
-        jtemp17.clear();
+        jtemp21 = FeaturedResourceRelativeRelationshipFactory_getInstance();
+        jtemp21.clear();
    }
    virtual void setGameInitialized(bool gameInitialized)
    {
@@ -220,7 +228,7 @@ void BaseGameInitialization_jclinit()
    if (jdone) return;
    jdone = true;
    
-   BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION = (BaseGameInitialization { }).jinit_BaseGameInitialization_2(((ResourceInitialization *) JR_newArray(sizeof(ResourceInitialization), 0)), 0);
+   BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION = (BaseGameInitialization { }).jinit_BaseGameInitialization_2((void *)(((ResourceInitialization *) JR_newArray(sizeof(ResourceInitialization), 0))), 0);
 }
 
 

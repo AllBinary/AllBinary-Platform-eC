@@ -35,7 +35,7 @@ public:
    RightToLeftImageAnimationFactory jinit_RightToLeftImageAnimationFactory_4(Image image, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), image.getWidth(), image.getHeight(), dx, dy, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getWidth(), image.getHeight(), dx, dy, animationBehaviorFactory);
       }
       return this;
    }

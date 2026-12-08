@@ -136,7 +136,7 @@ public:
    }
    virtual void addRectangleArrayOfArrays(JString resource, Rectangle * * rectangleArrayOfArrays)
    {
-        this.rectangleArrayOfArraysHashtable.put(resource, rectangleArrayOfArrays);
+        this.rectangleArrayOfArraysHashtable.put(resource, (void *)(rectangleArrayOfArrays));
    }
    virtual bool isFeature()
    {

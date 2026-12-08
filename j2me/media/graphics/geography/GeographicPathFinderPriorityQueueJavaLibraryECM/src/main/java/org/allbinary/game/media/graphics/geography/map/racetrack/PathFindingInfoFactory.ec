@@ -54,15 +54,15 @@ public:
         pathFindingInfo = (PathFindingInfo { }).jinit_PathFindingInfo_3(this.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), (BasicArrayListS { }).jinit_BasicArrayListS_1(1), (BasicArrayListS { }).jinit_BasicArrayListS_1(1));
         jtemp1 = RaceTrackRoadsGeographicMapCellHistoryFactory_getInstance();
         jtemp1.init();
-        this.init(geographicMapInterface, pathFindingInfo, mapArray);
+        this.init(geographicMapInterface, pathFindingInfo, (void *)(mapArray));
         this.pathFinder.init(geographicMapInterface);
         pathFindingInfo.setPathFinder(this.pathFinder);
         return pathFindingInfo;
    }
    virtual void init(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int * * mapArray)
    {
-        BasePathFindingInfoFactory::init(geographicMapInterface, pathFindingInfo, mapArray);
-        this.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray);
+        BasePathFindingInfoFactory::init(geographicMapInterface, pathFindingInfo, (void *)(mapArray));
+        this.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, (void *)(mapArray));
    }
    void buildPathFindingNodesForCellPosition(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int * * mapArray, GeographicMapCellPosition cellPosition)
    {
@@ -79,7 +79,7 @@ public:
         totalRows = allBinaryTiledLayer.getRows();
         { int column; for (column = 0; column < totalColumns; column++) {
             { int row; for (row = 0; row < totalRows; row++) {
-                this.buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory.getAt(column, row));
+                this.buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, (void *)(mapArray), geographicMapCellPositionFactory.getAt(column, row));
             } }
         } }
    }

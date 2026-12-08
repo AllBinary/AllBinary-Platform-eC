@@ -102,6 +102,7 @@ public:
                     this.heights[this.nextIndex] = height;
                     this.nextIndex++;
                 }
+                
                 this.listOfList[foundIndex].add(image);
             }
         }
@@ -109,14 +110,14 @@ public:
    }
    virtual Image getWithKey(JObject key)
    {
-      StringMaker jtemp5;
       StringMaker jtemp6;
       StringMaker jtemp7;
-      StringUtil jtemp8;
-      StringMaker jtemp9;
+      StringMaker jtemp8;
+      StringUtil jtemp9;
       StringMaker jtemp10;
       StringMaker jtemp11;
-      StringUtil jtemp12;
+      StringMaker jtemp12;
+      StringUtil jtemp13;
         Image image;
         image = this.getImage(key);
         if (image == (NullImage_jclinit(), NullImage_NULL_IMAGE)) {
@@ -125,11 +126,11 @@ public:
             resourceUtil = ResourceUtil_getInstance();
             resourceInputStream = resourceUtil.getResourceAsStream(((JString)(key)));
             if (resourceInputStream == null) {
-                jtemp8 = StringUtil_getInstance();
-                jtemp7 = (StringMaker { }).jinit_StringMaker_0();
-                jtemp6 = jtemp7.append(JR_lit("Image resource is not available for key: "));
-                jtemp5 = jtemp6.append(jtemp8.toString1(key));
-                JR_throw((RuntimeException { }).jinit_RuntimeException_1(jtemp5.toString()));
+                jtemp9 = StringUtil_getInstance();
+                jtemp8 = (StringMaker { }).jinit_StringMaker_0();
+                jtemp7 = jtemp8.append(JR_lit("Image resource is not available for key: "));
+                jtemp6 = jtemp7.append(jtemp9.toString1(key));
+                JR_throw((RuntimeException { }).jinit_RuntimeException_1(jtemp6.toString()));
             }
             {
                 JR_Frame jtry1;
@@ -143,11 +144,11 @@ public:
                 if (JR_isA(jcaught1, class(Exception))) {
                 Exception e = (Exception)jcaught1;
                 this.logUtil.put(JR_lit("Exception: Trying Again After GC"), this, this.commonStrings.GET, e);
-                jtemp12 = StringUtil_getInstance();
-                jtemp11 = (StringMaker { }).jinit_StringMaker_0();
-                jtemp10 = jtemp11.append(JR_lit("InputStream: "));
-                jtemp9 = jtemp10.append(jtemp12.toString1(resourceInputStream));
-                this.logUtil.putF(jtemp9.toString(), this, this.commonStrings.GET);
+                jtemp13 = StringUtil_getInstance();
+                jtemp12 = (StringMaker { }).jinit_StringMaker_0();
+                jtemp11 = jtemp12.append(JR_lit("InputStream: "));
+                jtemp10 = jtemp11.append(jtemp13.toString1(resourceInputStream));
+                this.logUtil.putF(jtemp10.toString(), this, this.commonStrings.GET);
                 this.tsUtil.gc();
                 this.tsUtil.gc();
                 this.logUtil.putF(Memory_getInfo(), this, this.commonStrings.GET);

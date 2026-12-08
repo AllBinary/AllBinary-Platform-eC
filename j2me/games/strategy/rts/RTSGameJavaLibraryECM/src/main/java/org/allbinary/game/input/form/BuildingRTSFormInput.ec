@@ -99,7 +99,7 @@ public:
       {
         SmallIntegerSingletonFactory smallIntegerSingletonFactory;
         BasicColorFactory basicColorFactory;
-        jinit_RTSFormInput_1(groupInterface);
+        jinit_RTSFormInput_1((void *)(groupInterface));
         jfields_BuildingRTSFormInput();
         this.isUnitProducer = isUnitProducer;
         smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();

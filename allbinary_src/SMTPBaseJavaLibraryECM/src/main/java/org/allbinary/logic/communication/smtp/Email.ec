@@ -90,7 +90,8 @@ public:
    }
    virtual void init_7(JString from, JString to, JString subject, JString server, JString textBody, JString htmlAttachment, JString contentBase)
    {
-      LogConfigTypeFactory jtemp1;
+      MimeBodyPart jtemp1;
+      LogConfigTypeFactory jtemp2;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -101,7 +102,8 @@ public:
             stringValidationUtil = StringValidationUtil_getInstance();
             mimeBodyParts = ((MimeBodyPart *) JR_newArray(sizeof(MimeBodyPart), (!stringValidationUtil.isEmpty(htmlAttachment) ? 2 : 1)));
             mimeBodyParts[0] = (MimeBodyPart { }).jinit_MimeBodyPart_0();
-            mimeBodyParts[0].setText(textBody);
+            jtemp1 = mimeBodyParts[0];
+            jtemp1.setText(textBody);
             if (!stringValidationUtil.isEmpty(htmlAttachment)) {
                 InternetHeaders internetHeaders;
                 internetHeaders = (InternetHeaders { }).jinit_InternetHeaders_0();
@@ -111,14 +113,14 @@ public:
                 }
                 mimeBodyParts[1] = (MimeBodyPart { }).jinit_MimeBodyPart_2(internetHeaders, htmlAttachment.getBytes());
             }
-            this.init_8(server, ((JObject)(null)), ((InternetAddress *) JR_arrayOfRef(1, (InternetAddress { }).jinit_InternetAddress_1(from))), ((InternetAddress *) JR_arrayOfRef(1, (InternetAddress { }).jinit_InternetAddress_1(to))), ((InternetAddress *)(null)), ((InternetAddress *)(null)), subject, mimeBodyParts);
+            this.init_8(server, ((JObject)(null)), (void *)(((InternetAddress *) JR_arrayOfRef(1, (InternetAddress { }).jinit_InternetAddress_1(from)))), (void *)(((InternetAddress *) JR_arrayOfRef(1, (InternetAddress { }).jinit_InternetAddress_1(to)))), (void *)(((InternetAddress *)(null))), (void *)(((InternetAddress *)(null))), subject, (void *)(mimeBodyParts));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
             if (JR_isA(jcaught1, class(Exception))) {
             Exception e = (Exception)jcaught1;
-            jtemp1 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp1.EMAILLOGGINGERROR)) {
+            jtemp2 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp2.EMAILLOGGINGERROR)) {
                 CommonStrings commonStrings;
                 commonStrings = CommonStrings_getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, JR_lit("emailConstructor"), e);
@@ -132,10 +134,10 @@ public:
    }
    virtual void init_8(JString server, JObject authenticator, InternetAddress * addresses_from, InternetAddress * addresses_to, InternetAddress * addresses_cc, InternetAddress * addresses_bcc, JString subject, MimeBodyPart * mimeBodyParts)
    {
-      StringUtil jtemp2;
-      StringValidationUtil jtemp3;
-      LogConfigTypeFactory jtemp4;
+      StringUtil jtemp3;
+      StringValidationUtil jtemp4;
       LogConfigTypeFactory jtemp5;
+      LogConfigTypeFactory jtemp6;
         Session session;
         MimeMultipart mimeMultipart;
         this.properties = (Properties { }).jinit_Properties_0();
@@ -146,12 +148,12 @@ public:
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
             JString hostName;
-            jtemp2 = StringUtil_getInstance();
-            hostName = jtemp2.EMPTY_STRING;
-            jtemp3 = StringValidationUtil_getInstance();
-            if (jtemp3.isEmpty(hostName)) {
-                jtemp4 = LogConfigTypeFactory_getInstance();
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp4.EMAILLOGGINGERROR)) {
+            jtemp3 = StringUtil_getInstance();
+            hostName = jtemp3.EMPTY_STRING;
+            jtemp4 = StringValidationUtil_getInstance();
+            if (jtemp4.isEmpty(hostName)) {
+                jtemp5 = LogConfigTypeFactory_getInstance();
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp5.EMAILLOGGINGERROR)) {
                     this.logUtil.putF(JR_lit("Unable to get HostName so using fake"), this, JR_lit("init()"));
                 }
                 this.properties.put((Email_jclinit(), Email_SMTP_LOCAL_HOST), JR_lit("FakeHostName"));
@@ -161,8 +163,8 @@ public:
             Throwable jcaught2 = jtry2.exception;
             if (JR_isA(jcaught2, class(Exception))) {
             Exception e = (Exception)jcaught2;
-            jtemp5 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp5.EMAILLOGGINGERROR)) {
+            jtemp6 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp6.EMAILLOGGINGERROR)) {
                 this.logUtil.put(JR_lit("Continuing on Exception: Unable to get HostName"), this, JR_lit("init()"), e);
             }
             this.properties.put((Email_jclinit(), Email_SMTP_LOCAL_HOST), JR_lit("FakeHostName"));
@@ -183,10 +185,10 @@ public:
             session.setDebugOut(printStream);
         }
         this.msg = (MimeMessage { }).jinit_MimeMessage_1(session);
-        this.msg.addFrom(addresses_from);
-        this.msg.setRecipients(Message_RecipientType.TO, addresses_to);
-        this.msg.setRecipients(Message_RecipientType.CC, addresses_cc);
-        this.msg.setRecipients(Message_RecipientType.BCC, addresses_bcc);
+        this.msg.addFrom((void *)(addresses_from));
+        this.msg.setRecipients(Message_RecipientType.TO, (void *)(addresses_to));
+        this.msg.setRecipients(Message_RecipientType.CC, (void *)(addresses_cc));
+        this.msg.setRecipients(Message_RecipientType.BCC, (void *)(addresses_bcc));
         this.msg.setSubject(subject);
         mimeMultipart = (MimeMultipart { }).jinit_MimeMultipart_0();
         { int i; for (i = 0; i < JR_len(mimeBodyParts); i++) {
@@ -208,14 +210,18 @@ public:
    }
    virtual JString log()
    {
-      HashMap jtemp6;
-        jtemp6 = this.toHashMap();
-        return JR_concat(JR_ofString(JR_lit("\nHashMap: ")), JR_ofString(jtemp6.toString()));
+      HashMap jtemp7;
+        jtemp7 = this.toHashMap();
+        return JR_concat(JR_ofString(JR_lit("\nHashMap: ")), JR_ofString(jtemp7.toString()));
    }
    virtual HashMap toHashMap()
    {
-      StdUtil jtemp7;
-      LogConfigTypeFactory jtemp9;
+      StdUtil jtemp8;
+      Address jtemp9;
+      Address jtemp10;
+      Address jtemp11;
+      Address jtemp12;
+      LogConfigTypeFactory jtemp14;
         {
             JR_Frame jtry3;
             Throwable jrethrow3 = null;
@@ -224,31 +230,35 @@ public:
             HashMap hashMap;
             Address * addresses;
             MimeMultipart mimeMultipart;
-            jtemp7 = StdUtil_getInstance();
-            hashMap = jtemp7.createHashMap();
+            jtemp8 = StdUtil_getInstance();
+            hashMap = jtemp8.createHashMap();
             hashMap.put((EmailData_jclinit(), EmailData_SERVER), ((JString)(this.properties.get_((Email_jclinit(), Email_SMTP_HOST)))));
             addresses = this.msg.getFrom();
             if (addresses != null) {
                 { int index; for (index = 0; index < JR_len(addresses); index++) {
-                    hashMap.put((EmailData_jclinit(), EmailData_FROM), addresses[index].toString());
+                    jtemp9 = addresses[index];
+                    hashMap.put((EmailData_jclinit(), EmailData_FROM), jtemp9.toString());
                 } }
             }
             addresses = this.msg.getRecipients(Message_RecipientType.TO);
             if (addresses != null) {
                 { int index; for (index = 0; index < JR_len(addresses); index++) {
-                    hashMap.put((EmailData_jclinit(), EmailData_TO), addresses[index].toString());
+                    jtemp10 = addresses[index];
+                    hashMap.put((EmailData_jclinit(), EmailData_TO), jtemp10.toString());
                 } }
             }
             addresses = this.msg.getRecipients(Message_RecipientType.CC);
             if (addresses != null) {
                 { int index; for (index = 0; index < JR_len(addresses); index++) {
-                    hashMap.put((EmailData_jclinit(), EmailData_CC), addresses[index].toString());
+                    jtemp11 = addresses[index];
+                    hashMap.put((EmailData_jclinit(), EmailData_CC), jtemp11.toString());
                 } }
             }
             addresses = this.msg.getRecipients(Message_RecipientType.BCC);
             if (addresses != null) {
                 { int index; for (index = 0; index < JR_len(addresses); index++) {
-                    hashMap.put((EmailData_jclinit(), EmailData_BCC), addresses[index].toString());
+                    jtemp12 = addresses[index];
+                    hashMap.put((EmailData_jclinit(), EmailData_BCC), jtemp12.toString());
                 } }
             }
             hashMap.put((EmailData_jclinit(), EmailData_SUBJECT), this.msg.getSubject());
@@ -267,8 +277,8 @@ public:
             Throwable jcaught3 = jtry3.exception;
             if (JR_isA(jcaught3, class(Exception))) {
             Exception e = (Exception)jcaught3;
-            jtemp9 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.EMAILLOGGINGERROR)) {
+            jtemp14 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp14.EMAILLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("toHashMap()"), e);
             }
             JR_throw(e);
@@ -286,9 +296,9 @@ public:
    }
    virtual Document toXmlDoc()
    {
-      CommonStrings jtemp10;
-        jtemp10 = CommonStrings_getInstance();
-        JR_throw((Exception { }).jinit_Exception_1(jtemp10.NOT_IMPLEMENTED));
+      CommonStrings jtemp15;
+        jtemp15 = CommonStrings_getInstance();
+        JR_throw((Exception { }).jinit_Exception_1(jtemp15.NOT_IMPLEMENTED));
    }
 };
 

@@ -260,7 +260,7 @@ public:
         rectangle = this.createRectangle(JR_len(items));
         jtemp21 = StringUtil_getInstance();
         jtemp22 = FormTypeFactory_getInstance();
-        return CommandCurrentSelectionFormFactory_getInstance8(jtemp21.EMPTY_STRING, items, rectangle, jtemp22.VERTICAL_CENTER_FORM, 15, false, this.backgroundBasicColor, this.foregroundBasicColor);
+        return CommandCurrentSelectionFormFactory_getInstance8(jtemp21.EMPTY_STRING, (void *)(items), rectangle, jtemp22.VERTICAL_CENTER_FORM, 15, false, this.backgroundBasicColor, this.foregroundBasicColor);
    }
    virtual Rectangle createRectangle(int size)
    {

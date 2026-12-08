@@ -121,7 +121,7 @@ public:
       Animation jtemp4;
         SelectionHudPaintable::paint(graphics);
         this.rtsLayerCompositePaintableLateInit.paint(graphics);
-        graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0);
+        graphics.drawChars((void *)(this.percentCompleteArray), 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0);
         graphics.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0);
         jtemp4 = this.getAnimationInterface();
         jtemp4.paintXY(graphics, this.imageX, this.y);

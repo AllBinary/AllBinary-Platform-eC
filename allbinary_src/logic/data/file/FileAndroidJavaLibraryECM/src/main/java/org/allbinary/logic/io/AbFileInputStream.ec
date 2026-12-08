@@ -69,11 +69,11 @@ public:
    }
    virtual int read_1(char * b)
    {
-        return this.fileInputStream.read(b);
+        return this.fileInputStream.read((void *)(b));
    }
    virtual int read_3(char * buffer, int offset, int count)
    {
-        return this.fileInputStream.read(buffer, offset, count);
+        return this.fileInputStream.read((void *)(buffer), offset, count);
    }
    virtual int64 skip(int64 n)
    {

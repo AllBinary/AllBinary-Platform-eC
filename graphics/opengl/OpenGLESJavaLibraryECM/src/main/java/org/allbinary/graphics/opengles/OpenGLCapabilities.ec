@@ -257,7 +257,7 @@ public:
                 openGLImageSpecificFactory.setImageFactory((OpenGLESGL10ImageFactory { }).jinit_OpenGLESGL10ImageFactory_0());
             }
             maxTextureSizeArray = ((int *) JR_newArray(sizeof(int), 1));
-            ((void (*)(void *, int, void *, int))JR_method(gl, "glGetIntegerv_3"))(gl, (GL10_jclinit(), GL10_GL_MAX_TEXTURE_SIZE), maxTextureSizeArray, 0);
+            ((void (*)(void *, int, void *, int))JR_method(gl, "glGetIntegerv_3"))(gl, (GL10_jclinit(), GL10_GL_MAX_TEXTURE_SIZE), (void *)(maxTextureSizeArray), 0);
             this.maxTextureSize = maxTextureSizeArray[0];
             this.initialized = true;
             JR_pop(&jtry1);

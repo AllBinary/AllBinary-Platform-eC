@@ -57,7 +57,7 @@ public:
         jinit_RotationAnimation_3(angleInfo, CircularIndexUtil_createInstance(360 / ((int) jtemp1.getAngleIncrement())), animationBehavior);
         jfields_ImageArrayBaseRotationAnimation();
         this.originalImageArray = originalImageArray;
-        this.setImageArray(this.imageModifierUtil.getImageArray(originalImageArray));
+        this.setImageArray((void *)(this.imageModifierUtil.getImageArray((void *)(originalImageArray))));
         this.currentImage = this.imageArray[this.circularIndexUtil.getIndex()];
       }
       return this;

@@ -66,6 +66,10 @@ public:
    virtual HashMap toHashMap()
    {
       StdUtil jtemp1;
+      Boolean jtemp2;
+      Boolean jtemp3;
+      Boolean jtemp4;
+      Boolean jtemp5;
         HashMap filePropertyHashMap;
         AbPathData pathData;
         PathUtil pathUtil;
@@ -78,14 +82,14 @@ public:
         rootFileName = pathData.getNameFromPath(pathUtil.getWithoutExtension(this.file.getPath()));
         fileData = FileData_getInstance();
         filePropertyHashMap.put(fileData.ROOT_NAME, rootFileName);
-        
-        filePropertyHashMap.put(fileData.ISFILE, Boolean_valueOf(this.file.isFile()).toString());
-        
-        filePropertyHashMap.put(fileData.ISDIRECTORY, Boolean_valueOf(this.file.isDirectory()).toString());
-        
-        filePropertyHashMap.put(fileData.ISHIDDEN, Boolean_valueOf(this.file.isHidden()).toString());
-        
-        filePropertyHashMap.put(fileData.ISABSOLUTE, Boolean_valueOf(this.file.isAbsolute()).toString());
+        jtemp2 = Boolean_valueOf(this.file.isFile());
+        filePropertyHashMap.put(fileData.ISFILE, jtemp2.toString());
+        jtemp3 = Boolean_valueOf(this.file.isDirectory());
+        filePropertyHashMap.put(fileData.ISDIRECTORY, jtemp3.toString());
+        jtemp4 = Boolean_valueOf(this.file.isHidden());
+        filePropertyHashMap.put(fileData.ISHIDDEN, jtemp4.toString());
+        jtemp5 = Boolean_valueOf(this.file.isAbsolute());
+        filePropertyHashMap.put(fileData.ISABSOLUTE, jtemp5.toString());
         filePropertyHashMap.put(fileData.ABSOLUTE_PATH, this.file.getAbsolutePath());
         filePropertyHashMap.put(fileData.CANONICAL_PATH, this.file.getCanonicalPath());
         filePropertyHashMap.put(fileData.NAME, this.file.getName());

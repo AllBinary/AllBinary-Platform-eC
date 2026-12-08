@@ -72,7 +72,7 @@ public:
    {
         this.myFontProcessor.process(graphics);
         graphics.drawString(this.LABEL, this.labelX, y, 0);
-        graphics.drawChars(this.value, 0, this.len, this.valueX, y, 0);
+        graphics.drawChars((void *)(this.value), 0, this.len, this.valueX, y, 0);
    }
    virtual void update(uint16 * value, int len)
    {

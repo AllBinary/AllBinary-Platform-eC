@@ -100,8 +100,8 @@ public:
             charArray2 = this.baseRefreshHelperCharArray[index + 1];
             size2 = JR_len(charArray);
             size3 = JR_len(charArray2);
-            graphics.drawChars(charArray, 0, size2, 0, this.yArray[index], 0);
-            graphics.drawChars(charArray2, 0, size3, size2 * this.defaultStringWidth, this.yArray[index + 1], 0);
+            graphics.drawChars((void *)(charArray), 0, size2, 0, this.yArray[index], 0);
+            graphics.drawChars((void *)(charArray2), 0, size3, size2 * this.defaultStringWidth, this.yArray[index + 1], 0);
         } }
    }
 };

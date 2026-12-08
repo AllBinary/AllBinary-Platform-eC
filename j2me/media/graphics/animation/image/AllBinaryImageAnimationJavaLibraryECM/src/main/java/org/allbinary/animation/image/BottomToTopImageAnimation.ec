@@ -43,7 +43,7 @@ public:
    BottomToTopImageAnimation jinit_BottomToTopImageAnimation_2(Image image, AnimationBehavior animationBehavior)
    {
       {
-        jinit_ImageSegmentAnimation_3(image, PrimitiveIntUtil_getArrayInstance(), animationBehavior);
+        jinit_ImageSegmentAnimation_3(image, (void *)(PrimitiveIntUtil_getArrayInstance()), animationBehavior);
         jfields_BottomToTopImageAnimation();
         this.setFrame(this.getSize() - 1);
       }

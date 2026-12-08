@@ -50,7 +50,7 @@ public:
    ColorCompositeSpriteIndexedAnimationFactory jinit_ColorCompositeSpriteIndexedAnimationFactory_5(Image image, BasicColor * basicColorArray, int width, int height, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), width, height, 0, 0, animationBehaviorFactory);
         jfields_ColorCompositeSpriteIndexedAnimationFactory();
         this.basicColorArray = basicColorArray;
       }
@@ -60,7 +60,7 @@ public:
    {
         Sprite sprite;
         sprite = this.animationFactorySpriteScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
-        return (SpriteIndexedAnimation { }).jinit_SpriteIndexedAnimation_4(sprite, this.getImage(), this.basicColorArray, this.animationBehaviorFactory.getOrCreateInstance());
+        return (SpriteIndexedAnimation { }).jinit_SpriteIndexedAnimation_4(sprite, this.getImage(), (void *)(this.basicColorArray), this.animationBehaviorFactory.getOrCreateInstance());
    }
    virtual Animation getInstanceAnimation(Animation animationInterface)
    {

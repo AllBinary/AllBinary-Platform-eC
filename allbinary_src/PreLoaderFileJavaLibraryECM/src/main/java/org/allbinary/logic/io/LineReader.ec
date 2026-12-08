@@ -58,8 +58,8 @@ public:
             bytes = ((char *) JR_newArray(sizeof(char), 100000));
             this.fileName = fileName;
             this.idFile = (AbFileInputStream { }).jinit_AbFileInputStream_1(fileName);
-            this.idFile.read(bytes);
-            this.string = JString_fromBytes(bytes, 0, JR_len(bytes));
+            this.idFile.read((void *)(bytes));
+            this.string = JString_fromBytes((void *)(bytes), 0, JR_len((void *)(bytes)));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

@@ -38,7 +38,7 @@ public:
    {
         InputAutomationGenericModuleServiceFactory inputAutomationGenericModuleServiceFactory;
         inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory_getInstance();
-        this.setInputAutomationModuleInterface(inputAutomationGenericModuleServiceFactory.getInputAutomationModuleInterfaceArray());
+        this.setInputAutomationModuleInterface((void *)(inputAutomationGenericModuleServiceFactory.getInputAutomationModuleInterfaceArray()));
         this.setServiceFactory(inputAutomationGenericModuleServiceFactory);
    }
 };

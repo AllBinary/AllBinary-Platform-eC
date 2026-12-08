@@ -45,12 +45,14 @@ void ParamsUtil_jclinit()
 
 JString ParamsUtil_viewParams(JClass * params)
 {
+      JClass jtemp1;
         if (params != null) {
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             { int index; for (index = 0; index < JR_len(params); index++) {
                 stringBuffer.append(JR_lit(" "));
-                stringBuffer.append(params[index].getName());
+                jtemp1 = params[index];
+                stringBuffer.append(jtemp1.getName());
             } }
             return stringBuffer.toString();
         } else {

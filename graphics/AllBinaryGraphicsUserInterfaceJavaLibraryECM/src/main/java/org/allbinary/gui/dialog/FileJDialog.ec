@@ -110,7 +110,7 @@ public:
         jtemp14 = this.getJFileChooser1();
         if (evt.getActionCommand() == jtemp14.APPROVE_SELECTION) {
             if (files != null && JR_len(files) > 0) {
-                ((void (*)(void *, void *))JR_method(this.finishedListenerInterface, "onFiles"))(this.finishedListenerInterface, files);
+                ((void (*)(void *, void *))JR_method(this.finishedListenerInterface, "onFiles"))(this.finishedListenerInterface, (void *)(files));
             }
         }
    }

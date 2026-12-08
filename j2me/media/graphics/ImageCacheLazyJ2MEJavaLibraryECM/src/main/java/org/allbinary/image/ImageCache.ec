@@ -290,7 +290,7 @@ public:
                 key = image.getName();
                 image2 = this.creatImage(key);
                 if (image2.isReady()) {
-                    this.init(image, image2);
+                    this.init_2(image, image2);
                     return true;
                 } else {
                     image.setImage(image2.getImage());
@@ -299,7 +299,7 @@ public:
         }
         return false;
    }
-   virtual void init(Image image, Image image2)
+   virtual void init_2(Image image, Image image2)
    {
         image.init(image2.getImage());
    }
@@ -334,6 +334,7 @@ public:
                     this.heights[this.nextIndex] = height;
                     this.nextIndex++;
                 }
+                
                 this.listOfList[foundIndex].add(image);
             }
         }
@@ -341,10 +342,10 @@ public:
    }
    virtual Image getWithKey(JObject key)
    {
-      StringMaker jtemp2;
       StringMaker jtemp3;
       StringMaker jtemp4;
-      StringUtil jtemp5;
+      StringMaker jtemp5;
+      StringUtil jtemp6;
         Image image;
         image = this.getImage(key);
         if (image == (NullImage_jclinit(), NullImage_NULL_IMAGE)) {
@@ -362,11 +363,11 @@ public:
                 if (JR_isA(jcaught2, class(Exception))) {
                 Exception e = (Exception)jcaught2;
                 this.logUtil.put(JR_lit("Exception: Trying Again After GC"), this, this.commonStrings.GET, e);
-                jtemp5 = StringUtil_getInstance();
-                jtemp4 = (StringMaker { }).jinit_StringMaker_0();
-                jtemp3 = jtemp4.append(JR_lit("InputStream: "));
-                jtemp2 = jtemp3.append(jtemp5.toString1(inputStream));
-                this.logUtil.putF(jtemp2.toString(), this, this.commonStrings.GET);
+                jtemp6 = StringUtil_getInstance();
+                jtemp5 = (StringMaker { }).jinit_StringMaker_0();
+                jtemp4 = jtemp5.append(JR_lit("InputStream: "));
+                jtemp3 = jtemp4.append(jtemp6.toString1(inputStream));
+                this.logUtil.putF(jtemp3.toString(), this, this.commonStrings.GET);
                 this.tsUtil.gc();
                 this.tsUtil.gc();
                 this.logUtil.putF(Memory_getInfo(), this, this.commonStrings.GET);
@@ -383,10 +384,10 @@ public:
    }
    virtual int getIndex(JObject key)
    {
-      StringMaker jtemp6;
       StringMaker jtemp7;
       StringMaker jtemp8;
-      StringUtil jtemp9;
+      StringMaker jtemp9;
+      StringUtil jtemp10;
         GDResources gdResources;
         JString * resourceStringArray;
         int size;
@@ -398,11 +399,11 @@ public:
                 return index;
             }
         } }
-        jtemp9 = StringUtil_getInstance();
-        jtemp8 = (StringMaker { }).jinit_StringMaker_0();
-        jtemp7 = jtemp8.append(JR_lit("unable to find key: "));
-        jtemp6 = jtemp7.append(jtemp9.toString1(key));
-        this.logUtil.putF(jtemp6.toString(), this, this.commonStrings.RUN);
+        jtemp10 = StringUtil_getInstance();
+        jtemp9 = (StringMaker { }).jinit_StringMaker_0();
+        jtemp8 = jtemp9.append(JR_lit("unable to find key: "));
+        jtemp7 = jtemp8.append(jtemp10.toString1(key));
+        this.logUtil.putF(jtemp7.toString(), this, this.commonStrings.RUN);
         JR_throw((RuntimeException { }).jinit_RuntimeException_0());
    }
    virtual Image createImageFromInputStream(JObject key, InputStream inputStream)

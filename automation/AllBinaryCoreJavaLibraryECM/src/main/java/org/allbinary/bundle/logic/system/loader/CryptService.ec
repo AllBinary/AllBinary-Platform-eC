@@ -76,7 +76,7 @@ public:
             jtemp3 = AbKeys_getInstance();
             key = jtemp3.getKey(abeClientInformation, name);
             decrypted = this.abCryptUtil.decrypt(inputStream, key);
-            { InputStream jreturnValue = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(decrypted); JR_pop(&jtry1); return jreturnValue; }
+            { InputStream jreturnValue = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(decrypted)); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

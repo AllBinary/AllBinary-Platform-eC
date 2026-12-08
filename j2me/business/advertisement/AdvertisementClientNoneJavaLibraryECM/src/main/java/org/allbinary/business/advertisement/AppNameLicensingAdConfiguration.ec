@@ -22,7 +22,7 @@ public:
         jtemp1 = StringUtil_getInstance();
         jtemp2 = StringUtil_getInstance();
         jtemp3 = StringUtil_getInstance();
-        jinit_AdConfiguration_1(((JObject *) JR_arrayOfRef(3, jtemp1.EMPTY_STRING, jtemp2.EMPTY_STRING, jtemp3.EMPTY_STRING)));
+        jinit_AdConfiguration_1((void *)(((JObject *) JR_arrayOfRef(3, jtemp1.EMPTY_STRING, jtemp2.EMPTY_STRING, jtemp3.EMPTY_STRING))));
       }
       return this;
    }

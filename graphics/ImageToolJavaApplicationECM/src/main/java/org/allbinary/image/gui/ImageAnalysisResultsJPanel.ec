@@ -110,7 +110,7 @@ public:
         this.totalPixelsJTextField.setEditable(false);
         this.matchingPixelsJTextField.setEditable(false);
         jtemp1 = CommonPhoneStrings_getInstance();
-        this.jComboBox1.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(((JString *) JR_arrayOfRef(1, jtemp1.ONE))));
+        this.jComboBox1.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(((JString *) JR_arrayOfRef(1, jtemp1.ONE)))));
         this.jComboBox1.setEnabled(false);
         this.jLabel4.setText(JR_lit("Image:"));
         this.jLabel5.setText(JR_lit("Average Red:"));

@@ -49,18 +49,20 @@ public:
    }
    virtual Animation getInstance1(int instanceId)
    {
+      JObject jtemp1;
         int size;
         IndexedAnimation * animationInterfaceArray;
         size = JR_len(this.basicAnimationInterfaceFactoryInterfaceArray);
         animationInterfaceArray = ((IndexedAnimation *) JR_newArray(sizeof(IndexedAnimation), size));
         { int index; for (index = 0; index < size; index++) {
-            animationInterfaceArray[index] = ((IndexedAnimation)(((Animation)((void * (*)(void *, int))JR_method(this.basicAnimationInterfaceFactoryInterfaceArray[index], "getInstance1"))(this.basicAnimationInterfaceFactoryInterfaceArray[index], instanceId))));
+            jtemp1 = this.basicAnimationInterfaceFactoryInterfaceArray[index];
+            animationInterfaceArray[index] = ((IndexedAnimation)(((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, instanceId))));
         } }
-        return this.getOrCreate(animationInterfaceArray);
+        return this.getOrCreate((void *)(animationInterfaceArray));
    }
    virtual Animation getOrCreate(IndexedAnimation * animationInterfaceArray)
    {
-        return (SimultaneousCompoundIndexAnimation { }).jinit_SimultaneousCompoundIndexAnimation_2(animationInterfaceArray, this.animationBehaviorFactory.getOrCreateInstance());
+        return (SimultaneousCompoundIndexAnimation { }).jinit_SimultaneousCompoundIndexAnimation_2((void *)(animationInterfaceArray), this.animationBehaviorFactory.getOrCreateInstance());
    }
    virtual JObject * getBasicAnimationInterfaceFactoryInterfaceArray()
    {

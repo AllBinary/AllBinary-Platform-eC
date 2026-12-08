@@ -56,7 +56,7 @@ public:
    }
    virtual int * * * getInstance1(VectorInfo vectorRotationInfo)
    {
-        return this.getInstanceFrames(vectorRotationInfo.getWidth(), vectorRotationInfo.getHeight(), vectorRotationInfo.getPoints(), vectorRotationInfo.getTotalFrames());
+        return this.getInstanceFrames(vectorRotationInfo.getWidth(), vectorRotationInfo.getHeight(), (void *)(vectorRotationInfo.getPoints()), vectorRotationInfo.getTotalFrames());
    }
    virtual int * * * getInstanceFrames(int width, int height, int * * points, int frames)
    {

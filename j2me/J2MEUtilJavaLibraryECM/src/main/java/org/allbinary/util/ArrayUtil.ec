@@ -30,69 +30,69 @@ public:
    }
    virtual JObject * copyOf(JObject * original, int newLength)
    {
-        return this.copyOfType(original, newLength, JR_arrayClass(original));
+        return this.copyOfType((void *)(original), newLength, JR_arrayClass(original));
    }
    virtual JObject * copyOfType(JObject * original, int newLength, JClass newType)
    {
         JObject * copy;
         copy = ((JObject *) JR_newArray(sizeof(JObject), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual char * copyOfbyte(char * original, int newLength)
    {
         char * copy;
         copy = ((char *) JR_newArray(sizeof(char), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual short * copyOfshort(short * original, int newLength)
    {
         short * copy;
         copy = ((short *) JR_newArray(sizeof(short), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual int * copyOfint(int * original, int newLength)
    {
         int * copy;
         copy = ((int *) JR_newArray(sizeof(int), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual int64 * copyOflong(int64 * original, int newLength)
    {
         int64 * copy;
         copy = ((int64 *) JR_newArray(sizeof(int64), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual uint16 * copyOfchar(uint16 * original, int newLength)
    {
         uint16 * copy;
         copy = ((uint16 *) JR_newArray(sizeof(uint16), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual float * copyOffloat(float * original, int newLength)
    {
         float * copy;
         copy = ((float *) JR_newArray(sizeof(float), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual double * copyOfdouble(double * original, int newLength)
    {
         double * copy;
         copy = ((double *) JR_newArray(sizeof(double), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual bool * copyOfboolean(bool * original, int newLength)
    {
         bool * copy;
         copy = ((bool *) JR_newArray(sizeof(bool), newLength));
-        JR_arraycopy(original, 0, copy, 0, this.mathUtil.min(JR_len(original), newLength));
+        JR_arraycopy((void *)(original), 0, (void *)(copy), 0, this.mathUtil.min(JR_len(original), newLength));
         return copy;
    }
    virtual void reverse(int * intArray)

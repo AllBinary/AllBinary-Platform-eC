@@ -87,6 +87,7 @@ public:
    }
    virtual void load(JObject abeClientInformation)
    {
+      Integer jtemp3;
         CommonStrings commonStrings;
         commonStrings = CommonStrings_getInstance();
         {
@@ -109,8 +110,8 @@ public:
                 hashtable = keyValuePersistance.get_(0);
                 anyType = ((JObject)(this.SCALE.getName()));
                 value = ((JString)(hashtable.get_(anyType)));
-                
-                this.SCALE.setValue(smallIntegerSingletonFactory.getAt(Integer_valueOfString(value).intValue()));
+                jtemp3 = Integer_valueOfString(value);
+                this.SCALE.setValue(smallIntegerSingletonFactory.getAt(jtemp3.intValue()));
             } else {
                 this.logUtil.putF(JR_lit("No Game Configuration To Load"), this, commonStrings.LOAD);
             }

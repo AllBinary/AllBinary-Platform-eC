@@ -186,7 +186,9 @@ public:
    }
    virtual JString isSubsetOfEntry(JString key, JString value, HashMap columnsAndValues)
    {
-      LogConfigTypeFactory jtemp8;
+      JObject jtemp6;
+      JObject jtemp8;
+      LogConfigTypeFactory jtemp10;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.SELECT);
@@ -202,13 +204,14 @@ public:
             JString columnName;
             JString field;
             
-            keyArray = columnsAndValues.keySet().toArray();
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(columnsAndValues.keySet(), "toArray"))(columnsAndValues.keySet()));
             size = JR_len(keyArray);
             stringBuffer.append(this.commonSeps.SPACE);
             stringBuffer.append(key);
             { int i; for (i = 0; i < size; i++) {
                 stringBuffer.append(this.commonSeps.SPACE);
-                stringBuffer.append(keyArray[i].toString());
+                jtemp6 = keyArray[i];
+                stringBuffer.append(jtemp6.toString());
             } }
             stringBuffer.append(this.sqlStrings.FROM);
             stringBuffer.append(this.getTableName());
@@ -225,10 +228,11 @@ public:
                 JObject * keyArray2;
                 int size2;
                 
-                keyArray2 = columnsAndValues.keySet().toArray();
+                keyArray2 = ((JObject *)((void * (*)(void *))JR_method(columnsAndValues.keySet(), "toArray"))(columnsAndValues.keySet()));
                 size2 = JR_len(keyArray2);
                 { int i; for (i = 0; i < size2; i++) {
-                    columnName = keyArray2[i].toString();
+                    jtemp8 = keyArray2[i];
+                    columnName = jtemp8.toString();
                     
                     field = rset.getObject(columnName).toString();
                     if (field.compareTo(((JString)(columnsAndValues.get_(columnName)))) != 0) {
@@ -248,8 +252,8 @@ public:
             Exception e = (Exception)jcaught3;
             JString sqlStatement;
             sqlStatement = stringBuffer.toString();
-            jtemp8 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp8.SQLLOGGINGERROR)) {
+            jtemp10 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp10.SQLLOGGINGERROR)) {
                 this.logUtil.put(JR_concat(JR_ofObject(this.FAILED_SQL_STATEMENT), JR_ofString(sqlStatement)), this, this.METHOD_IS_SUBSET_OF_ENTRY, e);
             }
             return JR_concat(JR_ofObject(this.FAILED_SQL_STATEMENT), JR_ofString(sqlStatement));

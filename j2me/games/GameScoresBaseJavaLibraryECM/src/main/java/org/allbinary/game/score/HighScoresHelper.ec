@@ -45,7 +45,7 @@ public:
    }
    virtual void setHighScoresArray(HighScores * highScoresArrayP)
    {
-        HighScoresHelperBase::setHighScoresArray(highScoresArrayP);
+        HighScoresHelperBase::setHighScoresArray((void *)(highScoresArrayP));
         this.circularIndexUtil.setSize(JR_len(this.highScoresArrayP));
    }
    virtual HighScores getNextHighScores()

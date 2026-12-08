@@ -59,7 +59,8 @@ public:
    }
    virtual Boolean visit(JObject osgiServiceInterface)
    {
-      InputRobotFactory jtemp1;
+      JObject jtemp1;
+      InputRobotFactory jtemp2;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -71,9 +72,10 @@ public:
             inputAutomationRobotServiceInterface = ((JObject)(osgiServiceInterface));
             inputRobotInterfaceArray = ((JObject *)((void * (*)(void *))JR_method(inputAutomationRobotServiceInterface, "getInputRobotInterfaceArray"))(inputAutomationRobotServiceInterface));
             { int index; for (index = 0; index < JR_len(inputRobotInterfaceArray); index++) {
-                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Adding: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(inputRobotInterfaceArray[index], "getName"))(inputRobotInterfaceArray[index])))), this, JR_lit("visit"));
-                jtemp1 = InputRobotFactory_getInstance();
-                jtemp1.add(inputRobotInterfaceArray[index]);
+                jtemp1 = inputRobotInterfaceArray[index];
+                this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Adding: ")), JR_ofString(((JString)((void * (*)(void *))JR_method(jtemp1, "getName"))(jtemp1)))), this, JR_lit("visit"));
+                jtemp2 = InputRobotFactory_getInstance();
+                jtemp2.add(inputRobotInterfaceArray[index]);
             } }
             { Boolean jreturnValue = true; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);

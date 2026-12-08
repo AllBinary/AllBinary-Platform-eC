@@ -63,9 +63,9 @@ public:
    virtual Animation getInstance1(int instanceId)
    {
         if (this.dx != 0 || this.dy != 0) {
-            return (AdjustedImageArrayAnimation { }).jinit_AdjustedImageArrayAnimation_4(this.imageArray, this.dx, this.dy, this.animationBehaviorFactory.getOrCreateInstance());
+            return (AdjustedImageArrayAnimation { }).jinit_AdjustedImageArrayAnimation_4((void *)(this.imageArray), this.dx, this.dy, this.animationBehaviorFactory.getOrCreateInstance());
         } else {
-            return (ImageArrayAnimation { }).jinit_ImageArrayAnimation_2(this.imageArray, AnimationBehavior_getInstance());
+            return (ImageArrayAnimation { }).jinit_ImageArrayAnimation_2((void *)(this.imageArray), AnimationBehavior_getInstance());
         }
    }
    virtual void setInitialScale(ScaleProperties scaleProperties)

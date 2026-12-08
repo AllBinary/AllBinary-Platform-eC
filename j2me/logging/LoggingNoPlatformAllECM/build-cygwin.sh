@@ -70,7 +70,51 @@ done
 if [ -d "$dependency_dir/src" ]; then
     find "$dependency_dir/src" -maxdepth 1 -type f -name '*.ec' -exec cp -t "$flat/" {} +
 fi
-# The project: one file per class name
+# A file more dependency modules have (all dependency jars are unpacked into one folder, so a class of a platform variant
+# and of a No*/Null*/None* stub or of TempBase and J2MEOnly is only told apart under modules/<artifactId>): the one of a
+# module that is not a stub, else the one with more members (a superset satisfies code written against the smaller one),
+# as GNU Awk and Goose
+if [ -d "$dependency_dir/modules" ]; then
+    perl -e '
+        use strict;
+        my ($modules, $target) = @ARGV;
+        my %candidates;
+        opendir(my $dir, $modules) or exit 0;
+        my @names = sort grep { !/^\./ && -d "$modules/$_" } readdir($dir);
+        closedir($dir);
+        for my $module (@names) {
+            opendir(my $sub, "$modules/$module") or next;
+            push @{$candidates{$_}}, $module for grep { /\.ec$/ } readdir($sub);
+            closedir($sub);
+        }
+        sub stub { return $_[0] =~ /^(No|Null|None)[A-Z]/ ? 1 : 0; }
+        sub members {
+            my ($file) = @_;
+            open(my $in, "<", $file) or return 0;
+            my $count = 0;
+            while (my $line = <$in>) { $count++ if $line =~ /^(   (virtual )?)?[A-Za-z_][A-Za-z0-9_ *]* [A-Za-z_][A-Za-z0-9_]*\(/; }
+            close($in);
+            return $count;
+        }
+        for my $name (sort keys %candidates) {
+            my @list = @{$candidates{$name}};
+            next if @list < 2;
+            my $best = $list[0];
+            for my $module (@list[1..$#list]) {
+                my ($a, $b) = (stub($best), stub($module));
+                if ($a != $b) {
+                    $best = $module if $a;
+                } elsif (members("$modules/$module/$name") > members("$modules/$best/$name")) {
+                    $best = $module;
+                }
+            }
+            print "eC duplicate file $name: using $best (of @list)\n";
+            system("cp", "$modules/$best/$name", "$target/$name");
+        }
+    ' "$dependency_dir/modules" "$flat"
+fi
+# The project: one file per class name (also under modules/<artifactId> for the dependent projects)
+mkdir -p "$output_dir/modules/$artifact"
 project_list="$object_dir/project.txt"
 : > "$project_list"
 while IFS= read -r -d '' file; do
@@ -81,6 +125,7 @@ while IFS= read -r -d '' file; do
     echo "$name" >> "$project_list"
     cp "$file" "$flat/$name"
     cp "$file" "$output_dir/src/$name"
+    cp "$file" "$output_dir/modules/$artifact/$name"
 done < <(find "$source_dir" -type f -name '*.ec' -print0 | sort -z)
 project_count="$(wc -l < "$project_list")"
 echo "eC sources: $project_count project, $(ls "$flat" | grep -c '\.ec$') with the runtime and dependencies"

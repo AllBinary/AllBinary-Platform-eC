@@ -91,10 +91,12 @@ public:
    }
    virtual JString getString(int index)
    {
+      Long jtemp1;
         int i;
         i = index + this.NEGATIVE_MAX;
         if (this.STRING_ARRAY[i] == null) {
-            this.STRING_ARRAY[i] = this.INTEGER_ARRAY[i].toString();
+            jtemp1 = this.INTEGER_ARRAY[i];
+            this.STRING_ARRAY[i] = jtemp1.toString();
         }
         return this.STRING_ARRAY[i];
    }

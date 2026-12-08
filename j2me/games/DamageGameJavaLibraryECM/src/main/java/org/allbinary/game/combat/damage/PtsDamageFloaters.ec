@@ -118,7 +118,7 @@ void PtsDamageFloaters_jclinit()
     jtemp3 = BasicColorFactory_getInstance();
     jtemp4 = BasicColorFactory_getInstance();
     
-   PtsDamageFloaters_basicColorArrayIndexer = (BasicColorArrayIndexer { }).jinit_BasicColorArrayIndexer_1(((BasicColor *) JR_arrayOfRef(4, jtemp1.WHITE, jtemp2.RED, jtemp3.YELLOW, jtemp4.BLUE)));
+   PtsDamageFloaters_basicColorArrayIndexer = (BasicColorArrayIndexer { }).jinit_BasicColorArrayIndexer_1((void *)(((BasicColor *) JR_arrayOfRef(4, jtemp1.WHITE, jtemp2.RED, jtemp3.YELLOW, jtemp4.BLUE))));
 }
 
 

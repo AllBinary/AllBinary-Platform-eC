@@ -54,7 +54,7 @@ public:
       }
       return this;
    }
-   virtual void visit_3_SimpleWeightedGraphBasicArrayListBasicArrayList(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
+   virtual void visit_3(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
    {
         this.fixStart(graph, startPathFindingNodeList);
         this.fixEnd(graph, endPathFindingNodeList);
@@ -176,7 +176,7 @@ public:
             }
         } }
    }
-   virtual bool isValid_1_GraphPath(GraphPath graphPath)
+   virtual bool isValid(GraphPath graphPath)
    {
       BasicArrayList jtemp4;
         jtemp4 = graphPath.getEdgeList();

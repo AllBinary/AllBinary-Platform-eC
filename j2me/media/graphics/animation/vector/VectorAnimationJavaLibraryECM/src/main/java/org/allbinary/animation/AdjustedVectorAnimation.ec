@@ -34,7 +34,7 @@ public:
    AdjustedVectorAnimation jinit_AdjustedVectorAnimation_5(int * * * currentPoints, BasicColor basicColor, int dx, int dy, AnimationBehavior animationBehavior)
    {
       {
-        jinit_VectorAnimation_3(currentPoints, basicColor, animationBehavior);
+        jinit_VectorAnimation_3((void *)(currentPoints), basicColor, animationBehavior);
         this.dx = dx;
         this.dy = dy;
       }

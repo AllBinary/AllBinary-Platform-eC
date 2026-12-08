@@ -93,14 +93,14 @@ public:
             dataOutputStream = jtemp2.getInstance2(this.filePath, this.INITFILENAME);
             jtemp3 = (WeakCrypt { }).jinit_WeakCrypt_1(1);
             licenseIdCrypted = tsUtil.getByteArray(jtemp3.encrypt(initData.getLicenseId()));
-            dataOutputStream.writeUTF(DatabaseEncoder_encode(licenseIdCrypted));
+            dataOutputStream.writeUTF(DatabaseEncoder_encode((void *)(licenseIdCrypted)));
             numberOfLicenseServers = initData.getNumberOfServers();
             dataOutputStream.writeInt(numberOfLicenseServers);
             licenseServerCrypted = null;
             { int index; for (index = 0; index < numberOfLicenseServers; index++) {
                 jtemp4 = (WeakCrypt { }).jinit_WeakCrypt_1(3);
                 licenseServerCrypted = tsUtil.getByteArray(jtemp4.encrypt(initData.getServer(index)));
-                dataOutputStream.writeUTF(DatabaseEncoder_encode(licenseServerCrypted));
+                dataOutputStream.writeUTF(DatabaseEncoder_encode((void *)(licenseServerCrypted)));
             } }
             JR_pop(&jtry1);
             } else {
@@ -157,7 +157,7 @@ public:
                 iData = (AbDataInputStream { }).jinit_AbDataInputStream_1(iFile);
                 initInfo = (LicenseInitInfo { }).jinit_LicenseInitInfo_0();
                 decodedByteArray = DatabaseEncoder_decode(iData.readUTF());
-                licenseIdDecoded = JString_fromBytes(decodedByteArray, 0, JR_len(decodedByteArray));
+                licenseIdDecoded = JString_fromBytes((void *)(decodedByteArray), 0, JR_len((void *)(decodedByteArray)));
                 jtemp7 = (WeakCrypt { }).jinit_WeakCrypt_1(1);
                 initInfo.setLicenseId(jtemp7.decrypt(licenseIdDecoded));
                 numberOfLicenseServers = iData.readInt();
@@ -169,7 +169,7 @@ public:
                 licenseServerDecoded = null;
                 { int index; for (index = 0; index < numberOfLicenseServers; index++) {
                     decodedByteArray = DatabaseEncoder_decode(iData.readUTF());
-                    licenseServerDecoded = JString_fromBytes(decodedByteArray, 0, JR_len(decodedByteArray));
+                    licenseServerDecoded = JString_fromBytes((void *)(decodedByteArray), 0, JR_len((void *)(decodedByteArray)));
                     jtemp12 = (WeakCrypt { }).jinit_WeakCrypt_1(3);
                     initInfo.setServer(jtemp12.decrypt(licenseServerDecoded), index);
                     this.logUtil.putF(JR_concat(JR_ofString(NEXT_FILE), JR_ofString(initInfo.getServer(index))), this, METHOD_NAME);

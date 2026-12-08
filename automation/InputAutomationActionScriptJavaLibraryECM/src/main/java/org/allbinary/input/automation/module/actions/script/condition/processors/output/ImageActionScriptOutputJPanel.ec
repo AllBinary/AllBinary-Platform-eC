@@ -95,7 +95,7 @@ public:
             jtemp1 = index; index++;
             selectedArray[jtemp1] = imageType.getIndex();
         } }
-        this.itemTypesJList.setSelectedIndices(selectedArray);
+        this.itemTypesJList.setSelectedIndices((void *)(selectedArray));
         if (((bool (*)(void *))JR_method(this.capturedImageActionScriptOutputInterface, "isSaved"))(this.capturedImageActionScriptOutputInterface)) {
             this.saveJCheckBox.setSelected(true);
         }
@@ -109,7 +109,7 @@ public:
         JObject * anyType;
         ImageTypes imageTypes;
         anyType = this.itemTypesJList.getSelectedValues();
-        imageTypes = ImageTypes_valueOf(anyType);
+        imageTypes = ImageTypes_valueOf((void *)(anyType));
         ((void (*)(void *, void *))JR_method(this.capturedImageActionScriptOutputInterface, "setImageTypes"))(this.capturedImageActionScriptOutputInterface, imageTypes);
         if (this.saveJCheckBox.isSelected()) {
             ((void (*)(void *, bool))JR_method(this.capturedImageActionScriptOutputInterface, "setSaved"))(this.capturedImageActionScriptOutputInterface, true);

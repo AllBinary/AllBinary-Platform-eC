@@ -87,7 +87,7 @@ public:
         int currentMiddleX;
         int currentMiddleY;
         
-        graphicItemArray = hashMap.keySet().toArray();
+        graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(hashMap.keySet(), "toArray"))(hashMap.keySet()));
         size = JR_len(graphicItemArray);
         { int index; for (index = 0; index < size; index++) {
             JObject item;
@@ -140,7 +140,7 @@ public:
         jtemp12 = jtemp13.appendint(this.dy);
         this.logUtil.putF(jtemp12.toString(), this, this.commonStrings.GET_INSTANCE);
         
-        graphicItemArray = hashMap.keySet().toArray();
+        graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(hashMap.keySet(), "toArray"))(hashMap.keySet()));
         size = JR_len(graphicItemArray);
         { int index; for (index = 0; index < size; index++) {
             JObject item;

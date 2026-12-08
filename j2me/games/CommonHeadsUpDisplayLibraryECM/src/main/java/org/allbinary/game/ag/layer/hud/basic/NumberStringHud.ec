@@ -97,7 +97,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        BasicHud::paintDX(graphics, this.PREPEND_STRING, 0, JR_len(this.PREPEND_STRING), this.valueString, 0, this.valueTotalDigits, this.offset);
+        BasicHud::paintDX(graphics, (void *)(this.PREPEND_STRING), 0, JR_len(this.PREPEND_STRING), (void *)(this.valueString), 0, this.valueTotalDigits, this.offset);
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
@@ -111,8 +111,8 @@ public:
         charArray2 = this.valueString;
         len2 = this.valueTotalDigits;
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP());
-        graphics.drawChars(charArray, 0, len, x, y, 0);
-        graphics.drawChars(charArray2, 0, len2, x - this.offset, y, 0);
+        graphics.drawChars((void *)(charArray), 0, len, x, y, 0);
+        graphics.drawChars((void *)(charArray2), 0, len2, x - this.offset, y, 0);
    }
    virtual void paintThreed(Graphics graphics)
    {

@@ -103,7 +103,7 @@ public:
                 }
             } }
             objectArray = ((JObject *)(unsortedCustomizerViewVector.toArray()));
-            Arrays_sort(objectArray, (StringComparator { }).jinit_StringComparator_0());
+            Arrays_sort((void *)(objectArray), (StringComparator { }).jinit_StringComparator_0());
             { int index; for (index = 0; index < JR_len(objectArray); index++) {
                 JString viewName;
                 Node viewNameNode;

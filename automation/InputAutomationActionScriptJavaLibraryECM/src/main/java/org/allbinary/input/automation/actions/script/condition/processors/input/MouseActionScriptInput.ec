@@ -59,6 +59,7 @@ public:
    }
    MouseActionScriptInput jinit_MouseActionScriptInput_1(Node node)
    {
+      Integer jtemp3;
       {
         Node actionNode;
         jinit_BasicProfileActionScriptInput_2((MouseActionScriptInput_jclinit(), MouseActionScriptInput_NAME), node);
@@ -76,8 +77,8 @@ public:
                 if (childNode.getNodeName().compareTo((MouseActionScriptInputData_jclinit(), MouseActionScriptInputData_BUTTONS)) == 0) {
                     JString buttons;
                     buttons = DomNodeHelper_getTextNodeValue_1(childNode);
-                    
-                    this.setButtonClicks(Integer_valueOfString(buttons).intValue());
+                    jtemp3 = Integer_valueOfString(buttons);
+                    this.setButtonClicks(jtemp3.intValue());
                 } else if (childNode.getNodeName().compareTo((MouseActionScriptInputData_jclinit(), MouseActionScriptInputData_MOVE)) == 0) {
                     Node mouseXNode;
                     JString mouseXString;

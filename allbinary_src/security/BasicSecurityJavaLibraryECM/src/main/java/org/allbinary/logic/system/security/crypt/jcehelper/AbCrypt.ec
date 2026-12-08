@@ -96,11 +96,11 @@ public:
             }
             key = this.tsUtil.getByteArray(keyAsString);
             jtemp1 = KeySpecFactory_getInstance();
-            keySpec = jtemp1.getInstance2(this.algorithm, key);
+            keySpec = jtemp1.getInstance2(this.algorithm, (void *)(key));
             keyFactory = SecretKeyFactory_getInstance1(this.algorithm);
             secretKey = keyFactory.generateSecret(keySpec);
             cipher = Cipher_getInstance1(this.algorithm);
-            this.secretComposite = (SecretComposite { }).jinit_SecretComposite_3(secretKey, cipher, key);
+            this.secretComposite = (SecretComposite { }).jinit_SecretComposite_3(secretKey, cipher, (void *)(key));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -121,7 +121,7 @@ public:
             Throwable jrethrow3 = null;
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
-            { char * jreturnValue = this.secretComposite.encrypt(array); JR_pop(&jtry3); return jreturnValue; }
+            { char * jreturnValue = this.secretComposite.encrypt((void *)(array)); JR_pop(&jtry3); return jreturnValue; }
             JR_pop(&jtry3);
             } else {
             Throwable jcaught3 = jtry3.exception;
@@ -144,7 +144,7 @@ public:
             Throwable jrethrow4 = null;
             JR_push(&jtry4);
             if (setjmp(jtry4.buf) == 0) {
-            { char * jreturnValue = this.secretComposite.decrypt(array); JR_pop(&jtry4); return jreturnValue; }
+            { char * jreturnValue = this.secretComposite.decrypt((void *)(array)); JR_pop(&jtry4); return jreturnValue; }
             JR_pop(&jtry4);
             } else {
             Throwable jcaught4 = jtry4.exception;

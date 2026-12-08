@@ -46,7 +46,7 @@ public:
         jfields_AllBinaryJ2METiledLayer();
         this.tiledLayerP = tiledLayer;
         this.debugColor = debugColor;
-        this.setCells(mapTwoDArray);
+        this.setCells((void *)(mapTwoDArray));
       }
       return this;
    }

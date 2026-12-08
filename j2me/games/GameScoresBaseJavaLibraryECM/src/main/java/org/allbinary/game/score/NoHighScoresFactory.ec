@@ -51,7 +51,7 @@ public:
    virtual void fetchHighScores(GameInfo gameInfo, JObject highScoresResultsListener)
    {
         this.logUtil.putF(JR_lit("Getting No HighScores"), this, JR_lit("fetchHighScores"));
-        ((void (*)(void *, void *))JR_method(highScoresResultsListener, "setHighScoresArray"))(highScoresResultsListener, this.NO_HIGH_SCORES);
+        ((void (*)(void *, void *))JR_method(highScoresResultsListener, "setHighScoresArray"))(highScoresResultsListener, (void *)(this.NO_HIGH_SCORES));
    }
    virtual JObject createHighScoresHelper()
    {

@@ -54,23 +54,29 @@ public:
    }
    virtual void removeAllListeners()
    {
+      DownGameKeyEventHandlerBase jtemp1;
         DownGameKeyEventHandlerBase::removeAllListeners();
         { int index; for (index = JR_len((DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)) - 1; index >= 0; index--) {
-            (DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)[index].removeAllListeners();
+            jtemp1 = (DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)[index];
+            jtemp1.removeAllListeners();
         } }
    }
    virtual void removeListenerSingleThreaded(JObject eventListenerInterface)
    {
+      DownGameKeyEventHandlerBase jtemp2;
         DownGameKeyEventHandlerBase::removeListenerSingleThreaded(eventListenerInterface);
         { int index; for (index = JR_len((DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)) - 1; index >= 0; index--) {
-            (DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)[index].removeListenerSingleThreaded(eventListenerInterface);
+            jtemp2 = (DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)[index];
+            jtemp2.removeListenerSingleThreaded(eventListenerInterface);
         } }
    }
    virtual void removeListener(JObject eventListenerInterface)
    {
+      DownGameKeyEventHandlerBase jtemp3;
         DownGameKeyEventHandlerBase::removeListener(eventListenerInterface);
         { int index; for (index = JR_len((DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)) - 1; index >= 0; index--) {
-            (DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)[index].removeListener(eventListenerInterface);
+            jtemp3 = (DownGameKeyEventHandler_jclinit(), DownGameKeyEventHandler_instanceArray)[index];
+            jtemp3.removeListener(eventListenerInterface);
         } }
    }
 };

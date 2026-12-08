@@ -46,7 +46,7 @@ public:
    }
    virtual Image createImageFromByteArray(char * imageData, int imageOffset, int imageLength)
    {
-        return Image_createImageFromByteArray(imageData, imageOffset, imageLength);
+        return Image_createImageFromByteArray((void *)(imageData), imageOffset, imageLength);
    }
    virtual Image createImageFromInputStream(InputStream inputStream)
    {

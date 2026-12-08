@@ -35,7 +35,7 @@ public:
    PlatformShaderComposite jinit_PlatformShaderComposite_7(JString requiresOpenGLVersion, Shader * shaderArray, CompositeShaderUpdater compositeShaderUpdater, ShaderInitializer shaderInitializer, ModelViewProjection modelViewProjection, OpenGLProcessor colorOpenGLProcessor, OpenGLProcessor vertexOpenGLProcessor)
    {
       {
-        jinit_ShaderComposite_8(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, NullOpenGLProcessorFactory_getInstance());
+        jinit_ShaderComposite_8(requiresOpenGLVersion, (void *)(shaderArray), compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, NullOpenGLProcessorFactory_getInstance());
       }
       return this;
    }

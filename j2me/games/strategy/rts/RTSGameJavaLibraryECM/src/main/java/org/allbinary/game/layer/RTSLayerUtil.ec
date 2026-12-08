@@ -222,13 +222,13 @@ public:
         jtemp10 = StdUtil_getInstance();
         hashtable = jtemp10.createHashtable();
         layerManager = (FakeLayerManager { }).jinit_FakeLayerManager_1((GameInfo_jclinit(), GameInfo_NONE));
-        layerManager.setGeographicMapInterface(((BasicGeographicMap *) JR_arrayOfRef(1, baseRaceTrackGeographicMap)));
+        layerManager.setGeographicMapInterface((void *)(((BasicGeographicMap *) JR_arrayOfRef(1, baseRaceTrackGeographicMap))));
         hashtable.put((AllBinaryGameLayerManager_jclinit(), AllBinaryGameLayerManager_ID), layerManager);
         jtemp11 = DirectionFactory_getInstance();
         jtemp12 = DirectionFactory_getInstance();
         hashtable.put(jtemp11.NAME, jtemp12.LEFT);
         jtemp13 = BasicGroupFactory_getInstance();
-        hashtable.put(this.groupCommonFactory.ID, jtemp13.NONE_ARRAY);
+        hashtable.put(this.groupCommonFactory.ID, (void *)(jtemp13.NONE_ARRAY));
         return hashtable;
    }
 };

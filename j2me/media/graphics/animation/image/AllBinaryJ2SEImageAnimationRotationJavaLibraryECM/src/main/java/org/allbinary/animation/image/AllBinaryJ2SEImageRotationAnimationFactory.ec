@@ -43,7 +43,7 @@ public:
    AllBinaryJ2SEImageRotationAnimationFactory jinit_AllBinaryJ2SEImageRotationAnimationFactory_6(Image image, int width, int height, short angleIncrement, AnimationBehaviorFactory animationBehaviorFactory, bool resizeCanvasForRotation)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), width, height, 0, 0, animationBehaviorFactory);
         this.angleIncrementP = angleIncrement;
         this.resizeCanvasForRotation = resizeCanvasForRotation;
       }

@@ -119,7 +119,9 @@ public:
    }
    virtual void init()
    {
-      ImageUtil jtemp1;
+      BufferedImage jtemp1;
+      BufferedImage jtemp2;
+      ImageUtil jtemp3;
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
@@ -139,13 +141,15 @@ public:
                 double oldRatio;
                 int newHeight;
                 BufferedImage iconBufferedImage;
-                width = bufferedImageArray[index].getWidth();
-                height = bufferedImageArray[index].getHeight();
+                jtemp1 = bufferedImageArray[index];
+                width = jtemp1.getWidth();
+                jtemp2 = bufferedImageArray[index];
+                height = jtemp2.getHeight();
                 newWidth = 52;
                 oldRatio = width / height;
                 newHeight = ((int) (((double) newWidth) / oldRatio));
-                jtemp1 = ImageUtil_getInstance();
-                iconBufferedImage = jtemp1.createBufferedImage_4(bufferedImageArray[index], newWidth, newHeight, true);
+                jtemp3 = ImageUtil_getInstance();
+                iconBufferedImage = jtemp3.createBufferedImage(bufferedImageArray[index], newWidth, newHeight, true);
                 this.icon[index] = (ImageIconUnique { }).jinit_ImageIconUnique_2(iconBufferedImage, index);
                 defaultListModel.addElement(this.icon[index]);
             } }
@@ -165,11 +169,11 @@ public:
    }
    void updateImage_0()
    {
-      ImageProcessorInput jtemp2;
-      ImageUtil jtemp4;
-      ImageUnifierCell jtemp5;
-      ImageUnifierCell jtemp6;
-      Double jtemp7;
+      ImageProcessorInput jtemp4;
+      ImageUtil jtemp6;
+      ImageUnifierCell jtemp7;
+      ImageUnifierCell jtemp8;
+      Double jtemp9;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -180,35 +184,35 @@ public:
             int totalImages;
             double averageRatio;
             JString averageRatioString;
-            jtemp2 = this.getImageProcessorInput();
-            bufferedImageArray = jtemp2.getBufferedImageArray();
+            jtemp4 = this.getImageProcessorInput();
+            bufferedImageArray = jtemp4.getBufferedImageArray();
             tempBufferedImageArray = ((BufferedImage *) JR_newArray(sizeof(BufferedImage), JR_len(bufferedImageArray)));
             { int index; for (index = 0; index < JR_len(bufferedImageArray); index++) {
                 ImageIconUnique indexedImageIcon;
                 BufferedImage bufferedImage;
                 
                 indexedImageIcon = ((ImageIconUnique)(this.imageJList.getModel().getElementAt(index)));
-                jtemp5 = this.imageUnifierProperties.getImageUnifierCell();
-                jtemp6 = this.imageUnifierProperties.getImageUnifierCell();
-                jtemp4 = ImageUtil_getInstance();
-                bufferedImage = jtemp4.createBufferedImage_4(bufferedImageArray[indexedImageIcon.getId()], jtemp5.getWidth(), jtemp6.getHeight(), false);
+                jtemp7 = this.imageUnifierProperties.getImageUnifierCell();
+                jtemp8 = this.imageUnifierProperties.getImageUnifierCell();
+                jtemp6 = ImageUtil_getInstance();
+                bufferedImage = jtemp6.createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], jtemp7.getWidth(), jtemp8.getHeight(), false);
                 tempBufferedImageArray[index] = bufferedImage;
             } }
             totalImages = this.imageUnifierProperties.getRows() * this.imageUnifierProperties.getColumns();
-            averageRatio = this.imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages);
-            jtemp7 = (Double { }).jinit_Double_1(averageRatio);
-            averageRatioString = jtemp7.toString();
+            averageRatio = this.imagesRatioUtil.getAverage((void *)(tempBufferedImageArray), totalImages);
+            jtemp9 = (Double { }).jinit_Double_1(averageRatio);
+            averageRatioString = jtemp9.toString();
             if (averageRatioString.length() > 4) {
                 averageRatioString = averageRatioString.substring_2(0, 4);
             }
             this.avgRatioJTextField.setText(averageRatioString);
             this.fudgeItJButton.setEnabled(false);
-            if (!this.imagesRatioUtil.isEqual(tempBufferedImageArray, totalImages)) {
+            if (!this.imagesRatioUtil.isEqual((void *)(tempBufferedImageArray), totalImages)) {
                 if (this.isImageFillIn) {
                     this.fudgeItJButton.setEnabled(true);
                 }
             }
-            this.updateImage_1(tempBufferedImageArray);
+            this.updateImage_1((void *)(tempBufferedImageArray));
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;
@@ -223,10 +227,10 @@ public:
    }
    void updateImageWithFudgedImages()
    {
-      ImageProcessorInput jtemp8;
-      ImageUtil jtemp10;
-      ImageUnifierCell jtemp11;
-      ImageUnifierCell jtemp12;
+      ImageProcessorInput jtemp10;
+      ImageUtil jtemp12;
+      ImageUnifierCell jtemp13;
+      ImageUnifierCell jtemp14;
         {
             JR_Frame jtry3;
             Throwable jrethrow3 = null;
@@ -237,24 +241,24 @@ public:
             int totalImages;
             double averageRatio;
             BufferedImage * fudgedBufferedImageArray;
-            jtemp8 = this.getImageProcessorInput();
-            bufferedImageArray = jtemp8.getBufferedImageArray();
+            jtemp10 = this.getImageProcessorInput();
+            bufferedImageArray = jtemp10.getBufferedImageArray();
             tempBufferedImageArray = ((BufferedImage *) JR_newArray(sizeof(BufferedImage), JR_len(bufferedImageArray)));
             { int index; for (index = 0; index < JR_len(bufferedImageArray); index++) {
                 ImageIconUnique indexedImageIcon;
                 BufferedImage bufferedImage;
                 
                 indexedImageIcon = ((ImageIconUnique)(this.imageJList.getModel().getElementAt(index)));
-                jtemp11 = this.imageUnifierProperties.getImageUnifierCell();
-                jtemp12 = this.imageUnifierProperties.getImageUnifierCell();
-                jtemp10 = ImageUtil_getInstance();
-                bufferedImage = jtemp10.createBufferedImage_4(bufferedImageArray[indexedImageIcon.getId()], jtemp11.getWidth(), jtemp12.getHeight(), false);
+                jtemp13 = this.imageUnifierProperties.getImageUnifierCell();
+                jtemp14 = this.imageUnifierProperties.getImageUnifierCell();
+                jtemp12 = ImageUtil_getInstance();
+                bufferedImage = jtemp12.createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], jtemp13.getWidth(), jtemp14.getHeight(), false);
                 tempBufferedImageArray[index] = bufferedImage;
             } }
             totalImages = this.imageUnifierProperties.getRows() * this.imageUnifierProperties.getColumns();
-            averageRatio = this.imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages);
-            fudgedBufferedImageArray = this.imagesRatioUtil.fudge_3(tempBufferedImageArray, totalImages, averageRatio);
-            this.updateImage_1(fudgedBufferedImageArray);
+            averageRatio = this.imagesRatioUtil.getAverage((void *)(tempBufferedImageArray), totalImages);
+            fudgedBufferedImageArray = this.imagesRatioUtil.fudge_3((void *)(tempBufferedImageArray), totalImages, averageRatio);
+            this.updateImage_1((void *)(fudgedBufferedImageArray));
             JR_pop(&jtry3);
             } else {
             Throwable jcaught3 = jtry3.exception;
@@ -269,11 +273,11 @@ public:
    }
    void updateImage_1(BufferedImage * tempBufferedImageArray)
    {
-      ImageUnifierUtil jtemp13;
+      ImageUnifierUtil jtemp15;
         Icon image;
         JLabel label;
-        jtemp13 = ImageUnifierUtil_getInstance();
-        this.result = jtemp13.getImage(tempBufferedImageArray, this.imageUnifierProperties);
+        jtemp15 = ImageUnifierUtil_getInstance();
+        this.result = jtemp15.getImage((void *)(tempBufferedImageArray), this.imageUnifierProperties);
         image = (ImageIcon { }).jinit_ImageIcon_1(this.result);
         label = (JLabel { }).jinit_JLabel_1(image);
         
@@ -282,7 +286,7 @@ public:
    }
    void updateOnPropertiesChange()
    {
-      Double jtemp19;
+      Double jtemp21;
         
         
         
@@ -297,8 +301,8 @@ public:
             imageUnifierCell = (ImageUnifierCell { }).jinit_ImageUnifierCell_2((Integer { }).jinit_Integer_1_String(this.cellWidthJTextField.getText()), (Integer { }).jinit_Integer_1_String(this.cellHeightJTextField.getText()));
             this.imageUnifierProperties.setImageUnifierCell(imageUnifierCell);
             cellRatio = (((double) imageUnifierCell.getWidth()) / imageUnifierCell.getHeight());
-            jtemp19 = (Double { }).jinit_Double_1(cellRatio);
-            cellRatioString = jtemp19.toString();
+            jtemp21 = (Double { }).jinit_Double_1(cellRatio);
+            cellRatioString = jtemp21.toString();
             if (cellRatioString.length() > 4) {
                 cellRatioString = cellRatioString.substring_2(0, 4);
             }
@@ -496,17 +500,17 @@ public:
    }
    void jButton1ActionPerformed(ActionEvent evt)
    {
-      StringMaker jtemp104;
-      StringMaker jtemp105;
       StringMaker jtemp106;
       StringMaker jtemp107;
       StringMaker jtemp108;
       StringMaker jtemp109;
       StringMaker jtemp110;
       StringMaker jtemp111;
-      CommonSeps jtemp112;
-      StringUtil jtemp113;
-      ImagePersistanceUtil jtemp114;
+      StringMaker jtemp112;
+      StringMaker jtemp113;
+      CommonSeps jtemp114;
+      StringUtil jtemp115;
+      ImagePersistanceUtil jtemp116;
         {
             JR_Frame jtry4;
             Throwable jrethrow4 = null;
@@ -521,21 +525,21 @@ public:
             file = fileArray[0];
             filePath = file.getAbsolutePath();
             extensionIndex = filePath.indexOf_1(this.imageStrings.PNG_EXTENSION);
-            jtemp112 = CommonSeps_getInstance();
-            jtemp111 = (StringMaker { }).jinit_StringMaker_0();
-            jtemp110 = jtemp111.append(filePath.substring_2(0, extensionIndex));
-            jtemp109 = jtemp110.append(jtemp112.UNDERSCORE);
-            jtemp108 = jtemp109.appendint(((int) this.imageUnifierProperties.getColumns()));
-            jtemp107 = jtemp108.append(JR_lit("_By_"));
-            jtemp106 = jtemp107.appendint(((int) this.imageUnifierProperties.getRows()));
-            jtemp105 = jtemp106.append(JR_lit("_Unified"));
-            jtemp104 = jtemp105.append(this.imageStrings.PNG_EXTENSION);
-            filePath = jtemp104.toString();
-            jtemp113 = StringUtil_getInstance();
-            this.logUtil.putF(JR_concat(JR_ofString(JR_lit("New File Path: ")), JR_ofString(filePath)), this, jtemp113.EMPTY_STRING);
+            jtemp114 = CommonSeps_getInstance();
+            jtemp113 = (StringMaker { }).jinit_StringMaker_0();
+            jtemp112 = jtemp113.append(filePath.substring_2(0, extensionIndex));
+            jtemp111 = jtemp112.append(jtemp114.UNDERSCORE);
+            jtemp110 = jtemp111.appendint(((int) this.imageUnifierProperties.getColumns()));
+            jtemp109 = jtemp110.append(JR_lit("_By_"));
+            jtemp108 = jtemp109.appendint(((int) this.imageUnifierProperties.getRows()));
+            jtemp107 = jtemp108.append(JR_lit("_Unified"));
+            jtemp106 = jtemp107.append(this.imageStrings.PNG_EXTENSION);
+            filePath = jtemp106.toString();
+            jtemp115 = StringUtil_getInstance();
+            this.logUtil.putF(JR_concat(JR_ofString(JR_lit("New File Path: ")), JR_ofString(filePath)), this, jtemp115.EMPTY_STRING);
             outputFile = (File { }).jinit_File_1(filePath);
-            jtemp114 = ImagePersistanceUtil_getInstance();
-            jtemp114.saveWithBatik(FileWrapperUtil_wrapFile(outputFile), this.result);
+            jtemp116 = ImagePersistanceUtil_getInstance();
+            jtemp116.saveWithBatik(FileWrapperUtil_wrapFile(outputFile), this.result);
             JR_pop(&jtry4);
             } else {
             Throwable jcaught4 = jtry4.exception;

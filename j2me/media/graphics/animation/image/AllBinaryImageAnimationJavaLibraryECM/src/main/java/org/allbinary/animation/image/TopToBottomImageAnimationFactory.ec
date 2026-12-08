@@ -33,7 +33,7 @@ public:
    TopToBottomImageAnimationFactory jinit_TopToBottomImageAnimationFactory_3(Image image, int * sequenceArray, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, sequenceArray, image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(sequenceArray), image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory);
       }
       return this;
    }
@@ -41,7 +41,7 @@ public:
    {
         Image scaledImage;
         scaledImage = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
-        return (TopToBottomImageAnimation { }).jinit_TopToBottomImageAnimation_3(scaledImage, this.getSequenceArray(), this.animationBehaviorFactory.getOrCreateInstance());
+        return (TopToBottomImageAnimation { }).jinit_TopToBottomImageAnimation_3(scaledImage, (void *)(this.getSequenceArray()), this.animationBehaviorFactory.getOrCreateInstance());
    }
 };
 

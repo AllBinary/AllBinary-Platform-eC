@@ -57,7 +57,7 @@ JObject UserEmailEventListenerFactory_getInstance3(JObject abeClientInformation,
         classes[0] = JR_classOf(class(JObject));
         params[0] = ((JObject)(userInterface));
         jtemp1 = AbeFactory_getInstance();
-        return ((JObject)(jtemp1.getInstance4(abeClientInformation, ((JString)((void * (*)(void *))JR_method(userEmailEventConfigurationInterface, "getEventListenerClassPath"))(userEmailEventConfigurationInterface)), classes, params)));
+        return ((JObject)(jtemp1.getInstance4(abeClientInformation, ((JString)((void * (*)(void *))JR_method(userEmailEventConfigurationInterface, "getEventListenerClassPath"))(userEmailEventConfigurationInterface)), (void *)(classes), (void *)(params))));
 }
 
 

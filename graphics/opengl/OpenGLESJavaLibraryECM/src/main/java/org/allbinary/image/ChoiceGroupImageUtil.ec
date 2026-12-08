@@ -56,7 +56,7 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 imageArray[index] = preResourceImageUtil.encapsulate(imageArray[index]);
             } }
-            choiceGroupFactory.init(imageArray);
+            choiceGroupFactory.init((void *)(imageArray));
         }
    }
    virtual void update_1_GL(JObject gl)
@@ -78,7 +78,7 @@ public:
                 preResourceImageUtil.updateGL(gl, imageArray[index]);
             } }
         }
-        choiceGroupFactory.init(imageArray);
+        choiceGroupFactory.init((void *)(imageArray));
    }
    virtual void update_1_Graphics(Graphics graphics)
    {
@@ -99,7 +99,7 @@ public:
                 preResourceImageUtil.update(graphics, imageArray[index]);
             } }
         }
-        choiceGroupFactory.init(imageArray);
+        choiceGroupFactory.init((void *)(imageArray));
    }
 };
 

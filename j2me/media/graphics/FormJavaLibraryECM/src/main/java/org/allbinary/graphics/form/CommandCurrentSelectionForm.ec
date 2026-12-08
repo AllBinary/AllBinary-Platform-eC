@@ -55,16 +55,16 @@ public:
    CommandCurrentSelectionForm jinit_CommandCurrentSelectionForm_6(JString title, ABCustomItem * items, int border, bool moveForSmallScreen, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
       {
-        jinit_ScrollCurrentSelectionForm_8(title, items, ItemPaintableFactory_getInstance(), border, -3, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
+        jinit_ScrollCurrentSelectionForm_8(title, (void *)(items), ItemPaintableFactory_getInstance(), border, -3, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
         jfields_CommandCurrentSelectionForm();
         this.initAnimations();
-        this.addAll(items);
+        this.addAll((void *)(items));
       }
       return this;
    }
    virtual void updateMeasurement(Graphics graphics)
    {
-        this.updateAll(graphics, this.getAllitems());
+        this.updateAll(graphics, (void *)(this.getAllitems()));
         ScrollCurrentSelectionForm::updateMeasurement(graphics);
    }
    void initAnimations()
@@ -123,9 +123,11 @@ public:
    }
    void updateAll(Graphics graphics, ABCustomItem * items)
    {
+      ABCustomItem jtemp5;
         
         { int index; for (index = JR_len(items); --index >= 0; ) {
-            items[index].preMeasurement(graphics);
+            jtemp5 = items[index];
+            jtemp5.preMeasurement(graphics);
             this.updateAt(index, items[index]);
         } }
    }
@@ -224,12 +226,16 @@ public:
    }
    virtual int paintItem(Graphics graphics, int index, ABCustomItem item, int x, int y)
    {
-        this.selectedAnimationArray[index].paintXY(graphics, x, y);
+      Animation jtemp7;
+        jtemp7 = this.selectedAnimationArray[index];
+        jtemp7.paintXY(graphics, x, y);
         return ScrollCurrentSelectionForm::paintItem(graphics, index, item, x, y);
    }
    virtual int paintUnselectedItem(Graphics graphics, int index, ABCustomItem item, int x, int y)
    {
-        this.unSelectedAnimationArray[index].paintXY(graphics, x, y);
+      Animation jtemp8;
+        jtemp8 = this.unSelectedAnimationArray[index];
+        jtemp8.paintXY(graphics, x, y);
         return ScrollCurrentSelectionForm::paintUnselectedItem(graphics, index, item, x, y);
    }
 };

@@ -63,7 +63,7 @@ public:
       BooleanFactory jtemp3;
       {
         BasicColorFactory basicColorFactory;
-        jinit_RTSFormInput_1(groupInterface);
+        jinit_RTSFormInput_1((void *)(groupInterface));
         jfields_TechRTSFormInput();
         basicColorFactory = BasicColorFactory_getInstance();
         jtemp1 = RTSGameStrings_getInstance();

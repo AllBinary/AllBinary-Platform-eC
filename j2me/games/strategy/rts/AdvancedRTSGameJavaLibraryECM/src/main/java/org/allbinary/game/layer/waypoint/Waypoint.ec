@@ -174,7 +174,7 @@ public:
         customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
         customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
         jtemp4 = PathFindingInfoFactory_getInstance();
-        pathFindingInfo = jtemp4.getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray);
+        pathFindingInfo = jtemp4.getInstancePathFindingInfo(raceTrackGeographicMap, (void *)(customMapArray));
         jtemp5 = PathGenerator_getInstance();
         list = jtemp5.getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2);
         if (list.size() < 1) {

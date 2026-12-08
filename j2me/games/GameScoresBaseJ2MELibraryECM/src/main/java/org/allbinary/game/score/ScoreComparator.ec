@@ -65,9 +65,9 @@ public:
         DataInputStream inputStreamTwo;
         int64 scoreOne;
         int64 scoreTwo;
-        byteArrayInputStreamOne = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(recordOne);
+        byteArrayInputStreamOne = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordOne));
         inputStreamOne = (DataInputStream { }).jinit_DataInputStream_1(byteArrayInputStreamOne);
-        byteArrayInputStreamTwo = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(recordTwo);
+        byteArrayInputStreamTwo = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordTwo));
         inputStreamTwo = (DataInputStream { }).jinit_DataInputStream_1(byteArrayInputStreamTwo);
         scoreOne = 0LL;
         scoreTwo = 0LL;

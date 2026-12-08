@@ -47,7 +47,7 @@ public:
    AllBinaryArrayImageRotationAnimationFactory jinit_AllBinaryArrayImageRotationAnimationFactory_5(Image image, int width, int height, int angleIncrement, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), width, height, 0, 0, animationBehaviorFactory);
         jfields_AllBinaryArrayImageRotationAnimationFactory();
         this.angleIncrement = angleIncrement;
         this.init();
@@ -60,7 +60,7 @@ public:
       AngleFactory jtemp4;
         jtemp4 = AngleFactory_getInstance();
         jtemp3 = ImageToRotationImageArrayUtil_getInstance();
-        this.setImageArray(jtemp3.generate(this.getImage(), this.getAngleIncrement(), ((int) jtemp4.TOTAL_ANGLE)));
+        this.setImageArray((void *)(jtemp3.generate(this.getImage(), this.getAngleIncrement(), ((int) jtemp4.TOTAL_ANGLE))));
    }
    void initDXY(int dx, int dy)
    {
@@ -85,10 +85,10 @@ public:
         if (this.animationFactoryInitializationVisitor.dx != 0 || this.animationFactoryInitializationVisitor.dy != 0) {
             this.animationFactoryImageScaleUtil.processAdjust(this);
             jtemp6 = AngleFactory_getInstance();
-            return (AdjustedImageArrayRotationAnimation { }).jinit_AdjustedImageArrayRotationAnimation_6(scaledImageArray, AngleInfo_getInstance1(((short) this.getAngleIncrement())), ((int) jtemp6.TOTAL_ANGLE), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
+            return (AdjustedImageArrayRotationAnimation { }).jinit_AdjustedImageArrayRotationAnimation_6((void *)(scaledImageArray), AngleInfo_getInstance1(((short) this.getAngleIncrement())), ((int) jtemp6.TOTAL_ANGLE), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
         } else {
             jtemp5 = AngleFactory_getInstance();
-            return (ImageArrayRotationAnimation { }).jinit_ImageArrayRotationAnimation_4(scaledImageArray, AngleInfo_getInstance1(((short) this.getAngleIncrement())), ((int) jtemp5.TOTAL_ANGLE), this.animationBehaviorFactory.getOrCreateInstance());
+            return (ImageArrayRotationAnimation { }).jinit_ImageArrayRotationAnimation_4((void *)(scaledImageArray), AngleInfo_getInstance1(((short) this.getAngleIncrement())), ((int) jtemp5.TOTAL_ANGLE), this.animationBehaviorFactory.getOrCreateInstance());
         }
    }
    virtual void setImageArray(Image * imageArray)

@@ -116,11 +116,11 @@ public:
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(org_jdesktop.layout.GroupLayout.LEADING).add(0, 227, Short_MAX_VALUE));
         jtemp13 = CommonPhoneStrings_getInstance();
         jtemp14 = CommonPhoneStrings_getInstance();
-        this.totalFramesJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(((JString *) JR_arrayOfRef(5, jtemp13.FOUR, jtemp14.NINE, JR_lit("18"), JR_lit("20"), JR_lit("36")))));
+        this.totalFramesJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(((JString *) JR_arrayOfRef(5, jtemp13.FOUR, jtemp14.NINE, JR_lit("18"), JR_lit("20"), JR_lit("36"))))));
         this.jLabel1.setText(JR_lit("Total Frames:"));
         this.generateJButton.setText(JR_lit("Generate"));
         this.generateJButton.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
-        this.totalAngleJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(((JString *) JR_arrayOfRef(2, JR_lit("360"), JR_lit("90")))));
+        this.totalAngleJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(((JString *) JR_arrayOfRef(2, JR_lit("360"), JR_lit("90"))))));
         this.totalAngleJComboBox.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
         this.jLabel3.setText(JR_lit("Total Angle:"));
         this.writeOverOriginalJCheckBox.setText(JR_lit("Write Over Original"));

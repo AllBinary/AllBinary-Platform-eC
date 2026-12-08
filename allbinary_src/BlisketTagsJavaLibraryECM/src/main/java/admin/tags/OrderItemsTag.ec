@@ -85,9 +85,9 @@ public:
                 JString result;
                 helperClass = JR_getClass(anyType);
                 methodParams = ((JClass *) JR_arrayOfRef(1, JR_getClass(this.status)));
-                method = helperClass.getMethod(JR_lit("setOrderStatus"), methodParams);
+                method = helperClass.getMethod(JR_lit("setOrderStatus"), (void *)(methodParams));
                 methodArgs = ((JObject *) JR_arrayOfRef(1, this.status));
-                result = ((JString)(method.invoke(anyType, methodArgs)));
+                result = ((JString)(method.invoke(anyType, (void *)(methodArgs))));
                 { JString jreturnValue = result; JR_pop(&jtry1); return jreturnValue; }
             }
             JR_pop(&jtry1);

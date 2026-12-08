@@ -48,7 +48,7 @@ public:
       ImageScaleUtil jtemp3;
       {
         float scale;
-        jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), 0, 0, 0, 0, animationBehaviorFactory);
         jfields_AllBinaryScreenRelationalImageAnimationInterfaceFactory();
         if (this.lastImage != (NullImage_jclinit(), NullImage_NULL_IMAGE)) {
             AndroidImageInterface androidImageInterface;

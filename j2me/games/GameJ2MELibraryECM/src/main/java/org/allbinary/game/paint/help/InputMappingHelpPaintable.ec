@@ -248,7 +248,7 @@ public:
         this.keyMappingArray = keyMappingArray;
         this.actionBasicColor = actionBasicColor;
         this.inputBasicColorArray = inputBasicColorArray;
-        HelpPaintable::setInputInfoP(keyInfo);
+        HelpPaintable::setInputInfoP((void *)(keyInfo));
         this.myFontProcessor = this.updateMyFontProcessor;
    }
    JString get_(BasicArrayList keyList)
@@ -278,6 +278,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
+      BasicColor jtemp22;
         int halfWidth;
         JString * inputInfo;
         int size;
@@ -309,12 +310,14 @@ public:
             list = this.keyMappingArray[index];
             size2 = list.size();
             beginWidth = this.updateMyFontProperties.keymappingBeginWidthArray[index];
-            graphics.setColor(this.actionBasicColor[index].intValue());
+            jtemp22 = this.actionBasicColor[index];
+            graphics.setColor(jtemp22.intValue());
             actionString = this.updateMyFontProperties.actionStringArray[index];
             graphics.drawString(actionString, halfWidth - beginWidth + deltaX, y, this.anchor);
             deltaX += this.updateMyFontProperties.actionStringDeltaXArray[index];
             { int index2; for (index2 = 0; index2 < size2; index2++) {
                 input = ((Input)(list.objectArray[index2]));
+                
                 graphics.setColor(this.inputBasicColorArray[index][index2].intValue());
                 graphics.drawString(input.getName(), halfWidth - beginWidth + deltaX, y, this.anchor);
                 deltaX += this.updateMyFontProperties.inputDeltaXArray[index][index2];

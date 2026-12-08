@@ -50,7 +50,7 @@ public:
         pathFindingInfo = (PathFindingInfo { }).jinit_PathFindingInfo_3((PathFindingNodeCostInfoFactoryBase { }).jinit_PathFindingNodeCostInfoFactoryBase_0(), (BasicArrayListS { }).jinit_BasicArrayListS_1(1), (BasicArrayListS { }).jinit_BasicArrayListS_1(1));
         jtemp1 = RaceTrackRoadsGeographicMapCellHistoryFactory_getInstance();
         jtemp1.init();
-        this.init(geographicMapInterface, pathFindingInfo, graphArray);
+        this.init(geographicMapInterface, pathFindingInfo, (void *)(graphArray));
         return pathFindingInfo;
    }
 };

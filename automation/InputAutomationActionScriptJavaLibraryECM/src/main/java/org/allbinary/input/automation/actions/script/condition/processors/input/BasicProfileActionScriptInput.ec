@@ -58,6 +58,7 @@ public:
    }
    BasicProfileActionScriptInput jinit_BasicProfileActionScriptInput_2(JString label, Node node)
    {
+      Integer jtemp1;
       InputRobotFactory jtemp2;
       {
         Node actionNode;
@@ -72,8 +73,8 @@ public:
         if (timeNode != null) {
             JString delayString;
             delayString = DomNodeHelper_getTextNodeValue_1(timeNode);
-            
-            this.setTime(Integer_valueOfString(delayString).intValue());
+            jtemp1 = Integer_valueOfString(delayString);
+            this.setTime(jtemp1.intValue());
         } else {
             this.setTime(0);
         }

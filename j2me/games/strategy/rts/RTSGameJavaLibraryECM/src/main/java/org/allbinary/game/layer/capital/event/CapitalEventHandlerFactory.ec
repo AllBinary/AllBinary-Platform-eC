@@ -60,8 +60,10 @@ CapitalEventHandler CapitalEventHandlerFactory_getInstance1(Group groupInterface
 
 void CapitalEventHandlerFactory_removeAll()
 {
+      CapitalEventHandler jtemp1;
         { int index; for (index = JR_len((CapitalEventHandlerFactory_jclinit(), CapitalEventHandlerFactory_capitalEventHandlerArray)) - 1; index >= 0; index--) {
-            (CapitalEventHandlerFactory_jclinit(), CapitalEventHandlerFactory_capitalEventHandlerArray)[index].removeAllListeners();
+            jtemp1 = (CapitalEventHandlerFactory_jclinit(), CapitalEventHandlerFactory_capitalEventHandlerArray)[index];
+            jtemp1.removeAllListeners();
         } }
 }
 

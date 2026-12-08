@@ -101,7 +101,7 @@ public:
                 this.logUtil.putF(jtemp1.toString(), this, this.persistanceStrings.LOAD_ALL);
                 recordAsBytes = this.tsUtil.getRecord(recordStore, id);
                 if (recordAsBytes != null) {
-                    byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(recordAsBytes);
+                    byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordAsBytes));
                     inputStream = (DataInputStream { }).jinit_DataInputStream_1(byteArrayInputStream);
                     hashtable = (ABHashtable { }).jinit_ABHashtable_0();
                     { int index; for (index = 0; index < size; index++) {
@@ -176,7 +176,7 @@ public:
             } }
             tsUtil = TsUtil_getInstance();
             savedGameBytes = tsUtil.getByteArray(byteArrayOutputStream.toString());
-            recordStore.addRecord(savedGameBytes, 0, JR_len(savedGameBytes));
+            recordStore.addRecord((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

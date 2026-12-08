@@ -57,6 +57,7 @@ JString ClassUtil_viewAll_2_ObjectString(JObject anyType, JString lineBreak)
 
 JString ClassUtil_viewAll_2_ClassString(JClass myClass, JString lineBreak)
 {
+      JClass jtemp1;
         if (myClass != null) {
             StringMaker stringBuffer;
             JClass * classes;
@@ -74,7 +75,8 @@ JString ClassUtil_viewAll_2_ClassString(JClass myClass, JString lineBreak)
             stringBuffer.append(lineBreak);
             { int index; for (index = 0; index < JR_len(classes); index++) {
                 stringBuffer.append(JR_lit("Class: "));
-                stringBuffer.append(classes[index].getName());
+                jtemp1 = classes[index];
+                stringBuffer.append(jtemp1.getName());
                 stringBuffer.append(lineBreak);
             } }
             stringBuffer.append(InterfaceUtil_viewAll(myClass, lineBreak));

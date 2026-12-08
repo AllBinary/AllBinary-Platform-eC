@@ -99,7 +99,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             jtemp3 = StreamUtil_getInstance();
-            dataOutputStream = ((AbDataOutputStream)(jtemp3.get_(inputStream, dataOutputStream, ((char *) JR_newArray(sizeof(char), 16384)))));
+            dataOutputStream = ((AbDataOutputStream)(jtemp3.get_(inputStream, dataOutputStream, (void *)(((char *) JR_newArray(sizeof(char), 16384))))));
             dataOutputStream.flush();
             JR_pop(&jtry1);
             } else {
@@ -121,7 +121,7 @@ public:
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
             jtemp5 = StreamUtil_getInstance();
-            dataOutputStream = ((AbDataOutputStream)(jtemp5.get_(inputStream, dataOutputStream, buffer)));
+            dataOutputStream = ((AbDataOutputStream)(jtemp5.get_(inputStream, dataOutputStream, (void *)(buffer))));
             dataOutputStream.flush();
             JR_pop(&jtry2);
             } else {
@@ -144,7 +144,7 @@ public:
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
             jtemp8 = StreamUtil_getInstance();
-            dataOutputStream = ((AbDataOutputStream)(jtemp8.get_(dataInputStream, dataOutputStream, ((char *) JR_newArray(sizeof(char), 16384)))));
+            dataOutputStream = ((AbDataOutputStream)(jtemp8.get_(dataInputStream, dataOutputStream, (void *)(((char *) JR_newArray(sizeof(char), 16384))))));
             dataOutputStream.flush();
             JR_pop(&jtry3);
             } else {
@@ -494,7 +494,7 @@ public:
             if (!this.directory.create_1_AbPath(newDirectoryAbPath)) {
                 JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Failed to create directory: ")), JR_ofObject(newDirectoryAbPath))));
             }
-            fileArray = FileWrapperUtil_wrapFiles(fromFile.listFiles());
+            fileArray = FileWrapperUtil_wrapFiles((void *)(fromFile.listFiles()));
             size = JR_len(fileArray);
             if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                 StringMaker stringBuffer;
@@ -606,7 +606,7 @@ public:
                     if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(this.logConfigTypeFactory.FILE_)) {
                         this.logUtil.putF(JR_lit("Copying subdirectories"), FileUtil_getInstance(), COPY);
                     }
-                    fileArray = FileWrapperUtil_wrapFiles(fromLocationFile.listFiles());
+                    fileArray = FileWrapperUtil_wrapFiles((void *)(fromLocationFile.listFiles()));
                     { int index; for (index = 0; index < JR_len(fileArray); index++) {
                         AbFile file;
                         file = fileArray[index];
@@ -715,7 +715,7 @@ public:
    {
       FileUtil2 jtemp39;
         jtemp39 = FileUtil2_getInstance();
-        return jtemp39.loadFileAsList(file, max, byteArray1);
+        return jtemp39.loadFileAsList(file, max, (void *)(byteArray1));
    }
 };
 

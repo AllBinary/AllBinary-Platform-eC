@@ -60,7 +60,7 @@ JString * PathParser_tokenize(JString d)
             tokens.add(sb.toString());
         }
         res = ((JString *) JR_newArray(sizeof(JString), tokens.size()));
-        tokens.toArrayType(res);
+        tokens.toArrayType((void *)(res));
         return res;
 }
 
@@ -177,7 +177,7 @@ int PathParser_parsePath(JString d, int * outX, int * outY, int maxPoints)
                     y3 += curY;
                 }
                 jtemp8 = PGUtil_getInstance();
-                jtemp8.flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints);
+                jtemp8.flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, (void *)(outX), (void *)(outY), (void *)(count), maxPoints);
                 curX = x3;
                 curY = y3;
             } else if (cmd == ((uint16) 'Z') || cmd == ((uint16) 'z')) {

@@ -305,7 +305,7 @@ public:
                 HashMap hashMap;
                 hashMap = SpecialCharacterUtil_getHashMap();
                 jtemp17 = CommonSeps_getInstance();
-                hashMap.put(((JString *) JR_arrayOfRef(1, jtemp17.SPACE)), this.ONE_EMPTY_STRING_ARRAY);
+                hashMap.put((void *)(((JString *) JR_arrayOfRef(1, jtemp17.SPACE))), (void *)(this.ONE_EMPTY_STRING_ARRAY));
                 jtemp18 = (Replace { }).jinit_Replace_1(hashMap);
                 this.name = jtemp18.all(this.name);
             }

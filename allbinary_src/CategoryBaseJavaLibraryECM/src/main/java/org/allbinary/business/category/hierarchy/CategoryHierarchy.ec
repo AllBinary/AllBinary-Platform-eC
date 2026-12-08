@@ -62,14 +62,15 @@ public:
    {
       StringUtil jtemp1;
       CategoryData jtemp2;
+      Integer jtemp3;
       jinit_JObject_0();
       {
         JString levelString;
         jtemp2 = CategoryData_getInstance();
         jtemp1 = StringUtil_getInstance();
         levelString = jtemp1.getNonNull(((JString)(categoryPropertiesHashMap.get_(jtemp2.LEVEL))));
-        
-        this.level = Integer_valueOfString(levelString).intValue();
+        jtemp3 = Integer_valueOfString(levelString);
+        this.level = jtemp3.intValue();
         this.setRoot(rootCategoryInterface);
         this.setParent(parentCategoryInterface);
       }

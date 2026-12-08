@@ -106,7 +106,7 @@ public:
    {
         Layer * tiledLayerArray;
         tiledLayerArray = ((Layer *) JR_newArray(sizeof(Layer), JR_len(geographicMapInterfaceArray)));
-        return this.getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0);
+        return this.getAllBinaryTiledLayerArray((void *)(geographicMapInterfaceArray), (void *)(tiledLayerArray), 0);
    }
    virtual Layer * getAllBinaryTiledLayerArray(BasicGeographicMap * geographicMapInterfaceArray, Layer * tiledLayerArray, int startIndex)
    {

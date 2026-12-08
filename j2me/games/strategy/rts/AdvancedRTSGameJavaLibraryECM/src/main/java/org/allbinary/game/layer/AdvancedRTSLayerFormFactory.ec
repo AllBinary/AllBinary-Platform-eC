@@ -54,7 +54,7 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             ABCustomItem * items;
             items = ((ABCustomItem *)((void * (*)(void *))JR_method(itemArrayFactoryInterface, "getItems"))(itemArrayFactoryInterface));
-            scrollSelectionForm = RTSScrollSelectionFormFactory_getInstance2(label, items);
+            scrollSelectionForm = RTSScrollSelectionFormFactory_getInstance2(label, (void *)(items));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

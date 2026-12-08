@@ -70,7 +70,7 @@ public:
         this.map = request.getParameterMap();
         jtemp2 = this.getMap();
         
-        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("RequestParams Size: ")), JR_ofInt(((JObject)((void * (*)(void *))JR_method(jtemp2, "keySet"))(jtemp2)).size())), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("RequestParams Size: ")), JR_ofInt(((int (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(jtemp2, "keySet"))(jtemp2)), "size"))(((JObject)((void * (*)(void *))JR_method(jtemp2, "keySet"))(jtemp2))))), this, this.commonStrings.CONSTRUCTOR);
       }
       return this;
    }
@@ -84,7 +84,7 @@ public:
         this.map = pageContext.getRequest().getParameterMap();
         jtemp5 = this.getMap();
         
-        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Request Params Size: ")), JR_ofInt(((JObject)((void * (*)(void *))JR_method(jtemp5, "keySet"))(jtemp5)).size())), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Request Params Size: ")), JR_ofInt(((int (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(jtemp5, "keySet"))(jtemp5)), "size"))(((JObject)((void * (*)(void *))JR_method(jtemp5, "keySet"))(jtemp5))))), this, this.commonStrings.CONSTRUCTOR);
       }
       return this;
    }

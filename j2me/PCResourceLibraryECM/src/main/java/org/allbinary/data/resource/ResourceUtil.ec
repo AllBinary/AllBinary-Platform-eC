@@ -99,8 +99,8 @@ public:
             char * byteArray;
             byteArray = ((char *) JR_newArray(sizeof(char), inputStream.available()));
             jtemp10 = StreamUtil_getInstance();
-            jtemp10.getByteArray(inputStream, (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0(), byteArray);
-            return (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(byteArray);
+            jtemp10.getByteArray(inputStream, (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0(), (void *)(byteArray));
+            return (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(byteArray));
         }
         return inputStream;
    }

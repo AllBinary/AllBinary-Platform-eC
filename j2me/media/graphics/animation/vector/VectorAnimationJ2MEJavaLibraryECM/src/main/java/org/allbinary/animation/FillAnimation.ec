@@ -79,7 +79,7 @@ public:
    }
    virtual void paint(Graphics g)
    {
-        g.drawRGB(this.pixelBuffer, 0, this.width, 0, 0, this.width, this.height, true);
+        g.drawRGB((void *)(this.pixelBuffer), 0, this.width, 0, 0, this.width, this.height, true);
    }
 };
 

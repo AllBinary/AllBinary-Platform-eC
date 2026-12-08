@@ -85,7 +85,7 @@ public:
             Throwable jrethrow2 = null;
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
-            { char * jreturnValue = this.mutilate(array); JR_pop(&jtry2); return jreturnValue; }
+            { char * jreturnValue = this.mutilate((void *)(array)); JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;
@@ -108,7 +108,7 @@ public:
             Throwable jrethrow3 = null;
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
-            { char * jreturnValue = this.mutilate(array); JR_pop(&jtry3); return jreturnValue; }
+            { char * jreturnValue = this.mutilate((void *)(array)); JR_pop(&jtry3); return jreturnValue; }
             JR_pop(&jtry3);
             } else {
             Throwable jcaught3 = jtry3.exception;
@@ -129,7 +129,7 @@ public:
         value = 0;
         { int index; for (index = 0; index < JR_len(this.key); index++) {
             value = this.key[index];
-            array = this.byteUtil.xor(array, value);
+            array = this.byteUtil.xor((void *)(array), value);
         } }
         return array;
    }

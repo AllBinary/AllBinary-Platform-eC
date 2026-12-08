@@ -117,7 +117,7 @@ public:
         imageArray = ((Image *) JR_newArray(sizeof(Image), size));
         { int index; for (index = 0; index < size; index++) {
             imageArray[index] = originalImageArray[index];
-            this.handleImage(imageArray, index, originalImageArray[index]);
+            this.handleImage((void *)(imageArray), index, originalImageArray[index]);
         } }
         return imageArray;
    }
@@ -127,10 +127,10 @@ public:
         image3 = ((CoreImage)((((PlaynImage)(image))).getImage()));
         if (image3 != null) {
             if (image3.isReady() || image3.width() + image3.height() <= 0 || image.getName() == this.resourceCallbackStrings.FROM_DATA) {
-                this.copy(imageArray, index, image, image3);
+                this.copy((void *)(imageArray), index, image, image3);
             } else {
                 Callback callback;
-                callback = (ImageModifierUtil_ImageCopyCallback { }).jinit_ImageModifierUtil_ImageCopyCallback_5(this, imageArray, index, image, image3);
+                callback = (ImageModifierUtil_ImageCopyCallback { }).jinit_ImageModifierUtil_ImageCopyCallback_5(this, (void *)(imageArray), index, image, image3);
                 image3.addCallback(callback);
             }
         } else {
@@ -217,7 +217,7 @@ public:
             logUtil = LogUtil_getInstance();
             resourceCallbackStrings = this.imageModifierUtil.resourceCallbackStrings;
             logUtil.putF(JR_concat(JR_ofObject(resourceCallbackStrings.DONE), JR_ofString(this.image.getName())), this, resourceCallbackStrings.HANDLE_IMAGE);
-            this.imageModifierUtil.copy(this.imageArray, this.index, this.image, this.image3);
+            this.imageModifierUtil.copy((void *)(this.imageArray), this.index, this.image, this.image3);
    }
    virtual void onFailure(Throwable e)
    {

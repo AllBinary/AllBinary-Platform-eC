@@ -76,7 +76,7 @@ public:
    {
         char * bytes;
         bytes = ((char *) JR_newArray(sizeof(char), 1000000));
-        return this.readAsString_2(fileName, bytes);
+        return this.readAsString_2(fileName, (void *)(bytes));
    }
    virtual JString readAsString_2(JString fileName, char * bytes)
    {
@@ -96,7 +96,7 @@ public:
             closeable = idFile;
             size = idFile.readBytes(bytes, 0, JR_len(bytes));
             if (size > 0) {
-                { JString jreturnValue = JString_fromBytes(bytes, 0, size); JR_pop(&jtry1); return jreturnValue; }
+                { JString jreturnValue = JString_fromBytes((void *)(bytes), 0, size); JR_pop(&jtry1); return jreturnValue; }
             }
             JR_pop(&jtry1);
             } else {

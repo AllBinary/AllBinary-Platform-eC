@@ -335,9 +335,9 @@ public:
             ImageAnalysisResults * imageAnalysisResultsArray;
             this.logUtil.putF(JR_lit("Starting"), this, JR_lit("okJButtonActionPerformed"));
             jtemp71 = ImageAnalysis_getInstance();
-            imageAnalysisResultsArray = jtemp71.process_2_BufferedImageAColorRangeInterface(this.imageProcessorInput.getBufferedImageArray(), this.getColorRangeInterface());
+            imageAnalysisResultsArray = jtemp71.process_2_BufferedImageAColorRangeInterface((void *)(this.imageProcessorInput.getBufferedImageArray()), this.getColorRangeInterface());
             this.jPanel1.removeAll();
-            this.jPanel1.add((ImageAnalysisResultsJPanel { }).jinit_ImageAnalysisResultsJPanel_1(imageAnalysisResultsArray));
+            this.jPanel1.add((ImageAnalysisResultsJPanel { }).jinit_ImageAnalysisResultsJPanel_1((void *)(imageAnalysisResultsArray)));
             this.jPanel1.updateUI();
             this.analysisActionJDialog.setVisible(false);
             ImageToolJFrame_imageProcessorInputCompositeInterface = null;
@@ -379,6 +379,7 @@ public:
    }
    virtual void onFiles(File * files)
    {
+      File jtemp72;
         {
             JR_Frame jtry4;
             Throwable jrethrow4 = null;
@@ -386,15 +387,16 @@ public:
             if (setjmp(jtry4.buf) == 0) {
             BufferedImage * bufferedImageArray;
             this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Reading ")), JR_ofInt(JR_len(files)))), JR_ofString(JR_lit(" files."))), this, JR_lit("onFiles"));
-            Arrays_sort(files, null /* Java anonymous class of Comparator: not converted */);
+            Arrays_sort((void *)(files), null /* Java anonymous class of Comparator: not converted */);
             bufferedImageArray = ((BufferedImage *) JR_newArray(sizeof(BufferedImage), JR_len(files)));
             { int index; for (index = 0; index < JR_len(files); index++) {
                 bufferedImageArray[index] = ImageIO_read(files[index]);
                 if (bufferedImageArray[index] == null) {
-                    JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Unable to read file: ")), JR_ofObject(files[index].getPath()))));
+                    jtemp72 = files[index];
+                    JR_throw((Exception { }).jinit_Exception_1(JR_concat(JR_ofString(JR_lit("Unable to read file: ")), JR_ofObject(jtemp72.getPath()))));
                 }
             } }
-            this.imageProcessorInput = (ImageProcessorInput { }).jinit_ImageProcessorInput_2(files, bufferedImageArray);
+            this.imageProcessorInput = (ImageProcessorInput { }).jinit_ImageProcessorInput_2((void *)(files), (void *)(bufferedImageArray));
             this.fileJDialog.setVisible(false);
             if (ImageToolJFrame_imageProcessorInputCompositeInterface != null) {
                 ((void (*)(void *, void *))JR_method(ImageToolJFrame_imageProcessorInputCompositeInterface, "setImageProcessorInput"))(ImageToolJFrame_imageProcessorInputCompositeInterface, this.imageProcessorInput);
@@ -645,38 +647,38 @@ public:
    }
    JObject getColorRangeInterface()
    {
-      Integer jtemp72;
-      JTextField jtemp73;
-      Integer jtemp74;
-      JTextField jtemp75;
-      Integer jtemp76;
-      JTextField jtemp77;
-      Integer jtemp78;
-      JTextField jtemp79;
-      Integer jtemp80;
-      JTextField jtemp81;
-      Integer jtemp82;
-      JTextField jtemp83;
+      Integer jtemp73;
+      JTextField jtemp74;
+      Integer jtemp75;
+      JTextField jtemp76;
+      Integer jtemp77;
+      JTextField jtemp78;
+      Integer jtemp79;
+      JTextField jtemp80;
+      Integer jtemp81;
+      JTextField jtemp82;
+      Integer jtemp83;
+      JTextField jtemp84;
         JObject colorRangeInterface;
         colorRangeInterface = ((JObject)((ColorRange { }).jinit_ColorRange_0()));
-        jtemp73 = this.getMinRedJTextField();
-        jtemp72 = (Integer { }).jinit_Integer_1_String(jtemp73.getText());
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinRed"))(colorRangeInterface, jtemp72.intValue());
-        jtemp75 = this.getMaxRedJTextField();
-        jtemp74 = (Integer { }).jinit_Integer_1_String(jtemp75.getText());
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxRed"))(colorRangeInterface, jtemp74.intValue());
-        jtemp77 = this.getMinGreenJTextField();
-        jtemp76 = (Integer { }).jinit_Integer_1_String(jtemp77.getText());
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinGreen"))(colorRangeInterface, jtemp76.intValue());
-        jtemp79 = this.getMaxGreenJTextField();
-        jtemp78 = (Integer { }).jinit_Integer_1_String(jtemp79.getText());
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxGreen"))(colorRangeInterface, jtemp78.intValue());
-        jtemp81 = this.getMinBlueJTextField();
-        jtemp80 = (Integer { }).jinit_Integer_1_String(jtemp81.getText());
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinBlue"))(colorRangeInterface, jtemp80.intValue());
-        jtemp83 = this.getMaxBlueJTextField();
-        jtemp82 = (Integer { }).jinit_Integer_1_String(jtemp83.getText());
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxBlue"))(colorRangeInterface, jtemp82.intValue());
+        jtemp74 = this.getMinRedJTextField();
+        jtemp73 = (Integer { }).jinit_Integer_1_String(jtemp74.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinRed"))(colorRangeInterface, jtemp73.intValue());
+        jtemp76 = this.getMaxRedJTextField();
+        jtemp75 = (Integer { }).jinit_Integer_1_String(jtemp76.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxRed"))(colorRangeInterface, jtemp75.intValue());
+        jtemp78 = this.getMinGreenJTextField();
+        jtemp77 = (Integer { }).jinit_Integer_1_String(jtemp78.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinGreen"))(colorRangeInterface, jtemp77.intValue());
+        jtemp80 = this.getMaxGreenJTextField();
+        jtemp79 = (Integer { }).jinit_Integer_1_String(jtemp80.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxGreen"))(colorRangeInterface, jtemp79.intValue());
+        jtemp82 = this.getMinBlueJTextField();
+        jtemp81 = (Integer { }).jinit_Integer_1_String(jtemp82.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinBlue"))(colorRangeInterface, jtemp81.intValue());
+        jtemp84 = this.getMaxBlueJTextField();
+        jtemp83 = (Integer { }).jinit_Integer_1_String(jtemp84.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxBlue"))(colorRangeInterface, jtemp83.intValue());
         return colorRangeInterface;
    }
    virtual JTextField getMaxBlueJTextField()

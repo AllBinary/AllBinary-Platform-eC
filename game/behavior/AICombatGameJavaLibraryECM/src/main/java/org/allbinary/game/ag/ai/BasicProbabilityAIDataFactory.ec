@@ -66,7 +66,7 @@ public:
         repeatLikelyhoodIntegerArray[(Canvas_jclinit(), Canvas_KEY_NUM7)] = smallIntegerSingletonFactory.getAt(0);
         repeatLikelyhoodIntegerArray[(Canvas_jclinit(), Canvas_KEY_NUM9)] = smallIntegerSingletonFactory.getAt(0);
         repeatLikelyhoodIntegerArray[(Canvas_jclinit(), Canvas_KEY_NUM1)] = smallIntegerSingletonFactory.getAt(10);
-        inputProbability = (InputProbability { }).jinit_InputProbability_4(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, 42, (NoTimeDelayHelper_jclinit(), NoTimeDelayHelper_SINGLETON));
+        inputProbability = (InputProbability { }).jinit_InputProbability_4((void *)(likelyhoodIntegerArray), (void *)(repeatLikelyhoodIntegerArray), 42, (NoTimeDelayHelper_jclinit(), NoTimeDelayHelper_SINGLETON));
         return inputProbability.toHashtable();
    }
 };

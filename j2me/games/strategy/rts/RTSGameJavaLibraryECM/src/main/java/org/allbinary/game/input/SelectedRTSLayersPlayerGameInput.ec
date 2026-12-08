@@ -213,12 +213,14 @@ public:
    {
         this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)] = (SelectedRTSLayersPlayerUpgradeGameInputProcessor { }).jinit_SelectedRTSLayersPlayerUpgradeGameInputProcessor_1(this);
         this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM3)] = (SelectedRTSLayersPlayerDowngradeGameInputProcessor { }).jinit_SelectedRTSLayersPlayerDowngradeGameInputProcessor_1(this);
-        GameInputProcessorUtil_init(this.inputProcessorArray);
+        GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
    }
    virtual void processInputKey(int key)
    {
+      GameInputProcessor jtemp17;
         if (this.selectedRTSLayersList != null) {
-            this.inputProcessorArray[key].processEvent(AllBinaryGameLayerManager_getNullInstance(), (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
+            jtemp17 = this.inputProcessorArray[key];
+            jtemp17.processEvent(AllBinaryGameLayerManager_getNullInstance(), (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
         }
    }
    virtual void processInput(AllBinaryLayerManager layerManager)
@@ -261,9 +263,9 @@ public:
    }
    virtual void addSelectedRTSLayer(RTSLayer selectedLayer)
    {
-      BasicArrayListUtil jtemp17;
-        jtemp17 = BasicArrayListUtil_getInstance();
-        this.paintSelectedRTSLayersList = jtemp17.getImmutableInstance();
+      BasicArrayListUtil jtemp18;
+        jtemp18 = BasicArrayListUtil_getInstance();
+        this.paintSelectedRTSLayersList = jtemp18.getImmutableInstance();
         if (selectedLayer == CollidableDestroyableDamageableLayer_getNullInstance()) {
             this.deselectAll();
             this.selectedRTSLayersList.clear();
@@ -276,11 +278,11 @@ public:
    }
    virtual void setSelectedRTSLayer(CollidableDestroyableDamageableLayer selectedLayer)
    {
-      BasicArrayListUtil jtemp18;
-      BasicArrayList jtemp19;
-      StringMaker jtemp20;
+      BasicArrayListUtil jtemp19;
+      BasicArrayList jtemp20;
       StringMaker jtemp21;
       StringMaker jtemp22;
+      StringMaker jtemp23;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(JR_lit("Selected Layer: "));
@@ -288,21 +290,21 @@ public:
             stringBuffer.append(selectedLayer.getName());
         }
         this.logUtil.putF(stringBuffer.toString(), this, JR_lit("setSelectedRTSLayer"));
-        jtemp18 = BasicArrayListUtil_getInstance();
-        this.paintSelectedRTSLayersList = jtemp18.getImmutableInstance();
+        jtemp19 = BasicArrayListUtil_getInstance();
+        this.paintSelectedRTSLayersList = jtemp19.getImmutableInstance();
         this.selectRTSLayerVisitorInterface.visit(selectedLayer);
         this.deselectAll();
         if (this.selectedRTSLayersList.size() > 0) {
             BasicArrayList tempList;
-            jtemp19 = this.getPreSelectedRTSLayersList();
-            jtemp19.clear();
+            jtemp20 = this.getPreSelectedRTSLayersList();
+            jtemp20.clear();
             tempList = this.getPreSelectedRTSLayersList();
             this.preSelectedRTSLayersList = this.selectedRTSLayersList;
             this.selectedRTSLayersList = tempList;
-            jtemp22 = (StringMaker { }).jinit_StringMaker_0();
-            jtemp21 = jtemp22.append(JR_lit("Preselected: "));
-            jtemp20 = jtemp21.append(this.preSelectedRTSLayersList.toString());
-            this.logUtil.putF(jtemp20.toString(), this, JR_lit("setSelectedRTSLayer"));
+            jtemp23 = (StringMaker { }).jinit_StringMaker_0();
+            jtemp22 = jtemp23.append(JR_lit("Preselected: "));
+            jtemp21 = jtemp22.append(this.preSelectedRTSLayersList.toString());
+            this.logUtil.putF(jtemp21.toString(), this, JR_lit("setSelectedRTSLayer"));
         }
         if (selectedLayer != CollidableDestroyableDamageableLayer_getNullInstance()) {
             this.selectedRTSLayersList.add(selectedLayer);

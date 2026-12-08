@@ -38,13 +38,15 @@ public:
    SequenceAI jinit_SequenceAI_3(JObject * artificialIntelligenceInterfaceArray, AllBinaryLayer ownerLayerInterface, GameInput gameInput)
    {
       {
-        jinit_ArrayAI_3(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput);
+        jinit_ArrayAI_3((void *)(artificialIntelligenceInterfaceArray), ownerLayerInterface, gameInput);
       }
       return this;
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
-        this.getArtificialIntelligenceInterface()[this.index].processAI(allBinaryLayerManager);
+      JObject jtemp1;
+        jtemp1 = this.getArtificialIntelligenceInterface()[this.index];
+        ((void (*)(void *, void *))JR_method(jtemp1, "processAI"))(jtemp1, allBinaryLayerManager);
    }
    virtual void next()
    {
@@ -75,13 +77,13 @@ public:
    }
    virtual JString toString()
    {
-      StringUtil jtemp1;
+      StringUtil jtemp2;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(ArrayAI::toString());
         stringBuffer.append(JR_lit(" Selected AI: "));
-        jtemp1 = StringUtil_getInstance();
-        stringBuffer.append(jtemp1.toString1(this.getSelectedArtificialIntelligenceInterface()));
+        jtemp2 = StringUtil_getInstance();
+        stringBuffer.append(jtemp2.toString1(this.getSelectedArtificialIntelligenceInterface()));
         return stringBuffer.toString();
    }
 };

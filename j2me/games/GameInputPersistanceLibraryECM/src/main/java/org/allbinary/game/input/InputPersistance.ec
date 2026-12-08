@@ -116,7 +116,7 @@ public:
                 recordAsBytes = this.tsUtil.getRecord(recordStore, id);
                 if (recordAsBytes != null) {
                     int value;
-                    byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(recordAsBytes);
+                    byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordAsBytes));
                     inputStream = (DataInputStream { }).jinit_DataInputStream_1(byteArrayInputStream);
                     hashtable = stdUtil.createHashtable();
                     value = 0;
@@ -230,7 +230,7 @@ public:
                 } }
             } }
             savedGameBytes = byteArrayOutputStream.toByteArray();
-            recordStore.addRecord(savedGameBytes, 0, JR_len(savedGameBytes));
+            recordStore.addRecord((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

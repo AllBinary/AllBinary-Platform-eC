@@ -60,6 +60,9 @@ public:
    {
       TimeDelayHelper jtemp1;
       GameTickTimeDelayHelper jtemp2;
+      Integer jtemp3;
+      Integer jtemp4;
+      Integer jtemp5;
         jtemp2 = GameTickTimeDelayHelperFactory_getInstance();
         jtemp1 = this.inputProbability.getTimeDelayHelper();
         if (jtemp1.isTime(jtemp2.startTime)) {
@@ -68,7 +71,8 @@ public:
             this.i_random = this.myRandomFactory.getAbsoluteNextInt(this.inputProbability.getMax());
             repeat = false;
             repeatLikelyhoodIntegerArray = this.inputProbability.getRepeatLikelyhoodIntegerArray();
-            if (this.getLastKey() != -1 && repeatLikelyhoodIntegerArray[this.getLastKey()].intValue() >= this.i_random) {
+            jtemp3 = repeatLikelyhoodIntegerArray[this.getLastKey()];
+            if (this.getLastKey() != -1 && jtemp3.intValue() >= this.i_random) {
                 repeat = true;
             }
             if (!repeat) {
@@ -84,7 +88,9 @@ public:
                     key = this.keyArray[index];
                     likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key];
                     if (JR_len(likelyhoodIntegerArray) >= key && likelyhoodIntegerKeyArray[0] != null) {
-                        if (this.i_random >= likelyhoodIntegerKeyArray[0].intValue() && this.i_random < likelyhoodIntegerKeyArray[1].intValue()) {
+                        jtemp4 = likelyhoodIntegerKeyArray[0];
+                        jtemp5 = likelyhoodIntegerKeyArray[1];
+                        if (this.i_random >= jtemp4.intValue() && this.i_random < jtemp5.intValue()) {
                             this.setLastKey(key);
                             break;
                         }

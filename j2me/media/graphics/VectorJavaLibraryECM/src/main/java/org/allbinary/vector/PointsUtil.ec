@@ -55,7 +55,7 @@ public:
    }
    virtual int * * adjust_2(int * * points, int both)
    {
-        return this.adjust_3(points, both, both);
+        return this.adjust_3((void *)(points), both, both);
    }
    virtual int * * adjust_3(int * * points, int x, int y)
    {

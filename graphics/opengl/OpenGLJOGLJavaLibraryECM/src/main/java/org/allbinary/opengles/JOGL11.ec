@@ -68,7 +68,7 @@ public:
    }
    virtual void glClipPlanef_3(int plane, float * equation, int offset)
    {
-        this.gl11.glClipPlanef(plane, equation, offset);
+        this.gl11.glClipPlanef(plane, (void *)(equation), offset);
    }
    virtual void glClipPlanef_2(int plane, FloatBuffer equation)
    {
@@ -84,7 +84,7 @@ public:
    }
    virtual void glDeleteBuffers_3(int n, int * buffers, int offset)
    {
-        this.gl11.glDeleteBuffers(n, buffers, offset);
+        this.gl11.glDeleteBuffers(n, (void *)(buffers), offset);
    }
    virtual void glDeleteBuffers_2(int n, IntBuffer buffers)
    {
@@ -96,7 +96,7 @@ public:
    }
    virtual void glGenBuffers_3(int n, int * buffers, int offset)
    {
-        this.gl11.glGenBuffers(n, buffers, offset);
+        this.gl11.glGenBuffers(n, (void *)(buffers), offset);
    }
    virtual void glGenBuffers_2(int n, IntBuffer buffers)
    {
@@ -104,7 +104,7 @@ public:
    }
    virtual void glGetBufferParameteriv_4(int target, int pname, int * params, int offset)
    {
-        this.gl11.glGetBufferParameteriv(target, pname, params, offset);
+        this.gl11.glGetBufferParameteriv(target, pname, (void *)(params), offset);
    }
    virtual void glGetBufferParameteriv_3(int target, int pname, IntBuffer params)
    {
@@ -112,7 +112,7 @@ public:
    }
    virtual void glGetClipPlanef_3(int pname, float * eqn, int offset)
    {
-        this.gl11.glGetClipPlanef(pname, eqn, offset);
+        this.gl11.glGetClipPlanef(pname, (void *)(eqn), offset);
    }
    virtual void glGetClipPlanef_2(int pname, FloatBuffer eqn)
    {
@@ -120,7 +120,7 @@ public:
    }
    virtual void glGetFloatv_3(int pname, float * params, int offset)
    {
-        this.gl11.glGetFloatv(pname, params, offset);
+        this.gl11.glGetFloatv(pname, (void *)(params), offset);
    }
    virtual void glGetFloatv_2(int pname, FloatBuffer params)
    {
@@ -128,7 +128,7 @@ public:
    }
    virtual void glGetLightfv_4(int light, int pname, float * params, int offset)
    {
-        this.gl11.glGetLightfv(light, pname, params, offset);
+        this.gl11.glGetLightfv(light, pname, (void *)(params), offset);
    }
    virtual void glGetLightfv_3(int light, int pname, FloatBuffer params)
    {
@@ -136,7 +136,7 @@ public:
    }
    virtual void glGetMaterialfv_4(int face, int pname, float * params, int offset)
    {
-        this.gl11.glGetMaterialfv(face, pname, params, offset);
+        this.gl11.glGetMaterialfv(face, pname, (void *)(params), offset);
    }
    virtual void glGetMaterialfv_3(int face, int pname, FloatBuffer params)
    {
@@ -144,7 +144,7 @@ public:
    }
    virtual void glGetTexEnviv_4(int env, int pname, int * params, int offset)
    {
-        this.gl11.glGetTexEnviv(env, pname, params, offset);
+        this.gl11.glGetTexEnviv(env, pname, (void *)(params), offset);
    }
    virtual void glGetTexEnviv_3(int env, int pname, IntBuffer params)
    {
@@ -152,7 +152,7 @@ public:
    }
    virtual void glGetTexParameterfv_4(int target, int pname, float * params, int offset)
    {
-        this.gl11.glGetTexParameterfv(target, pname, params, offset);
+        this.gl11.glGetTexParameterfv(target, pname, (void *)(params), offset);
    }
    virtual void glGetTexParameterfv_3(int target, int pname, FloatBuffer params)
    {
@@ -160,7 +160,7 @@ public:
    }
    virtual void glGetTexParameteriv_4(int target, int pname, int * params, int offset)
    {
-        this.gl11.glGetTexParameteriv(target, pname, params, offset);
+        this.gl11.glGetTexParameteriv(target, pname, (void *)(params), offset);
    }
    virtual void glGetTexParameteriv_3(int target, int pname, IntBuffer params)
    {
@@ -188,7 +188,7 @@ public:
    }
    virtual void glPointParameterfv_3(int pname, float * params, int offset)
    {
-        this.gl11.glPointParameterfv(pname, params, offset);
+        this.gl11.glPointParameterfv(pname, (void *)(params), offset);
    }
    virtual void glPointParameterfv_2(int pname, FloatBuffer params)
    {
@@ -204,7 +204,7 @@ public:
    }
    virtual void glTexEnviv_4(int target, int pname, int * params, int offset)
    {
-        this.gl11.glTexEnviv(target, pname, params, offset);
+        this.gl11.glTexEnviv(target, pname, (void *)(params), offset);
    }
    virtual void glTexEnviv_3(int target, int pname, IntBuffer params)
    {
@@ -212,7 +212,7 @@ public:
    }
    virtual void glTexParameterfv_4(int target, int pname, float * params, int offset)
    {
-        this.gl11.glTexParameterfv(target, pname, params, offset);
+        this.gl11.glTexParameterfv(target, pname, (void *)(params), offset);
    }
    virtual void glTexParameterfv_3(int target, int pname, FloatBuffer params)
    {
@@ -224,7 +224,7 @@ public:
    }
    virtual void glTexParameteriv_4(int target, int pname, int * params, int offset)
    {
-        this.gl11.glTexParameteriv(target, pname, params, offset);
+        this.gl11.glTexParameteriv(target, pname, (void *)(params), offset);
    }
    virtual void glTexParameteriv_3(int target, int pname, IntBuffer params)
    {
@@ -232,7 +232,7 @@ public:
    }
    virtual void glTexParameterxv(int target, int pname, int * params, int offset)
    {
-        this.gl11.glTexParameteriv(target, pname, params, offset);
+        this.gl11.glTexParameteriv(target, pname, (void *)(params), offset);
    }
    virtual void glVertexPointer(int size, int type, int stride, int offset)
    {

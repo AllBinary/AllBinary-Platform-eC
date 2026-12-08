@@ -40,7 +40,7 @@ public:
    MultiPlayerGameLayer jinit_MultiPlayerGameLayer_5(RemoteInfo remoteInfo, Group * groupInterface, JString name, Rectangle layerInfo, ViewPositionBase viewPosition)
    {
       {
-        jinit_CollidableDestroyableDamageableLayer_4(groupInterface, name, layerInfo, viewPosition);
+        jinit_CollidableDestroyableDamageableLayer_4((void *)(groupInterface), name, layerInfo, viewPosition);
       }
       return this;
    }

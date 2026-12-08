@@ -60,7 +60,7 @@ JObject InitDbHelperFactory_getInstance2(JObject abeClientInformation, JObject d
         classes[0] = JR_classOf(class(JObject));
         params[0] = ((JObject)(databaseConnectionInfoInterface));
         jtemp1 = AbeFactory_getInstance();
-        anyType = jtemp1.getInstance4(abeClientInformation, (InitDbHelperFactory_jclinit(), InitDbHelperFactory_CLASSNAME), classes, params);
+        anyType = jtemp1.getInstance4(abeClientInformation, (InitDbHelperFactory_jclinit(), InitDbHelperFactory_CLASSNAME), (void *)(classes), (void *)(params));
         return anyType;
 }
 

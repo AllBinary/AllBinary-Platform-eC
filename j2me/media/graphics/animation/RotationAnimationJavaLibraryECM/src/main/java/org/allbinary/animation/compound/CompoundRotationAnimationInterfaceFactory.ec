@@ -35,7 +35,7 @@ public:
    CompoundRotationAnimationInterfaceFactory jinit_CompoundRotationAnimationInterfaceFactory_2(JObject * basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+        jinit_CompoundAnimationInterfaceFactory_2((void *)(basicAnimationInterfaceFactoryInterfaceArray), animationBehaviorFactory);
         if (animationBehaviorFactory == AnimationBehaviorFactory_getInstance()) {
             ForcedLogUtil_log(JR_lit("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), this);
         }
@@ -48,7 +48,7 @@ public:
    }
    virtual Animation createAnimation(Animation * animationInterfaceArray)
    {
-        return (CompoundRotationAnimation { }).jinit_CompoundRotationAnimation_2(((RotationAnimation *)(animationInterfaceArray)), this.animationBehaviorFactory.getOrCreateInstance());
+        return (CompoundRotationAnimation { }).jinit_CompoundRotationAnimation_2((void *)(((RotationAnimation *)(animationInterfaceArray))), this.animationBehaviorFactory.getOrCreateInstance());
    }
 };
 

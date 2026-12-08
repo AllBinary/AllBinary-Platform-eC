@@ -65,7 +65,7 @@ public:
         totalAngle = ((int) jtemp6.TOTAL_ANGLE);
         jtemp7 = ImageToRotationImageArrayUtil_getInstance();
         imageArray = jtemp7.generate(image, angleIncrement, totalAngle);
-        this.allBinaryImageRotationAnimationInfo = (ImageArrayRotationAnimationInfo { }).jinit_ImageArrayRotationAnimationInfo_5(imageArray, angleIncrement, totalAngle, dx, dy);
+        this.allBinaryImageRotationAnimationInfo = (ImageArrayRotationAnimationInfo { }).jinit_ImageArrayRotationAnimationInfo_5((void *)(imageArray), angleIncrement, totalAngle, dx, dy);
       }
       return this;
    }

@@ -69,7 +69,7 @@ public:
    ScrollCurrentSelectionForm jinit_ScrollCurrentSelectionForm_8(JString title, ABCustomItem * items, ItemPaintableFactory formPaintableFactory, int border, int adjustedExtraBorder, bool moveForSmallScreen, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
       {
-        jinit_ScrollSelectionForm_7(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor);
+        jinit_ScrollSelectionForm_7(title, (void *)(items), formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor);
         jfields_ScrollCurrentSelectionForm();
         this.moveForSmallScreen = moveForSmallScreen;
       }

@@ -65,7 +65,7 @@ public:
       BasicGeographicMapCellPositionFactory jtemp8;
       {
         AllBinaryTiledLayer miniTiledLayer;
-        jinit_BasicGeographicMap_9(raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);
+        jinit_BasicGeographicMap_9(raceTrackInfo.getId(), raceTrackInfo.getName(), (void *)(raceTrackData.getCellTypeIdToGeographicMapCellTypeArray()), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);
         jfields_BaseRaceTrackGeographicMap();
         this.raceTrackInfo = raceTrackInfo;
         this.raceTrackData = raceTrackData;

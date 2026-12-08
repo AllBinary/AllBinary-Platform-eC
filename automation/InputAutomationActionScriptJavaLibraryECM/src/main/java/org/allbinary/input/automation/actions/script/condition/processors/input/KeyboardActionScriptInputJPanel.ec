@@ -165,10 +165,11 @@ public:
    }
    void update()
    {
+      Integer jtemp6;
         this.updateInputType();
         this.updateKeys();
-        
-        ((void (*)(void *, int))JR_method(this.keyActionScriptInputInterface, "setTime"))(this.keyActionScriptInputInterface, Integer_valueOfString(this.timeJTextField.getText()).intValue());
+        jtemp6 = Integer_valueOfString(this.timeJTextField.getText());
+        ((void (*)(void *, int))JR_method(this.keyActionScriptInputInterface, "setTime"))(this.keyActionScriptInputInterface, jtemp6.intValue());
         ((void (*)(void *))JR_method(this.keyActionScriptInputInterface, "log"))(this.keyActionScriptInputInterface);
    }
    virtual JDialog getKeyActionJDialog()

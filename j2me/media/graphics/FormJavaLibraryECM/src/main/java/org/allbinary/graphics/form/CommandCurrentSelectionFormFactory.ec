@@ -58,7 +58,7 @@ ScrollSelectionForm CommandCurrentSelectionFormFactory_getInstance8(JString titl
         jtemp1 = Features_getInstance();
         if (jtemp1.isFeature(jtemp2.TOUCH_ENABLED)) {
             ScrollSelectionForm scrollSelectionForm;
-            scrollSelectionForm = (CommandCurrentSelectionForm { }).jinit_CommandCurrentSelectionForm_6(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
+            scrollSelectionForm = (CommandCurrentSelectionForm { }).jinit_CommandCurrentSelectionForm_6(title, (void *)(items), border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
             scrollSelectionForm.init(rectangle, formType);
             return scrollSelectionForm;
         } else {

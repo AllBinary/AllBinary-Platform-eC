@@ -141,8 +141,8 @@ public:
         Document document;
         NodeList nameNodeList;
         bytes = ((char *) JR_newArray(sizeof(char), 100000));
-        length = fileInputStream.read(bytes);
-        data = JString_fromBytes(bytes, 0, JR_len(bytes));
+        length = fileInputStream.read((void *)(bytes));
+        data = JString_fromBytes((void *)(bytes), 0, JR_len((void *)(bytes)));
         endIndex = data.lastIndexOfChar_1(((uint16) '>'));
         document = DomDocumentHelper_create_1_String(data.substring_2(0, endIndex + 1));
         nameNodeList = document.getElementsByTagName((GenericProfileActionsData_jclinit(), GenericProfileActionsData_NAME));

@@ -77,15 +77,16 @@ public:
                 this.heights[this.nextIndex] = height;
                 this.nextIndex++;
             }
+            
             this.listOfList[foundIndex].add(image);
         }
         return image;
    }
    virtual Image get__1(JObject key)
    {
-      StringMaker jtemp1;
       StringMaker jtemp2;
       StringMaker jtemp3;
+      StringMaker jtemp4;
         ResourceUtil resourceUtil;
         Integer resourceId;
         Image image;
@@ -101,22 +102,22 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 this.logUtil.putF(Memory_getInfo(), this, this.commonStrings.GET);
-                image = this.createImage(key, inputStream);
+                image = this.createImage_2(key, inputStream);
                 JR_pop(&jtry1);
                 } else {
                 Throwable jcaught1 = jtry1.exception;
                 if (JR_isA(jcaught1, class(Exception))) {
                 Exception e = (Exception)jcaught1;
                 this.logUtil.put(JR_lit("Exception: Trying Again After GC"), this, this.commonStrings.GET, e);
-                jtemp3 = (StringMaker { }).jinit_StringMaker_0();
-                jtemp2 = jtemp3.append(JR_lit("InputStream: "));
-                jtemp1 = jtemp2.append(inputStream.toString());
-                this.logUtil.putF(jtemp1.toString(), this, this.commonStrings.GET);
+                jtemp4 = (StringMaker { }).jinit_StringMaker_0();
+                jtemp3 = jtemp4.append(JR_lit("InputStream: "));
+                jtemp2 = jtemp3.append(inputStream.toString());
+                this.logUtil.putF(jtemp2.toString(), this, this.commonStrings.GET);
                 this.tsUtil.gc();
                 this.tsUtil.gc();
                 this.logUtil.putF(Memory_getInfo(), this, this.commonStrings.GET);
                 Thread_sleep(100);
-                image = this.createImage(key, inputStream);
+                image = this.createImage_2(key, inputStream);
                 }
                 else jrethrow1 = jcaught1;
                 }
@@ -128,10 +129,10 @@ public:
    }
    virtual int getIndex(JObject key)
    {
-      StringMaker jtemp4;
       StringMaker jtemp5;
       StringMaker jtemp6;
-      StringUtil jtemp7;
+      StringMaker jtemp7;
+      StringUtil jtemp8;
         GDResources gdResources;
         JString * resourceStringArray;
         int size;
@@ -143,14 +144,14 @@ public:
                 return index;
             }
         } }
-        jtemp7 = StringUtil_getInstance();
-        jtemp6 = (StringMaker { }).jinit_StringMaker_0();
-        jtemp5 = jtemp6.append(JR_lit("unable to find key: "));
-        jtemp4 = jtemp5.append(jtemp7.toString1(key));
-        this.logUtil.putF(jtemp4.toString(), this, this.commonStrings.RUN);
+        jtemp8 = StringUtil_getInstance();
+        jtemp7 = (StringMaker { }).jinit_StringMaker_0();
+        jtemp6 = jtemp7.append(JR_lit("unable to find key: "));
+        jtemp5 = jtemp6.append(jtemp8.toString1(key));
+        this.logUtil.putF(jtemp5.toString(), this, this.commonStrings.RUN);
         JR_throw((RuntimeException { }).jinit_RuntimeException_0());
    }
-   virtual Image createImage(JObject key, InputStream inputStream)
+   virtual Image createImage_2(JObject key, InputStream inputStream)
    {
         return Image_createImageLater(((JString)(key)), -1, -1);
    }

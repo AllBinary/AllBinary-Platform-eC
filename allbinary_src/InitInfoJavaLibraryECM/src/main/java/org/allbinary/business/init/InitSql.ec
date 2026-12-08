@@ -254,8 +254,9 @@ public:
    }
    virtual void updateWhere(JString key, JString value, HashMap updatedKeyValuePairs)
    {
-      LogConfigTypeFactory jtemp8;
+      JObject jtemp8;
       LogConfigTypeFactory jtemp9;
+      LogConfigTypeFactory jtemp10;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.UPDATE);
@@ -270,12 +271,13 @@ public:
             int size;
             JString sqlStatement;
             
-            columnArray = updatedKeyValuePairs.keySet().toArray();
+            columnArray = ((JObject *)((void * (*)(void *))JR_method(updatedKeyValuePairs.keySet(), "toArray"))(updatedKeyValuePairs.keySet()));
             size = JR_len(columnArray);
             { int i; for (i = 0; i < size; i++) {
                 JString columnName;
                 JString columnValue;
-                columnName = columnArray[i].toString();
+                jtemp8 = columnArray[i];
+                columnName = jtemp8.toString();
                 stringBuffer.append(this.commonSeps.SPACE);
                 stringBuffer.append(columnName);
                 stringBuffer.append(this.EQUAL_QUOTE);
@@ -297,8 +299,8 @@ public:
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
             sqlStatement = stringBuffer.toString();
             this.executeSQLStatement(sqlStatement);
-            jtemp8 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp8.SQLLOGGING)) {
+            jtemp9 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.SQLLOGGING)) {
                 PreLogUtil_put(JR_concat(JR_ofString(this.SUCCESS_SQL_STATEMENT), JR_ofString(sqlStatement)), this.INIT_SQL, this.METHOD_UPDATE_WHERE);
             }
             JR_pop(&jtry4);
@@ -306,8 +308,8 @@ public:
             Throwable jcaught4 = jtry4.exception;
             if (JR_isA(jcaught4, class(Exception))) {
             Exception e = (Exception)jcaught4;
-            jtemp9 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.SQLLOGGINGERROR)) {
+            jtemp10 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp10.SQLLOGGINGERROR)) {
                 PreLogUtil_putOE(JR_concat(JR_ofString(this.FAILED_SQL_STATEMENT), JR_ofObject(stringBuffer)), this.INIT_SQL, this.METHOD_UPDATE_WHERE, e);
             }
             }
@@ -318,8 +320,8 @@ public:
    }
    virtual void insert(BasicArrayList values)
    {
-      LogConfigTypeFactory jtemp10;
       LogConfigTypeFactory jtemp11;
+      LogConfigTypeFactory jtemp12;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.INSERT_INTO);
@@ -345,8 +347,8 @@ public:
             stringBuffer.append(this.INSERT_END);
             sqlStatement = stringBuffer.toString();
             this.executeSQLStatement(sqlStatement);
-            jtemp10 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp10.SQLLOGGING)) {
+            jtemp11 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.SQLLOGGING)) {
                 PreLogUtil_put(JR_concat(JR_ofString(this.SUCCESS_SQL_STATEMENT), JR_ofString(sqlStatement)), this.INIT_SQL, this.INSERT);
             }
             JR_pop(&jtry5);
@@ -354,8 +356,8 @@ public:
             Throwable jcaught5 = jtry5.exception;
             if (JR_isA(jcaught5, class(Exception))) {
             Exception e = (Exception)jcaught5;
-            jtemp11 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.SQLLOGGINGERROR)) {
+            jtemp12 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp12.SQLLOGGINGERROR)) {
                 PreLogUtil_putOE(JR_concat(JR_ofString(this.FAILED_SQL_STATEMENT), JR_ofString(stringBuffer.toString())), this.INIT_SQL, this.INSERT, e);
             }
             }
@@ -366,9 +368,9 @@ public:
    }
    JString getValue(JString value)
    {
-      StringValidationUtil jtemp12;
-        jtemp12 = StringValidationUtil_getInstance();
-        if (jtemp12.isEmpty(value)) {
+      StringValidationUtil jtemp13;
+        jtemp13 = StringValidationUtil_getInstance();
+        if (jtemp13.isEmpty(value)) {
             return this.stringUtil.EMPTY_STRING;
         } else {
             return value;
@@ -376,8 +378,8 @@ public:
    }
    virtual ResultSet executeSQLStatement(JString statement)
    {
-      LogConfigTypeFactory jtemp13;
       LogConfigTypeFactory jtemp14;
+      LogConfigTypeFactory jtemp15;
         {
             JR_Frame jtry6;
             Throwable jrethrow6 = null;
@@ -398,16 +400,16 @@ public:
             Throwable jcaught6 = jtry6.exception;
             if (JR_isA(jcaught6, class(SQLException))) {
             SQLException e = (SQLException)jcaught6;
-            jtemp13 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.SQLLOGGINGERROR)) {
+            jtemp14 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp14.SQLLOGGINGERROR)) {
                 PreLogUtil_putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, JR_lit("executeSQLStatement()"), e);
             }
             JR_throw(e);
             }
             else if (JR_isA(jcaught6, class(Exception))) {
             Exception e = (Exception)jcaught6;
-            jtemp14 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp14.SQLLOGGINGERROR)) {
+            jtemp15 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp15.SQLLOGGINGERROR)) {
                 PreLogUtil_putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, JR_lit("executeSQLStatement()"), e);
             }
             JR_throw(e);
@@ -444,13 +446,13 @@ public:
    }
    void initialize()
    {
-      StringMaker jtemp15;
       StringMaker jtemp16;
       StringMaker jtemp17;
       StringMaker jtemp18;
       StringMaker jtemp19;
-      LogConfigTypeFactory jtemp22;
+      StringMaker jtemp20;
       LogConfigTypeFactory jtemp23;
+      LogConfigTypeFactory jtemp24;
         {
             JR_Frame jtry8;
             Throwable jrethrow8 = null;
@@ -464,12 +466,12 @@ public:
                 JString jdbcDriver;
                 jdbcDriver = this.databaseConnectionInfoInterface.getJdbcDriver();
                 
-                jtemp19 = (StringMaker { }).jinit_StringMaker_0();
-                jtemp18 = jtemp19.append(JR_lit("Loading DbConnnectionInfo: "));
-                jtemp17 = jtemp18.append(JR_getClass(this.databaseConnectionInfoInterface).getName());
-                jtemp16 = jtemp17.append(JR_lit(" Driver: "));
-                jtemp15 = jtemp16.append(jdbcDriver);
-                PreLogUtil_put(jtemp15.toString(), this.INIT_SQL, JR_lit("initialize()"));
+                jtemp20 = (StringMaker { }).jinit_StringMaker_0();
+                jtemp19 = jtemp20.append(JR_lit("Loading DbConnnectionInfo: "));
+                jtemp18 = jtemp19.append(JR_getClass(this.databaseConnectionInfoInterface).getName());
+                jtemp17 = jtemp18.append(JR_lit(" Driver: "));
+                jtemp16 = jtemp17.append(jdbcDriver);
+                PreLogUtil_put(jtemp16.toString(), this.INIT_SQL, JR_lit("initialize()"));
                 
                 Class__forName(jdbcDriver).newInstance();
                 JR_pop(&jtry9);
@@ -477,8 +479,8 @@ public:
                 Throwable jcaught9 = jtry9.exception;
                 if (JR_isA(jcaught9, class(Exception))) {
                 Exception e = (Exception)jcaught9;
-                jtemp22 = LogConfigTypeFactory_getInstance();
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp22.SQLLOGGINGERROR)) {
+                jtemp23 = LogConfigTypeFactory_getInstance();
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp23.SQLLOGGINGERROR)) {
                     PreLogUtil_putOE(JR_concat(JR_ofString(JR_lit("LoadDriver Failed: ")), JR_ofString(this.databaseConnectionInfoInterface.getJdbcDriver())), this.INIT_SQL, JR_lit("initialize()"), e);
                 }
                 JR_throw(e);
@@ -496,8 +498,8 @@ public:
             Throwable jcaught8 = jtry8.exception;
             if (JR_isA(jcaught8, class(Exception))) {
             Exception se = (Exception)jcaught8;
-            jtemp23 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp23.SQLLOGGINGERROR)) {
+            jtemp24 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp24.SQLLOGGINGERROR)) {
                 PreLogUtil_putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, JR_lit("initialize()"), se);
             }
             JR_throw(se);

@@ -156,13 +156,13 @@ public:
             if (anyType != null) {
                 JString string;
                 string = ((JString)(anyType));
-                hashMap.put(transformInfoData.OBJECTCONFIG, JString_fromBytes(Encoder_decode(string), 0, JR_len(Encoder_decode(string))));
+                hashMap.put(transformInfoData.OBJECTCONFIG, JString_fromBytes((void *)(Encoder_decode(string)), 0, JR_len((void *)(Encoder_decode(string)))));
             }
             objectData = hashMap.get_(transformInfoData.DATA);
             if (objectData != null) {
                 JString string;
                 string = ((JString)(objectData));
-                hashMap.put(transformInfoData.DATA, JString_fromBytes(Encoder_decode(string), 0, JR_len(Encoder_decode(string))));
+                hashMap.put(transformInfoData.DATA, JString_fromBytes((void *)(Encoder_decode(string)), 0, JR_len((void *)(Encoder_decode(string)))));
             }
             return ((JObject)((void * (*)(void *, void *, void *, void *))JR_method(this.transformInfoFactoryInterface, "getInstance3"))(this.transformInfoFactoryInterface, hashMap, propertiesHashMap, pageContext));
         } else {
@@ -184,7 +184,7 @@ public:
         { int i; for (i = 0; i < size; i++) {
             JString objectConfigString;
             objectConfigString = ((JString)(objectConfigColumnVector.get_(i)));
-            objectConfigString = JString_fromBytes(Encoder_decode(objectConfigString), 0, JR_len(Encoder_decode(objectConfigString)));
+            objectConfigString = JString_fromBytes((void *)(Encoder_decode(objectConfigString)), 0, JR_len((void *)(Encoder_decode(objectConfigString))));
             objectConfigVector.add(this.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance3(this.abeClientInformation, ((JObject)(this)), DomDocumentHelper_create_1_String(objectConfigString)));
         } }
         return objectConfigVector;

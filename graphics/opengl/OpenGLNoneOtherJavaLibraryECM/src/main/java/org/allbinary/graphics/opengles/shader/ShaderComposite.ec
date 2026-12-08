@@ -96,7 +96,7 @@ public:
    {
       StringUtil jtemp1;
         jtemp1 = StringUtil_getInstance();
-        this.programHandle = this.shaderInitializer.init(gl, this.shaderArray, jtemp1.getArrayInstance());
+        this.programHandle = this.shaderInitializer.init(gl, (void *)(this.shaderArray), (void *)(jtemp1.getArrayInstance()));
    }
 };
 

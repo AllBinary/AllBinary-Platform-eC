@@ -59,7 +59,7 @@ public:
       BooleanFactory jtemp2;
       {
         BasicColorFactory basicColorFactory;
-        jinit_BuildingRTSFormInput_2(groupInterface, isUnitProducer);
+        jinit_BuildingRTSFormInput_2((void *)(groupInterface), isUnitProducer);
         jfields_BuildingAdvancedRTSFormInput();
         basicColorFactory = BasicColorFactory_getInstance();
         jtemp1 = SmallIntegerSingletonFactory_getInstance();

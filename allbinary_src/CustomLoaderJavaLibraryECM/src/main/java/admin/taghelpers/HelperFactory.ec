@@ -81,7 +81,7 @@ JObject HelperFactory_getInstance_5_AbeClientInformationInterfaceStringStringHas
             classes[1] = abeFactory.getClass(abeClientInformation, JR_lit("javax.servlet.http.HttpServletRequest"));
             params[0] = ((JObject)(hashMap));
             params[1] = ((JObject)(httpServletRequest));
-            anyType = abeFactory.getInstance4(abeClientInformation, className, classes, params);
+            anyType = abeFactory.getInstance4(abeClientInformation, className, (void *)(classes), (void *)(params));
             { JObject jreturnValue = anyType; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
@@ -134,7 +134,7 @@ JObject HelperFactory_getInstance_5_AbeClientInformationInterfaceStringStringHas
             classes[1] = abeFactory.getClass(abeClientInformation, JR_lit("javax.servlet.jsp.PageContext"));
             params[0] = ((JObject)(hashMap));
             params[1] = ((JObject)(pageContext));
-            anyType = abeFactory.getInstance4(abeClientInformation, className, classes, params);
+            anyType = abeFactory.getInstance4(abeClientInformation, className, (void *)(classes), (void *)(params));
             { JObject jreturnValue = anyType; JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {
@@ -189,7 +189,7 @@ JObject HelperFactory_getInstance6(JObject abeClientInformation, JString factory
             params[0] = ((JObject)(hashMap));
             params[1] = ((JObject)(specialhashMap));
             params[2] = ((JObject)(pageContext));
-            anyType = abeFactory.getInstance4(abeClientInformation, className, classes, params);
+            anyType = abeFactory.getInstance4(abeClientInformation, className, (void *)(classes), (void *)(params));
             { JObject jreturnValue = anyType; JR_pop(&jtry3); return jreturnValue; }
             JR_pop(&jtry3);
             } else {

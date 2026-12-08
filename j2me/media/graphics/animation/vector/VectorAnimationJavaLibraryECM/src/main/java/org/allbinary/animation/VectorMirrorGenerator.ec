@@ -80,7 +80,7 @@ public:
                 pointsBasicArrayList.add(pointBasicArrayList);
             } }
             { int index; for (index = 0; index < JR_len(points); index++) {
-                pointsBasicArrayList.add(VectorMirrorGenerator_getInstance_2_BasicArrayListint(((BasicArrayList)(pointsBasicArrayList.objectArray[index])), width));
+                pointsBasicArrayList.add(this.getInstance_2_BasicArrayListint(((BasicArrayList)(pointsBasicArrayList.objectArray[index])), width));
             } }
             newPoints = this.vectorAnimationUtil.toAnimationArrayFromListOfPointList(pointsBasicArrayList);
             { int * * * jreturnValue = newPoints; JR_pop(&jtry1); return jreturnValue; }

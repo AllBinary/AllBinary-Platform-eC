@@ -82,29 +82,34 @@ public:
    }
    virtual void processPlayingGame()
    {
+      BasicLayerProcessor jtemp4;
         AllBinaryGameCanvas::processPlayingGame();
         
         { int index; for (index = JR_len((CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)); --index >= 0; ) {
-            (CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)[index].process(this.gameLayerManager);
+            jtemp4 = (CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)[index];
+            jtemp4.process(this.gameLayerManager);
         } }
    }
    virtual void cleanupGame()
    {
-      GroupLayerManagerListener jtemp7;
-      GroupLayerManagerListener jtemp8;
-      DestroyedEventHandler jtemp9;
+      BasicArrayList jtemp6;
+      BasicLayerProcessor jtemp7;
+      GroupLayerManagerListener jtemp9;
+      GroupLayerManagerListener jtemp10;
+      DestroyedEventHandler jtemp11;
         AllBinaryGameCanvas::cleanupGame();
         
         { int index; for (index = JR_len((CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)); --index >= 0; ) {
-            
-            (CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)[index].getList().clear();
+            jtemp7 = (CombatGameCanvas_jclinit(), CombatGameCanvas_basicLayerProcessor)[index];
+            jtemp6 = jtemp7.getList();
+            jtemp6.clear();
         } }
-        jtemp7 = GroupLayerManagerListener_getInstance();
-        jtemp7.clear();
-        jtemp8 = GroupLayerManagerListener_getInstance();
-        jtemp8.log();
-        jtemp9 = DestroyedEventHandler_getInstance();
-        jtemp9.removeAllListeners();
+        jtemp9 = GroupLayerManagerListener_getInstance();
+        jtemp9.clear();
+        jtemp10 = GroupLayerManagerListener_getInstance();
+        jtemp10.log();
+        jtemp11 = DestroyedEventHandler_getInstance();
+        jtemp11.removeAllListeners();
         this.cleanupManager();
    }
    virtual void cleanupManager()

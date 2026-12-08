@@ -85,31 +85,33 @@ void MyCanvasEventService_removeListener(JObject listener)
 // synchronized
 void MyCanvasEventService_fire(MyCanvasEvent evt)
 {
-      JString jtemp1;
+      JObject jtemp1;
       JString jtemp2;
       JString jtemp3;
       JString jtemp4;
       JString jtemp5;
       JString jtemp6;
       JString jtemp7;
+      JString jtemp8;
         JObject * listeners;
         listeners = (MyCanvasEventService_jclinit(), MyCanvasEventService_listenerList).getListenerList();
         { int i; for (i = 0; i < JR_len(listeners); i += 2) {
-            if (listeners[i] == JR_getClass(listeners[i + 1])) {
-                jtemp1 = evt.getCommand();
-                if (jtemp1.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_DELETE)) == 0) {
+            jtemp1 = listeners[i + 1];
+            if (listeners[i] == JR_getClass(jtemp1)) {
+                jtemp2 = evt.getCommand();
+                if (jtemp2.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_DELETE)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "delete_"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp2.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_DUPLICATE)) == 0) {
+                } else if (jtemp3.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_DUPLICATE)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "duplicate"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp3.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_SELECT)) == 0) {
+                } else if (jtemp4.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_SELECT)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "select"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp4.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_ROTATE)) == 0) {
+                } else if (jtemp5.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_ROTATE)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "rotate"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp5.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_EXPLODE)) == 0) {
+                } else if (jtemp6.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_EXPLODE)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "explode"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp6.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_AUTOEXPLODE)) == 0) {
+                } else if (jtemp7.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_AUTOEXPLODE)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "autoExplode"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp7.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_CENTER)) == 0) {
+                } else if (jtemp8.compareTo((MyCanvasEventService_jclinit(), MyCanvasEventService_CENTER)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "center"))((((JObject)(listeners[i + 1]))), evt);
                 }
             }

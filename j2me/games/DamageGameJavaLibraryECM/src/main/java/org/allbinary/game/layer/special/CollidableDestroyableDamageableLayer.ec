@@ -232,6 +232,7 @@ public:
    }
    virtual void toStringAppend(StringMaker stringBuffer)
    {
+      Group jtemp5;
         CommonSeps commonSeps;
         PositionStrings positionStrings;
         Group * groupInterfaceArray;
@@ -244,7 +245,8 @@ public:
         groupInterfaceArray = this.getGroupInterface();
         size = JR_len(groupInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
-            stringBuffer.append(groupInterfaceArray[index].toString());
+            jtemp5 = groupInterfaceArray[index];
+            stringBuffer.append(jtemp5.toString());
             stringBuffer.append(commonSeps.COMMA);
         } }
         pickupBehavior = this.getPickupBehavior();
@@ -299,7 +301,7 @@ CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer_getNul
         if ((CollidableDestroyableDamageableLayer_jclinit(), CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) == jtemp2.NULL_OBJECT) {
             jtemp3 = BasicGroupFactory_getInstance();
             jtemp4 = StringUtil_getInstance();
-            CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = (CollidableDestroyableDamageableLayer { }).jinit_CollidableDestroyableDamageableLayer_4(jtemp3.NONE_ARRAY, jtemp4.EMPTY_STRING, (RectangleFactory_jclinit(), RectangleFactory_SINGLETON), (ViewPositionBase_jclinit(), ViewPositionBase_NULL_VIEW_POSITION));
+            CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = (CollidableDestroyableDamageableLayer { }).jinit_CollidableDestroyableDamageableLayer_4((void *)(jtemp3.NONE_ARRAY), jtemp4.EMPTY_STRING, (RectangleFactory_jclinit(), RectangleFactory_SINGLETON), (ViewPositionBase_jclinit(), ViewPositionBase_NULL_VIEW_POSITION));
         }
         return ((CollidableDestroyableDamageableLayer)((CollidableDestroyableDamageableLayer_jclinit(), CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)));
 }

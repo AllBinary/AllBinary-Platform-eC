@@ -263,9 +263,9 @@ public:
             anyType = jtemp9.getInstance2(this.propertiesHashMap, this.pageContext);
             addressHelperClass = JR_getClass(anyType);
             methodParams = ((JClass *) JR_arrayOfRef(3, JR_getClass(this.userName), JR_getClass(this.password), JR_getClass(this.roles)));
-            method = addressHelperClass.getMethod(JR_lit("isRoleValid"), methodParams);
+            method = addressHelperClass.getMethod(JR_lit("isRoleValid"), (void *)(methodParams));
             methodArgs = ((JObject *) JR_arrayOfRef(3, this.userName, this.password, this.roles));
-            resultBoolean = ((Boolean)(method.invoke(anyType, methodArgs)));
+            resultBoolean = ((Boolean)(method.invoke(anyType, (void *)(methodArgs))));
             { bool jreturnValue = resultBoolean.booleanValue(); JR_pop(&jtry5); return jreturnValue; }
             JR_pop(&jtry5);
             } else {
@@ -388,9 +388,9 @@ public:
             anyType = jtemp15.getInstance2(this.propertiesHashMap, this.pageContext);
             addressHelperClass = JR_getClass(anyType);
             methodParams = ((JClass *) JR_arrayOfRef(1, JR_getClass(this.roles)));
-            method = addressHelperClass.getMethod(JR_lit("isAuthenticationSessionValid"), methodParams);
+            method = addressHelperClass.getMethod(JR_lit("isAuthenticationSessionValid"), (void *)(methodParams));
             methodArgs = ((JObject *) JR_arrayOfRef(1, this.roles));
-            resultBoolean = ((Boolean)(method.invoke(anyType, methodArgs)));
+            resultBoolean = ((Boolean)(method.invoke(anyType, (void *)(methodArgs))));
             { bool jreturnValue = resultBoolean.booleanValue(); JR_pop(&jtry8); return jreturnValue; }
             JR_pop(&jtry8);
             } else {
@@ -431,9 +431,9 @@ public:
             anyType = jtemp17.getInstance2(this.propertiesHashMap, this.pageContext);
             helperClass = JR_getClass(anyType);
             methodParams = ((JClass *) JR_arrayOfRef(2, JR_getClass(this.userName), JR_getClass(this.password)));
-            method = helperClass.getMethod(JR_lit("processIfNewLogin"), methodParams);
+            method = helperClass.getMethod(JR_lit("processIfNewLogin"), (void *)(methodParams));
             methodArgs = ((JObject *) JR_arrayOfRef(2, this.userName, this.password));
-            resultBoolean = ((Boolean)(method.invoke(anyType, methodArgs)));
+            resultBoolean = ((Boolean)(method.invoke(anyType, (void *)(methodArgs))));
             { bool jreturnValue = resultBoolean.booleanValue(); JR_pop(&jtry9); return jreturnValue; }
             JR_pop(&jtry9);
             } else {

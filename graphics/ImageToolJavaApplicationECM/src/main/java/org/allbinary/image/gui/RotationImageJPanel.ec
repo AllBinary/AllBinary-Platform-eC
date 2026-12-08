@@ -112,7 +112,7 @@ public:
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(org_jdesktop.layout.GroupLayout.LEADING).add(0, 227, Short_MAX_VALUE));
         this.generateJButton.setText(JR_lit("Generate"));
         this.generateJButton.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
-        this.totalAngleJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(((JString *) JR_arrayOfRef(4, this.commonStrings.UP, this.commonStrings.DOWN, JR_lit("-90"), JR_lit("90")))));
+        this.totalAngleJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(((JString *) JR_arrayOfRef(4, this.commonStrings.UP, this.commonStrings.DOWN, JR_lit("-90"), JR_lit("90"))))));
         this.totalAngleJComboBox.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
         this.jLabel3.setText(JR_lit("Total Angle:"));
         this.writeOverOriginalJCheckBox.setText(JR_lit("Write Over Original"));

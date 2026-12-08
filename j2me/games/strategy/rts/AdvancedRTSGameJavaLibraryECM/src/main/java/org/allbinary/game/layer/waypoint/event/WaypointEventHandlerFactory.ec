@@ -55,8 +55,10 @@ WaypointEventHandler WaypointEventHandlerFactory_getInstance1(Group groupInterfa
 
 void WaypointEventHandlerFactory_removeAll()
 {
+      WaypointEventHandler jtemp1;
         { int index; for (index = JR_len((WaypointEventHandlerFactory_jclinit(), WaypointEventHandlerFactory_eventHandlerArray)) - 1; index >= 0; index--) {
-            (WaypointEventHandlerFactory_jclinit(), WaypointEventHandlerFactory_eventHandlerArray)[index].removeAllListeners();
+            jtemp1 = (WaypointEventHandlerFactory_jclinit(), WaypointEventHandlerFactory_eventHandlerArray)[index];
+            jtemp1.removeAllListeners();
         } }
 }
 

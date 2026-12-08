@@ -35,6 +35,7 @@ public:
    Image * image;
    ImageHealthGraphic jinit_ImageHealthGraphic_4(JObject animationInterface, JObject healthInterface, int location, int direction)
    {
+      Image jtemp1;
       {
         ImageCacheFactory imageCacheFactory;
         jinit_HealthGraphic_4(animationInterface, healthInterface, location, direction);
@@ -45,7 +46,8 @@ public:
         } }
         { int numOfHealth; for (numOfHealth = 0; numOfHealth <= this.max; numOfHealth++) {
             { int index; for (index = 0; index < numOfHealth; index++) {
-                this.animationInterface.paint(this.image[numOfHealth].getGraphics(), numOfHealth * 10, 0);
+                jtemp1 = this.image[numOfHealth];
+                this.animationInterface.paint(jtemp1.getGraphics(), numOfHealth * 10, 0);
             } }
         } }
       }

@@ -157,10 +157,12 @@ public:
    }
    virtual JString getString(int index)
    {
+      Integer jtemp7;
         int i;
         i = index + this.NEGATIVE_MAX;
         if (this.STRING_ARRAY[i] == null) {
-            this.STRING_ARRAY[i] = this.INTEGER_ARRAY[i].toString();
+            jtemp7 = this.INTEGER_ARRAY[i];
+            this.STRING_ARRAY[i] = jtemp7.toString();
         }
         return this.STRING_ARRAY[i];
    }

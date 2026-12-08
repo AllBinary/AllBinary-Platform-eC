@@ -62,17 +62,17 @@ public:
                         char * tmp;
                         offset = 0;
                         i = 0;
-                        while (((i = jis.read(cache, offset, JR_len(cache) - offset))) != -1) {
+                        while (((i = jis.read((void *)(cache), offset, JR_len(cache) - offset))) != -1) {
                             offset += i;
                             if (offset >= JR_len(cache)) {
                                 char * newcache;
                                 newcache = ((char *) JR_newArray(sizeof(char), JR_len(cache) + 1024));
-                                JR_arraycopy(cache, 0, newcache, 0, JR_len(cache));
+                                JR_arraycopy((void *)(cache), 0, (void *)(newcache), 0, JR_len(cache));
                                 cache = newcache;
                             }
                         }
                         tmp = ((char *) JR_newArray(sizeof(char), offset));
-                        JR_arraycopy(cache, 0, tmp, 0, offset);
+                        JR_arraycopy((void *)(cache), 0, (void *)(tmp), 0, offset);
                         JR_println(JR_ofString(entry.getName()));
                     }
                 } else {

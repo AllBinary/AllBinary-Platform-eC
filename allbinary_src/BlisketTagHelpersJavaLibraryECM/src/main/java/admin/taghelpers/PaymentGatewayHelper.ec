@@ -148,7 +148,7 @@ public:
                 stringBuffer.append(JR_lit("Gateway Name: "));
                 stringBuffer.append(((JString)((void * (*)(void *))JR_method(paymentGatewayInterface, "getName"))(paymentGatewayInterface)));
                 stringBuffer.append(JR_lit(" HashMap="));
-                jtemp8 = ((HashMap)((void * (*)(void *, bool))JR_method(paymentGatewayInterface, "toHashMap"))(paymentGatewayInterface, true));
+                jtemp8 = ((HashMap)((void * (*)(void *, bool))JR_method(paymentGatewayInterface, "toHashMap_1"))(paymentGatewayInterface, true));
                 stringBuffer.append(jtemp8.toString());
                 this.logUtil.putF(stringBuffer.toString(), this, JR_lit("update()"));
             }

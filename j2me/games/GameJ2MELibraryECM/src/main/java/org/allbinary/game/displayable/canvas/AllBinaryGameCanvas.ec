@@ -543,7 +543,7 @@ public:
         items = commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor());
         rectangle = this.formUtil.createFormRectangle();
         jtemp19 = StringUtil_getInstance();
-        this.setMenuForm(CommandCurrentSelectionFormFactory_getInstance8(jtemp19.EMPTY_STRING, items, rectangle, formType, 25, false, this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor()));
+        this.setMenuForm(CommandCurrentSelectionFormFactory_getInstance8(jtemp19.EMPTY_STRING, (void *)(items), rectangle, formType, 25, false, this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor()));
         scrollSelectionForm = this.getMenuForm();
         features = Features_getInstance();
         if (features.isFeature(this.touchFeatureFactory.TOUCH_ENABLED)) {
@@ -1176,6 +1176,7 @@ public:
    }
    virtual void loadState()
    {
+      Integer jtemp65;
         ABHashtable hashtable;
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.LOAD);
         hashtable = this.getLoadStateHashtable();
@@ -1184,8 +1185,8 @@ public:
             int level;
             GameInfo gameInfo;
             levelAsString = ((JString)(hashtable.get_(((JObject)((GameInfo_jclinit(), GameInfo_LEVEL_NAME))))));
-            
-            level = Integer_valueOfString(levelAsString).intValue();
+            jtemp65 = Integer_valueOfString(levelAsString);
+            level = jtemp65.intValue();
             gameInfo = this.gameLayerManager.getGameInfo();
             gameInfo.setCurrentLevel(level);
         }

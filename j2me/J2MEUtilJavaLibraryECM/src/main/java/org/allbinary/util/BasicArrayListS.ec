@@ -36,7 +36,7 @@ public:
       StringMaker jtemp4;
       {
         jtemp1 = NullUtil_getInstance();
-        jinit_BasicArrayList_1(jtemp1.NULL_OBJECT_ARRAY);
+        jinit_BasicArrayList_1((void *)(jtemp1.NULL_OBJECT_ARRAY));
         if (size < 0) {
             jtemp4 = (StringMaker { }).jinit_StringMaker_0();
             jtemp3 = jtemp4.append(JR_lit("Init Size Exception: "));

@@ -109,6 +109,12 @@ public:
    }
    virtual void process(AllBinaryLayerManager allbinaryLayerManager, AnalogLocationInput analogLocationInput)
    {
+      GameInputProcessor jtemp7;
+      GameInputProcessor jtemp8;
+      GameInputProcessor jtemp9;
+      GameInputProcessor jtemp10;
+      GameInputProcessor jtemp11;
+      GameInputProcessor jtemp12;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -126,20 +132,26 @@ public:
             leftTrigger = analogLocationInput.getLeftTrigger();
             rightTrigger = analogLocationInput.getRightTrigger();
             if (x < 0) {
-                this.inputProcessorArray[this.leftGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.leftGameKeyEvent, x);
+                jtemp8 = this.inputProcessorArray[this.leftGameKeyEvent.getKey()];
+                jtemp8.processAnalog(allbinaryLayerManager, this.leftGameKeyEvent, x);
             } else if (x > 0) {
-                this.inputProcessorArray[this.rightGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.rightGameKeyEvent, x);
+                jtemp7 = this.inputProcessorArray[this.rightGameKeyEvent.getKey()];
+                jtemp7.processAnalog(allbinaryLayerManager, this.rightGameKeyEvent, x);
             }
             if (y < 0) {
-                this.inputProcessorArray[this.downGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.downGameKeyEvent, y);
+                jtemp10 = this.inputProcessorArray[this.downGameKeyEvent.getKey()];
+                jtemp10.processAnalog(allbinaryLayerManager, this.downGameKeyEvent, y);
             } else if (y > 0) {
-                this.inputProcessorArray[this.upGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.upGameKeyEvent, y);
+                jtemp9 = this.inputProcessorArray[this.upGameKeyEvent.getKey()];
+                jtemp9.processAnalog(allbinaryLayerManager, this.upGameKeyEvent, y);
             }
             if (leftTrigger > 0) {
-                this.inputProcessorArray[this.leftTriggerGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.leftTriggerGameKeyEvent, leftTrigger);
+                jtemp11 = this.inputProcessorArray[this.leftTriggerGameKeyEvent.getKey()];
+                jtemp11.processAnalog(allbinaryLayerManager, this.leftTriggerGameKeyEvent, leftTrigger);
             }
             if (rightTrigger > 0) {
-                this.inputProcessorArray[this.rightTriggerGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.rightTriggerGameKeyEvent, rightTrigger);
+                jtemp12 = this.inputProcessorArray[this.rightTriggerGameKeyEvent.getKey()];
+                jtemp12.processAnalog(allbinaryLayerManager, this.rightTriggerGameKeyEvent, rightTrigger);
             }
             JR_pop(&jtry2);
             } else {

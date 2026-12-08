@@ -113,13 +113,13 @@ public:
                 jtemp4 = AbKeys_getInstance();
                 loader = (AbeClassLoader { }).jinit_AbeClassLoader_2(parent, jtemp4.getKey(abeClientInformation, className));
                 myClass = loader.loadClass(className);
-                constructor = myClass.getConstructor(classes);
-                { JObject jreturnValue = constructor.newInstance(params); JR_pop(&jtry2); return jreturnValue; }
+                constructor = myClass.getConstructor((void *)(classes));
+                { JObject jreturnValue = constructor.newInstance((void *)(params)); JR_pop(&jtry2); return jreturnValue; }
             } else {
                 JClass myClass;
                 myClass = parent.loadClass(className);
-                constructor = myClass.getConstructor(classes);
-                { JObject jreturnValue = constructor.newInstance(params); JR_pop(&jtry2); return jreturnValue; }
+                constructor = myClass.getConstructor((void *)(classes));
+                { JObject jreturnValue = constructor.newInstance((void *)(params)); JR_pop(&jtry2); return jreturnValue; }
             }
             JR_pop(&jtry2);
             } else {

@@ -132,9 +132,9 @@ public:
         Canvas canvasSurface;
         canvasSurface = this.canvasSurfaceArray[this.bufferedImageIndex];
         canvasSurface.save();
-        this.imageRotationUtil.rotateImageCanvasSurfaceClear_4_ImageImageCanvasint(this.originalImage, this.twoImages[this.bufferedImageIndex], canvasSurface, ((int) this.angleInfo.getAngle()) + 90);
+        this.imageRotationUtil.rotateImageCanvasSurfaceClear(this.originalImage, this.twoImages[this.bufferedImageIndex], canvasSurface, ((int) this.angleInfo.getAngle()) + 90);
         this.alphaProcessor.setAlpha(this.imageModifierUtil, this.originalImage, this.twoImages[this.bufferedImageIndex], this.alphaP);
-        this.imageRotationUtil.drawImage_3_ImageImageCanvas(this.originalImage, this.imageToShow, canvasSurface);
+        this.imageRotationUtil.drawImage(this.originalImage, this.imageToShow, canvasSurface);
         canvasSurface.restore();
         this.swap();
    }

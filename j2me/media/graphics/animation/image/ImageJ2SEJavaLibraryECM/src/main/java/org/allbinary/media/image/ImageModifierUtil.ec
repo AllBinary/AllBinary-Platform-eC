@@ -152,9 +152,9 @@ public:
         raster = newBufferedImage.getAlphaRaster();
         { int index; for (index = 0; index < width; index++) {
             { int index2; for (index2 = 0; index2 < height; index2++) {
-                raster.getPixel(index, index2, this.colorArray);
+                raster.getPixel(index, index2, (void *)(this.colorArray));
                 this.colorArray[0] = ((int) alpha) & this.colorArray[0];
-                raster.setPixel(index, index2, this.colorArray);
+                raster.setPixel(index, index2, (void *)(this.colorArray));
             } }
         } }
    }

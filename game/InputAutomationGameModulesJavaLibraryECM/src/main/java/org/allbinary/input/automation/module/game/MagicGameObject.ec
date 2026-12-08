@@ -44,7 +44,7 @@ public:
    MagicGameObject jinit_MagicGameObject_4(BufferedImage * bufferedImage, Integer minX, Integer maxX, Integer y)
    {
       {
-        jinit_MeteredGameObject_4(bufferedImage, minX, maxX, y);
+        jinit_MeteredGameObject_4((void *)(bufferedImage), minX, maxX, y);
         jfields_MagicGameObject();
       }
       return this;

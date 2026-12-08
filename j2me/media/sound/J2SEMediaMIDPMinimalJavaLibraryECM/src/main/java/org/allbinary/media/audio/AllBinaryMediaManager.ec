@@ -121,7 +121,7 @@ JObject AllBinaryMediaManager_createPlayer(JString resource)
         if (resource.startsWith_1((Manager_jclinit(), Manager_TONE_DEVICE_LOCATOR))) {
             jtemp9 = NullUtil_getInstance();
             jtemp10 = AudioContentTypeDataFactory_getInstance();
-            return AllBinaryMediaManager_createPlayerFromInputStream((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(jtemp9.NULL_BYTE_ARRAY), jtemp10.MIME_AUDIO_TONE.getName());
+            return AllBinaryMediaManager_createPlayerFromInputStream((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(jtemp9.NULL_BYTE_ARRAY)), jtemp10.MIME_AUDIO_TONE.getName());
         } else if (jtemp6.isFeature(jtemp7.SOUND)) {
             {
                 JR_Frame jtry1;

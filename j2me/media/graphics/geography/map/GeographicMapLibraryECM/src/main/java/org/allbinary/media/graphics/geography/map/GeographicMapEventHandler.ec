@@ -61,7 +61,7 @@ public:
         this.list.remove(eventListenerInterface);
         BasicEventHandler::removeListener(eventListenerInterface);
    }
-   virtual void fireEvent()
+   virtual void fireEvent_0()
    {
       EventStrings jtemp1;
         

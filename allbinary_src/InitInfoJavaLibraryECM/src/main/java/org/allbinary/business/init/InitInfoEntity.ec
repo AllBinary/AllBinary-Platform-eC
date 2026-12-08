@@ -219,7 +219,7 @@ public:
             if (jrethrow3 != null) JR_throw(jrethrow3);
         }
    }
-   virtual JString createTable()
+   virtual JString createTable_0()
    {
       AbPathData jtemp16;
         if (InitSql::createTable(this.tableData)) {

@@ -34,11 +34,11 @@ public:
    PreGameScrollSelectionForm jinit_PreGameScrollSelectionForm_5(JString title, ABCustomItem * items, ItemPaintableFactory formPaintableFactory, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
       {
-        jinit_ScrollCurrentSelectionForm_8(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor);
+        jinit_ScrollCurrentSelectionForm_8(title, (void *)(items), formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor);
       }
       return this;
    }
-   virtual void init(Rectangle rectangle)
+   virtual void init_1(Rectangle rectangle)
    {
       FormTypeFactory jtemp1;
         jtemp1 = FormTypeFactory_getInstance();

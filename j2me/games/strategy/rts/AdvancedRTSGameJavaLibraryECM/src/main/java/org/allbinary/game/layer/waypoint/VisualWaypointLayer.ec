@@ -37,7 +37,7 @@ public:
    VisualWaypointLayer jinit_VisualWaypointLayer_10(RemoteInfo remoteInfo, JObject parentLayer, Group * groupInterface, JString rootName, JString name, JObject animationInterfaceFactoryInterface, JObject proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y)
    {
       {
-        jinit_WaypointLayer_10(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y);
+        jinit_WaypointLayer_10(remoteInfo, parentLayer, (void *)(groupInterface), rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y);
       }
       return this;
    }

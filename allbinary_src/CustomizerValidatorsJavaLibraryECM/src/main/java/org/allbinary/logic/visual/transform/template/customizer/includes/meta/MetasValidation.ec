@@ -169,7 +169,7 @@ public:
         int size;
         jtemp10 = HtmlMetasData_getInstance();
         node = document.createElement(jtemp10.NAME);
-        metaArray = ((MetaValidation *)(this.metaValidationVector.toArrayType(((MetaValidation *) JR_newArray(sizeof(MetaValidation), this.metaValidationVector.size())))));
+        metaArray = ((MetaValidation *)(this.metaValidationVector.toArrayType((void *)(((MetaValidation *) JR_newArray(sizeof(MetaValidation), this.metaValidationVector.size()))))));
         size = JR_len(metaArray);
         { int i; for (i = 0; i < size; i++) {
             MetaValidation metaValidation;

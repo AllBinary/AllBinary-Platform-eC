@@ -53,7 +53,7 @@ public:
    {
         return (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
    }
-   virtual void gravity(VelocityProperties velocityProperties, BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
+   virtual void gravity_4(VelocityProperties velocityProperties, BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
    {
    }
    virtual void left(BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer)
@@ -71,12 +71,14 @@ public:
    }
    virtual bool hasSolidBlock(BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray)
    {
+      BasicGeographicMap jtemp1;
         int size;
         BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory;
         size = JR_len(geographicMapInterfaceArray);
         basicTopViewGeographicMapCellTypeFactory = null;
         { int index; for (index = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory)(geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory()));
+            jtemp1 = geographicMapInterfaceArray[index];
+            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory)(jtemp1.getGeographicMapCellTypeFactory()));
             if (basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index])) {
                 return true;
             }
@@ -85,12 +87,14 @@ public:
    }
    virtual bool isOffMap(BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray)
    {
+      BasicGeographicMap jtemp2;
         int size;
         BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory;
         size = JR_len(geographicMapInterfaceArray);
         basicTopViewGeographicMapCellTypeFactory = null;
         { int index; for (index = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory)(geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory()));
+            jtemp2 = geographicMapInterfaceArray[index];
+            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory)(jtemp2.getGeographicMapCellTypeFactory()));
             if (basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray[index])) {
                 return true;
             }

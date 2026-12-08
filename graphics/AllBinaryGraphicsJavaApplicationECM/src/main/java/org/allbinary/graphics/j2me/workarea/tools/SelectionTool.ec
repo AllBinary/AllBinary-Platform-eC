@@ -147,7 +147,7 @@ public:
         yRect2 = ((this.endPoint.getY() - this.startPoint.getY()) < 0 ? -(this.endPoint.getY() - this.startPoint.getY()) : (this.endPoint.getY() - this.startPoint.getY())) + yRect;
         hashMap = this.canvasJPanel.getGraphicItemHashMap();
         
-        graphicItemArray = hashMap.keySet().toArray();
+        graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(hashMap.keySet(), "toArray"))(hashMap.keySet()));
         size = JR_len(graphicItemArray);
         { int index; for (index = 0; index < size; index++) {
             JObject item;

@@ -29,7 +29,7 @@ public:
    SimpleCompositeShaderUpdater jinit_SimpleCompositeShaderUpdater_4(JString * uniformBlockArray, JString * uniformArray, JString * attributeArray, int * attributeHandleArray)
    {
       {
-        jinit_CompositeShaderUpdater_4(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray);
+        jinit_CompositeShaderUpdater_4((void *)(uniformBlockArray), (void *)(uniformArray), (void *)(attributeArray), (void *)(attributeHandleArray));
       }
       return this;
    }

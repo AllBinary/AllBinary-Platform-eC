@@ -54,6 +54,7 @@ public:
    }
    virtual bool isAnyProgress()
    {
+      GeographicMapCellHistory jtemp2;
         bool isProgressing;
         int size;
         int currentTotalVisited;
@@ -63,7 +64,8 @@ public:
         currentTotalVisited = 0;
         totalVisited = 0;
         { int index; for (index = 0; index < size; index++) {
-            totalVisited = this.geographicMapCellHistoryArray[index].getTotalVisited();
+            jtemp2 = this.geographicMapCellHistoryArray[index];
+            totalVisited = jtemp2.getTotalVisited();
             currentTotalVisited = this.totalVisitedArray[index];
             if (currentTotalVisited < totalVisited) {
                 isProgressing = true;

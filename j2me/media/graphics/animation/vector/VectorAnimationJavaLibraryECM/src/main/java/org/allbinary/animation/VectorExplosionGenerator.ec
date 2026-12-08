@@ -67,14 +67,14 @@ public:
             points[index][0] = point.getX();
             points[index][1] = point.getY();
         } }
-        return this.createListFromPoints(list, points, howMuch, type);
+        return this.createListFromPoints(list, (void *)(points), howMuch, type);
    }
    virtual int * * * getInstance3(int * * points, int howMuch, VectorExplosionType type)
    {
         BasicArrayList pointsBasicArrayList;
         BasicArrayList tempBasicArrayList;
         int * * * newPoints;
-        pointsBasicArrayList = this.getInstanceStartFrame(points, howMuch, type, true);
+        pointsBasicArrayList = this.getInstanceStartFrame((void *)(points), howMuch, type, true);
         tempBasicArrayList = ((BasicArrayList)(pointsBasicArrayList.objectArray[0]));
         newPoints = this.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, tempBasicArrayList.size());
         return newPoints;
@@ -91,13 +91,13 @@ public:
             BasicArrayList tempBasicArrayList;
             BasicArrayList pointBasicArrayList;
             pointsBasicArrayList = (BasicArrayListS { }).jinit_BasicArrayListS_1(howMuch);
-            pointsBasicArrayList.add(this.createPointsBasicArrayList(points));
+            pointsBasicArrayList.add(this.createPointsBasicArrayList((void *)(points)));
             frameIndex = 0;
             tempBasicArrayList = null;
             pointBasicArrayList = null;
             while (frameIndex < howMuch) {
                 tempBasicArrayList = ((BasicArrayList)(pointsBasicArrayList.objectArray[frameIndex]));
-                pointBasicArrayList = this.createListFromPoints(tempBasicArrayList, points, howMuch, type);
+                pointBasicArrayList = this.createListFromPoints(tempBasicArrayList, (void *)(points), howMuch, type);
                 pointsBasicArrayList.add(pointBasicArrayList);
                 frameIndex++;
             }

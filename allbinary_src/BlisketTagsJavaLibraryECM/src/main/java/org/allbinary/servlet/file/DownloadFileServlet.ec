@@ -140,7 +140,7 @@ public:
                     stringBuffer.append(jtemp10.QUOTE);
                     response.setHeader(JR_lit("Content-Disposition"), stringBuffer.toString());
                     jtemp11 = StreamUtil_getInstance();
-                    jtemp11.get_(inputStream, response.getOutputStream(), ((char *) JR_newArray(sizeof(char), 16348)));
+                    jtemp11.get_(inputStream, response.getOutputStream(), (void *)(((char *) JR_newArray(sizeof(char), 16348))));
                 } else {
                     response.sendError(HttpServletResponse_SC_UNAUTHORIZED, JR_lit("You are not Authorized"));
                 }

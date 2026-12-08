@@ -34,7 +34,7 @@ public:
       BasicColorFactory jtemp1;
       {
         jtemp1 = BasicColorFactory_getInstance();
-        jinit_VectorAnimation_3(currentPoints, jtemp1.WHITE, animationBehavior);
+        jinit_VectorAnimation_3((void *)(currentPoints), jtemp1.WHITE, animationBehavior);
       }
       return this;
    }

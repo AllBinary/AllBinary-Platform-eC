@@ -35,7 +35,7 @@ public:
       {
         jtemp1 = HighScoreCommands_getInstance();
         jtemp2 = HighScoreCommands_getInstance();
-        jinit_HighScoreCommandsBaseFactory_1(((Command *) JR_arrayOfRef(2, jtemp1.PERSONAL, jtemp2.WORLD)));
+        jinit_HighScoreCommandsBaseFactory_1((void *)(((Command *) JR_arrayOfRef(2, jtemp1.PERSONAL, jtemp2.WORLD))));
       }
       return this;
    }

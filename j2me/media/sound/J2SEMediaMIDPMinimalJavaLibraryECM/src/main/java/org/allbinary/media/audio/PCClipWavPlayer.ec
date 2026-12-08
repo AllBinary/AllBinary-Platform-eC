@@ -68,7 +68,7 @@ public:
         AudioInputStream audioInputStream;
         Clip clip;
         jtemp1 = NullUtil_getInstance();
-        audioInputStream = (AudioInputStream { }).jinit_AudioInputStream_3((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(jtemp1.NULL_BYTE_ARRAY), (NullAudioFormat_jclinit(), NullAudioFormat_NULL_AUDIO_FORMAT), 0);
+        audioInputStream = (AudioInputStream { }).jinit_AudioInputStream_3((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(jtemp1.NULL_BYTE_ARRAY)), (NullAudioFormat_jclinit(), NullAudioFormat_NULL_AUDIO_FORMAT), 0);
         clip = (NullClip { }).jinit_NullClip_0();
         {
             JR_Frame jtry1;

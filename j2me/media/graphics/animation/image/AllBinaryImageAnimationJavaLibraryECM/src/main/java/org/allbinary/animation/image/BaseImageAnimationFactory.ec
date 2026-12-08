@@ -127,7 +127,7 @@ void BaseImageAnimationFactory_jclinit()
 
 BaseImageAnimationFactory BaseImageAnimationFactory_createFactoryBase(Image image, int * sequenceArray, int width, int height, AnimationBehaviorFactory animationBehaviorFactory)
 {
-        return (BaseImageAnimationFactory { }).jinit_BaseImageAnimationFactory_7(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory);
+        return (BaseImageAnimationFactory { }).jinit_BaseImageAnimationFactory_7(image, (void *)(sequenceArray), width, height, 0, 0, animationBehaviorFactory);
 }
 
 

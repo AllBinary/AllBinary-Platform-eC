@@ -34,7 +34,7 @@ public:
    BottomToTopImageAnimationFactory jinit_BottomToTopImageAnimationFactory_2(Image image, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil_getArrayInstance(), image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory);
       }
       return this;
    }

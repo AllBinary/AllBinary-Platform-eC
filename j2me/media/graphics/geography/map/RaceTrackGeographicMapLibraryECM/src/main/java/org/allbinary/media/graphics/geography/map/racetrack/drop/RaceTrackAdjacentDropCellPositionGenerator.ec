@@ -140,7 +140,7 @@ public:
             if (objectCanBeNull != null) {
             } else {
                 jtemp3 = BasicGroupFactory_getInstance();
-                this.hashtable.put(this.groupCommonFactory.ID, jtemp3.NONE_ARRAY);
+                this.hashtable.put(this.groupCommonFactory.ID, (void *)(jtemp3.NONE_ARRAY));
             }
             jtemp4 = DirectionFactory_getInstance();
             this.hashtable.put(jtemp4.NAME, direction);

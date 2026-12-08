@@ -78,7 +78,7 @@ public:
    {
         Font font;
         font = graphics.getFont();
-        this.setXOffset(font.charsWidth(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits()) + (font.getSize() >> 1));
+        this.setXOffset(font.charsWidth((void *)(this.totalString), 0, this.primitiveLongUtil.getCurrentTotalDigits()) + (font.getSize() >> 1));
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    void init(int total, CountedPickedUpLayerInterfaceFactory countedPickedUpLayerInterfaceFactory)

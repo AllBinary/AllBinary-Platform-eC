@@ -47,6 +47,8 @@ public:
    }
    void process(ImageComparisonResult imageComparisonInfo, GPoint point)
    {
+      BufferedImage jtemp1;
+      BufferedImage jtemp2;
         bool isCollsionWithAvoidRectangles;
         isCollsionWithAvoidRectangles = ((bool (*)(void *, void *))JR_method(this.imageComparatorConstraintsInterface, "isCollisionWithAvoidRectangles_1_GPoint"))(this.imageComparatorConstraintsInterface, point);
         if (!isCollsionWithAvoidRectangles) {
@@ -59,8 +61,10 @@ public:
             Integer colorInteger2;
             ColorCacheable colorCacheable2;
             Color color2;
-            rgb1 = imageComparisonInfo.getBufferedImages()[0].getRGB(point.getX(), point.getY());
-            rgb2 = imageComparisonInfo.getBufferedImages()[1].getRGB(point.getX(), point.getY());
+            jtemp1 = imageComparisonInfo.getBufferedImages()[0];
+            rgb1 = jtemp1.getRGB(point.getX(), point.getY());
+            jtemp2 = imageComparisonInfo.getBufferedImages()[1];
+            rgb2 = jtemp2.getRGB(point.getX(), point.getY());
             automaticCacheInterface = ColorCacheFactory_getInstance();
             colorInteger = Integer_valueOf(rgb1);
             colorCacheable = ((ColorCacheable)(((JObject)((void * (*)(void *, void *))JR_method(automaticCacheInterface, "get_"))(automaticCacheInterface, colorInteger))));
@@ -81,14 +85,14 @@ public:
    }
    virtual ImageComparisonResult compare_5(BufferedImage bufferedImage1, BufferedImage bufferedImage2, Long frameOne, Long frameTwo, int tolerance)
    {
-      StringUtil jtemp1;
-        jtemp1 = StringUtil_getInstance();
-        return this.compare_6(bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance, jtemp1.EMPTY_STRING);
+      StringUtil jtemp3;
+        jtemp3 = StringUtil_getInstance();
+        return this.compare_6(bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance, jtemp3.EMPTY_STRING);
    }
    virtual ImageComparisonResult compare_6(BufferedImage bufferedImage1, BufferedImage bufferedImage2, Long frameOne, Long frameTwo, int tolerance, JString name)
    {
-      PointFactory jtemp2;
-      BasicArrayList jtemp3;
+      PointFactory jtemp4;
+      BasicArrayList jtemp5;
         ImageComparisonResult imageComparisonInfo;
         if (bufferedImage1 == null || bufferedImage2 == null) {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Input images must not be null.")));
@@ -96,10 +100,10 @@ public:
         imageComparisonInfo = (ImageComparisonResult { }).jinit_ImageComparisonResult_6(name, bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance);
         { int indexY; for (indexY = 0; indexY < imageComparisonInfo.imageHeight; indexY++) {
             { int indexX; for (indexX = 0; indexX < imageComparisonInfo.imageWidth; indexX++) {
-                jtemp2 = PointFactory_getInstance();
-                this.process(imageComparisonInfo, jtemp2.createXY(indexX, indexY));
-                jtemp3 = imageComparisonInfo.getNonMatchingPixelVector();
-                if (jtemp3.size() > ((int (*)(void *))JR_method(this.imageComparatorConstraintsInterface, "getMaxNonMatchingPixelDeltas"))(this.imageComparatorConstraintsInterface)) {
+                jtemp4 = PointFactory_getInstance();
+                this.process(imageComparisonInfo, jtemp4.createXY(indexX, indexY));
+                jtemp5 = imageComparisonInfo.getNonMatchingPixelVector();
+                if (jtemp5.size() > ((int (*)(void *))JR_method(this.imageComparatorConstraintsInterface, "getMaxNonMatchingPixelDeltas"))(this.imageComparatorConstraintsInterface)) {
                     break;
                 }
             } }

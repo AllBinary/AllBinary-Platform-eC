@@ -101,7 +101,7 @@ public:
         animationInterface = (ImageAnimation { }).jinit_ImageAnimation_2(scaledImage, this.animationBehaviorFactory.getOrCreateInstance());
         sprite = this.animationFactorySpriteScaleUtil.createImage(this.spriteMovieImage, this.frameWidth, this.frameHeight, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
         jtemp1 = BasicColorUtil_getInstance();
-        movieIndexedAnimationInterface = (SpriteIndexedAnimation { }).jinit_SpriteIndexedAnimation_4(sprite, this.spriteMovieImage, jtemp1.ZERO_ARRAY, this.animationBehaviorFactory.getOrCreateInstance());
+        movieIndexedAnimationInterface = (SpriteIndexedAnimation { }).jinit_SpriteIndexedAnimation_4(sprite, this.spriteMovieImage, (void *)(jtemp1.ZERO_ARRAY), this.animationBehaviorFactory.getOrCreateInstance());
         player = this.soundInterface.getPlayerP();
         if (player == null) {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Sound Was not Initialized")));

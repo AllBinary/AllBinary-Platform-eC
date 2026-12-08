@@ -208,11 +208,11 @@ public:
    }
    void addPoint(BasicArrayList pointVector, int x, int y)
    {
-        pointVector.add(((int *) JR_arrayOfInt(sizeof(int), 2, x, y)));
+        pointVector.add((void *)(((int *) JR_arrayOfInt(sizeof(int), 2, x, y))));
    }
    void addSeparator(BasicArrayList pointVector)
    {
-        pointVector.add(((int *) JR_arrayOfInt(sizeof(int), 2, this.SHAPE_SEPARATOR[0], this.SHAPE_SEPARATOR[1])));
+        pointVector.add((void *)(((int *) JR_arrayOfInt(sizeof(int), 2, this.SHAPE_SEPARATOR[0], this.SHAPE_SEPARATOR[1]))));
    }
    int readInt_2(JSONObject anyType, JString key)
    {

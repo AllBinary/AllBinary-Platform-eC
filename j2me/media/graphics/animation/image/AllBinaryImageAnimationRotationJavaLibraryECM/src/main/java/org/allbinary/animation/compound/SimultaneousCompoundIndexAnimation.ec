@@ -41,35 +41,47 @@ public:
    }
    virtual void setFrame(int frameIndex)
    {
+      IndexedAnimation jtemp1;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            this.animationInterfaceArray[index].setFrame(frameIndex);
+            jtemp1 = this.animationInterfaceArray[index];
+            jtemp1.setFrame(frameIndex);
         } }
    }
    virtual int getFrame()
    {
-        return this.animationInterfaceArray[0].getFrame();
+      IndexedAnimation jtemp3;
+        jtemp3 = this.animationInterfaceArray[0];
+        return jtemp3.getFrame();
    }
    virtual int getAnimationSize()
    {
-        return this.animationInterfaceArray[0].getAnimationSize();
+      IndexedAnimation jtemp4;
+        jtemp4 = this.animationInterfaceArray[0];
+        return jtemp4.getAnimationSize();
    }
    virtual int getSize()
    {
-        return this.animationInterfaceArray[0].getSize();
+      IndexedAnimation jtemp5;
+        jtemp5 = this.animationInterfaceArray[0];
+        return jtemp5.getSize();
    }
    virtual void previousFrame()
    {
+      IndexedAnimation jtemp6;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            this.animationInterfaceArray[index].previousFrame();
+            jtemp6 = this.animationInterfaceArray[index];
+            jtemp6.previousFrame();
         } }
    }
    virtual void nextFrame()
    {
+      IndexedAnimation jtemp8;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            this.animationInterfaceArray[index].nextFrame();
+            jtemp8 = this.animationInterfaceArray[index];
+            jtemp8.nextFrame();
         } }
    }
    virtual void setSequence(int * sequence)
@@ -81,23 +93,29 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
+      IndexedAnimation jtemp10;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            this.animationInterfaceArray[index].paintXY(graphics, x, y);
+            jtemp10 = this.animationInterfaceArray[index];
+            jtemp10.paintXY(graphics, x, y);
         } }
    }
    virtual void paintThreedXYZ(Graphics graphics, int x, int y, int z)
    {
+      IndexedAnimation jtemp12;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            this.animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z);
+            jtemp12 = this.animationInterfaceArray[index];
+            jtemp12.paintThreedXYZ(graphics, x, y, z);
         } }
    }
    virtual void set_(JObject gl)
    {
+      IndexedAnimation jtemp14;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            this.animationInterfaceArray[index].set_(gl);
+            jtemp14 = this.animationInterfaceArray[index];
+            jtemp14.set_(gl);
         } }
    }
    virtual IndexedAnimation * getAnimationInterfaceArray()

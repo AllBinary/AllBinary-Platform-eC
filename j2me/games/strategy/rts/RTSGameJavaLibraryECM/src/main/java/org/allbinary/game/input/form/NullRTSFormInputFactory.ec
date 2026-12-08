@@ -45,7 +45,7 @@ void NullRTSFormInputFactory_jclinit()
    jdone = true;
    jtemp1 = BasicGroupFactory_getInstance();
     
-   NullRTSFormInputFactory_SINGLETON = (RTSFormInput { }).jinit_RTSFormInput_1(jtemp1.NONE_ARRAY);
+   NullRTSFormInputFactory_SINGLETON = (RTSFormInput { }).jinit_RTSFormInput_1((void *)(jtemp1.NONE_ARRAY));
 }
 
 RTSFormInput NullRTSFormInputFactory_getInstance()

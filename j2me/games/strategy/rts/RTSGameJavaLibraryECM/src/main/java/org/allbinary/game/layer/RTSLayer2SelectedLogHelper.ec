@@ -134,7 +134,7 @@ public:
         jtemp25 = jtemp26.appendint(angle);
         this.logUtil.putF(jtemp25.toString(), this, this.BUILDING_CHASE);
    }
-   virtual void buildingLeft(JObject pathFindingLayerInterface)
+   virtual void buildingLeft_1(JObject pathFindingLayerInterface)
    {
       StringMaker jtemp29;
       StringMaker jtemp30;
@@ -144,7 +144,7 @@ public:
         jtemp29 = jtemp30.append(JR_lit(" Building Left"));
         this.logUtil.putF(jtemp29.toString(), this, this.BUILDING_CHASE);
    }
-   virtual void buildingRight(JObject pathFindingLayerInterface)
+   virtual void buildingRight_1(JObject pathFindingLayerInterface)
    {
       StringMaker jtemp32;
       StringMaker jtemp33;

@@ -62,7 +62,7 @@ public:
             { int index2; for (index2 = 0; index2 < size2; index2++) {
                 if (mapArray[index][index2] == 14) {
                 } else {
-                    this.visit2(mapArray, mapData, index, index2);
+                    this.visit2((void *)(mapArray), (void *)(mapData), index, index2);
                 }
                 if (index % 7 == 0) {
                     if (mapArray[index][index2] == 19) {

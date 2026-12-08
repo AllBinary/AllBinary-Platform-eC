@@ -70,7 +70,7 @@ public:
             jtemp3 = TransformInfoObjectConfigData_getInstance();
             jtemp1 = (CryptFileReader { }).jinit_CryptFileReader_2(jtemp2.UNCRYPTED_EXTENSION, jtemp3.ENCRYPTED_EXTENSION);
             data = jtemp1.get_(objectConfigFileAbPath);
-            { JObject jreturnValue = TransformInfoObjectConfigAndManipulatorFactory_getInstance_3_AbeClientInformationInterfaceTransformInfoInterfaceDocument(abeClientInformation, transformInfoInterface, DomDocumentHelper_create_1_String(data)); JR_pop(&jtry1); return jreturnValue; }
+            { JObject jreturnValue = this.getInstance_3_AbeClientInformationInterfaceTransformInfoInterfaceDocument(abeClientInformation, transformInfoInterface, DomDocumentHelper_create_1_String(data)); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

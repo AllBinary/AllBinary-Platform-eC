@@ -93,7 +93,7 @@ public:
         int size;
         jinit_ProgressCanvas_3(title, backgroundBasicColor, foregroundBasicColor);
         jfields_AndroidBasicTitleProgressBar();
-        this.init();
+        this.init_0();
         jtemp2 = DisplayChangeEventHandler_getInstance();
         jtemp2.addListenerInterface(this);
         size = JR_len(this.IMAGE);
@@ -103,7 +103,7 @@ public:
       }
       return this;
    }
-   void init()
+   void init_0()
    {
       ResourceUtil jtemp3;
       ImageCache jtemp4;

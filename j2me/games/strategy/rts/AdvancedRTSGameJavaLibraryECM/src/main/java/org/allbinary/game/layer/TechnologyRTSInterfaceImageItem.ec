@@ -123,9 +123,9 @@ public:
         xa = x + 2;
         graphics.drawString(this.COST, xa, y + this.adjustedCostLabelY, 0);
         graphics.drawString(this.DOLLAR, xa, y + this.adjustedCostY, 0);
-        graphics.drawChars(this.costString, 0, this.costLength, x + this.adjustedCostX, y + this.adjustedCostY, 0);
+        graphics.drawChars((void *)(this.costString), 0, this.costLength, x + this.adjustedCostX, y + this.adjustedCostY, 0);
         graphics.drawString(this.LEVEL, xa, y + this.adjustedLevelY, 0);
-        graphics.drawChars(this.levelString, 0, this.levelLength, x + this.adjustedLevelX, y + this.adjustedLevelY, 0);
+        graphics.drawChars((void *)(this.levelString), 0, this.levelLength, x + this.adjustedLevelX, y + this.adjustedLevelY, 0);
    }
 };
 

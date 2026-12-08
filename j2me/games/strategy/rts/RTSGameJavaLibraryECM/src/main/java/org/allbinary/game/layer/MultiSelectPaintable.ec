@@ -74,7 +74,7 @@ public:
         this.totalWidth = font.stringWidth(this.TOTAL);
         this.textLine2Y = (this.y + font.getHeight());
    }
-   virtual void update(BasicArrayList list)
+   virtual void update_1(BasicArrayList list)
    {
       PrimitiveLongUtil jtemp4;
       CommonSeps jtemp5;
@@ -117,7 +117,7 @@ public:
         graphics.setColor(this.getColor());
         graphics.drawString(this.TOTAL, this.textX, this.y, 0);
         jtemp6 = this.getPrimitiveLongUtil();
-        graphics.drawChars(this.totalCharArray, 0, jtemp6.getCurrentTotalDigits(), this.textX + this.totalWidth, this.y, 0);
+        graphics.drawChars((void *)(this.totalCharArray), 0, jtemp6.getCurrentTotalDigits(), this.textX + this.totalWidth, this.y, 0);
         graphics.drawString(this.rootNamesString, this.textX, this.textLine2Y, 0);
    }
 };

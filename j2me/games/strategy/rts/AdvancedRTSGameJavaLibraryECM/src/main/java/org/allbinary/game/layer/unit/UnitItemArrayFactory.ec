@@ -88,7 +88,7 @@ public:
         IMAGE_CACHE = GameFeatureImageCacheFactory_getInstance();
         image = IMAGE_CACHE.getWithKey(flagResources.RESOURCE_ICON);
         jtemp3 = RTSGameStrings_getInstance();
-        item = (LayerInterfaceFactoryImageItem { }).jinit_LayerInterfaceFactoryImageItem_7(name, image, (LcduiImageItem_jclinit(), LcduiImageItem_LAYOUT_DEFAULT), flagResources.NAME, this.basicColor, ((Animation *) JR_arrayOfRef(1, (RTSLayerTextAnimation { }).jinit_RTSLayerTextAnimation_2(jtemp3.DRAGGABLE, image))), layerInterfaceFactoryInterface);
+        item = (LayerInterfaceFactoryImageItem { }).jinit_LayerInterfaceFactoryImageItem_7(name, image, (LcduiImageItem_jclinit(), LcduiImageItem_LAYOUT_DEFAULT), flagResources.NAME, this.basicColor, (void *)(((Animation *) JR_arrayOfRef(1, (RTSLayerTextAnimation { }).jinit_RTSLayerTextAnimation_2(jtemp3.DRAGGABLE, image)))), layerInterfaceFactoryInterface);
         return item;
    }
    virtual ABCustomItem * getItems()

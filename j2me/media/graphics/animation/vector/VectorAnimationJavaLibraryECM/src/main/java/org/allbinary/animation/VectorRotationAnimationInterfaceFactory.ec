@@ -64,7 +64,7 @@ public:
    }
    virtual Animation getInstance1(int instanceId)
    {
-        return (VectorRotationAnimation { }).jinit_VectorRotationAnimation_3(this.currentPoints, this.getBasicColorP(), this.animationBehaviorFactory.getOrCreateInstance());
+        return (VectorRotationAnimation { }).jinit_VectorRotationAnimation_3((void *)(this.currentPoints), this.getBasicColorP(), this.animationBehaviorFactory.getOrCreateInstance());
    }
    virtual void setBasicColorP(BasicColor basicColor)
    {

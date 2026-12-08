@@ -462,7 +462,7 @@ public:
             geographicMapCompositeInterface = ((JObject)(this.getGameCanvas()));
             geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
             this.multiSelectPaintable.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
-            this.multiSelectPaintable.update(list);
+            this.multiSelectPaintable.update_1(list);
             jtemp54 = this.getRTSLayerInfoPaintable();
             jtemp54.updateRTSLayerInfoSelection(this.multiSelectPaintable);
         } else if (list.size() == 1) {

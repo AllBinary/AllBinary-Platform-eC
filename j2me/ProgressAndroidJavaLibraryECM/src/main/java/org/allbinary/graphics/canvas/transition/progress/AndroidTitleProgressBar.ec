@@ -56,7 +56,7 @@ public:
       }
       return this;
    }
-   virtual void init(ProgressActivityInterface activity)
+   virtual void init_1(ProgressActivityInterface activity)
    {
         this.progressActivity = activity;
    }

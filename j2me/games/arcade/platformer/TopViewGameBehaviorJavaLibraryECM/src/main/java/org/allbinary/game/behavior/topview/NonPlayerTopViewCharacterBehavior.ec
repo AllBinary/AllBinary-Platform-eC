@@ -57,36 +57,40 @@ public:
       jfields_NonPlayerTopViewCharacterBehavior();
       return this;
    }
-   virtual void terrainEvent(AllBinaryLayer layer, Direction direction, int x, int y, BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
+   virtual void terrainEvent_7(AllBinaryLayer layer, Direction direction, int x, int y, BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
    {
       AllBinaryTiledLayer jtemp2;
-      DirectionFactory jtemp3;
-      DirectionFactory jtemp4;
-      TerrainEventCircularStaticPool jtemp5;
-      TerrainEventHandler jtemp6;
+      BasicGeographicMap jtemp3;
+      BasicGeographicMap jtemp4;
+      DirectionFactory jtemp5;
+      DirectionFactory jtemp6;
+      TerrainEventCircularStaticPool jtemp7;
+      TerrainEventHandler jtemp8;
         int maxColumns;
-        jtemp2 = geographicMapInterfaceArray[0].getAllBinaryTiledLayer();
+        jtemp3 = geographicMapInterfaceArray[0];
+        jtemp2 = jtemp3.getAllBinaryTiledLayer();
         maxColumns = jtemp2.getColumns();
         if (geographicMapCellPosition.getColumn() > 0 && geographicMapCellPosition.getColumn() < maxColumns) {
             GeographicMapCellPosition nextTerrainGeographicMapCellPosition;
             BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
             bool hasSolidBlock;
             nextTerrainGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
-            geographicMapCellPositionFactory = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory();
-            jtemp3 = DirectionFactory_getInstance();
-            if (direction == jtemp3.LEFT) {
+            jtemp4 = geographicMapInterfaceArray[0];
+            geographicMapCellPositionFactory = jtemp4.getGeographicMapCellPositionFactory();
+            jtemp5 = DirectionFactory_getInstance();
+            if (direction == jtemp5.LEFT) {
                 nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() - 1, geographicMapCellPosition.getRow());
-            } else if (direction == jtemp4.RIGHT) {
+            } else if (direction == jtemp6.RIGHT) {
                 nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() + 1, geographicMapCellPosition.getRow());
             }
-            this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition);
-            hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
+            this.geographicMapBehavior.getCellTypeAt((void *)(geographicMapInterfaceArray), (void *)(geographicMapCellTypeArray), nextTerrainGeographicMapCellPosition);
+            hasSolidBlock = this.hasSolidBlock((void *)(geographicMapInterfaceArray), (void *)(geographicMapCellTypeArray));
             if (!hasSolidBlock) {
                 TerrainEvent terrainEvent;
-                jtemp5 = TerrainEventCircularStaticPool_getInstance();
-                terrainEvent = jtemp5.getNext(this.CLIFF);
-                jtemp6 = TerrainEventHandler_getInstance1(layer);
-                jtemp6.fireEvent(terrainEvent);
+                jtemp7 = TerrainEventCircularStaticPool_getInstance();
+                terrainEvent = jtemp7.getNext(this.CLIFF);
+                jtemp8 = TerrainEventHandler_getInstance1(layer);
+                jtemp8.fireEvent(terrainEvent);
             }
         }
    }

@@ -179,13 +179,15 @@ public:
         this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
         this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM0)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
         this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_POUND)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
-        GameInputProcessorUtil_init(this.inputProcessorArray);
-        GameInputProcessorUtil_init(this.removeInputProcessorArray);
+        GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
+        GameInputProcessorUtil_init((void *)(this.removeInputProcessorArray));
    }
    virtual void processInput(AllBinaryLayerManager layerManager)
    {
       ScrollMapPlayerGameInput jtemp10;
       SelectedRTSLayersPlayerGameInput jtemp11;
+      GameInputProcessor jtemp12;
+      GameInputProcessor jtemp13;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -204,8 +206,10 @@ public:
                 jtemp10.processInputKey(key);
                 jtemp11 = this.getSelectedBuildingPlayerGameInput();
                 jtemp11.processInputKey(key);
-                this.inputProcessorArray[key].processEvent(layerManager, gameKeyEvent);
-                this.removeInputProcessorArray[key].processEvent(layerManager, gameKeyEvent);
+                jtemp12 = this.inputProcessorArray[key];
+                jtemp12.processEvent(layerManager, gameKeyEvent);
+                jtemp13 = this.removeInputProcessorArray[key];
+                jtemp13.processEvent(layerManager, gameKeyEvent);
             } }
             if (this.isIsSingleKeyProcessing()) {
                 this.clear();
@@ -229,13 +233,13 @@ public:
    }
    virtual void select(MotionGestureEvent motionGestureEvent)
    {
-      StringMaker jtemp12;
-      StringMaker jtemp13;
       StringMaker jtemp14;
       StringMaker jtemp15;
       StringMaker jtemp16;
       StringMaker jtemp17;
-      PlayerQueue jtemp18;
+      StringMaker jtemp18;
+      StringMaker jtemp19;
+      PlayerQueue jtemp20;
         GPoint point;
         JObject geographicMapCompositeInterface;
         BasicGeographicMap geographicMapInterface;
@@ -253,8 +257,8 @@ public:
         if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             AllBinaryLayer layer;
             CollidableDestroyableDamageableLayer foundRTSLayer;
-            jtemp18 = SecondaryPlayerQueueFactory_getInstance();
-            jtemp18.add(SelectSound_getInstance());
+            jtemp20 = SecondaryPlayerQueueFactory_getInstance();
+            jtemp20.add(SelectSound_getInstance());
             layer = ((AllBinaryLayer)((void * (*)(void *, void *))JR_method(this.layerPositionFinderInterface, "getLayerInterface"))(this.layerPositionFinderInterface, geographicMapCellPosition));
             if (layer == (AllBinaryLayer_jclinit(), AllBinaryLayer_NULL_ALLBINARY_LAYER)) {
                 layer = CollidableDestroyableDamageableLayer_getNullInstance();
@@ -266,26 +270,26 @@ public:
         } else {
             CommonLabels commonLabels;
             commonLabels = CommonLabels_getInstance();
-            jtemp17 = (StringMaker { }).jinit_StringMaker_0();
-            jtemp16 = jtemp17.append(JR_lit("Off Of Map -"));
-            jtemp15 = jtemp16.append(commonLabels.WIDTH_LABEL);
-            jtemp14 = jtemp15.appendint(allBinaryTiledLayer.getWidth());
-            jtemp13 = jtemp14.append(commonLabels.HEIGHT_LABEL);
-            jtemp12 = jtemp13.appendint(allBinaryTiledLayer.getHeight());
-            this.logUtil.putF(jtemp12.toString(), this, JR_lit("select"));
+            jtemp19 = (StringMaker { }).jinit_StringMaker_0();
+            jtemp18 = jtemp19.append(JR_lit("Off Of Map -"));
+            jtemp17 = jtemp18.append(commonLabels.WIDTH_LABEL);
+            jtemp16 = jtemp17.appendint(allBinaryTiledLayer.getWidth());
+            jtemp15 = jtemp16.append(commonLabels.HEIGHT_LABEL);
+            jtemp14 = jtemp15.appendint(allBinaryTiledLayer.getHeight());
+            this.logUtil.putF(jtemp14.toString(), this, JR_lit("select"));
         }
    }
    virtual void setSelectedRTSLayer(CollidableDestroyableDamageableLayer rtsLayer, GeographicMapCellPosition geographicMapCellPosition)
    {
-      SelectedRTSLayersPlayerGameInput jtemp19;
-        jtemp19 = this.getSelectedBuildingPlayerGameInput();
-        jtemp19.setSelectedRTSLayer(rtsLayer);
+      SelectedRTSLayersPlayerGameInput jtemp21;
+        jtemp21 = this.getSelectedBuildingPlayerGameInput();
+        jtemp21.setSelectedRTSLayer(rtsLayer);
    }
    virtual void paint(Graphics graphics)
    {
-      RTSFormInput jtemp20;
-      BasicColorFactory jtemp21;
-      SelectedRTSLayersPlayerGameInput jtemp22;
+      RTSFormInput jtemp22;
+      BasicColorFactory jtemp23;
+      SelectedRTSLayersPlayerGameInput jtemp24;
         GeographicMapCellPosition geographicMapCellPosition;
         JObject geographicMapCompositeInterface;
         BasicGeographicMap geographicMapInterface;
@@ -293,15 +297,15 @@ public:
         BasicArrayList list;
         int width;
         int height;
-        jtemp20 = this.getSelectedRtsFormInput();
-        geographicMapCellPosition = jtemp20.getSelectedGeographicCellPosition();
+        jtemp22 = this.getSelectedRtsFormInput();
+        geographicMapCellPosition = jtemp22.getSelectedGeographicCellPosition();
         geographicMapCompositeInterface = ((JObject)(this.gameCanvas.getLayerManager()));
         geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        jtemp21 = BasicColorFactory_getInstance();
-        graphics.setColor(jtemp21.GREEN.intValue());
-        jtemp22 = this.getSelectedBuildingPlayerGameInput();
-        list = jtemp22.getPaintSelectedRTSLayersList();
+        jtemp23 = BasicColorFactory_getInstance();
+        graphics.setColor(jtemp23.GREEN.intValue());
+        jtemp24 = this.getSelectedBuildingPlayerGameInput();
+        list = jtemp24.getPaintSelectedRTSLayersList();
         width = 0;
         height = 0;
         if (list.size() > 0) {
@@ -333,15 +337,15 @@ public:
    }
    virtual void setSelectedRtsFormInput(RTSFormInput selectedRtsFormInput)
    {
-      StringMaker jtemp23;
-      StringMaker jtemp24;
       StringMaker jtemp25;
-      StringUtil jtemp26;
-        jtemp26 = StringUtil_getInstance();
-        jtemp25 = (StringMaker { }).jinit_StringMaker_0();
-        jtemp24 = jtemp25.append(JR_lit("RTSFormInput: "));
-        jtemp23 = jtemp24.append(jtemp26.toString1(selectedRtsFormInput));
-        this.logUtil.putF(jtemp23.toString(), this, JR_lit("setSelectedRtsFormInput"));
+      StringMaker jtemp26;
+      StringMaker jtemp27;
+      StringUtil jtemp28;
+        jtemp28 = StringUtil_getInstance();
+        jtemp27 = (StringMaker { }).jinit_StringMaker_0();
+        jtemp26 = jtemp27.append(JR_lit("RTSFormInput: "));
+        jtemp25 = jtemp26.append(jtemp28.toString1(selectedRtsFormInput));
+        this.logUtil.putF(jtemp25.toString(), this, JR_lit("setSelectedRtsFormInput"));
         this.selectedRtsFormInput = selectedRtsFormInput;
    }
    virtual JObject getRtsPlayerLayerInterface()

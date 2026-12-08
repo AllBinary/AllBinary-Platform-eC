@@ -32,7 +32,7 @@ public:
    ImageArraySingletonAnimationInterfaceFactory jinit_ImageArraySingletonAnimationInterfaceFactory_1(Image * imageArray)
    {
       {
-        jinit_SingletonAnimationInterfaceFactory_1((ImageArrayAnimation { }).jinit_ImageArrayAnimation_2(imageArray, AnimationBehavior_getInstance()));
+        jinit_SingletonAnimationInterfaceFactory_1((ImageArrayAnimation { }).jinit_ImageArrayAnimation_2((void *)(imageArray), AnimationBehavior_getInstance()));
       }
       return this;
    }

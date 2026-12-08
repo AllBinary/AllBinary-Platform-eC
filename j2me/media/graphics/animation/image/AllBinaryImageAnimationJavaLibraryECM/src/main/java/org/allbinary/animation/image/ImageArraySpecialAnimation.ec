@@ -51,7 +51,7 @@ public:
    ImageArraySpecialAnimation jinit_ImageArraySpecialAnimation_2(Image * imageArray, AnimationBehavior animationBehavior)
    {
       {
-        jinit_ImageArrayAnimation_2(imageArray, animationBehavior);
+        jinit_ImageArrayAnimation_2((void *)(imageArray), animationBehavior);
         jfields_ImageArraySpecialAnimation();
         this.reset();
       }

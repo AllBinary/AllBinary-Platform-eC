@@ -76,7 +76,7 @@ public:
             params[0] = ((JObject)(hashMap));
             params[1] = ((JObject)(pageContext));
             jtemp2 = AbeFactory_getInstance();
-            anyType = jtemp2.getInstance4(abeClientInformation, className, classes, params);
+            anyType = jtemp2.getInstance4(abeClientInformation, className, (void *)(classes), (void *)(params));
             { JObject jreturnValue = ((JObject)((WorkFlowWrapper { }).jinit_WorkFlowWrapper_1(anyType))); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {

@@ -37,7 +37,7 @@ public:
       AngleFactory jtemp1;
       {
         jtemp1 = AngleFactory_getInstance();
-        jinit_VectorBaseRotationAnimation_4(AngleInfo_getInstance1(((short) (((int) jtemp1.TOTAL_ANGLE) / JR_len(currentPoints)))), currentPoints, basicColor, animationBehavior);
+        jinit_VectorBaseRotationAnimation_4(AngleInfo_getInstance1(((short) (((int) jtemp1.TOTAL_ANGLE) / JR_len(currentPoints)))), (void *)(currentPoints), basicColor, animationBehavior);
         this.angleInfo.adjustAngle(this.getFrame());
       }
       return this;

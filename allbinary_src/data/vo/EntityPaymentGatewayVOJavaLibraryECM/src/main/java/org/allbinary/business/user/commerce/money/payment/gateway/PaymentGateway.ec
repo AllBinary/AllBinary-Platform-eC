@@ -486,9 +486,9 @@ public:
    }
    virtual HashMap toHashMap()
    {
-        return this.toHashMap(true);
+        return this.toHashMap_1(true);
    }
-   virtual HashMap toHashMap(bool isEncrypted)
+   virtual HashMap toHashMap_1(bool isEncrypted)
    {
       StdUtil jtemp5;
       EntryData jtemp6;
@@ -557,9 +557,9 @@ public:
    }
    virtual BasicArrayList toVector()
    {
-        return this.toVector(true);
+        return this.toVector_1(true);
    }
-   virtual BasicArrayList toVector(bool isEncrypted)
+   virtual BasicArrayList toVector_1(bool isEncrypted)
    {
         BasicArrayList updateVector;
         updateVector = (BasicArrayListD { }).jinit_BasicArrayListD_0();

@@ -78,7 +78,11 @@ public:
    }
    virtual void scale2(Image originalImage, Image * originalImageArray, Image * ximageToShowArray, int unused, float scaleX, float scaleY, float maxScaleX, float maxScaleY)
    {
-        if (maxScaleX * ((float) originalImage.getWidth()) > ((float) originalImageArray[0].getWidth()) || maxScaleY * ((float) originalImage.getHeight()) > ((float) originalImageArray[0].getHeight())) {
+      Image jtemp2;
+      Image jtemp3;
+        jtemp2 = originalImageArray[0];
+        jtemp3 = originalImageArray[0];
+        if (maxScaleX * ((float) originalImage.getWidth()) > ((float) jtemp2.getWidth()) || maxScaleY * ((float) originalImage.getHeight()) > ((float) jtemp3.getHeight())) {
             originalImageArray[0] = this.imageCreationUtil.createImage(originalImage.getWidth(), originalImage.getHeight(), maxScaleX, maxScaleY);
         }
         this.scale(originalImage, originalImageArray[0], scaleX, scaleY, false);

@@ -71,7 +71,7 @@ public:
         int size;
         stringMaker = (StringMaker { }).jinit_StringMaker_0();
         jtemp1 = StringUtil_getInstance();
-        choiceGroup = (ChoiceGroup { }).jinit_ChoiceGroup_4(name, option, jtemp1.getArrayInstance(), (NullImage_jclinit(), NullImage_NULL_IMAGE_ARRAY));
+        choiceGroup = (ChoiceGroup { }).jinit_ChoiceGroup_4(name, option, (void *)(jtemp1.getArrayInstance()), (void *)((NullImage_jclinit(), NullImage_NULL_IMAGE_ARRAY)));
         list = ((BasicArrayList)(hashtable.get_(((JObject)(name)))));
         features = Features_getInstance();
         ADD_CHOICE = JR_lit(": Adding Choice: ");

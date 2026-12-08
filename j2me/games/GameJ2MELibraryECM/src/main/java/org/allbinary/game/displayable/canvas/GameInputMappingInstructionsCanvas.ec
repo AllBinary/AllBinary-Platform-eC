@@ -80,7 +80,7 @@ public:
         beginWidth = (((int (*)(void *, void *))JR_method(jtemp5, "stringWidth"))(jtemp5, this.TITLE) >> 1);
         graphics.setColor(this.foregroundColor);
         graphics.drawString(this.TITLE, halfWidth - beginWidth, this.fontHeight, this.anchor);
-        this.drawStringUtil.drawCenterStrings(graphics, this.instructions, this.displayInfo.getLastWidth(), this.fontHeight, halfWidth, 3 * this.fontHeight);
+        this.drawStringUtil.drawCenterStrings(graphics, (void *)(this.instructions), this.displayInfo.getLastWidth(), this.fontHeight, halfWidth, 3 * this.fontHeight);
         GameCommandCanvas::paint(graphics);
    }
 };

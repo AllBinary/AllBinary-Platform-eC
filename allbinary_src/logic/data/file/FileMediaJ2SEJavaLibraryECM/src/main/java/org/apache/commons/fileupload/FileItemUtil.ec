@@ -37,11 +37,11 @@ public:
    }
    virtual JString getString_1_byteA(char * byteArray)
    {
-        return JString_fromChars(byteArray, this.DEFAULT_CHARSET);
+        return JString_fromChars((void *)(byteArray), this.DEFAULT_CHARSET);
    }
    virtual JString getString_1_FileItemStream(FileItemStream fileItem)
    {
-        return JString_fromChars(this.getBytes(fileItem), this.DEFAULT_CHARSET);
+        return JString_fromChars((void *)(this.getBytes(fileItem)), this.DEFAULT_CHARSET);
    }
    virtual char * getBytes(FileItemStream fileItem)
    {
@@ -69,7 +69,7 @@ public:
                 stringBuffer.append(fileItem.getName());
                 this.logUtil.putF(stringBuffer.toString(), this, JR_lit("write()"));
             }
-            outputStream = ((ByteArrayOutputStream)(streamUtil.get_(inputStream, outputStream, ((char *) JR_newArray(sizeof(char), 16384)))));
+            outputStream = ((ByteArrayOutputStream)(streamUtil.get_(inputStream, outputStream, (void *)(((char *) JR_newArray(sizeof(char), 16384))))));
             { char * jreturnValue = outputStream.toByteArray(); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {

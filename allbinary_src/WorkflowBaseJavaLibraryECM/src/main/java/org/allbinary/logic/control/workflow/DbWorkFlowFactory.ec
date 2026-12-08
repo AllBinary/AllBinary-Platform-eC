@@ -70,7 +70,7 @@ public:
             classes[0] = JR_getClass(hashMap);
             params[0] = ((JObject)(hashMap));
             jtemp1 = AbeFactory_getInstance();
-            anyType = jtemp1.getInstance4(abeClientInformation, className, classes, params);
+            anyType = jtemp1.getInstance4(abeClientInformation, className, (void *)(classes), (void *)(params));
             { JObject jreturnValue = ((JObject)((WorkFlowWrapper { }).jinit_WorkFlowWrapper_1(anyType))); JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {

@@ -174,7 +174,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        this.paintSimpleTiledLayer.paint(graphics, this.currentlyVisibleCellPositions);
+        this.paintSimpleTiledLayer.paint_2(graphics, (void *)(this.currentlyVisibleCellPositions));
    }
    void setSimpleTiledLayer(SimpleTiledLayer simpleTiledLayer)
    {

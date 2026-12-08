@@ -213,7 +213,7 @@ public:
       GameFeatureFactory jtemp9;
       BasicHudFactory jtemp10;
       {
-        jinit_AdvancedRTSGameLayer_18(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, (WaypointRTSFormInput { }).jinit_WaypointRTSFormInput_2(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
+        jinit_AdvancedRTSGameLayer_18(remoteInfo, parentLayer, advancedRTSProperties, (void *)(groupInterface), rootName, name, healthInterface, (WaypointRTSFormInput { }).jinit_WaypointRTSFormInput_2((void *)(groupInterface), true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
         jfields_UnitLayer();
         this.setCollidableInferface((CollidableUnitBehavior { }).jinit_CollidableUnitBehavior_1(true));
         this.waypointLayerInterfaceFactoryInterface = waypointLayerInterfaceFactoryInterface;
@@ -263,7 +263,7 @@ public:
         WaypointBase waypoint;
         jtemp11 = StdUtil_getInstance();
         hashtable = jtemp11.createHashtable();
-        hashtable.put(this.groupCommonFactory.ID, this.getGroupInterface());
+        hashtable.put(this.groupCommonFactory.ID, (void *)(this.getGroupInterface()));
         hashtable.put((Layer_jclinit(), Layer_ID), this);
         hashtable.put((AllBinaryGameLayerManager_jclinit(), AllBinaryGameLayerManager_ID), this.allBinaryGameLayerManagerP);
         this.setWaypointBehavior((UnitWaypointBehavior2 { }).jinit_UnitWaypointBehavior2_2(this, ((AdvancedRTSGameLayer)(((AllBinaryLayer)((void * (*)(void *, void *, int, int, int))JR_method(this.waypointLayerInterfaceFactoryInterface, "getNextInstance"))(this.waypointLayerInterfaceFactoryInterface, hashtable, this.x, this.y, this.z))))));
@@ -590,6 +590,7 @@ public:
             int key;
             anyType = list.get_(index);
             key = GameKeyEventUtil_getKey(anyType);
+            
             this.inputProcessorArray[key].processEvent(layerManager, (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
         } }
         list.clear();
@@ -598,30 +599,30 @@ public:
    }
    virtual void accelerate(BasicDecimal accelerate)
    {
-      VelocityProperties jtemp32;
-      VehicleProperties jtemp33;
-      AngleInfo jtemp34;
-        jtemp34 = this.rotationAnimationInterfaceP.getAngleInfoP();
-        jtemp33 = this.getVehicleProperties();
-        jtemp32 = jtemp33.getVelocityProperties();
-        jtemp32.addVelocityi(accelerate.getUnscaled(), ((int) jtemp34.getAngle()), 90);
+      VelocityProperties jtemp33;
+      VehicleProperties jtemp34;
+      AngleInfo jtemp35;
+        jtemp35 = this.rotationAnimationInterfaceP.getAngleInfoP();
+        jtemp34 = this.getVehicleProperties();
+        jtemp33 = jtemp34.getVelocityProperties();
+        jtemp33.addVelocityi(accelerate.getUnscaled(), ((int) jtemp35.getAngle()), 90);
    }
    virtual void fireAll(AllBinaryLayerManager layerManager)
    {
-      SmallIntegerSingletonFactory jtemp35;
       SmallIntegerSingletonFactory jtemp36;
-      MathAngle jtemp37;
-      AngleFactory jtemp38;
+      SmallIntegerSingletonFactory jtemp37;
+      MathAngle jtemp38;
+      AngleFactory jtemp39;
         AngleInfo angleInfo;
         int angle;
         JObject salvoInterface;
         angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP();
         angle = ((int) (angleInfo.getAngle() + this.slightAngle));
-        jtemp38 = AngleFactory_getInstance();
-        jtemp37 = jtemp38.getAt(angle);
-        jtemp35 = SmallIntegerSingletonFactory_getInstance();
+        jtemp39 = AngleFactory_getInstance();
+        jtemp38 = jtemp39.getAt(angle);
         jtemp36 = SmallIntegerSingletonFactory_getInstance();
-        this.hashtable.put(jtemp35.getAt(1), jtemp36.getAt(((int) jtemp37.getValue())));
+        jtemp37 = SmallIntegerSingletonFactory_getInstance();
+        this.hashtable.put(jtemp36.getAt(1), jtemp37.getAt(((int) jtemp38.getValue())));
         salvoInterface = ((JObject)(this.getPartInterfaceArray()[0]));
         ((void (*)(void *, void *, short, short))JR_method(salvoInterface, "process"))(salvoInterface, layerManager, ((short) angle), ((short) 90));
    }
@@ -638,17 +639,17 @@ public:
    }
    virtual void groundFriction()
    {
-      VehicleProperties jtemp39;
-      VehicleFrictionProperties jtemp40;
-      VehicleProperties jtemp41;
+      VehicleProperties jtemp40;
+      VehicleFrictionProperties jtemp41;
       VehicleProperties jtemp42;
+      VehicleProperties jtemp43;
         VehicleFrictionProperties vehicleFrictionProperties;
-        jtemp39 = this.getVehicleProperties();
-        vehicleFrictionProperties = jtemp39.getVehicleFrictionProperties();
+        jtemp40 = this.getVehicleProperties();
+        vehicleFrictionProperties = jtemp40.getVehicleFrictionProperties();
+        jtemp43 = this.getVehicleProperties();
         jtemp42 = this.getVehicleProperties();
-        jtemp41 = this.getVehicleProperties();
-        jtemp40 = jtemp41.getVehicleFrictionProperties();
-        jtemp40.friction(jtemp42.getVelocityProperties(), vehicleFrictionProperties.getTireFrictionNominator());
+        jtemp41 = jtemp42.getVehicleFrictionProperties();
+        jtemp41.friction(jtemp43.getVelocityProperties(), vehicleFrictionProperties.getTireFrictionNominator());
    }
    virtual void trackTo(JString reason)
    {
@@ -673,11 +674,11 @@ public:
    }
    bool turnTo(int dx, int dy, int targetAngle)
    {
-      UnitWaypointBehavior jtemp43;
-      SensorActionFactory jtemp44;
-      FrameUtil jtemp45;
-      BasicArrayList jtemp46;
+      UnitWaypointBehavior jtemp44;
+      SensorActionFactory jtemp45;
+      FrameUtil jtemp46;
       BasicArrayList jtemp47;
+      BasicArrayList jtemp48;
         WaypointBehaviorBase waypointBehaviorBase;
         GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition;
         bool evading;
@@ -687,16 +688,16 @@ public:
         waypointBehaviorBase = ((WaypointBehaviorBase)(this.waypointBehaviorBase));
         nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition();
         evading = false;
-        jtemp43 = this.getUnitWaypointBehavior();
-        jtemp44 = SensorActionFactory_getInstance();
-        if (jtemp43.getSensorAction() == jtemp44.EVADE) {
+        jtemp44 = this.getUnitWaypointBehavior();
+        jtemp45 = SensorActionFactory_getInstance();
+        if (jtemp44.getSensorAction() == jtemp45.EVADE) {
             this.rtsLogHelper.evade(this);
             evading = true;
             targetAngle += 180;
         }
         angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP();
-        jtemp45 = FrameUtil_getInstance();
-        angle = jtemp45.adjustAngleToFrameAngle(((int) angleInfo.getAngle()) - 270);
+        jtemp46 = FrameUtil_getInstance();
+        angle = jtemp46.adjustAngleToFrameAngle(((int) angleInfo.getAngle()) - 270);
         this.rtsLogHelper.turnTo(this, dx, dy, angleInfo, angle, this.movementAngle, evading, targetAngle);
         gameKeyEventFactory = GameKeyEventFactory_getInstance();
         if (dx == 0 && dy == 0) {
@@ -741,12 +742,12 @@ public:
                 deltaAngle2 = this.movementAngle.getValue() - angle;
                 if (deltaAngle2 > 0) {
                     this.rtsLogHelper.rotateRight(this);
-                    jtemp47 = this.getGameKeyEventList();
-                    jtemp47.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
+                    jtemp48 = this.getGameKeyEventList();
+                    jtemp48.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_RIGHT)));
                 } else {
                     this.rtsLogHelper.rotateLeft(this);
-                    jtemp46 = this.getGameKeyEventList();
-                    jtemp46.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
+                    jtemp47 = this.getGameKeyEventList();
+                    jtemp47.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_LEFT)));
                 }
                 return true;
             } else {
@@ -787,10 +788,10 @@ public:
    }
    void trackToDXYTargetAngle(int dx, int dy, int targetAngle)
    {
-      UnitWaypointBehavior jtemp48;
+      UnitWaypointBehavior jtemp49;
         BasicArrayList list;
-        jtemp48 = this.getUnitWaypointBehavior();
-        list = jtemp48.getSteeringVisitorList();
+        jtemp49 = this.getUnitWaypointBehavior();
+        list = jtemp49.getSteeringVisitorList();
         if (list.size() > 0) {
             { int index; for (index = list.size() - 1; index >= 0; index--) {
                 SteeringVisitor steeringVisitor;
@@ -808,48 +809,48 @@ public:
    }
    virtual void fireOrMove()
    {
-      UnitWaypointBehavior jtemp49;
-      CommonPhoneStrings jtemp50;
-      BasicArrayList jtemp51;
-      TrackingEventHandler jtemp52;
-      BasicArrayList jtemp53;
+      UnitWaypointBehavior jtemp50;
+      CommonPhoneStrings jtemp51;
+      BasicArrayList jtemp52;
+      TrackingEventHandler jtemp53;
+      BasicArrayList jtemp54;
         GameKeyEventFactory gameKeyEventFactory;
         gameKeyEventFactory = GameKeyEventFactory_getInstance();
-        jtemp49 = this.getUnitWaypointBehavior();
-        if (jtemp49.needToMove()) {
+        jtemp50 = this.getUnitWaypointBehavior();
+        if (jtemp50.needToMove()) {
             this.rtsLayer2LogHelper.steeringUp(this);
             if (this.showMoreCaptionStates && !this.captionAnimationHelper.isShowing()) {
                 this.captionAnimationHelper.update((UnitLayer_jclinit(), UnitLayer_MOVE), this.basicColorFactory.GREEN);
             }
-            jtemp53 = this.getGameKeyEventList();
-            jtemp53.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_UP)));
+            jtemp54 = this.getGameKeyEventList();
+            jtemp54.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_UP)));
         } else {
-            jtemp50 = CommonPhoneStrings_getInstance();
-            this.captionAnimationHelper.update(jtemp50.FIRE, this.basicColorFactory.RED);
+            jtemp51 = CommonPhoneStrings_getInstance();
+            this.captionAnimationHelper.update(jtemp51.FIRE, this.basicColorFactory.RED);
             this.rtsLayer2LogHelper.steeringFireOrStop(this);
             this.allStop();
-            jtemp51 = this.getGameKeyEventList();
-            jtemp51.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_KEY_NUM0)));
-            jtemp52 = TrackingEventHandler_getInstance();
-            jtemp52.fireEvent(this.getTrackingEvent());
+            jtemp52 = this.getGameKeyEventList();
+            jtemp52.add(gameKeyEventFactory.getInstanceForKey(this, (Canvas_jclinit(), Canvas_KEY_NUM0)));
+            jtemp53 = TrackingEventHandler_getInstance();
+            jtemp53.fireEvent(this.getTrackingEvent());
         }
    }
    virtual void move()
    {
-      VehicleProperties jtemp54;
-      BasicDecimal jtemp55;
+      VehicleProperties jtemp55;
       BasicDecimal jtemp56;
-      UnitWaypointBehavior jtemp57;
+      BasicDecimal jtemp57;
       UnitWaypointBehavior jtemp58;
-      DropCellPositionHistory jtemp59;
+      UnitWaypointBehavior jtemp59;
       DropCellPositionHistory jtemp60;
-      UnitWaypointBehavior jtemp61;
+      DropCellPositionHistory jtemp61;
       UnitWaypointBehavior jtemp62;
       UnitWaypointBehavior jtemp63;
       UnitWaypointBehavior jtemp64;
-      TrackingEventHandler jtemp65;
-      UnitWaypointBehavior jtemp66;
-      PlayerQueue jtemp67;
+      UnitWaypointBehavior jtemp65;
+      TrackingEventHandler jtemp66;
+      UnitWaypointBehavior jtemp67;
+      PlayerQueue jtemp68;
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
@@ -858,25 +859,25 @@ public:
             VelocityProperties velocityProperties;
             int64 velocityXScaled;
             int64 velocityYScaled;
-            jtemp54 = this.getVehicleProperties();
-            velocityProperties = jtemp54.getVelocityProperties();
-            jtemp55 = velocityProperties.getVelocityXBasicDecimalP();
-            velocityXScaled = ((int64) jtemp55.getScaled());
-            jtemp56 = velocityProperties.getVelocityYBasicDecimalP();
-            velocityYScaled = ((int64) jtemp56.getScaled());
-            jtemp57 = this.getUnitWaypointBehavior();
-            jtemp57.move();
+            jtemp55 = this.getVehicleProperties();
+            velocityProperties = jtemp55.getVelocityProperties();
+            jtemp56 = velocityProperties.getVelocityXBasicDecimalP();
+            velocityXScaled = ((int64) jtemp56.getScaled());
+            jtemp57 = velocityProperties.getVelocityYBasicDecimalP();
+            velocityYScaled = ((int64) jtemp57.getScaled());
+            jtemp58 = this.getUnitWaypointBehavior();
+            jtemp58.move();
             if (velocityXScaled != 0LL || velocityYScaled != 0LL) {
                 JObject geographicMapCompositeInterface;
                 BasicGeographicMap geographicMapInterface;
                 GeographicMapCellPosition cellPosition;
-                jtemp58 = this.getUnitWaypointBehavior();
-                jtemp58.setMoving(true);
+                jtemp59 = this.getUnitWaypointBehavior();
+                jtemp59.setMoving(true);
                 geographicMapCompositeInterface = ((JObject)(this.allBinaryGameLayerManagerP));
                 geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
                 this.layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, this, ((int) velocityXScaled), ((int) velocityYScaled), UnitLayer_getPartialpositionlist());
-                jtemp59 = DropCellPositionHistory_getInstance();
-                cellPosition = ((GeographicMapCellPosition)(jtemp59.getCellPositionWithDrop(UnitLayer_getPartialpositionlist())));
+                jtemp60 = DropCellPositionHistory_getInstance();
+                cellPosition = ((GeographicMapCellPosition)(jtemp60.getCellPositionWithDrop(UnitLayer_getPartialpositionlist())));
                 if (cellPosition == this.cellPositionFactory.NONE) {
                     AllBinaryTiledLayer tiledLayer;
                     TiledLayerUtil tiledLayerUtil;
@@ -891,26 +892,26 @@ public:
                     this.setPosition(x, y, this.z);
                 } else {
                     AllBinaryLayer allbinaryLayer;
-                    jtemp60 = DropCellPositionHistory_getInstance();
-                    allbinaryLayer = jtemp60.getLayerInterface(cellPosition);
-                    jtemp61 = this.getUnitWaypointBehavior();
-                    jtemp61.setMovingFromStopped(false);
+                    jtemp61 = DropCellPositionHistory_getInstance();
+                    allbinaryLayer = jtemp61.getLayerInterface(cellPosition);
                     jtemp62 = this.getUnitWaypointBehavior();
-                    jtemp62.addBuildingChase(allbinaryLayer, cellPosition);
+                    jtemp62.setMovingFromStopped(false);
+                    jtemp63 = this.getUnitWaypointBehavior();
+                    jtemp63.addBuildingChase(allbinaryLayer, cellPosition);
                 }
             }
-            jtemp63 = this.getUnitWaypointBehavior();
-            if (jtemp63.isMoving()) {
-                jtemp65 = TrackingEventHandler_getInstance();
-                jtemp65.fireEvent(this.getTrackingEvent());
+            jtemp64 = this.getUnitWaypointBehavior();
+            if (jtemp64.isMoving()) {
+                jtemp66 = TrackingEventHandler_getInstance();
+                jtemp66.fireEvent(this.getTrackingEvent());
             } else {
-                jtemp64 = this.getUnitWaypointBehavior();
-                jtemp64.setMovingFromStopped(false);
+                jtemp65 = this.getUnitWaypointBehavior();
+                jtemp65.setMovingFromStopped(false);
             }
-            jtemp66 = this.getUnitWaypointBehavior();
-            if (jtemp66.isMovingFromStopped() && this.isVisible()) {
-                jtemp67 = SecondaryPlayerQueueFactory_getInstance();
-                jtemp67.add(this.moveSoundInterface);
+            jtemp67 = this.getUnitWaypointBehavior();
+            if (jtemp67.isMovingFromStopped() && this.isVisible()) {
+                jtemp68 = SecondaryPlayerQueueFactory_getInstance();
+                jtemp68.add(this.moveSoundInterface);
             }
             JR_pop(&jtry2);
             } else {
@@ -926,16 +927,16 @@ public:
    }
    virtual void allStop()
    {
-      VehicleProperties jtemp68;
-      BasicDecimal jtemp69;
+      VehicleProperties jtemp69;
       BasicDecimal jtemp70;
+      BasicDecimal jtemp71;
         VelocityProperties velocityProperties;
-        jtemp68 = this.getVehicleProperties();
-        velocityProperties = jtemp68.getVelocityProperties();
-        jtemp69 = velocityProperties.getVelocityXBasicDecimalP();
-        jtemp69.setint(0);
-        jtemp70 = velocityProperties.getVelocityYBasicDecimalP();
+        jtemp69 = this.getVehicleProperties();
+        velocityProperties = jtemp69.getVelocityProperties();
+        jtemp70 = velocityProperties.getVelocityXBasicDecimalP();
         jtemp70.setint(0);
+        jtemp71 = velocityProperties.getVelocityYBasicDecimalP();
+        jtemp71.setint(0);
    }
    virtual void paint(Graphics graphics)
    {
@@ -959,11 +960,11 @@ public:
    }
    virtual void onBuildingEvent(RTSLayerEvent event)
    {
-      UnitWaypointBehavior jtemp71;
+      UnitWaypointBehavior jtemp72;
         BuildingLayer buildingLayer;
         buildingLayer = ((BuildingLayer)(event.getRtsLayer()));
-        jtemp71 = this.getUnitWaypointBehavior();
-        jtemp71.moveAwayFromBuilding(buildingLayer);
+        jtemp72 = this.getUnitWaypointBehavior();
+        jtemp72.moveAwayFromBuilding(buildingLayer);
    }
    virtual VehicleProperties getVehicleProperties()
    {
@@ -971,12 +972,12 @@ public:
    }
    virtual void damage(int damage, int damageType)
    {
-      Health jtemp72;
+      Health jtemp73;
         AdvancedRTSGameLayer::damage(damage, damageType);
         this.damageFloaters.add(damage);
         if (damage > 0) {
-            jtemp72 = this.getHealthInterface();
-            jtemp72.damage(damage);
+            jtemp73 = this.getHealthInterface();
+            jtemp73.damage(damage);
         }
    }
    virtual int getDamage(int damageType)
@@ -985,29 +986,29 @@ public:
    }
    virtual void setDestroyed(bool destroyed)
    {
-      WaypointEventHandler jtemp73;
-      TrackingEventHandler jtemp74;
-      BuildingEventHandler jtemp75;
-      Health jtemp76;
+      WaypointEventHandler jtemp74;
+      TrackingEventHandler jtemp75;
+      BuildingEventHandler jtemp76;
       Health jtemp77;
-      PlayerQueue jtemp78;
+      Health jtemp78;
+      PlayerQueue jtemp79;
         this.logUtil.putF(this.commonStrings.START, this, JR_lit("setDestroyed"));
         AdvancedRTSGameLayer::setDestroyed(destroyed);
         if (this.isDestroyed()) {
-            jtemp73 = WaypointEventHandlerFactory_getInstance1(this.getGroupInterface()[0]);
-            jtemp73.removeListener(this.getUnitWaypointBehavior());
-            jtemp74 = TrackingEventHandler_getInstance();
-            jtemp74.removeListener(this);
-            jtemp75 = BuildingEventHandler_getInstance();
+            jtemp74 = WaypointEventHandlerFactory_getInstance1(this.getGroupInterface()[0]);
+            jtemp74.removeListener(this.getUnitWaypointBehavior());
+            jtemp75 = TrackingEventHandler_getInstance();
             jtemp75.removeListener(this);
-            jtemp76 = this.getHealthInterface();
-            if (!jtemp76.isAlive()) {
+            jtemp76 = BuildingEventHandler_getInstance();
+            jtemp76.removeListener(this);
+            jtemp77 = this.getHealthInterface();
+            if (!jtemp77.isAlive()) {
                 int damage;
-                jtemp77 = this.getHealthInterface();
-                damage = jtemp77.getMaxHealth();
+                jtemp78 = this.getHealthInterface();
+                damage = jtemp78.getMaxHealth();
                 if (damage > 10) {
-                    jtemp78 = SecondaryPlayerQueueFactory_getInstance();
-                    jtemp78.add(ExplosionBasicSound_getInstance());
+                    jtemp79 = SecondaryPlayerQueueFactory_getInstance();
+                    jtemp79.add(ExplosionBasicSound_getInstance());
                     if (damage < 100) {
                         this.shakeListener.onSmallShakeEvent();
                         this.vibration.vibrate(this.duration, 0, 0);
@@ -1028,9 +1029,9 @@ public:
    }
    virtual void clearResourceAnimation()
    {
-      NullIndexedAnimationFactory jtemp79;
-        jtemp79 = NullIndexedAnimationFactory_getFactoryInstance();
-        this.resourceAnimation = ((IndexedAnimation)(jtemp79.getInstance1(0)));
+      NullIndexedAnimationFactory jtemp80;
+        jtemp80 = NullIndexedAnimationFactory_getFactoryInstance();
+        this.resourceAnimation = ((IndexedAnimation)(jtemp80.getInstance1(0)));
    }
    virtual void setLoad(int resource)
    {
@@ -1047,11 +1048,11 @@ public:
    }
    virtual void handleCost(JObject ownerLayer)
    {
-      CapitalEventHandler jtemp80;
+      CapitalEventHandler jtemp81;
         if (this.getLoad() > 0) {
             this.CAPITAL_EVENT.setValue(this.getLoad());
-            jtemp80 = CapitalEventHandlerFactory_getInstance1(((Group *)((void * (*)(void *))JR_method(ownerLayer, "getGroupInterface"))(ownerLayer))[0]);
-            jtemp80.fireEvent(this.CAPITAL_EVENT);
+            jtemp81 = CapitalEventHandlerFactory_getInstance1(((Group *)((void * (*)(void *))JR_method(ownerLayer, "getGroupInterface"))(ownerLayer))[0]);
+            jtemp81.fireEvent(this.CAPITAL_EVENT);
             this.setLoad(0);
         }
    }

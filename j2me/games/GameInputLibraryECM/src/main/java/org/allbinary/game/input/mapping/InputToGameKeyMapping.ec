@@ -133,12 +133,14 @@ public:
    }
    virtual BasicArrayList getReverseInstance(int id)
    {
+      GameKey jtemp12;
         BasicArrayList list;
         InputFactory inputFactory;
         list = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         inputFactory = InputFactory_getInstance();
         { int index; for (index = 0; index < JR_len(this.platformToGameKeyMapping); index++) {
-            if (this.platformToGameKeyMapping[index].getId() == id) {
+            jtemp12 = this.platformToGameKeyMapping[index];
+            if (jtemp12.getId() == id) {
                 Input input;
                 input = inputFactory.getInstanceById(index);
                 if (input != null) {
@@ -150,11 +152,11 @@ public:
    }
    void initGameKey(Canvas canvas, GameKey gameKey)
    {
-      StringMaker jtemp12;
       StringMaker jtemp13;
       StringMaker jtemp14;
       StringMaker jtemp15;
-      CommonSeps jtemp16;
+      StringMaker jtemp16;
+      CommonSeps jtemp17;
         int key;
         key = canvas.getKeyCode(gameKey.getId());
         if (key < 0 && -key < JR_len(this.negativePlatformToGameKeyMapping)) {
@@ -164,23 +166,25 @@ public:
                 this.platformToGameKeyMapping[key] = gameKey;
             }
         } else {
-            jtemp16 = CommonSeps_getInstance();
-            jtemp15 = (StringMaker { }).jinit_StringMaker_0();
-            jtemp14 = jtemp15.append(gameKey.toString());
-            jtemp13 = jtemp14.append(jtemp16.COLON_SEP);
-            jtemp12 = jtemp13.appendint(key);
-            PreLogUtil_putOE(jtemp12.toString(), this, this.commonStrings.INIT, (Exception { }).jinit_Exception_0());
+            jtemp17 = CommonSeps_getInstance();
+            jtemp16 = (StringMaker { }).jinit_StringMaker_0();
+            jtemp15 = jtemp16.append(gameKey.toString());
+            jtemp14 = jtemp15.append(jtemp17.COLON_SEP);
+            jtemp13 = jtemp14.appendint(key);
+            PreLogUtil_putOE(jtemp13.toString(), this, this.commonStrings.INIT, (Exception { }).jinit_Exception_0());
         }
    }
    int getSmallestCanvasGameKeyCode(Canvas canvas)
    {
+      GameKey jtemp18;
         int nextKey;
         int smallestKey;
         nextKey = 0;
         smallestKey = 0;
         
         { int index; for (index = JR_len(this.mappedGameKeys); --index >= 0; ) {
-            nextKey = canvas.getKeyCode(this.mappedGameKeys[index].getId());
+            jtemp18 = this.mappedGameKeys[index];
+            nextKey = canvas.getKeyCode(jtemp18.getId());
             if (nextKey < smallestKey) {
                 smallestKey = nextKey;
             }

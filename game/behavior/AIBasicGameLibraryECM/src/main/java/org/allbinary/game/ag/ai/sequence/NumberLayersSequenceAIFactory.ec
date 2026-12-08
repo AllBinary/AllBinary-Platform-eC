@@ -37,7 +37,7 @@ public:
    }
    virtual JObject getInstance4(int numberOfEnemiesLeft, JObject * artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput)
    {
-        return (NumberLayersSequenceAI { }).jinit_NumberLayersSequenceAI_4(numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+        return (NumberLayersSequenceAI { }).jinit_NumberLayersSequenceAI_4(numberOfEnemiesLeft, (void *)(artificialIntelligenceInterface), ownerLayerInterface, gameInput);
    }
 };
 

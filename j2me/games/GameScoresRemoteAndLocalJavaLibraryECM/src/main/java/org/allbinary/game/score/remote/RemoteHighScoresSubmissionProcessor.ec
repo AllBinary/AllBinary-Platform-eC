@@ -110,7 +110,7 @@ public:
             if ((XmlRpcAbeClient_jclinit(), XmlRpcAbeClient_isOnline)) {
                 ABHashtable resultHashtable;
                 jtemp11 = (XmlRpcRemoteHighScoresClient { }).jinit_XmlRpcRemoteHighScoresClient_3(abeClientInformation, JR_lit("highscoresubmissionservicessl.php"), JR_lit("HighScoreSubmissionService.process"));
-                resultHashtable = ((ABHashtable)(jtemp11.get_(hashtable, this.noCrypt)));
+                resultHashtable = ((ABHashtable)(jtemp11.get__2(hashtable, this.noCrypt)));
                 remoteHighScores.update(resultHashtable);
             }
             JR_pop(&jtry1);

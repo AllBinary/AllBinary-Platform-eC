@@ -138,7 +138,7 @@ public:
         this.scaleX = scaleX;
         this.scaleY = scaleY;
         if (this.scaleX != this.lastScaleX || this.scaleY != this.lastScaleY) {
-            this.scaleProcessor.update(this.realOriginalImage, this.originalImageArray, this.twoImages, this.bufferedImageIndex, this.scaleX, this.scaleY, this.maxScaleX, this.maxScaleY);
+            this.scaleProcessor.update(this.realOriginalImage, (void *)(this.originalImageArray), (void *)(this.twoImages), this.bufferedImageIndex, this.scaleX, this.scaleY, this.maxScaleX, this.maxScaleY);
             this.updateImage();
         }
         this.lastScaleX = this.scaleX;
@@ -148,7 +148,7 @@ public:
    {
         this.maxScaleX = maxScaleX;
         this.maxScaleY = maxScaleY;
-        this.scaleProcessor.update(this.realOriginalImage, this.originalImageArray, this.twoImages, this.bufferedImageIndex, this.scaleX, this.scaleY, this.maxScaleX, this.maxScaleY);
+        this.scaleProcessor.update(this.realOriginalImage, (void *)(this.originalImageArray), (void *)(this.twoImages), this.bufferedImageIndex, this.scaleX, this.scaleY, this.maxScaleX, this.maxScaleY);
         this.updateImage();
    }
    virtual void nextRotation()

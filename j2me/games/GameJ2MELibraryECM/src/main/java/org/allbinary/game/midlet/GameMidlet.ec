@@ -738,7 +738,7 @@ public:
       AboutPaintableFactory jtemp44;
         jtemp43 = CanvasStrings_getInstance();
         jtemp44 = AboutPaintableFactory_getInstance();
-        return (BasicPaintablesCanvas { }).jinit_BasicPaintablesCanvas_4(this, jtemp43.ABOUT, this.createGameLayerManager(), jtemp44.paintableArray);
+        return (BasicPaintablesCanvas { }).jinit_BasicPaintablesCanvas_4(this, jtemp43.ABOUT, this.createGameLayerManager(), (void *)(jtemp44.paintableArray));
    }
    virtual HelpPaintable getHelpPaintable()
    {

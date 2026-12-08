@@ -52,11 +52,11 @@ public:
 
    void jfields_TitleAnimation()
    {
-      BasicColorFactory jtemp1;
+      BasicColorFactory jtemp6;
     this.systemWrapper = ABSystemWrapper_getInstance();
     this.displayInfoSingleton = DisplayInfoSingleton_getInstance();
-    jtemp1 = BasicColorFactory_getInstance();
-    this.CLEAR_COLOR = jtemp1.CLEAR_COLOR;
+    jtemp6 = BasicColorFactory_getInstance();
+    this.CLEAR_COLOR = jtemp6.CLEAR_COLOR;
    }
    TitleAnimation jinit_TitleAnimation_7(IndexedAnimation * animationInterfaceArray, BasicColor * basicColorArray, int * dxArray, int * dyArray, int y, int width, AnimationBehavior animationBehavior)
    {
@@ -77,6 +77,7 @@ public:
    }
    virtual void nextFrame()
    {
+      IndexedAnimation jtemp1;
         int64 currentTime;
         int64 totalTimeElapsed;
         IndexedAnimationBehavior indexedAnimationBehavior;
@@ -87,7 +88,8 @@ public:
             this.previousFrame();
             this.lastFrameStartTime = currentTime;
         }
-        if (this.animationInterfaceArray[0].getFrame() == 0) {
+        jtemp1 = this.animationInterfaceArray[0];
+        if (jtemp1.getFrame() == 0) {
             indexedAnimationBehavior.loopIndex++;
         }
    }
@@ -110,16 +112,22 @@ public:
    }
    virtual int getSize()
    {
-        return this.animationInterfaceArray[0].getSize();
+      IndexedAnimation jtemp2;
+        jtemp2 = this.animationInterfaceArray[0];
+        return jtemp2.getSize();
    }
    virtual int getFrame()
    {
-        return this.animationInterfaceArray[0].getFrame();
+      IndexedAnimation jtemp3;
+        jtemp3 = this.animationInterfaceArray[0];
+        return jtemp3.getFrame();
    }
    virtual void setFrame(int frame)
    {
+      IndexedAnimation jtemp4;
         { int index; for (index = 0; index < this.sizeP; index++) {
-            this.animationInterfaceArray[index].setFrame(frame);
+            jtemp4 = this.animationInterfaceArray[index];
+            jtemp4.setFrame(frame);
         } }
    }
    virtual void setLastFrame()
@@ -135,8 +143,10 @@ public:
    }
    virtual void previousFrame()
    {
+      IndexedAnimation jtemp5;
         { int index; for (index = 0; index < this.sizeP; index++) {
-            this.animationInterfaceArray[index].previousFrame();
+            jtemp5 = this.animationInterfaceArray[index];
+            jtemp5.previousFrame();
         } }
    }
    virtual void paintFrameXY(Graphics graphics, int frame, int x, int y)
@@ -146,6 +156,7 @@ public:
    }
    virtual void paintXY(Graphics graphics, int ax, int ay)
    {
+      IndexedAnimation jtemp7;
         int x;
         int deltaX;
         int deltaY;
@@ -161,7 +172,8 @@ public:
             if (this.basicColorArray[index] != this.CLEAR_COLOR) {
                 this.basicSetColorUtil.setBasicColorP(graphics, this.basicColorArray[index]);
             }
-            this.animationInterfaceArray[index].paintXY(graphics, deltaX, deltaY);
+            jtemp7 = this.animationInterfaceArray[index];
+            jtemp7.paintXY(graphics, deltaX, deltaY);
         } }
    }
 };
@@ -176,7 +188,7 @@ void TitleAnimation_jclinit()
 
 TitleAnimation TitleAnimation_createAnimation(IndexedAnimation * animationInterfaceArray, BasicColor * basicColorArray, int * dxArray, int * dyArray, int y, int width)
 {
-        return (TitleAnimation { }).jinit_TitleAnimation_7(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, (IndexedAnimationBehavior { }).jinit_IndexedAnimationBehavior_2(1, 250));
+        return (TitleAnimation { }).jinit_TitleAnimation_7((void *)(animationInterfaceArray), (void *)(basicColorArray), (void *)(dxArray), (void *)(dyArray), y, width, (IndexedAnimationBehavior { }).jinit_IndexedAnimationBehavior_2(1, 250));
 }
 
 

@@ -23,12 +23,12 @@ public:
    {
       PolygonRasterizer jtemp1;
         int pointCount;
-        pointCount = PathParser_parsePath(svgPath, pathX, pathY, JR_len(pathX));
+        pointCount = PathParser_parsePath(svgPath, (void *)(pathX), (void *)(pathY), JR_len(pathX));
         { int i; for (i = 0; i < JR_len(pixelBuffer); i++) {
             pixelBuffer[i] = ((int32_t) 0xFFFFFFFFu);
         } }
         jtemp1 = PolygonRasterizer_getInstance();
-        jtemp1.fillPolygon(pathX, pathY, pointCount, pixelBuffer, width, height, ((int32_t) 0xFFFF00FFu));
+        jtemp1.fillPolygon((void *)(pathX), (void *)(pathY), pointCount, (void *)(pixelBuffer), width, height, ((int32_t) 0xFFFF00FFu));
         return pixelBuffer;
    }
    virtual void fillPolygon(int * polyX, int * polyY, int numPoints, int * buffer, int width, int height, int colorRGB)
@@ -136,7 +136,7 @@ public:
         pixelBuffer = ((int *) JR_newArray(sizeof(int), width * height));
         svgPath = JR_lit("M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z");
         jtemp3 = PolygonRasterizer_getInstance();
-        jtemp3.getPixelBuffer(svgPath, pathX, pathY, pixelBuffer, width, height);
+        jtemp3.getPixelBuffer(svgPath, (void *)(pathX), (void *)(pathY), (void *)(pixelBuffer), width, height);
    }
 };
 

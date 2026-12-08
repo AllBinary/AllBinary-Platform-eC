@@ -65,6 +65,7 @@ public:
    }
    KeyboardActionScriptInput jinit_KeyboardActionScriptInput_1(Node node)
    {
+      Integer jtemp5;
       {
         Node actionNode;
         jinit_BasicProfileActionScriptInput_2((KeyboardActionScriptInput_jclinit(), KeyboardActionScriptInput_NAME), node);
@@ -87,8 +88,8 @@ public:
                 } else if (childNode.getNodeName().compareTo((KeyboardActionScriptInputData_jclinit(), KeyboardActionScriptInputData_DELAY_BETWEEN_KEYS)) == 0) {
                     JString time;
                     time = DomNodeHelper_getTextNodeValue_1(childNode);
-                    
-                    this.setDelayBetweenKeys(Integer_valueOfString(time).intValue());
+                    jtemp5 = Integer_valueOfString(time);
+                    this.setDelayBetweenKeys(jtemp5.intValue());
                 } else if (childNode.getNodeName().compareTo((KeyboardActionScriptInputData_jclinit(), KeyboardActionScriptInputData_PRESS)) == 0) {
                     JString value;
                     value = DomNodeHelper_getTextNodeValue_1(childNode);
@@ -101,7 +102,7 @@ public:
                     JR_throw((Exception { }).jinit_Exception_1(JR_lit("Action Script Input Unknown Node")));
                 }
             } }
-            this.setKeyArray(((Integer *)(vector.toArrayType(((Integer *) JR_newArray(sizeof(Integer), vector.size()))))));
+            this.setKeyArray((void *)(((Integer *)(vector.toArrayType((void *)(((Integer *) JR_newArray(sizeof(Integer), vector.size()))))))));
         } else {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Action Script Input Node Null")));
         }
@@ -181,7 +182,7 @@ public:
    }
    virtual JString getText()
    {
-        return KeyboardActionScriptInput_getText_1(this.getKeyArray());
+        return KeyboardActionScriptInput_getText_1((void *)(this.getKeyArray()));
    }
    virtual void setText(JString text)
    {
@@ -190,7 +191,7 @@ public:
         jtemp8 = CommonLabels_getInstance();
         this.logUtil.putF(JR_concat(JR_ofString(jtemp8.START), JR_ofString(text)), this, JR_lit("setText"));
         integerArray = this.integerArrayValue(text);
-        this.setKeyArray(integerArray);
+        this.setKeyArray((void *)(integerArray));
    }
    Integer * integerArrayValue(JString text)
    {
@@ -226,7 +227,7 @@ public:
             vector.add(jtemp11.get_(JR_ofChar(aChar)));
             index++;
         }
-        integerArray = ((Integer *)(vector.toArrayType(((Integer *) JR_newArray(sizeof(Integer), vector.size())))));
+        integerArray = ((Integer *)(vector.toArrayType((void *)(((Integer *) JR_newArray(sizeof(Integer), vector.size()))))));
         return integerArray;
    }
    virtual HashMap toHashMap()
@@ -266,7 +267,7 @@ public:
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(BasicProfileActionScriptInput::toString());
         stringBuffer.append(JR_lit(" Text: "));
-        stringBuffer.append(KeyboardActionScriptInput_getText());
+        stringBuffer.append(this.getText());
         stringBuffer.append(JR_lit(" isPress: "));
         stringBuffer.appendboolean(this.isPress());
         stringBuffer.append(JR_lit(" isRelease: "));

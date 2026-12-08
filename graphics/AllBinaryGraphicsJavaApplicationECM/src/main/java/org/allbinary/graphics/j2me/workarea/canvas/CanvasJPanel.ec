@@ -154,7 +154,7 @@ public:
             this.setCanvasSize(jtemp3.getWidth(), jtemp4.getHeight());
             this.graphicItemHashMap = canvasDom.getGraphicItemHashMap();
             
-            graphicItemArray = this.graphicItemHashMap.keySet().toArray();
+            graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(this.graphicItemHashMap.keySet(), "toArray"))(this.graphicItemHashMap.keySet()));
             size = JR_len(graphicItemArray);
             { int index; for (index = 0; index < size; index++) {
                 MutableTreeNode graphicItemTreeNode;
@@ -311,7 +311,7 @@ public:
         newPoints = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         jtemp17 = this.getGraphicItemHashMap();
         
-        graphicItemArray = jtemp17.keySet().toArray();
+        graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(jtemp17.keySet(), "toArray"))(jtemp17.keySet()));
         size = JR_len(graphicItemArray);
         { int index; for (index = 0; index < size; index++) {
             MutableTreeNode graphicItemNode;
@@ -362,7 +362,7 @@ public:
         int size;
         jtemp24 = this.getGraphicItemHashMap();
         
-        graphicItemArray = jtemp24.keySet().toArray();
+        graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(jtemp24.keySet(), "toArray"))(jtemp24.keySet()));
         size = JR_len(graphicItemArray);
         { int index; for (index = 0; index < size; index++) {
             JObject item;
@@ -398,7 +398,7 @@ public:
         width = jtemp30.getWidth();
         jtemp32 = this.getGraphicItemHashMap();
         
-        graphicItemArray = jtemp32.keySet().toArray();
+        graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(jtemp32.keySet(), "toArray"))(jtemp32.keySet()));
         size = JR_len(graphicItemArray);
         { int index; for (index = 0; index < size; index++) {
             JObject item;
@@ -471,7 +471,7 @@ public:
         JObject * mutableTreeNodeArray;
         int size;
         
-        mutableTreeNodeArray = hashMap.keySet().toArray();
+        mutableTreeNodeArray = ((JObject *)((void * (*)(void *))JR_method(hashMap.keySet(), "toArray"))(hashMap.keySet()));
         size = JR_len(mutableTreeNodeArray);
         { int index; for (index = 0; index < size; index++) {
             MutableTreeNode treeNode;
@@ -531,7 +531,7 @@ public:
         angleDouble = (Double { }).jinit_Double_1(this.angle);
         jtemp50 = this.getGraphicItemHashMap();
         
-        graphicItemArray = jtemp50.keySet().toArray();
+        graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(jtemp50.keySet(), "toArray"))(jtemp50.keySet()));
         size = JR_len(graphicItemArray);
         { int index; for (index = 0; index < size; index++) {
             JObject item;
@@ -755,7 +755,7 @@ public:
             JObject * graphicItemArray;
             int size;
             
-            graphicItemArray = this.graphicItemHashMap.keySet().toArray();
+            graphicItemArray = ((JObject *)((void * (*)(void *))JR_method(this.graphicItemHashMap.keySet(), "toArray"))(this.graphicItemHashMap.keySet()));
             size = JR_len(graphicItemArray);
             { int index; for (index = 0; index < size; index++) {
                 JObject graphicItemInterface;

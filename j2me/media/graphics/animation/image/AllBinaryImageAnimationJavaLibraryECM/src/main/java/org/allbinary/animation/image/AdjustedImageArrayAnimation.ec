@@ -34,7 +34,7 @@ public:
    AdjustedImageArrayAnimation jinit_AdjustedImageArrayAnimation_4(Image * imageArray, int dx, int dy, AnimationBehavior animationBehavior)
    {
       {
-        jinit_ImageArrayAnimation_2(imageArray, animationBehavior);
+        jinit_ImageArrayAnimation_2((void *)(imageArray), animationBehavior);
         this.init(dx, dy);
       }
       return this;

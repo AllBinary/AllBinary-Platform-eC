@@ -62,11 +62,11 @@ public:
         while (tsUtil.hashCode1(data[j - 1]) <= tsUtil.hashCode1(data[i - 1])) {
             j = j - 1;
         }
-        this.swap(data, i - 1, j - 1);
+        this.swap((void *)(data), i - 1, j - 1);
         i++;
         j = length;
         while (i < j) {
-            this.swap(data, i - 1, j - 1);
+            this.swap((void *)(data), i - 1, j - 1);
             i++;
             j--;
         }
@@ -96,7 +96,7 @@ public:
         JR_print(JR_ofString(this.TOTAL_ITERATIONS_TABLE));
         JR_println(JR_ofLong(iterations));
         { int64 count; for (count = 0LL; count < iterations - 1LL; count++) {
-            this.getNext(data);
+            this.getNext((void *)(data));
             visitor.visit(this);
         } }
         JR_println(JR_ofString(this.FINISHED));
@@ -131,13 +131,13 @@ void OrderedObjectArrayPermutationUtil_main_(JString * args)
         { int i; for (i = 0; i < TOTAL; i++) {
             data[i] = (ComparableObject { }).jinit_ComparableObject_0();
         } }
-        Arrays_sort(data);
-        permutationVisitor = (ObjectPermutationVisitor { }).jinit_ObjectPermutationVisitor_1(data);
+        Arrays_sort((void *)(data));
+        permutationVisitor = (ObjectPermutationVisitor { }).jinit_ObjectPermutationVisitor_1((void *)(data));
         ORIGINAL_DATA_LABEL = JR_lit("Original Data: ");
         JR_print(JR_ofString(ORIGINAL_DATA_LABEL));
-        permutationVisitor.visit(data);
+        permutationVisitor.visit((void *)(data));
         jtemp1 = OrderedObjectArrayPermutationUtil_getInstance();
-        jtemp1.generate(data, permutationVisitor);
+        jtemp1.generate((void *)(data), permutationVisitor);
 }
 
 

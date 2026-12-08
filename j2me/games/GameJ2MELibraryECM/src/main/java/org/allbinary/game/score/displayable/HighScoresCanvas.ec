@@ -182,7 +182,7 @@ public:
             } else {
                 this.logUtil.putF(this.commonStrings.START, this, JR_lit("setHighScoresArray"));
             }
-            this.highScoresHelper.setHighScoresArray(highScoresArray);
+            this.highScoresHelper.setHighScoresArray((void *)(highScoresArray));
             this.updateCommand(this.currentCommand);
             this.setPaintable(this.getHighScoresPaintable());
             JR_pop(&jtry2);

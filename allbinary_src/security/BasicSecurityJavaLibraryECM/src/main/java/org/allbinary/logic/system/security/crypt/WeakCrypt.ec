@@ -78,8 +78,8 @@ public:
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
             char * crypted;
-            crypted = this.abCrypt.encrypt(this.tsUtil.getByteArray(value));
-            { JString jreturnValue = DatabaseEncoder_encode(crypted); JR_pop(&jtry2); return jreturnValue; }
+            crypted = this.abCrypt.encrypt((void *)(this.tsUtil.getByteArray(value)));
+            { JString jreturnValue = DatabaseEncoder_encode((void *)(crypted)); JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;
@@ -103,8 +103,8 @@ public:
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
             char * decrypted;
-            decrypted = this.abCrypt.decrypt(DatabaseEncoder_decode(value));
-            { JString jreturnValue = JString_fromBytes(decrypted, 0, JR_len(decrypted)); JR_pop(&jtry3); return jreturnValue; }
+            decrypted = this.abCrypt.decrypt((void *)(DatabaseEncoder_decode(value)));
+            { JString jreturnValue = JString_fromBytes((void *)(decrypted), 0, JR_len((void *)(decrypted))); JR_pop(&jtry3); return jreturnValue; }
             JR_pop(&jtry3);
             } else {
             Throwable jcaught3 = jtry3.exception;

@@ -80,7 +80,7 @@ public:
       BasicGroupFactory jtemp2;
       {
         jtemp2 = BasicGroupFactory_getInstance();
-        jinit_MultiPlayerGameLayer_5(remoteInfo, jtemp2.NONE_ARRAY, name, rectangle, viewPosition);
+        jinit_MultiPlayerGameLayer_5(remoteInfo, (void *)(jtemp2.NONE_ARRAY), name, rectangle, viewPosition);
         jfields_WeaponLayer();
         this.initAnimationInterface = animationInterface;
         this.setAnimationInterface(animationInterface);
@@ -122,9 +122,9 @@ public:
         BasicGroupFactory basicGroupFactory;
         basicGroupFactory = BasicGroupFactory_getInstance();
         if (this.sourceLayerInterface.getGroupInterface()[0] == basicGroupFactory.ENEMY) {
-            this.setGroupInterface(basicGroupFactory.ENEMY_ARRAY);
+            this.setGroupInterface((void *)(basicGroupFactory.ENEMY_ARRAY));
         } else {
-            this.setGroupInterface(this.sourceLayerInterface.getGroupInterface());
+            this.setGroupInterface((void *)(this.sourceLayerInterface.getGroupInterface()));
         }
    }
    virtual void processTick(AllBinaryLayerManager allBinaryLayerManager)

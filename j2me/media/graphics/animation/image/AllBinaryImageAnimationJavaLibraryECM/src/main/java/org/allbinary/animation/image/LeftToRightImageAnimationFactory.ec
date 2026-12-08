@@ -34,7 +34,7 @@ public:
    LeftToRightImageAnimationFactory jinit_LeftToRightImageAnimationFactory_5(Image image, int * sequenceArray, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, sequenceArray, image.getWidth(), image.getHeight(), dx, dy, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(sequenceArray), image.getWidth(), image.getHeight(), dx, dy, animationBehaviorFactory);
       }
       return this;
    }
@@ -44,9 +44,9 @@ public:
         scaledImage = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
         if (this.animationFactoryInitializationVisitor.dx != 0 || this.animationFactoryInitializationVisitor.dy != 0) {
             this.animationFactoryImageScaleUtil.processAdjust(this);
-            return (AdjustedLeftToRightImageAnimation { }).jinit_AdjustedLeftToRightImageAnimation_5(scaledImage, this.getSequenceArray(), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
+            return (AdjustedLeftToRightImageAnimation { }).jinit_AdjustedLeftToRightImageAnimation_5(scaledImage, (void *)(this.getSequenceArray()), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
         } else {
-            return (LeftToRightImageAnimation { }).jinit_LeftToRightImageAnimation_3(scaledImage, this.getSequenceArray(), this.animationBehaviorFactory.getOrCreateInstance());
+            return (LeftToRightImageAnimation { }).jinit_LeftToRightImageAnimation_3(scaledImage, (void *)(this.getSequenceArray()), this.animationBehaviorFactory.getOrCreateInstance());
         }
    }
 };

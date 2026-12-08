@@ -83,10 +83,10 @@ public:
             inputStream = jtemp4.getFileLocal(file);
             outputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_1(8000);
             jtemp5 = StreamUtil_getInstance();
-            byteArray = jtemp5.getByteArray(inputStream, outputStream, ((char *) JR_newArray(sizeof(char), 16384)));
+            byteArray = jtemp5.getByteArray(inputStream, outputStream, (void *)(((char *) JR_newArray(sizeof(char), 16384))));
             response.setContentType(JR_lit("image/jpeg;charset=utf-8"));
             
-            response.getOutputStream().write(byteArray);
+            response.getOutputStream().write((void *)(byteArray));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

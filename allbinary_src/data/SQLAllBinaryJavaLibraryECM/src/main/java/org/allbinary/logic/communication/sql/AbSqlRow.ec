@@ -94,9 +94,10 @@ public:
    }
    virtual void updateWhere_3(JString key, JString value, HashMap updatedKeyValuePairs)
    {
-      Replace jtemp3;
-      LogConfigTypeFactory jtemp4;
+      JObject jtemp3;
+      Replace jtemp4;
       LogConfigTypeFactory jtemp5;
+      LogConfigTypeFactory jtemp6;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.UPDATE);
@@ -111,12 +112,13 @@ public:
             int size;
             JString sqlStatement;
             
-            keyArray = updatedKeyValuePairs.keySet().toArray();
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(updatedKeyValuePairs.keySet(), "toArray"))(updatedKeyValuePairs.keySet()));
             size = JR_len(keyArray);
             { int i; for (i = 0; i < size; i++) {
                 JString columnName;
                 JString columnValue;
-                columnName = keyArray[i].toString();
+                jtemp3 = keyArray[i];
+                columnName = jtemp3.toString();
                 stringBuffer.append(this.commonSeps.SPACE);
                 stringBuffer.append(columnName);
                 stringBuffer.append(this.EQUAL_QUOTE);
@@ -124,8 +126,8 @@ public:
                 if (columnValue == null) {
                     columnValue = this.stringUtil.EMPTY_STRING;
                 } else {
-                    jtemp3 = (Replace { }).jinit_Replace_2_StringString(this.sqlStrings.CLOSE_QUOTE, this.ESCAPE_QUOTES);
-                    columnValue = jtemp3.all(columnValue);
+                    jtemp4 = (Replace { }).jinit_Replace_2_StringString(this.sqlStrings.CLOSE_QUOTE, this.ESCAPE_QUOTES);
+                    columnValue = jtemp4.all(columnValue);
                 }
                 stringBuffer.append(this.getValue(columnValue));
                 stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
@@ -140,8 +142,8 @@ public:
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
             sqlStatement = stringBuffer.toString();
             this.executeSQLStatement(sqlStatement);
-            jtemp4 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp4.SQLLOGGING)) {
+            jtemp5 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp5.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofObject(this.SUCCESS_SQL_STATEMENT), JR_ofString(sqlStatement)), this, this.METHOD_UPDATE_WHERE);
             }
             JR_pop(&jtry1);
@@ -149,8 +151,8 @@ public:
             Throwable jcaught1 = jtry1.exception;
             if (JR_isA(jcaught1, class(Exception))) {
             Exception e = (Exception)jcaught1;
-            jtemp5 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp5.SQLLOGGINGERROR)) {
+            jtemp6 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp6.SQLLOGGINGERROR)) {
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_UPDATE_WHERE, e);
             }
             }
@@ -161,10 +163,11 @@ public:
    }
    virtual void updateWhere_2(HashMap whereKeyValuePairs, HashMap updatedKeyValuePairs)
    {
-      LogConfigTypeFactory jtemp7;
-      Replace jtemp8;
+      JObject jtemp8;
       LogConfigTypeFactory jtemp9;
-      LogConfigTypeFactory jtemp10;
+      Replace jtemp10;
+      LogConfigTypeFactory jtemp11;
+      LogConfigTypeFactory jtemp12;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.UPDATE);
@@ -182,25 +185,26 @@ public:
             int size2;
             JString sqlStatement;
             
-            keyArray = updatedKeyValuePairs.keySet().toArray();
+            keyArray = ((JObject *)((void * (*)(void *))JR_method(updatedKeyValuePairs.keySet(), "toArray"))(updatedKeyValuePairs.keySet()));
             size = JR_len(keyArray);
             { int i; for (i = 0; i < size; i++) {
                 JString columnName;
                 JString columnValue;
-                columnName = keyArray[i].toString();
+                jtemp8 = keyArray[i];
+                columnName = jtemp8.toString();
                 stringBuffer.append(this.commonSeps.SPACE);
                 stringBuffer.append(columnName);
                 stringBuffer.append(this.EQUAL_QUOTE);
-                jtemp7 = LogConfigTypeFactory_getInstance();
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp7.SQLLOGGING)) {
+                jtemp9 = LogConfigTypeFactory_getInstance();
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.SQLLOGGING)) {
                     this.logUtil.putF(JR_concat(JR_ofString(this.COLUMN_NAME_LABEL), JR_ofString(columnName)), this, this.METHOD_UPDATE_WHERE);
                 }
                 columnValue = ((JString)(updatedKeyValuePairs.get_(columnName)));
                 if (columnValue == null) {
                     columnValue = this.stringUtil.EMPTY_STRING;
                 } else {
-                    jtemp8 = (Replace { }).jinit_Replace_2_StringString(this.sqlStrings.CLOSE_QUOTE, this.ESCAPE_QUOTES);
-                    columnValue = jtemp8.all(columnValue);
+                    jtemp10 = (Replace { }).jinit_Replace_2_StringString(this.sqlStrings.CLOSE_QUOTE, this.ESCAPE_QUOTES);
+                    columnValue = jtemp10.all(columnValue);
                 }
                 stringBuffer.append(this.getValue(columnValue));
                 stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
@@ -229,8 +233,8 @@ public:
             } }
             sqlStatement = stringBuffer.toString();
             this.executeSQLStatement(sqlStatement);
-            jtemp9 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp9.SQLLOGGING)) {
+            jtemp11 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofObject(this.SUCCESS_SQL_STATEMENT), JR_ofString(sqlStatement)), this, this.METHOD_UPDATE_WHERE);
             }
             JR_pop(&jtry2);
@@ -238,8 +242,8 @@ public:
             Throwable jcaught2 = jtry2.exception;
             if (JR_isA(jcaught2, class(Exception))) {
             Exception e = (Exception)jcaught2;
-            jtemp10 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp10.SQLLOGGINGERROR)) {
+            jtemp12 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp12.SQLLOGGINGERROR)) {
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_UPDATE_WHERE, e);
             }
             JR_throw(e);
@@ -251,8 +255,8 @@ public:
    }
    virtual void deleteWhere_2(JString key, JString value)
    {
-      LogConfigTypeFactory jtemp11;
-      LogConfigTypeFactory jtemp12;
+      LogConfigTypeFactory jtemp13;
+      LogConfigTypeFactory jtemp14;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.DELETE);
@@ -271,8 +275,8 @@ public:
             JString sqlStatement;
             sqlStatement = stringBuffer.toString();
             this.executeSQLStatement(sqlStatement);
-            jtemp11 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp11.SQLLOGGING)) {
+            jtemp13 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofObject(this.SUCCESS_SQL_STATEMENT), JR_ofString(sqlStatement)), this, this.METHOD_DELETE_WHERE);
             }
             JR_pop(&jtry3);
@@ -280,8 +284,8 @@ public:
             Throwable jcaught3 = jtry3.exception;
             if (JR_isA(jcaught3, class(Exception))) {
             Exception e = (Exception)jcaught3;
-            jtemp12 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp12.SQLLOGGINGERROR)) {
+            jtemp14 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp14.SQLLOGGINGERROR)) {
                 this.logUtil.put(JR_concat(JR_ofObject(this.FAILED_SQL_STATEMENT), JR_ofString(stringBuffer.toString())), this, this.METHOD_DELETE_WHERE, e);
             }
             }
@@ -292,8 +296,8 @@ public:
    }
    virtual void deleteWhere_1(HashMap keysAndValues)
    {
-      LogConfigTypeFactory jtemp13;
-      LogConfigTypeFactory jtemp14;
+      LogConfigTypeFactory jtemp15;
+      LogConfigTypeFactory jtemp16;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.DELETE);
@@ -327,8 +331,8 @@ public:
             } }
             sqlStatement = stringBuffer.toString();
             this.executeSQLStatement(sqlStatement);
-            jtemp13 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp13.SQLLOGGING)) {
+            jtemp15 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp15.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofObject(this.SUCCESS_SQL_STATEMENT), JR_ofString(sqlStatement)), this, this.METHOD_DELETE_WHERE);
             }
             JR_pop(&jtry4);
@@ -336,8 +340,8 @@ public:
             Throwable jcaught4 = jtry4.exception;
             if (JR_isA(jcaught4, class(Exception))) {
             Exception e = (Exception)jcaught4;
-            jtemp14 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp14.SQLLOGGINGERROR)) {
+            jtemp16 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp16.SQLLOGGINGERROR)) {
                 this.logUtil.put(JR_concat(JR_ofObject(this.FAILED_SQL_STATEMENT), JR_ofString(stringBuffer.toString())), this, this.METHOD_DELETE_WHERE, e);
             }
             }
@@ -348,10 +352,10 @@ public:
    }
    virtual void insert(BasicArrayList values)
    {
-      Replace jtemp15;
-      Replace jtemp16;
-      LogConfigTypeFactory jtemp17;
-      LogConfigTypeFactory jtemp18;
+      Replace jtemp17;
+      Replace jtemp18;
+      LogConfigTypeFactory jtemp19;
+      LogConfigTypeFactory jtemp20;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.INSERT_INTO);
@@ -367,20 +371,20 @@ public:
             { int i; for (i = 0; i < values.size() - 1; i++) {
                 JString value;
                 value = this.getValue(((JString)(values.get_(i))));
-                jtemp15 = (Replace { }).jinit_Replace_2_StringString(this.sqlStrings.ESCAPE, this.sqlStrings.DOUBLE_ESCAPE);
-                value = jtemp15.all(value);
+                jtemp17 = (Replace { }).jinit_Replace_2_StringString(this.sqlStrings.ESCAPE, this.sqlStrings.DOUBLE_ESCAPE);
+                value = jtemp17.all(value);
                 stringBuffer.append(value);
                 stringBuffer.append(this.sqlStrings.SINGLE_QUOTE_COMMA_SEP);
             } }
             value = this.getValue(((JString)(values.get_(values.size() - 1))));
-            jtemp16 = (Replace { }).jinit_Replace_2_StringString(this.sqlStrings.ESCAPE, this.sqlStrings.DOUBLE_ESCAPE);
-            value = jtemp16.all(value);
+            jtemp18 = (Replace { }).jinit_Replace_2_StringString(this.sqlStrings.ESCAPE, this.sqlStrings.DOUBLE_ESCAPE);
+            value = jtemp18.all(value);
             stringBuffer.append(value);
             stringBuffer.append(this.INSERT_END);
             sqlStatement = stringBuffer.toString();
             this.executeSQLStatement(sqlStatement);
-            jtemp17 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp17.SQLLOGGING)) {
+            jtemp19 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp19.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofObject(this.SUCCESS_SQL_STATEMENT), JR_ofString(sqlStatement)), this, this.INSERT);
             }
             JR_pop(&jtry5);
@@ -388,8 +392,8 @@ public:
             Throwable jcaught5 = jtry5.exception;
             if (JR_isA(jcaught5, class(Exception))) {
             Exception e = (Exception)jcaught5;
-            jtemp18 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp18.SQLLOGGINGERROR)) {
+            jtemp20 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp20.SQLLOGGINGERROR)) {
                 this.logUtil.put(JR_concat(JR_ofObject(this.FAILED_SQL_STATEMENT), JR_ofString(stringBuffer.toString())), this, this.INSERT, e);
             }
             }
@@ -400,10 +404,10 @@ public:
    }
    virtual HashMap getRow(HashMap keysAndValues)
    {
-      LogConfigTypeFactory jtemp19;
-      LogConfigTypeFactory jtemp20;
       LogConfigTypeFactory jtemp21;
       LogConfigTypeFactory jtemp22;
+      LogConfigTypeFactory jtemp23;
+      LogConfigTypeFactory jtemp24;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.SELECT_ALL_FROM);
@@ -439,8 +443,8 @@ public:
                 }
             } }
             sqlStatement = stringBuffer.toString();
-            jtemp19 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp19.SQLLOGGING)) {
+            jtemp21 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp21.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofString(this.sqlStrings.SQL_STATEMENT_LABEL), JR_ofString(sqlStatement)), this, this.METHOD_GET_ROW);
             }
             rset = this.executeSQLStatement(sqlStatement);
@@ -456,14 +460,14 @@ public:
                     field = rset.getString(columnName);
                     result.put(columnName, field);
                 } }
-                jtemp20 = LogConfigTypeFactory_getInstance();
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp20.SQLLOGGING)) {
+                jtemp22 = LogConfigTypeFactory_getInstance();
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp22.SQLLOGGING)) {
                     this.logUtil.putF(JR_concat(JR_ofString(this.ROW_VALUE_LABEL), JR_ofString(result.toString())), this, this.METHOD_GET_ROW);
                 }
                 { HashMap jreturnValue = result; JR_pop(&jtry6); return jreturnValue; }
             }
-            jtemp21 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp21.SQLLOGGINGERROR)) {
+            jtemp23 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp23.SQLLOGGINGERROR)) {
                 this.logUtil.putF(this.NO_RESULTS_IN_RESULT_SET, this, this.METHOD_GET_ROW);
             }
             { HashMap jreturnValue = null; JR_pop(&jtry6); return jreturnValue; }
@@ -472,8 +476,8 @@ public:
             Throwable jcaught6 = jtry6.exception;
             if (JR_isA(jcaught6, class(Exception))) {
             Exception e = (Exception)jcaught6;
-            jtemp22 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp22.SQLLOGGINGERROR)) {
+            jtemp24 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp24.SQLLOGGINGERROR)) {
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROW, e);
             }
             return null;
@@ -485,15 +489,15 @@ public:
    }
    virtual BasicArrayList getRows_1(HashMap keysAndValues)
    {
-      StringUtil jtemp23;
-        jtemp23 = StringUtil_getInstance();
-        return this.getRows_2(keysAndValues, jtemp23.EMPTY_STRING);
+      StringUtil jtemp25;
+        jtemp25 = StringUtil_getInstance();
+        return this.getRows_2(keysAndValues, jtemp25.EMPTY_STRING);
    }
    virtual BasicArrayList getRows_2(HashMap keysAndValues, JString more)
    {
-      LogConfigTypeFactory jtemp24;
-      LogConfigTypeFactory jtemp25;
       LogConfigTypeFactory jtemp26;
+      LogConfigTypeFactory jtemp27;
+      LogConfigTypeFactory jtemp28;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.SELECT_ALL_FROM);
@@ -528,8 +532,8 @@ public:
                     stringBuffer.append(this.sqlStrings.AND);
                 }
             } }
-            jtemp24 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp24.SQLLOGGING)) {
+            jtemp26 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp26.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofString(this.sqlStrings.SQL_STATEMENT_LABEL), JR_ofObject(stringBuffer)), this, this.METHOD_GET_ROWS);
             }
             stringBuffer.append(more);
@@ -550,8 +554,8 @@ public:
                     result.put(columnName, field);
                 } }
                 resultAsString = result.toString();
-                jtemp25 = LogConfigTypeFactory_getInstance();
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp25.SQLLOGGING)) {
+                jtemp27 = LogConfigTypeFactory_getInstance();
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp27.SQLLOGGING)) {
                     this.logUtil.putF(JR_concat(JR_ofString(this.GET_ROW), JR_ofString(resultAsString)), this, this.METHOD_GET_ROWS);
                 }
                 rows.add(result);
@@ -562,8 +566,8 @@ public:
             Throwable jcaught7 = jtry7.exception;
             if (JR_isA(jcaught7, class(Exception))) {
             Exception e = (Exception)jcaught7;
-            jtemp26 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp26.SQLLOGGINGERROR)) {
+            jtemp28 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp28.SQLLOGGINGERROR)) {
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROWS, e);
             }
             return null;
@@ -575,9 +579,9 @@ public:
    }
    virtual BasicArrayList getAllRows()
    {
-      LogConfigTypeFactory jtemp27;
-      LogConfigTypeFactory jtemp28;
       LogConfigTypeFactory jtemp29;
+      LogConfigTypeFactory jtemp30;
+      LogConfigTypeFactory jtemp31;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.SELECT_ALL_FROM);
@@ -591,8 +595,8 @@ public:
             JString sqlStatement;
             ResultSet rset;
             ResultSetMetaData resultSetMetaData;
-            jtemp27 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp27.SQLLOGGING)) {
+            jtemp29 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp29.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofString(this.sqlStrings.SQL_STATEMENT_LABEL), JR_ofObject(stringBuffer)), this, this.METHOD_GET_ALL_ROWS);
             }
             rows = (BasicArrayListD { }).jinit_BasicArrayListD_0();
@@ -611,8 +615,8 @@ public:
                     field = rset.getString(columnName);
                     result.put(columnName, field);
                 } }
-                jtemp28 = LogConfigTypeFactory_getInstance();
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp28.SQLLOGGING)) {
+                jtemp30 = LogConfigTypeFactory_getInstance();
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp30.SQLLOGGING)) {
                     this.logUtil.putF(JR_concat(JR_ofString(this.ROW_VALUES_LABEL), JR_ofString(result.toString())), this, this.METHOD_GET_ALL_ROWS);
                 }
                 rows.add(result);
@@ -623,8 +627,8 @@ public:
             Throwable jcaught8 = jtry8.exception;
             if (JR_isA(jcaught8, class(Exception))) {
             Exception e = (Exception)jcaught8;
-            jtemp29 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp29.SQLLOGGINGERROR)) {
+            jtemp31 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp31.SQLLOGGINGERROR)) {
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ALL_ROWS, e);
             }
             return null;
@@ -636,9 +640,9 @@ public:
    }
    virtual BasicArrayList getRowsWhereBetween_4(HashMap whereKeyValuePairs, JString betweenColumn, JString smallest, JString largest)
    {
-      LogConfigTypeFactory jtemp30;
-      LogConfigTypeFactory jtemp31;
       LogConfigTypeFactory jtemp32;
+      LogConfigTypeFactory jtemp33;
+      LogConfigTypeFactory jtemp34;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.SELECT_ALL_FROM);
@@ -688,8 +692,8 @@ public:
             stringBuffer.append(largest);
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
             sqlStatement = stringBuffer.toString();
-            jtemp30 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp30.SQLLOGGING)) {
+            jtemp32 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp32.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofString(this.sqlStrings.SQL_STATEMENT_LABEL), JR_ofString(sqlStatement)), this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
             }
             rset = this.executeSQLStatement(sqlStatement);
@@ -708,8 +712,8 @@ public:
                     field = rset.getString(columnName);
                     result.put(columnName, field);
                 } }
-                jtemp31 = LogConfigTypeFactory_getInstance();
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp31.SQLLOGGING)) {
+                jtemp33 = LogConfigTypeFactory_getInstance();
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp33.SQLLOGGING)) {
                     this.logUtil.putF(JR_concat(JR_ofString(this.ROW_VALUE_LABEL), JR_ofString(result.toString())), this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
                 }
                 rows.add(result);
@@ -720,8 +724,8 @@ public:
             Throwable jcaught9 = jtry9.exception;
             if (JR_isA(jcaught9, class(Exception))) {
             Exception e = (Exception)jcaught9;
-            jtemp32 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp32.SQLLOGGINGERROR)) {
+            jtemp34 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp34.SQLLOGGINGERROR)) {
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROWS_WHERE_BETWEEN, e);
             }
             return null;
@@ -733,9 +737,9 @@ public:
    }
    virtual BasicArrayList getRowsWhereBetween_3(JString betweenColumn, JString smallest, JString largest)
    {
-      LogConfigTypeFactory jtemp33;
-      LogConfigTypeFactory jtemp34;
       LogConfigTypeFactory jtemp35;
+      LogConfigTypeFactory jtemp36;
+      LogConfigTypeFactory jtemp37;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(this.sqlStrings.SELECT_ALL_FROM);
@@ -766,8 +770,8 @@ public:
             stringBuffer.append(largest);
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
             sqlStatement = stringBuffer.toString();
-            jtemp33 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp33.SQLLOGGING)) {
+            jtemp35 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp35.SQLLOGGING)) {
                 this.logUtil.putF(JR_concat(JR_ofString(this.sqlStrings.SQL_STATEMENT_LABEL), JR_ofString(sqlStatement)), this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
             }
             rset = this.executeSQLStatement(sqlStatement);
@@ -786,8 +790,8 @@ public:
                     field = rset.getString(columnName);
                     result.put(columnName, field);
                 } }
-                jtemp34 = LogConfigTypeFactory_getInstance();
-                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp34.SQLLOGGING)) {
+                jtemp36 = LogConfigTypeFactory_getInstance();
+                if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp36.SQLLOGGING)) {
                     this.logUtil.putF(JR_concat(JR_ofString(this.ROW_VALUE_LABEL), JR_ofString(result.toString())), this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
                 }
                 rows.add(result);
@@ -798,8 +802,8 @@ public:
             Throwable jcaught10 = jtry10.exception;
             if (JR_isA(jcaught10, class(Exception))) {
             Exception e = (Exception)jcaught10;
-            jtemp35 = LogConfigTypeFactory_getInstance();
-            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp35.SQLLOGGINGERROR)) {
+            jtemp37 = LogConfigTypeFactory_getInstance();
+            if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp37.SQLLOGGINGERROR)) {
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROWS_WHERE_BETWEEN, e);
             }
             return null;

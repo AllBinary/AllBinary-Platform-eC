@@ -87,7 +87,7 @@ public:
             sunJce = (SunJCE { }).jinit_SunJCE_0();
             Security_addProvider(sunJce);
             jtemp1 = KeySpecFactory_getInstance();
-            keySpec = jtemp1.getInstance2(this.algorithm, this.key);
+            keySpec = jtemp1.getInstance2(this.algorithm, (void *)(this.key));
             keyFactory = SecretKeyFactory_getInstance1(this.algorithm);
             this.secretKey = keyFactory.generateSecret(keySpec);
             this.cipher = Cipher_getInstance1(this.algorithm);
@@ -117,7 +117,7 @@ public:
             char * result;
             this.cipher.init(Cipher_ENCRYPT_MODE, this.secretKey);
             ivArray = this.secretKey.getEncoded();
-            encrypted = this.cipher.doFinal(array);
+            encrypted = this.cipher.doFinal((void *)(array));
             result = ((char *) JR_newArray(sizeof(char), JR_len(ivArray) + JR_len(encrypted)));
             PreLogUtil_put(JR_concat(JR_ofString(JR_lit("ivArray Length: ")), JR_ofInt(JR_len(ivArray))), this, JR_lit("encrypt"));
             { int index; for (index = 0; index < JR_len(ivArray); index++) {
@@ -160,7 +160,7 @@ public:
             { int index; for (index = JR_len(ivArray); index < JR_len(array); index++) {
                 result[index - JR_len(ivArray)] = array[index];
             } }
-            decrypted = this.cipher.doFinal(result);
+            decrypted = this.cipher.doFinal((void *)(result));
             { char * jreturnValue = result; JR_pop(&jtry4); return jreturnValue; }
             JR_pop(&jtry4);
             } else {

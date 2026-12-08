@@ -88,17 +88,21 @@ public:
    }
    virtual void releaseAll()
    {
-      StringMaker jtemp2;
-      StringMaker jtemp3;
+      BasicArrayList jtemp2;
+      BasicArrayList jtemp3;
       StringMaker jtemp4;
+      StringMaker jtemp5;
+      StringMaker jtemp6;
         { int index; for (index = JR_len(this.listOfList) - 1; index >= 0; index--) {
-            this.availableListOfList[index].clear();
-            this.availableListOfList[index].addAllList(this.listOfList[index]);
+            jtemp2 = this.availableListOfList[index];
+            jtemp2.clear();
+            jtemp3 = this.availableListOfList[index];
+            jtemp3.addAllList(this.listOfList[index]);
         } }
-        jtemp4 = (StringMaker { }).jinit_StringMaker_0();
-        jtemp3 = jtemp4.append(JR_lit("ImageCache: "));
-        jtemp2 = jtemp3.append(this.toString());
-        this.logUtil.putF(jtemp2.toString(), this, JR_lit("releaseAll"));
+        jtemp6 = (StringMaker { }).jinit_StringMaker_0();
+        jtemp5 = jtemp6.append(JR_lit("ImageCache: "));
+        jtemp4 = jtemp5.append(this.toString());
+        this.logUtil.putF(jtemp4.toString(), this, JR_lit("releaseAll"));
    }
    virtual int getIndexWH(int width, int height)
    {
@@ -116,8 +120,10 @@ public:
    }
    virtual Image getFromAvailable(int foundIndex, int width, int height)
    {
+      BasicArrayList jtemp7;
         if (foundIndex != -1) {
-            if (this.availableListOfList[foundIndex].size() > 0) {
+            jtemp7 = this.availableListOfList[foundIndex];
+            if (jtemp7.size() > 0) {
                 BasicArrayList list;
                 list = this.availableListOfList[foundIndex];
                 return ((Image)(list.removeAt(list.size() - 1)));
@@ -143,8 +149,10 @@ public:
    }
    virtual JString toString()
    {
-      CommonSeps jtemp5;
-      CommonLabels jtemp6;
+      BasicArrayList jtemp8;
+      BasicArrayList jtemp9;
+      CommonSeps jtemp10;
+      CommonLabels jtemp11;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         { int index; for (index = this.nextIndex - 1; index >= 0; index--) {
@@ -154,16 +162,18 @@ public:
             int totalAvailable;
             width = this.widths[index];
             height = this.heights[index];
-            total = this.listOfList[index].size();
-            totalAvailable = this.availableListOfList[index].size();
+            jtemp8 = this.listOfList[index];
+            total = jtemp8.size();
+            jtemp9 = this.availableListOfList[index];
+            totalAvailable = jtemp9.size();
             stringBuffer.append(JR_lit(" w: "));
             stringBuffer.appendint(width);
             stringBuffer.append(JR_lit(" h: "));
             stringBuffer.appendint(height);
-            jtemp5 = CommonSeps_getInstance();
-            stringBuffer.append(jtemp5.SPACE);
-            jtemp6 = CommonLabels_getInstance();
-            stringBuffer.append(jtemp6.TOTAL_LABEL);
+            jtemp10 = CommonSeps_getInstance();
+            stringBuffer.append(jtemp10.SPACE);
+            jtemp11 = CommonLabels_getInstance();
+            stringBuffer.append(jtemp11.TOTAL_LABEL);
             stringBuffer.appendint(total);
             stringBuffer.append(JR_lit(" available: "));
             stringBuffer.appendint(totalAvailable);

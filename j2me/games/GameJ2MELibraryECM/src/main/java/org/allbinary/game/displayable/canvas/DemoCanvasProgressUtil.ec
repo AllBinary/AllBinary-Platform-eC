@@ -60,7 +60,7 @@ void DemoCanvasProgressUtil_showProgressOptionallyInTheBackground(DemoCanvas dem
         paintableArray = ((JObject *) JR_newArray(sizeof(JObject), 2));
         paintableArray[0] = progressCanvas;
         paintableArray[1] = demoCanvas.getDefaultPaintableInterface();
-        demoCanvas.setDefaultPaintableInterface((PaintableComposite { }).jinit_PaintableComposite_1(paintableArray));
+        demoCanvas.setDefaultPaintableInterface((PaintableComposite { }).jinit_PaintableComposite_1((void *)(paintableArray)));
         demoCanvas.setPaintableInterface(demoCanvas.getDefaultPaintableInterface());
 }
 

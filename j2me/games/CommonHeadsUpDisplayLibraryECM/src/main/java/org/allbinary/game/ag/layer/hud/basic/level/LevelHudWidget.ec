@@ -75,7 +75,7 @@ public:
         Font font;
         font = graphics.getFont();
         this.updateMaxWidth = font.getSize() * 4;
-        this.offset = font.charsWidth(this.levelString, 0, JR_len(this.levelString)) + font.getSize();
+        this.offset = font.charsWidth((void *)(this.levelString), 0, JR_len(this.levelString)) + font.getSize();
         BasicHud::updateMeasurement(graphics);
    }
    void update()
@@ -111,7 +111,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        BasicHud::paintDX(graphics, this.levelString, 0, JR_len(this.levelString), this.levelNumberCharArray, 0, this.levelNumberTotalDigits, this.offset);
+        BasicHud::paintDX(graphics, (void *)(this.levelString), 0, JR_len(this.levelString), (void *)(this.levelNumberCharArray), 0, this.levelNumberTotalDigits, this.offset);
    }
    virtual void paintThreed(Graphics graphics)
    {

@@ -114,7 +114,7 @@ public:
             if (fileArray == null) {
                 return fileList;
             }
-            files = FileWrapperUtil_wrapFiles(fileArray);
+            files = FileWrapperUtil_wrapFiles((void *)(fileArray));
             if (files == null) {
                 return fileList;
             }
@@ -146,7 +146,7 @@ public:
             if (fileArray == null) {
                 return fileList;
             }
-            files = FileWrapperUtil_wrapFiles(fileArray);
+            files = FileWrapperUtil_wrapFiles((void *)(fileArray));
             if (files == null) {
                 return fileList;
             }
@@ -167,6 +167,7 @@ public:
    virtual BasicArrayList search_3_StringAbFileboolean(JString searchValue, AbFile file, bool isRecursiveSearch)
    {
       JString jtemp4;
+      AbFile jtemp5;
         BasicArrayList fileList;
         BasicArrayList recursiveFileList;
         fileList = (BasicArrayListD { }).jinit_BasicArrayListD_0();
@@ -178,12 +179,13 @@ public:
             if (fileArray == null) {
                 return fileList;
             }
-            files = FileWrapperUtil_wrapFiles(fileArray);
+            files = FileWrapperUtil_wrapFiles((void *)(fileArray));
             if (files == null) {
                 return fileList;
             }
             { int index; for (index = 0; index < JR_len(files); index++) {
-                jtemp4 = files[index].getPath();
+                jtemp5 = files[index];
+                jtemp4 = jtemp5.getPath();
                 if (jtemp4.indexOf_1(searchValue) >= 0) {
                     fileList.add(files[index]);
                 }
@@ -212,7 +214,7 @@ public:
             if (fileArray == null) {
                 return fileList;
             }
-            files = FileWrapperUtil_wrapFiles(fileArray);
+            files = FileWrapperUtil_wrapFiles((void *)(fileArray));
             if (files == null) {
                 return fileList;
             }

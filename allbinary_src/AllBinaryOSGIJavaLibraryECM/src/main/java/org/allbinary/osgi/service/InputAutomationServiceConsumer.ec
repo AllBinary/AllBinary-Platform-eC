@@ -64,7 +64,7 @@ public:
         int size;
         JObject osgiServiceInterface;
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);
-        vector = this.osgiServiceUtil.getServicesObjectVector(this.getBundleContext(), this.getServiceReferences());
+        vector = this.osgiServiceUtil.getServicesObjectVector(this.getBundleContext(), (void *)(this.getServiceReferences()));
         this.logUtil.putF(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("Processing ")), JR_ofInt(vector.size()))), JR_ofString(JR_lit(" Services"))), this, this.commonStrings.PROCESS);
         size = vector.size();
         osgiServiceInterface = null;

@@ -162,7 +162,7 @@ public:
         file.createNewFile();
         byteArray = fileItem.get_();
         jtemp6 = FileUtil_getInstance();
-        jtemp6.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(byteArray), file);
+        jtemp6.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(byteArray)), file);
    }
    virtual void unzip(FileItem fileItem)
    {

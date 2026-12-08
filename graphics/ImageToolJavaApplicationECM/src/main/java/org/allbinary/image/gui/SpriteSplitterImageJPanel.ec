@@ -137,20 +137,20 @@ public:
         { int index; for (index = 1; index < size; index++) {
             animationStringArray2[index - 1] = JR_ofInt(index);
         } }
-        this.totalFramesJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(animationStringArray2));
+        this.totalFramesJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(animationStringArray2)));
         this.jLabel2 = (JLabel { }).jinit_JLabel_0();
         this.totalAnimationsJComboBox = (JComboBox { }).jinit_JComboBox_0();
         animationStringArray = ((JString *) JR_newArray(sizeof(JString), size - 1));
         { int index; for (index = 1; index < size; index++) {
             animationStringArray[index - 1] = JR_ofInt(index);
         } }
-        this.totalAnimationsJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(animationStringArray));
+        this.totalAnimationsJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(animationStringArray)));
         this.jLabel3 = (JLabel { }).jinit_JLabel_0();
         this.spriteTypeJComboBox = (JComboBox { }).jinit_JComboBox_0();
         jtemp2 = SpriteSplitterUtil_getInstance();
         jtemp3 = SpriteSplitterUtil_getInstance();
         jtemp4 = SpriteSplitterUtil_getInstance();
-        this.spriteTypeJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(((JString *) JR_arrayOfRef(3, jtemp2.DIRECTIONAL_ANIMATIONS, jtemp3.HORIZONTAL_ANIMATIONS, jtemp4.HORIZONTAL_SPRITE))));
+        this.spriteTypeJComboBox.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(((JString *) JR_arrayOfRef(3, jtemp2.DIRECTIONAL_ANIMATIONS, jtemp3.HORIZONTAL_ANIMATIONS, jtemp4.HORIZONTAL_SPRITE)))));
         this.jLabel7 = (JLabel { }).jinit_JLabel_0();
         this.increaseWidthTextField = (JTextField { }).jinit_JTextField_0();
         this.jLabel8 = (JLabel { }).jinit_JLabel_0();

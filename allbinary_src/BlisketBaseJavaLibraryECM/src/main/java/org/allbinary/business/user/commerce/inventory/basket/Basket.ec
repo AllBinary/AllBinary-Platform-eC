@@ -78,8 +78,9 @@ public:
    }
    virtual void adjustItem(JString id, JString num)
    {
-        
-        if (Integer_valueOfString(num).intValue() > 0) {
+      Integer jtemp2;
+        jtemp2 = Integer_valueOfString(num);
+        if (jtemp2.intValue() > 0) {
             this.items.put(id, num);
         } else {
             this.items.remove(id);

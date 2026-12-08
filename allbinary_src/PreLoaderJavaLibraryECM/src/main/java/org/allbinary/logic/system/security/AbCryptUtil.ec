@@ -55,7 +55,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             AbCrypt abCrypt;
-            outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0(), ((char *) JR_newArray(sizeof(char), 16384)))));
+            outputStream = ((ByteArrayOutputStream)(this.streamUtil.get_(inputStream, (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0(), (void *)(((char *) JR_newArray(sizeof(char), 16384))))));
             jtemp1 = KeySpecFactory_getInstance();
             abCrypt = (AbCrypt { }).jinit_AbCrypt_1(jtemp1.DESEDE);
             abCrypt.init(key);

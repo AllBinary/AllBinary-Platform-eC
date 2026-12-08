@@ -47,7 +47,7 @@ public:
         jtemp1 = StringUtil_getInstance();
         INFO = ((JString *) JR_arrayOfRef(5, JR_lit("Built with the"), JR_lit("AllBinary Platform"), jtemp1.EMPTY_STRING, JR_lit("Comments or Questions:"), JR_lit("support@allbinary.com")));
         DEVELOPERS = ((JString *) JR_arrayOfRef(2, JR_lit("Developed By:"), JR_lit("Travis Berthelot")));
-        jtemp2 = AboutPaintable_getInstance2(INFO, DEVELOPERS);
+        jtemp2 = AboutPaintable_getInstance2((void *)(INFO), (void *)(DEVELOPERS));
         this.paintableArray = jtemp2.getPaintableArrayInstance();
       }
       return this;

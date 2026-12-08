@@ -89,7 +89,7 @@ public:
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
             jtemp3 = (InitInfoEntity { }).jinit_InitInfoEntity_0();
-            { JString jreturnValue = jtemp3.createTable(); JR_pop(&jtry2); return jreturnValue; }
+            { JString jreturnValue = jtemp3.createTable_0(); JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;

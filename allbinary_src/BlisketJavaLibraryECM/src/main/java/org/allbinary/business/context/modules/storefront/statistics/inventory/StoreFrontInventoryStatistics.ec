@@ -45,6 +45,7 @@ public:
    StoreFrontInventoryStatistics jinit_StoreFrontInventoryStatistics_1(JObject storeFrontInterface)
    {
       InventoryEntityFactory jtemp1;
+      Integer jtemp2;
       jinit_JObject_0();
       {
         JObject inventoryEntityInterface;
@@ -60,8 +61,8 @@ public:
             int numberInStock;
             Money itemPriceMoney;
             itemInterface = ((JObject)(itemVector.get_(index)));
-            
-            numberInStock = Integer_valueOf(((JString)((void * (*)(void *))JR_method(itemInterface, "getNumber"))(itemInterface))).intValue();
+            jtemp2 = Integer_valueOf(((JString)((void * (*)(void *))JR_method(itemInterface, "getNumber"))(itemInterface)));
+            numberInStock = jtemp2.intValue();
             this.totalNumberOfItems = this.totalNumberOfItems + ((int64) numberInStock);
             itemPriceMoney = ((Money)((void * (*)(void *))JR_method(itemInterface, "getPrice"))(itemInterface));
             itemPriceMoney.multiply_1_int(numberInStock);

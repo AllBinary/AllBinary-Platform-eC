@@ -49,7 +49,7 @@ public:
             JR_throw((IndexOutOfBoundsException { }).jinit_IndexOutOfBoundsException_1(stringBuffer.toString()));
         }
         this.ensureCapacity(this.currentIndex + 1);
-        JR_arraycopy(this.objectArray, index, this.objectArray, index + 1, this.currentIndex - index);
+        JR_arraycopy((void *)(this.objectArray), index, (void *)(this.objectArray), index + 1, this.currentIndex - index);
         this.objectArray[index] = element;
         this.currentIndex++;
    }
@@ -80,7 +80,7 @@ public:
         oldValue = this.objectArray[index];
         numMoved = this.currentIndex - index - 1;
         if (numMoved > 0) {
-            JR_arraycopy(this.objectArray, index + 1, this.objectArray, index, numMoved);
+            JR_arraycopy((void *)(this.objectArray), index + 1, (void *)(this.objectArray), index, numMoved);
         }
         this.currentIndex--; jtemp4 = this.currentIndex;
         this.objectArray[jtemp4] = null;
@@ -96,7 +96,7 @@ public:
                     int numMoved;
                     numMoved = this.currentIndex - index - 1;
                     if (numMoved > 0) {
-                        JR_arraycopy(this.objectArray, index + 1, this.objectArray, index, numMoved);
+                        JR_arraycopy((void *)(this.objectArray), index + 1, (void *)(this.objectArray), index, numMoved);
                     }
                     this.currentIndex--; jtemp6 = this.currentIndex;
                     this.objectArray[jtemp6] = null;
@@ -109,7 +109,7 @@ public:
                     int numMoved;
                     numMoved = this.currentIndex - index - 1;
                     if (numMoved > 0) {
-                        JR_arraycopy(this.objectArray, index + 1, this.objectArray, index, numMoved);
+                        JR_arraycopy((void *)(this.objectArray), index + 1, (void *)(this.objectArray), index, numMoved);
                     }
                     this.currentIndex--; jtemp5 = this.currentIndex;
                     this.objectArray[jtemp5] = null;
@@ -149,14 +149,14 @@ public:
    {
         JObject * newObjectArray;
         newObjectArray = list.toArray();
-        return this.addAll(newObjectArray);
+        return this.addAll((void *)(newObjectArray));
    }
    virtual bool addAll(JObject * newObjectArray)
    {
         int numSize;
         numSize = JR_len(newObjectArray);
         this.ensureCapacity(this.currentIndex + numSize);
-        JR_arraycopy(newObjectArray, 0, this.objectArray, this.currentIndex, numSize);
+        JR_arraycopy((void *)(newObjectArray), 0, (void *)(this.objectArray), this.currentIndex, numSize);
         this.currentIndex += numSize;
         return numSize != 0;
    }
@@ -170,7 +170,7 @@ public:
             if (newCapacity < minSize) {
                 newCapacity = minSize;
             }
-            this.objectArray = this.arrayUtil.copyOf(this.objectArray, newCapacity);
+            this.objectArray = this.arrayUtil.copyOf((void *)(this.objectArray), newCapacity);
         }
    }
    virtual void trimToSize()
@@ -178,7 +178,7 @@ public:
         int oldCapacity;
         oldCapacity = JR_len(this.objectArray);
         if (this.currentIndex < oldCapacity) {
-            this.objectArray = this.arrayUtil.copyOf(this.objectArray, this.currentIndex);
+            this.objectArray = this.arrayUtil.copyOf((void *)(this.objectArray), this.currentIndex);
         }
    }
    virtual int indexOf(JObject anyType)
@@ -269,14 +269,14 @@ public:
    }
    virtual JObject * toArray()
    {
-        return this.arrayUtil.copyOf(this.objectArray, this.currentIndex);
+        return this.arrayUtil.copyOf((void *)(this.objectArray), this.currentIndex);
    }
    virtual JObject * toArrayType(JObject * objectArray)
    {
         if (JR_len(objectArray) < this.currentIndex) {
-            return this.arrayUtil.copyOfType(this.objectArray, this.currentIndex, JR_arrayClass(objectArray));
+            return this.arrayUtil.copyOfType((void *)(this.objectArray), this.currentIndex, JR_arrayClass(objectArray));
         }
-        JR_arraycopy(this.objectArray, 0, objectArray, 0, this.currentIndex);
+        JR_arraycopy((void *)(this.objectArray), 0, (void *)(objectArray), 0, this.currentIndex);
         if (JR_len(objectArray) > this.currentIndex) {
             objectArray[this.currentIndex] = null;
         }
@@ -299,13 +299,15 @@ public:
    virtual JString toString()
    {
       CommonSeps jtemp10;
+      JObject jtemp11;
         JString COMMA_SEP;
         StringMaker stringBuffer;
         jtemp10 = CommonSeps_getInstance();
         COMMA_SEP = jtemp10.COMMA_SEP;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         { int index; for (index = 0; index < this.currentIndex; index++) {
-            stringBuffer.append(this.objectArray[index].toString());
+            jtemp11 = this.objectArray[index];
+            stringBuffer.append(jtemp11.toString());
             stringBuffer.append(COMMA_SEP);
         } }
         return stringBuffer.toString();

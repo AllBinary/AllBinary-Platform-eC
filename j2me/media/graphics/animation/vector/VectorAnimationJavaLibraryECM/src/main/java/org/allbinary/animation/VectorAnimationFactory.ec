@@ -42,7 +42,7 @@ public:
    }
    virtual VectorAnimation getInstance2(int * * * points, BasicColor basicColor)
    {
-        return (VectorAnimation { }).jinit_VectorAnimation_3(points, basicColor, AnimationBehavior_getInstance());
+        return (VectorAnimation { }).jinit_VectorAnimation_3((void *)(points), basicColor, AnimationBehavior_getInstance());
    }
 };
 

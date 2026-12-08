@@ -64,7 +64,7 @@ public:
         jtemp2 = (CryptFileReader { }).jinit_CryptFileReader_2(contextConfigurationData.UNCRYPTED_EXTENSION, contextConfigurationData.ENCRYPTED_EXTENSION);
         documentString = jtemp2.get_(abPath);
         document = DomDocumentHelper_create_1_String(documentString);
-        return ContextConfigurationInterfaceFactory_getInstance_1_Document(document);
+        return this.getInstance_1_Document(document);
    }
 };
 

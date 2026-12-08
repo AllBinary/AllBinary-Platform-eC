@@ -73,6 +73,7 @@ public:
    }
    ResizeImageJPanel jinit_ResizeImageJPanel_1(ImageProcessorInput imageProcessorInput)
    {
+      BufferedImage jtemp1;
       {
         JString * numberStringArray;
         Raster araster;
@@ -85,8 +86,9 @@ public:
         { int index; for (index = 1; index < 100; index++) {
             numberStringArray[index] = JR_ofInt(index);
         } }
-        this.jComboBox1.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(numberStringArray));
-        araster = this.imageProcessorInput.getBufferedImageArray()[0].getAlphaRaster();
+        this.jComboBox1.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(numberStringArray)));
+        jtemp1 = this.imageProcessorInput.getBufferedImageArray()[0];
+        araster = jtemp1.getAlphaRaster();
         if (araster == null) {
             JR_println(JR_ofString(JR_lit("there is no Alpha channel!!!!!!!!!")));
         } else {
@@ -97,27 +99,27 @@ public:
    }
    virtual void process()
    {
-      Thread jtemp1;
-        jtemp1 = null /* Java anonymous class of Thread: not converted */;
-        jtemp1.start();
+      Thread jtemp2;
+        jtemp2 = null /* Java anonymous class of Thread: not converted */;
+        jtemp2.start();
    }
    virtual void update()
    {
-      Thread jtemp3;
-        jtemp3 = null /* Java anonymous class of Thread: not converted */;
-        jtemp3.start();
+      Thread jtemp5;
+        jtemp5 = null /* Java anonymous class of Thread: not converted */;
+        jtemp5.start();
    }
    virtual void updateFor16Above()
    {
-      Thread jtemp6;
-        jtemp6 = null /* Java anonymous class of Thread: not converted */;
-        jtemp6.start();
+      Thread jtemp8;
+        jtemp8 = null /* Java anonymous class of Thread: not converted */;
+        jtemp8.start();
    }
    virtual void updateFor16Below()
    {
-      Thread jtemp9;
-        jtemp9 = null /* Java anonymous class of Thread: not converted */;
-        jtemp9.start();
+      Thread jtemp11;
+        jtemp11 = null /* Java anonymous class of Thread: not converted */;
+        jtemp11.start();
    }
    virtual ImageProcessorInput getImageProcessorInput()
    {
@@ -142,7 +144,7 @@ public:
         this.adjustFor16AboveJButton = (JButton { }).jinit_JButton_0();
         this.adjustFor16BelowJButton = (JButton { }).jinit_JButton_0();
         this.jLabel1.setText(JR_lit("Percent:"));
-        this.jComboBox1.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1(((JString *) JR_arrayOfRef(4, JR_lit("Item 1"), JR_lit("Item 2"), JR_lit("Item 3"), JR_lit("Item 4")))));
+        this.jComboBox1.setModel((DefaultComboBoxModel { }).jinit_DefaultComboBoxModel_1((void *)(((JString *) JR_arrayOfRef(4, JR_lit("Item 1"), JR_lit("Item 2"), JR_lit("Item 3"), JR_lit("Item 4"))))));
         this.aboveJButton.setText(JR_lit("Process"));
         this.aboveJButton.addActionListener(null /* Java anonymous class of ActionListener: not converted */);
         this.jLabel2.setText(JR_lit("Width:"));

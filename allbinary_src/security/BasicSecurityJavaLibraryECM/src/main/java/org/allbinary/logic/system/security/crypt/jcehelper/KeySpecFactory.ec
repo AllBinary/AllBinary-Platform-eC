@@ -59,9 +59,9 @@ public:
             TsUtil tsUtil;
             tsUtil = TsUtil_getInstance();
             if (tsUtil.compareTo(algorithm, this.DES) == 0) {
-                { KeySpec jreturnValue = (DESKeySpec { }).jinit_DESKeySpec_1(keyData); JR_pop(&jtry1); return jreturnValue; }
+                { KeySpec jreturnValue = (DESKeySpec { }).jinit_DESKeySpec_1((void *)(keyData)); JR_pop(&jtry1); return jreturnValue; }
             } else if (tsUtil.compareTo(algorithm, this.DESEDE) == 0) {
-                { KeySpec jreturnValue = (DESedeKeySpec { }).jinit_DESedeKeySpec_1(keyData); JR_pop(&jtry1); return jreturnValue; }
+                { KeySpec jreturnValue = (DESedeKeySpec { }).jinit_DESedeKeySpec_1((void *)(keyData)); JR_pop(&jtry1); return jreturnValue; }
             } else {
                 JR_throw((RuntimeException { }).jinit_RuntimeException_0());
             }

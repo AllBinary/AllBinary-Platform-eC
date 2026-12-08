@@ -46,6 +46,8 @@ public:
    }
    virtual void setMainView(int id)
    {
+      View jtemp1;
+      View jtemp2;
         ViewGroup viewGroup;
         viewGroup = ((ViewGroup)(this.activity.findViewById(this.rootViewId)));
         if (id != this.currentMainViewId) {
@@ -53,12 +55,14 @@ public:
                 viewGroup.removeView(this.topViewArray[index]);
             } }
             { int index; for (index = 0; index < JR_len(this.mainViewArray); index++) {
-                if (id != this.mainViewArray[index].getId()) {
+                jtemp1 = this.mainViewArray[index];
+                if (id != jtemp1.getId()) {
                     viewGroup.removeView(this.mainViewArray[index]);
                 }
             } }
             { int index; for (index = 0; index < JR_len(this.mainViewArray); index++) {
-                if (id == this.mainViewArray[index].getId()) {
+                jtemp2 = this.mainViewArray[index];
+                if (id == jtemp2.getId()) {
                     viewGroup.addView(this.mainViewArray[index]);
                     this.currentMainViewId = id;
                 }

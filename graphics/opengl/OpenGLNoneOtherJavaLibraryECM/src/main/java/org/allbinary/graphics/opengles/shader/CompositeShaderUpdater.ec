@@ -45,7 +45,7 @@ public:
       }
       return this;
    }
-   virtual void onSurfaceCreated(JObject gl, EGLConfig eglConfig, int programHandle)
+   virtual void onSurfaceCreated_3(JObject gl, EGLConfig eglConfig, int programHandle)
    {
    }
    virtual void onSurfaceDestroyed(JObject gl)
@@ -69,7 +69,7 @@ void CompositeShaderUpdater_jclinit()
     jtemp3 = StringUtil_getInstance();
     jtemp4 = NullUtil_getInstance();
     
-   CompositeShaderUpdater_instanceC = (CompositeShaderUpdater { }).jinit_CompositeShaderUpdater_4(jtemp1.getArrayInstance(), jtemp2.getArrayInstance(), jtemp3.getArrayInstance(), jtemp4.NULL_INT_ARRAY);
+   CompositeShaderUpdater_instanceC = (CompositeShaderUpdater { }).jinit_CompositeShaderUpdater_4((void *)(jtemp1.getArrayInstance()), (void *)(jtemp2.getArrayInstance()), (void *)(jtemp3.getArrayInstance()), (void *)(jtemp4.NULL_INT_ARRAY));
 }
 
 CompositeShaderUpdater CompositeShaderUpdater_getInstance()

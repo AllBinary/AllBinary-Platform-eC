@@ -37,7 +37,7 @@ public:
    {
       jinit_JObject_0();
       {
-        this.setInputRobotInterfaceArray(inputRobotInterfaceArray);
+        this.setInputRobotInterfaceArray((void *)(inputRobotInterfaceArray));
       }
       return this;
    }

@@ -259,7 +259,7 @@ public:
             TreePath * selectedTreePathArray;
             BasicArrayList list;
             selectedTreePathArray = this.workAreaJTree.getSelectionPaths();
-            list = this.getNode_1_TreePathA(selectedTreePathArray);
+            list = this.getNode_1_TreePathA((void *)(selectedTreePathArray));
             if (list.size() > 0) {
                 if ((evt.getModifiers() & evt.BUTTON3_MASK) == evt.BUTTON3_MASK) {
                     { int index; for (index = 0; index < JR_len(selectedTreePathArray); index++) {

@@ -93,7 +93,7 @@ public:
             jtemp5 = jtemp6.append(this.get_(list));
             keyInfo[index] = jtemp5.toString();
         } }
-        HelpPaintable::setInputInfoP(keyInfo);
+        HelpPaintable::setInputInfoP((void *)(keyInfo));
    }
    JString get_(BasicArrayList keyList)
    {

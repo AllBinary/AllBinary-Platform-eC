@@ -40,7 +40,7 @@ public:
    PaintableForm jinit_PaintableForm_4(JString title, ABCustomItem * items, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
       {
-        jinit_ABCustomForm_4(title, items, backgroundBasicColor, foregroundBasicColor);
+        jinit_ABCustomForm_4(title, (void *)(items), backgroundBasicColor, foregroundBasicColor);
         jfields_PaintableForm();
         this.setSelectedIndex(0);
       }
@@ -85,7 +85,7 @@ PaintableForm PaintableForm_getNullPaintableForm()
             jtemp3 = StringUtil_getInstance();
             jtemp4 = BasicColorFactory_getInstance();
             jtemp5 = BasicColorFactory_getInstance();
-            PaintableForm_NULL_PAINTABLE_FORM = (PaintableForm { }).jinit_PaintableForm_4(jtemp3.EMPTY_STRING, ((ABCustomItem *) JR_newArray(sizeof(ABCustomItem), 0)), jtemp4.BLACK, jtemp5.WHITE);
+            PaintableForm_NULL_PAINTABLE_FORM = (PaintableForm { }).jinit_PaintableForm_4(jtemp3.EMPTY_STRING, (void *)(((ABCustomItem *) JR_newArray(sizeof(ABCustomItem), 0))), jtemp4.BLACK, jtemp5.WHITE);
         }
         return ((PaintableForm)((PaintableForm_jclinit(), PaintableForm_NULL_PAINTABLE_FORM)));
 }

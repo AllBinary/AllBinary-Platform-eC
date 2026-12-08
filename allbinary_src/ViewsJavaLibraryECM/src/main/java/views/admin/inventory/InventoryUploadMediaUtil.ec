@@ -131,7 +131,7 @@ public:
             this.logUtil.putF(JR_concat(JR_ofString(JR_lit("Saving Original Image: ")), JR_ofObject(originalImageFile)), this, JR_lit("saveFiles()"));
         }
         originalImageFile.createNewFile();
-        fileUtil.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(byteArray), originalImageFile);
+        fileUtil.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(byteArray)), originalImageFile);
         uploadMedia = UploadMediaSingleton_getInstance();
         isMediaSupported = uploadMedia.isWriterSupported(mediaData.getName()) || uploadMedia.isReaderSupported(mediaData.getName());
         jtemp5 = LogConfigTypeFactory_getInstance();
@@ -196,13 +196,13 @@ public:
                     AbFile largeImageFile;
                     smallImageFile = AbFile_createAbFile(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getSmallImage"))(this.itemInterface)));
                     smallImageFile.createNewFile();
-                    fileUtil.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(byteArray), smallImageFile);
+                    fileUtil.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(byteArray)), smallImageFile);
                     mediumImageFile = AbFile_createAbFile(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getMediumImage"))(this.itemInterface)));
                     smallImageFile.createNewFile();
-                    fileUtil.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(byteArray), mediumImageFile);
+                    fileUtil.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(byteArray)), mediumImageFile);
                     largeImageFile = AbFile_createAbFile(((JString)((void * (*)(void *))JR_method(this.itemInterface, "getSmallImage"))(this.itemInterface)));
                     largeImageFile.createNewFile();
-                    fileUtil.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1(byteArray), largeImageFile);
+                    fileUtil.write_2_InputStreamAbFile((ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(byteArray)), largeImageFile);
                 }
             }
         }

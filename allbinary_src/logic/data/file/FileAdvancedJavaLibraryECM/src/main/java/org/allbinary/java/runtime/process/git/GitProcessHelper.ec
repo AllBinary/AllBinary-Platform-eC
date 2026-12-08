@@ -97,7 +97,7 @@ public:
         relativePath = null;
         { int index; for (index = 0; index < JR_len(output); index++) {
             if (((int) output[index]) == 0) {
-                relativePath = JString_fromChars(output, start, index - start, StandardCharsets_UTF_8);
+                relativePath = JString_fromChars((void *)(output), start, index - start, StandardCharsets_UTF_8);
                 if (relativePath.endsWith(suffix)) {
                     files.add_1(relativePath);
                 }

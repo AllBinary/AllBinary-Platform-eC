@@ -56,7 +56,7 @@ public:
    BasicGeographicMap jinit_BasicGeographicMap_9(Integer id, JString name, int * cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer tiledLayer, BasicColor foregroundBasicColor, BasicColor backgroundBasicColor, JObject geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory geographicMapCellTypeFactory)
    {
       {
-        jinit_SimpleGeographicMap_6(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
+        jinit_SimpleGeographicMap_6(id, name, (void *)(cellTypeIdToGeographicMapCellType), tiledLayer, foregroundBasicColor, backgroundBasicColor);
         jfields_BasicGeographicMap();
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;
         this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance1(this);

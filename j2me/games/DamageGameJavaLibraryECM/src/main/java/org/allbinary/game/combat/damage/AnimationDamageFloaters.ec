@@ -47,12 +47,16 @@ public:
    }
    AnimationDamageFloaters jinit_AnimationDamageFloaters_4(AllBinaryLayer layerInterface, IndexedAnimation * animationInterfaceArray, int dx, int dy)
    {
+      IndexedAnimation jtemp1;
+      IndexedAnimation jtemp2;
       jinit_DamageFloaters_0();
       jfields_AnimationDamageFloaters();
       {
         this.animationInterfaceArray = animationInterfaceArray;
         { int index; for (index = JR_len(this.animationInterfaceArray) - 1; index >= 0; index--) {
-            this.animationInterfaceArray[index].setFrame(this.animationInterfaceArray[index].getSize() - 1);
+            jtemp2 = this.animationInterfaceArray[index];
+            jtemp1 = this.animationInterfaceArray[index];
+            jtemp1.setFrame(jtemp2.getSize() - 1);
         } }
         this.layerInterface = layerInterface;
         this.circularIndexUtil = CircularIndexUtil_createInstance(JR_len(this.animationInterfaceArray));
@@ -63,9 +67,11 @@ public:
    }
    virtual void add(int damage)
    {
+      IndexedAnimation jtemp3;
         int i;
         i = this.circularIndexUtil.getIndex();
-        this.animationInterfaceArray[i].setFrame(0);
+        jtemp3 = this.animationInterfaceArray[i];
+        jtemp3.setFrame(0);
         this.circularIndexUtil.next();
    }
    virtual void paint(Graphics graphics)

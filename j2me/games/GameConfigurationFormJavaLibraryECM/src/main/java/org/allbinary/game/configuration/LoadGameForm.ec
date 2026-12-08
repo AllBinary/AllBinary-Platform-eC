@@ -107,7 +107,7 @@ public:
         METHOD_NAME = JR_lit("getChoiceGroup");
         ADDING_CHOICE = JR_lit("Adding Choice: ");
         jtemp3 = StringUtil_getInstance();
-        choiceGroup = (ChoiceGroup { }).jinit_ChoiceGroup_4(name, option, jtemp3.getArrayInstance(), (NullImage_jclinit(), NullImage_NULL_IMAGE_ARRAY));
+        choiceGroup = (ChoiceGroup { }).jinit_ChoiceGroup_4(name, option, (void *)(jtemp3.getArrayInstance()), (void *)((NullImage_jclinit(), NullImage_NULL_IMAGE_ARRAY)));
         size = list.size();
         { int index; for (index = 0; index < size; index++) {
             JObject anyType;
@@ -132,12 +132,13 @@ public:
    }
    virtual int getSelectedText()
    {
+      Integer jtemp7;
         if (this.areChoices) {
             ChoiceGroup choiceGroup;
             int value;
             choiceGroup = ((ChoiceGroup)(this.get_(0)));
-            
-            value = Integer_valueOfString(choiceGroup.getString(choiceGroup.getSelectedIndex())).intValue();
+            jtemp7 = Integer_valueOfString(choiceGroup.getString(choiceGroup.getSelectedIndex()));
+            value = jtemp7.intValue();
             return value;
         } else {
             return -1;

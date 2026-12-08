@@ -119,11 +119,17 @@ public:
    }
    void update()
    {
+      Integer jtemp11;
       JTextField jtemp12;
+      Integer jtemp13;
       JTextField jtemp14;
+      Integer jtemp15;
       JTextField jtemp16;
+      Integer jtemp17;
       JTextField jtemp18;
+      Integer jtemp19;
       JTextField jtemp20;
+      Integer jtemp21;
       JTextField jtemp22;
       JTextField jtemp23;
       StringValidationUtil jtemp24;
@@ -138,23 +144,23 @@ public:
         JString yString;
         colorRangeInterface = ((JObject)((void * (*)(void *))JR_method(this.colorAtActionScriptConditionInterface, "getColorRangeInterface"))(this.colorAtActionScriptConditionInterface));
         jtemp12 = this.getMinRedJTextField();
-        
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinRed"))(colorRangeInterface, Integer_valueOfString(jtemp12.getText()).intValue());
+        jtemp11 = Integer_valueOfString(jtemp12.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinRed"))(colorRangeInterface, jtemp11.intValue());
         jtemp14 = this.getMaxRedJTextField();
-        
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxRed"))(colorRangeInterface, Integer_valueOfString(jtemp14.getText()).intValue());
+        jtemp13 = Integer_valueOfString(jtemp14.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxRed"))(colorRangeInterface, jtemp13.intValue());
         jtemp16 = this.getMinGreenJTextField();
-        
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinGreen"))(colorRangeInterface, Integer_valueOfString(jtemp16.getText()).intValue());
+        jtemp15 = Integer_valueOfString(jtemp16.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinGreen"))(colorRangeInterface, jtemp15.intValue());
         jtemp18 = this.getMaxGreenJTextField();
-        
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxGreen"))(colorRangeInterface, Integer_valueOfString(jtemp18.getText()).intValue());
+        jtemp17 = Integer_valueOfString(jtemp18.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxGreen"))(colorRangeInterface, jtemp17.intValue());
         jtemp20 = this.getMinBlueJTextField();
-        
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinBlue"))(colorRangeInterface, Integer_valueOfString(jtemp20.getText()).intValue());
+        jtemp19 = Integer_valueOfString(jtemp20.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMinBlue"))(colorRangeInterface, jtemp19.intValue());
         jtemp22 = this.getMaxBlueJTextField();
-        
-        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxBlue"))(colorRangeInterface, Integer_valueOfString(jtemp22.getText()).intValue());
+        jtemp21 = Integer_valueOfString(jtemp22.getText());
+        ((void (*)(void *, int))JR_method(colorRangeInterface, "setMaxBlue"))(colorRangeInterface, jtemp21.intValue());
         jtemp23 = this.getColorAtXJTextField();
         xString = jtemp23.getText();
         jtemp24 = StringValidationUtil_getInstance();

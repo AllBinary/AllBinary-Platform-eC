@@ -57,7 +57,7 @@ public:
       jfields_ImageComparisonSearch();
       {
         this.nonMatchingPixelVector = (BasicArrayListD { }).jinit_BasicArrayListD_0();
-        this.setBufferedImages(((BufferedImage *) JR_newArray(sizeof(BufferedImage), 2)));
+        this.setBufferedImages((void *)(((BufferedImage *) JR_newArray(sizeof(BufferedImage), 2))));
         this.getBufferedImages()[0] = bufferedImage;
         this.getBufferedImages()[1] = bufferedImage2;
         this.imageHeight = bufferedImage.getHeight();

@@ -98,8 +98,18 @@ public:
       MediaDataFactory jtemp2;
       MediaDataFactory jtemp3;
       BufferedImage jtemp4;
-      BufferedImage jtemp5;
+      BufferedImageCacheable jtemp5;
       BufferedImage jtemp6;
+      BufferedImage jtemp7;
+      BufferedImageCacheable jtemp8;
+      BufferedImage jtemp9;
+      BufferedImage jtemp10;
+      BufferedImageCacheable jtemp11;
+      Graphics jtemp12;
+      Graphics jtemp13;
+      BufferedImageCacheable jtemp14;
+      BufferedImageCacheable jtemp15;
+      BufferedImageCacheable jtemp16;
         CommonStrings commonStrings;
         StringMaker filePathStringBuffer;
         StringMaker filePathStringBuffer1;
@@ -145,17 +155,22 @@ public:
         { int index; for (index = 0; index < this.NUMBER_OF_IMAGES; index++) {
             bufferedImageCacheables[index] = ((BufferedImageCacheable)(((JObject)((void * (*)(void *, void *))JR_method(poolInterface, "remove"))(poolInterface, bufferedImageInfo))));
         } }
-        jtemp4 = bufferedImageCacheables[0].getBufferedImage();
-        jtemp4.setData(imageComparisonInfo.getBufferedImages()[1].getData());
+        jtemp6 = imageComparisonInfo.getBufferedImages()[1];
+        jtemp5 = bufferedImageCacheables[0];
+        jtemp4 = jtemp5.getBufferedImage();
+        jtemp4.setData(jtemp6.getData());
         if (this.NUMBER_OF_IMAGES > 1) {
-            jtemp5 = bufferedImageCacheables[1].getBufferedImage();
-            jtemp5.setData(imageComparisonInfo.getBufferedImages()[1].getData());
+            jtemp9 = imageComparisonInfo.getBufferedImages()[1];
+            jtemp8 = bufferedImageCacheables[1];
+            jtemp7 = jtemp8.getBufferedImage();
+            jtemp7.setData(jtemp9.getData());
         }
         bufferedImageGraphicsArray = null;
         bufferedImageGraphicsArray = ((Graphics *) JR_newArray(sizeof(Graphics), this.NUMBER_OF_IMAGES));
         { int index; for (index = 0; index < this.NUMBER_OF_IMAGES; index++) {
-            jtemp6 = bufferedImageCacheables[index].getBufferedImage();
-            bufferedImageGraphicsArray[index] = jtemp6.getGraphics();
+            jtemp11 = bufferedImageCacheables[index];
+            jtemp10 = jtemp11.getBufferedImage();
+            bufferedImageGraphicsArray[index] = jtemp10.getGraphics();
         } }
         rectangelList = motionRectangles.getVector();
         size = rectangelList.size();
@@ -165,17 +180,22 @@ public:
             motionRectangle = ((MotionRectangle)(rectangelList.get_(index2)));
             rectangle = motionRectangle.getRectangle();
             { int index; for (index = 0; index < this.NUMBER_OF_IMAGES; index++) {
-                bufferedImageGraphicsArray[index].setColor(Color_ORANGE);
-                bufferedImageGraphicsArray[index].drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
+                jtemp12 = bufferedImageGraphicsArray[index];
+                jtemp12.setColor(Color_ORANGE);
+                jtemp13 = bufferedImageGraphicsArray[index];
+                jtemp13.drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
             } }
         } }
         imagePersistanceUtil = ImagePersistanceUtil_getInstance();
         if (this.NUMBER_OF_IMAGES > 1) {
-            imagePersistanceUtil.saveWithImageIO_2_StringBufferedImage(filePathStringBuffer1.toString(), bufferedImageCacheables[1].getBufferedImage());
+            jtemp14 = bufferedImageCacheables[1];
+            imagePersistanceUtil.saveWithImageIO_2_StringBufferedImage(filePathStringBuffer1.toString(), jtemp14.getBufferedImage());
         }
-        imagePersistanceUtil.saveWithImageIO_2_StringBufferedImage(filePathStringBuffer2.toString(), bufferedImageCacheables[0].getBufferedImage());
+        jtemp15 = bufferedImageCacheables[0];
+        imagePersistanceUtil.saveWithImageIO_2_StringBufferedImage(filePathStringBuffer2.toString(), jtemp15.getBufferedImage());
         if (this.NUMBER_OF_IMAGES > 2) {
-            imagePersistanceUtil.saveWithImageIO_2_StringBufferedImage(filePathStringBuffer3.toString(), bufferedImageCacheables[2].getBufferedImage());
+            jtemp16 = bufferedImageCacheables[2];
+            imagePersistanceUtil.saveWithImageIO_2_StringBufferedImage(filePathStringBuffer3.toString(), jtemp16.getBufferedImage());
         }
    }
 };

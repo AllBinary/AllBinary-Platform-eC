@@ -56,7 +56,7 @@ public:
         SIZE_FIVE = SMALL;
         SIZE_SIX = SMALL;
         SIZE = ((JString *) JR_arrayOfRef(5, SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX));
-        BasicGameResources::init(ROOT, SIZE);
+        BasicGameResources::init(ROOT, (void *)(SIZE));
       }
       return this;
    }

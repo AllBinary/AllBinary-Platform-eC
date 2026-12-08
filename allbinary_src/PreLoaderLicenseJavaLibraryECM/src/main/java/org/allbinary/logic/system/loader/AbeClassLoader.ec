@@ -123,7 +123,7 @@ public:
                 if (classBytes == null) {
                     JR_throw((ClassNotFoundException { }).jinit_ClassNotFoundException_1(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("My Bytes not loaded for: ")), JR_ofString(name))), JR_ofString(JR_lit("\nwith: ")))), JR_ofString(JR_lit("loadClassBytes")))));
                 }
-                myClass = this.defineClass(name, classBytes, 0, JR_len(classBytes));
+                myClass = this.defineClass(name, (void *)(classBytes), 0, JR_len(classBytes));
                 if (myClass == null) {
                     JR_throw((ClassNotFoundException { }).jinit_ClassNotFoundException_1(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("My Class Not Defineable for: ")), JR_ofString(name))), JR_ofString(JR_lit("\nwith: ")))), JR_ofString(JR_lit("loadClassBytes")))));
                 }
@@ -272,7 +272,7 @@ public:
                 if (classBytes == null) {
                     JR_throw((ClassNotFoundException { }).jinit_ClassNotFoundException_1(JR_concat(JR_ofString(JR_lit("Bytes not loaded for: ")), JR_ofString(name))));
                 }
-                myClass = this.defineClass(name, classBytes, 0, JR_len(classBytes));
+                myClass = this.defineClass(name, (void *)(classBytes), 0, JR_len(classBytes));
                 if (myClass == null) {
                     JR_throw((ClassNotFoundException { }).jinit_ClassNotFoundException_1(JR_concat(JR_ofString(JR_lit("Class Not Defineable for: ")), JR_ofString(name))));
                 }

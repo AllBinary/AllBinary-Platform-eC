@@ -61,6 +61,7 @@ JString ConstructorUtil_viewAll(JClass myClass, JString lineBreak)
 
 JString ConstructorUtil_view(Constructor constructor, JString lineBreak)
 {
+      JClass jtemp1;
         if (constructor != null) {
             CommonSeps commonSeps;
             StringMaker stringBuffer;
@@ -71,7 +72,8 @@ JString ConstructorUtil_view(Constructor constructor, JString lineBreak)
             classes = constructor.getParameterTypes();
             { int index; for (index = 0; index < JR_len(classes); index++) {
                 stringBuffer.append(commonSeps.SPACE);
-                stringBuffer.append(classes[index].getName());
+                jtemp1 = classes[index];
+                stringBuffer.append(jtemp1.getName());
                 stringBuffer.append(commonSeps.COLON);
                 stringBuffer.appendint(index);
             } }

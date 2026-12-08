@@ -45,12 +45,14 @@ public:
    }
    virtual bool hasSolidBlock(BasicGeographicMap * geographicMapInterfaceArray, GeographicMapCellType * geographicMapCellTypeArray)
    {
+      BasicGeographicMap jtemp1;
         int size;
         BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory;
         size = JR_len(geographicMapInterfaceArray);
         basicTopViewGeographicMapCellTypeFactory = null;
         { int index; for (index = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory)(geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory()));
+            jtemp1 = geographicMapInterfaceArray[index];
+            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory)(jtemp1.getGeographicMapCellTypeFactory()));
             if (basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index])) {
                 return true;
             }

@@ -154,7 +154,7 @@ public:
    }
    virtual void glDeleteTextures_3(int n, int * textures, int offset)
    {
-        this.gl10.glDeleteTextures(n, textures, offset);
+        this.gl10.glDeleteTextures(n, (void *)(textures), offset);
    }
    virtual void glDeleteTextures_2(int n, IntBuffer textures)
    {
@@ -210,7 +210,7 @@ public:
    }
    virtual void glFogfv_3(int pname, float * params, int offset)
    {
-        this.gl10.glFogfv(pname, params, offset);
+        this.gl10.glFogfv(pname, (void *)(params), offset);
    }
    virtual void glFogfv_2(int pname, FloatBuffer params)
    {
@@ -226,7 +226,7 @@ public:
    }
    virtual void glGenTextures_3(int n, int * textures, int offset)
    {
-        this.gl10.glGenTextures(n, textures, offset);
+        this.gl10.glGenTextures(n, (void *)(textures), offset);
    }
    virtual void glGenTextures_2(int n, IntBuffer textures)
    {
@@ -238,7 +238,7 @@ public:
    }
    virtual void glGetIntegerv_3(int pname, int * params, int offset)
    {
-        this.gl10.glGetIntegerv(pname, params, offset);
+        this.gl10.glGetIntegerv(pname, (void *)(params), offset);
    }
    virtual void glGetIntegerv_2(int pname, IntBuffer params)
    {
@@ -258,7 +258,7 @@ public:
    }
    virtual void glLightModelfv_3(int pname, float * params, int offset)
    {
-        this.gl10.glLightModelfv(pname, params, offset);
+        this.gl10.glLightModelfv(pname, (void *)(params), offset);
    }
    virtual void glLightModelfv_2(int pname, FloatBuffer params)
    {
@@ -270,7 +270,7 @@ public:
    }
    virtual void glLightfv_4(int light, int pname, float * params, int offset)
    {
-        this.gl10.glLightfv(light, pname, params, offset);
+        this.gl10.glLightfv(light, pname, (void *)(params), offset);
    }
    virtual void glLightfv_3(int light, int pname, FloatBuffer params)
    {
@@ -286,7 +286,7 @@ public:
    }
    virtual void glLoadMatrixf_2(float * m, int offset)
    {
-        this.gl10.glLoadMatrixf(m, offset);
+        this.gl10.glLoadMatrixf((void *)(m), offset);
    }
    virtual void glLoadMatrixf_1(FloatBuffer m)
    {
@@ -302,7 +302,7 @@ public:
    }
    virtual void glMaterialfv_4(int face, int pname, float * params, int offset)
    {
-        this.gl10.glMaterialfv(face, pname, params, offset);
+        this.gl10.glMaterialfv(face, pname, (void *)(params), offset);
    }
    virtual void glMaterialfv_3(int face, int pname, FloatBuffer params)
    {
@@ -314,7 +314,7 @@ public:
    }
    virtual void glMultMatrixf_2(float * m, int offset)
    {
-        this.gl10.glMultMatrixf(m, offset);
+        this.gl10.glMultMatrixf((void *)(m), offset);
    }
    virtual void glMultMatrixf_1(FloatBuffer m)
    {
@@ -410,7 +410,7 @@ public:
    }
    virtual void glTexEnvfv_4(int target, int pname, float * params, int offset)
    {
-        this.gl10.glTexEnvfv(target, pname, params, offset);
+        this.gl10.glTexEnvfv(target, pname, (void *)(params), offset);
    }
    virtual void glTexEnvfv_3(int target, int pname, FloatBuffer params)
    {

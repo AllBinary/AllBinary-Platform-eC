@@ -74,7 +74,7 @@ public:
             classes[0] = JR_classOf(class(JObject));
             params[0] = ((JObject)(transformInfoInterface));
             jtemp2 = AbeFactory_getInstance();
-            anyType = ((JObject)(jtemp2.getInstance4(abeClientInformation, ((JString)((void * (*)(void *))JR_method(transformInfoInterface, "getObjectFile"))(transformInfoInterface)), classes, params)));
+            anyType = ((JObject)(jtemp2.getInstance4(abeClientInformation, ((JString)((void * (*)(void *))JR_method(transformInfoInterface, "getObjectFile"))(transformInfoInterface)), (void *)(classes), (void *)(params))));
             if (anyType == null) {
                 if (transformInfoInterface != null) {
                     StringMaker stringBuffer;

@@ -170,7 +170,7 @@ void LicenseClientAndServerTest_main_(JString * args)
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
             LicenseClientAndServerTest licensingTest;
-            licensingTest = (LicenseClientAndServerTest { }).jinit_LicenseClientAndServerTest_1(args);
+            licensingTest = (LicenseClientAndServerTest { }).jinit_LicenseClientAndServerTest_1((void *)(args));
             licensingTest.test();
             JR_pop(&jtry3);
             } else {

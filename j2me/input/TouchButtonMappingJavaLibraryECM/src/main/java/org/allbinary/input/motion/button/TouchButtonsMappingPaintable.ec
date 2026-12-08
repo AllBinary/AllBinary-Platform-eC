@@ -108,6 +108,7 @@ public:
         totalRows = this.touchButtonLocationHelper.getTotalRows();
         { int index; for (index = totalColumns - 1; index >= 0; index--) {
             { int rowIndex; for (rowIndex = totalRows - 1; rowIndex >= 0; rowIndex--) {
+                
                 this.paintableTable[index][rowIndex].paint(graphics);
             } }
         } }

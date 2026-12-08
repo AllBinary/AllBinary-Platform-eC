@@ -80,25 +80,31 @@ public:
    }
    virtual void nextFrame()
    {
+      Animation jtemp3;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            this.animationInterfaceArray[index].nextFrame();
+            jtemp3 = this.animationInterfaceArray[index];
+            jtemp3.nextFrame();
         } }
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
+      Animation jtemp5;
         int size;
         size = JR_len(this.animationInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
-            this.animationInterfaceArray[index].paintXY(graphics, x, y);
+            jtemp5 = this.animationInterfaceArray[index];
+            jtemp5.paintXY(graphics, x, y);
         } }
    }
    virtual void paintThreedXYZ(Graphics graphics, int x, int y, int z)
    {
+      Animation jtemp6;
         int size;
         size = JR_len(this.animationInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
-            this.animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z);
+            jtemp6 = this.animationInterfaceArray[index];
+            jtemp6.paintThreedXYZ(graphics, x, y, z);
         } }
    }
    virtual Animation * getAnimationInterfaceArray()

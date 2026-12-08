@@ -74,7 +74,7 @@ public:
                 fileItemStream = iterator.next();
                 HttpFileUploadUtil_log_1_FileItemStream(fileItemStream);
                 jtemp1 = FileItemUtil_getInstance();
-                fileItem = (AbFileItem { }).jinit_AbFileItem_3(fileItemStream.getName(), fileItemStream.getFieldName(), jtemp1.getBytes(fileItemStream));
+                fileItem = (AbFileItem { }).jinit_AbFileItem_3(fileItemStream.getName(), fileItemStream.getFieldName(), (void *)(jtemp1.getBytes(fileItemStream)));
                 items.add_1(fileItem);
             }
             { List jreturnValue = items; JR_pop(&jtry1); return jreturnValue; }

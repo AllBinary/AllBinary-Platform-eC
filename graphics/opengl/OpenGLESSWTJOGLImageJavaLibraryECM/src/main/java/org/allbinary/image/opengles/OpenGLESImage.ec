@@ -102,9 +102,9 @@ public:
             ((void (*)(void *, int))JR_method(gl, "glEnable"))(gl, (GL10_jclinit(), GL10_GL_TEXTURE_2D));
             if (this.openGLESImageProperties.textureID != -1) {
                 textures[0] = this.openGLESImageProperties.textureID;
-                ((void (*)(void *, int, void *, int))JR_method(gl, "glDeleteTextures_3"))(gl, 1, textures, 0);
+                ((void (*)(void *, int, void *, int))JR_method(gl, "glDeleteTextures_3"))(gl, 1, (void *)(textures), 0);
             }
-            ((void (*)(void *, int, void *, int))JR_method(gl, "glGenTextures_3"))(gl, 1, textures, 0);
+            ((void (*)(void *, int, void *, int))JR_method(gl, "glGenTextures_3"))(gl, 1, (void *)(textures), 0);
             this.openGLESImageProperties.textureID = textures[0];
             ((void (*)(void *, int, int))JR_method(gl, "glBindTexture"))(gl, (GL10_jclinit(), GL10_GL_TEXTURE_2D), this.openGLESImageProperties.textureID);
             ((void (*)(void *, int, int, float))JR_method(gl, "glTexParameterf"))(gl, (GL10_jclinit(), GL10_GL_TEXTURE_2D), (GL10_jclinit(), GL10_GL_TEXTURE_MIN_FILTER), (GL10_jclinit(), GL10_GL_NEAREST));

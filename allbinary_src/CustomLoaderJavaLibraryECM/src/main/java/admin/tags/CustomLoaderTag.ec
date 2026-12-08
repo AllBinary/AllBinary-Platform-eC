@@ -81,8 +81,8 @@ public:
             helperClass = JR_getClass(anyType);
             methodParams = ((JClass *) JR_arrayOfRef(1, JR_getClass(this.webappPath)));
             methodArgs = ((JObject *) JR_arrayOfRef(1, this.webappPath));
-            setMethod = helperClass.getMethod(JR_lit("setWebappPath"), methodParams);
-            setMethod.invoke(anyType, methodArgs);
+            setMethod = helperClass.getMethod(JR_lit("setWebappPath"), (void *)(methodParams));
+            setMethod.invoke(anyType, (void *)(methodArgs));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

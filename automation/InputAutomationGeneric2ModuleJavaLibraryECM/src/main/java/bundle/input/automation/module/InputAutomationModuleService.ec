@@ -37,7 +37,7 @@ public:
    {
       jinit_JObject_0();
       {
-        this.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray);
+        this.setInputAutomationModuleInterfaceArray((void *)(inputAutomationModuleInterfaceArray));
       }
       return this;
    }

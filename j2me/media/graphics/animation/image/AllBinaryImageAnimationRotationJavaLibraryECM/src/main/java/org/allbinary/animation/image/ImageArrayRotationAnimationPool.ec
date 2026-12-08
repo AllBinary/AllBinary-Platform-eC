@@ -47,7 +47,7 @@ public:
         cacheableInterface = BasicArrayListResetablePool::remove(key);
         allBinaryImageRotationAnimationInfo = ((ImageArrayRotationAnimationInfo)(key));
         imageArrayRotationAnimationCacheable = (((ImageArrayRotationAnimationCacheable)(cacheableInterface)));
-        imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray());
+        imageArrayRotationAnimationCacheable.setImageArray((void *)(allBinaryImageRotationAnimationInfo.getImageArray()));
         return cacheableInterface;
    }
 };

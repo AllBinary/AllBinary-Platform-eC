@@ -46,16 +46,16 @@ public:
         if (this.image.isMutable()) {
             SwtMutableImage mutableImage;
             mutableImage = ((SwtMutableImage)(this.image));
-            mutableImage.getRGB(pixels, offset, stride, x, y, width, height);
+            mutableImage.getRGB((void *)(pixels), offset, stride, x, y, width, height);
         } else {
             SwtImmutableImage immutableImage;
             immutableImage = ((SwtImmutableImage)(this.image));
-            immutableImage.getRGB(pixels, offset, stride, x, y, width, height);
+            immutableImage.getRGB((void *)(pixels), offset, stride, x, y, width, height);
         }
    }
    virtual void setPixels(int * pixels, int offset, int stride, int x, int y, int width, int height)
    {
-        this.image.setRGB2(pixels, offset, height, x, y, width, height);
+        this.image.setRGB2((void *)(pixels), offset, height, x, y, width, height);
    }
    virtual int getWidth()
    {

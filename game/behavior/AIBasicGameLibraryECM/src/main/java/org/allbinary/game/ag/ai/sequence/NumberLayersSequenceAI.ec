@@ -34,7 +34,7 @@ public:
    NumberLayersSequenceAI jinit_NumberLayersSequenceAI_4(int numberOfEnemiesLeft, JObject * artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput)
    {
       {
-        jinit_SequenceAI_3(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+        jinit_SequenceAI_3((void *)(artificialIntelligenceInterface), ownerLayerInterface, gameInput);
         this.numberOfLayersLeft = numberOfEnemiesLeft;
       }
       return this;

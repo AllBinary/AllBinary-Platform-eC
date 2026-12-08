@@ -100,7 +100,7 @@ public:
    {
       WaypointBehaviorBase jtemp4;
       {
-        jinit_AdvancedRTSGameLayer_18(remoteInfo, (NullPathFindingLayer_jclinit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER), advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, (TileLayerPositionIntoViewPosition { }).jinit_TileLayerPositionIntoViewPosition_0());
+        jinit_AdvancedRTSGameLayer_18(remoteInfo, (NullPathFindingLayer_jclinit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER), advancedRTSProperties, (void *)(groupInterface), rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, (TileLayerPositionIntoViewPosition { }).jinit_TileLayerPositionIntoViewPosition_0());
         jfields_BuildingLayer();
         this.setCollidableInferface((CollidableRTSBehavior { }).jinit_CollidableRTSBehavior_1(true));
         jtemp4 = this.getWaypointBehavior();
@@ -460,7 +460,7 @@ BuildingLayer BuildingLayer_createSimulated()
         jtemp1 = GroupFactory_getInstance();
         jtemp2 = StringUtil_getInstance();
         jtemp3 = StringUtil_getInstance();
-        return (BuildingLayer { }).jinit_BuildingLayer_17((RemoteInfo_jclinit(), RemoteInfo_REMOTE_INFO), SimulatedBuildingPropertiesFactory_getInstance(), AdvancedRTSProperties_createPropertiesSimulated(), jtemp1.NULL_GROUP_ARRAY, jtemp2.EMPTY_STRING, jtemp3.EMPTY_STRING, (Health_jclinit(), Health_NULL_HEALTH), NullRTSFormInputFactory_getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_getFactoryInstance(), (RectangleFactory_jclinit(), RectangleFactory_SINGLETON), 0, 0);
+        return (BuildingLayer { }).jinit_BuildingLayer_17((RemoteInfo_jclinit(), RemoteInfo_REMOTE_INFO), SimulatedBuildingPropertiesFactory_getInstance(), AdvancedRTSProperties_createPropertiesSimulated(), (void *)(jtemp1.NULL_GROUP_ARRAY), jtemp2.EMPTY_STRING, jtemp3.EMPTY_STRING, (Health_jclinit(), Health_NULL_HEALTH), NullRTSFormInputFactory_getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_getFactoryInstance(), (RectangleFactory_jclinit(), RectangleFactory_SINGLETON), 0, 0);
 }
 
 int BuildingLayer_getStaticType()

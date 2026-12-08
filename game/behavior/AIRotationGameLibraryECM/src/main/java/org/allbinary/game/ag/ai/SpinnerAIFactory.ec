@@ -47,7 +47,7 @@ public:
    {
         int * direction;
         direction = ((int *) JR_arrayOfInt(sizeof(int), 1, (Canvas_jclinit(), Canvas_LEFT)));
-        return (SpinnerAI { }).jinit_SpinnerAI_3(direction, ownerLayerInterface, gameInput);
+        return (SpinnerAI { }).jinit_SpinnerAI_3((void *)(direction), ownerLayerInterface, gameInput);
    }
 };
 

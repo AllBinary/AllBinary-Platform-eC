@@ -52,7 +52,7 @@ public:
         if (!realMethod.isAccessible()) {
             realMethod.setAccessible(true);
         }
-        return proxyMethod.invoke(this.anyType, proxyArgs);
+        return proxyMethod.invoke(this.anyType, (void *)(proxyArgs));
    }
 };
 

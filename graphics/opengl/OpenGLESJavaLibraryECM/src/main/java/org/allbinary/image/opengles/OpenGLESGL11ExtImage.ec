@@ -91,7 +91,7 @@ public:
         gl11 = ((JObject)(gl));
         if (OpenGLESImage::initTexture(gl11)) {
             this.textureFactory.load(gl11, (GL10_jclinit(), GL10_GL_TEXTURE_2D), 0, this, 0, true);
-            ((void (*)(void *, int, int, void *, int))JR_method(gl11, "glTexParameteriv_4"))(gl11, (GL10_jclinit(), GL10_GL_TEXTURE_2D), (GL11Ext_jclinit(), GL11Ext_GL_TEXTURE_CROP_RECT_OES), this.rectangle, 0);
+            ((void (*)(void *, int, int, void *, int))JR_method(gl11, "glTexParameteriv_4"))(gl11, (GL10_jclinit(), GL10_GL_TEXTURE_2D), (GL11Ext_jclinit(), GL11Ext_GL_TEXTURE_CROP_RECT_OES), (void *)(this.rectangle), 0);
             ((void (*)(void *, int))JR_method(gl11, "glDisable"))(gl11, (GL10_jclinit(), GL10_GL_TEXTURE_2D));
             jtemp4 = OpenGLLogUtil_getInstance();
             jtemp4.logError_2(gl11, this);

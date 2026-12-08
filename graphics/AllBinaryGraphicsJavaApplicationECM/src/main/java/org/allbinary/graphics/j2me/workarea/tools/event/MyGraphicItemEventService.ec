@@ -79,25 +79,27 @@ void MyGraphicItemEventService_removeListener(JObject listener)
 // synchronized
 void MyGraphicItemEventService_fire(MyGraphicItemEvent evt)
 {
-      JString jtemp1;
+      JObject jtemp1;
       JString jtemp2;
       JString jtemp3;
       JString jtemp4;
       JString jtemp5;
+      JString jtemp6;
         JObject * listeners;
         listeners = (MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_listenerList).getListenerList();
         { int i; for (i = 0; i < JR_len(listeners); i += 2) {
-            if (listeners[i] == JR_getClass(listeners[i + 1])) {
-                jtemp1 = evt.getCommand();
-                if (jtemp1.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_SELECT)) == 0) {
+            jtemp1 = listeners[i + 1];
+            if (listeners[i] == JR_getClass(jtemp1)) {
+                jtemp2 = evt.getCommand();
+                if (jtemp2.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_SELECT)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "highlight"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp2.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_DESELECT)) == 0) {
+                } else if (jtemp3.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_DESELECT)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "deselect"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp3.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_DELETE)) == 0) {
+                } else if (jtemp4.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_DELETE)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "delete_"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp4.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_DUPLICATE)) == 0) {
+                } else if (jtemp5.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_DUPLICATE)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "duplicate"))((((JObject)(listeners[i + 1]))), evt);
-                } else if (jtemp5.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_ROTATE)) == 0) {
+                } else if (jtemp6.compareTo((MyGraphicItemEventService_jclinit(), MyGraphicItemEventService_ROTATE)) == 0) {
                     ((void (*)(void *, void *))JR_method((((JObject)(listeners[i + 1]))), "rotate"))((((JObject)(listeners[i + 1]))), evt);
                 }
             }
