@@ -16,8 +16,16 @@
 # (jrunclinits.ec, written here) runs Class_jclinit of every class of the project (name order), each in a try frame: a
 # Java exception it leaves (a null dereference is a NullPointerException, an integer division by zero an
 # ArithmeticException: JR_installSignals) prints "eC static initializer X left exception E (reset)" and the run goes on;
-# then "eC static initializers run: N (K left an exception)". A link error, a crash, an exit code other than 0, a run
-# over 120 s or a missing count line fails the project.
+# then "eC static initializers key: <key>" and "eC static initializers run: N (K left an exception)".
+# eC integration s1 (real run check, Teal/C3 standard): the key is 32 random hex digits made for this build only; the
+# script prints "eC static initializers to run: N" (N = the classes with a static initializer) and the run passes only
+# when the program exits 0 within EC_RUN_TIMEOUT (default 600 s) and its last two non-empty output lines (stdout and
+# stderr, CR removed) are exactly the key line and the count line with this N and K = the number of report lines it
+# printed. A crash fails: jrcrash.c (written here, a vectored exception handler) ends the program with exit 3 on an
+# access violation that is not a null dereference (an address in the first or last 64 KB), a stack overflow, an
+# integer overflow trap, an illegal instruction or any other fatal Windows exception before the Java handlers see it.
+# A link error, an ecc/gcc error of a reached file, a generator error, an exit inside an initializer (no key line), a
+# timeout, a missing or wrong count line fails the project. No retries.
 # The project sources are copied to <output>/src for the dependent projects.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir sdk_dir "flags" artifactId fail_on_error
 
@@ -117,23 +125,35 @@ fi
 mkdir -p "$output_dir/modules/$artifact"
 project_list="$object_dir/project.txt"
 : > "$project_list"
+# eC integration s1: Windows file names ignore case, so two classes whose names differ only in case (SWT graphics.Point and
+# internal.win32.POINT) were one file and every user of the lost one failed far away; such a clash, inside the project or
+# with a runtime or dependency file, and a repeated project file name fail now
+clashes=""
 while IFS= read -r -d '' file; do
     name="$(basename "$file")"
-    if grep -qx "$name" "$project_list"; then
-        echo "eC duplicate class file name in the project: $file"
+    if grep -qFix "$name" "$project_list"; then
+        echo "eC duplicate class file name in the project: $file ($(grep -Fix "$name" "$project_list" | head -1))"
+        clashes="$clashes $name"
+    elif [ -e "$flat/$name" ]; then
+        existing="$(ls "$flat" | grep -Fix "$name" | head -1)"
+        if [ "$existing" != "$name" ]; then
+            echo "eC class file name differs only in case from the runtime or dependency file $existing: $file"
+            clashes="$clashes $name"
+        fi
     fi
     echo "$name" >> "$project_list"
     cp "$file" "$flat/$name"
     cp "$file" "$output_dir/src/$name"
     cp "$file" "$output_dir/modules/$artifact/$name"
 done < <(find "$source_dir" -type f -name '*.ec' -print0 | sort -z)
+[ -z "$clashes" ] || fail "class file names of $artifact clash (same name or only the case differs):$clashes"
 project_count="$(wc -l < "$project_list")"
 echo "eC sources: $project_count project, $(ls "$flat" | grep -c '\.ec$') with the runtime and dependencies"
 [ "$project_count" -gt 0 ] || exit 0
 
 # Imports of files that are not there
 cd "$flat" || exit 1
-ls *.ec | sed 's/\.ec$//' > "$object_dir/modules.txt"
+for f in *.ec; do echo "${f%.ec}"; done > "$object_dir/modules.txt"
 perl -i -e '
     my %have; open(my $list, "<", $ARGV[0]) or die; while (<$list>) { chomp; $have{$_} = 1; } close($list); shift @ARGV;
     while (<>) {
@@ -163,7 +183,8 @@ check_file() {
     # The missing declarations ecc only warns about. An undeclared class that the file does not name comes from the
     # declarations of a dependency (a field type of an optional dependency of it), which Java does not need either.
     serious="$(echo "$output" | grep -E 'error:|undefined; assuming extern|Undeclared class|couldn.t find member|not enough arguments|too many arguments|unresolved identifier' | while IFS= read -r line; do
-        undeclared="$(echo "$line" | sed -n 's/.*Undeclared class \([A-Za-z0-9_]*\).*/\1/p')"
+        undeclared=""
+        if [[ "$line" =~ Undeclared\ class\ ([A-Za-z0-9_]*) ]]; then undeclared="${BASH_REMATCH[1]}"; fi
         if [ -n "$undeclared" ] && ! grep -qw "$undeclared" "$name"; then continue; fi
         echo "$line"
     done)"
@@ -225,30 +246,63 @@ obj="$object_dir/obj"
 clinit_list="$object_dir/clinits.txt"
 # Every converted class has Class_jclinit (a member class Outer_Inner is in the file of Outer)
 while IFS= read -r name; do
-    grep -h -o -E '^void [A-Za-z0-9_]+_jclinit\(\)' "$name" | sed -E 's/^void ([A-Za-z0-9_]+)_jclinit\(\)$/\1/'
+    perl -ne 'print "$1\n" if /^void ([A-Za-z0-9_]+)_jclinit\(\)/' "$name"
 done < "$project_list" | LC_ALL=C sort -u > "$clinit_list"
 runner=jrunclinits
-if [ -e "$runner.ec" ]; then
-    fail "a file $runner.ec is in the flat folder of $artifact"
+crash=jrcrash
+if [ -e "$runner.ec" ] || [ -e "$crash.c" ]; then
+    fail "a file $runner.ec or $crash.c is in the flat folder of $artifact"
 fi
+# The key of this build only (32 random hex digits)
+key="$(perl -e 'open(my $r, "<", "/dev/urandom") or exit 1; binmode($r); my $n = read($r, my $b, 16); exit 1 unless $n == 16; print unpack("H*", $b);')"
+[[ "$key" =~ ^[0-9a-f]{32}$ ]] || fail "no random key for the static initializer program of $artifact"
+clinit_count="$(wc -l < "$clinit_list")"
 perl -e '
-    my ($projectList, $clinitList) = @ARGV;
+    my ($projectList, $clinitList, $key) = @ARGV;
     open(my $list, "<", $projectList) or die; my @modules = map { chomp; s/\.ec$//; $_ } <$list>; close($list);
     open($list, "<", $clinitList) or die; my @classes = map { chomp; $_ } <$list>; close($list);
     print "// Runs the static initializer of every class of the project (written by build-cygwin.sh)\n";
     print "#include <stdio.h>\n#include <setjmp.h>\nimport \"allbinary_java\"\n";
     print "import \"$_\"\n" for @modules;
     print "void ${_}_jclinit();\n" for @classes;
+    print "void JR_installCrashHandler();\n";
     print "static int jrCount;\nstatic int jrLeft;\n";
     print "static void jrRun(const char * name, void (* initializer)())\n{\n   JR_Frame frame;\n   JR_push(&frame);\n";
     print "   if(setjmp(frame.buf) == 0)\n   {\n      initializer();\n      JR_pop(&frame);\n   }\n   else\n   {\n";
+    print "      fflush(stdout);\n      fflush(stderr);\n";
     print "      printf(\"eC static initializer %s left exception %s (reset)\\n\", name, frame.exception ? frame.exception.toString().cstr() : \"null\");\n";
-    print "      jrLeft++;\n   }\n   jrCount++;\n   fflush(stdout);\n}\n";
-    print "class JRClinitRunnerApplication : Application\n{\n   void Main()\n   {\n      JR_installSignals();\n";
+    print "      jrLeft++;\n   }\n   jrCount++;\n   fflush(stdout);\n   fflush(stderr);\n}\n";
+    print "class JRClinitRunnerApplication : Application\n{\n   void Main()\n   {\n      JR_installCrashHandler();\n      JR_installSignals();\n";
     print "      jrRun(\"$_\", ${_}_jclinit);\n" for @classes;
+    print "      fflush(stdout);\n      fflush(stderr);\n";
+    print "      printf(\"\\neC static initializers key: $key\\n\");\n";
     print "      printf(\"eC static initializers run: %d (%d left an exception)\\n\", jrCount, jrLeft);\n      fflush(stdout);\n   }\n}\n";
-' "$project_list" "$clinit_list" > "$runner.ec"
+' "$project_list" "$clinit_list" "$key" > "$runner.ec" || fail "the static initializer runner generator failed for $artifact"
+grep -q "^      printf(\"eC static initializers run: " "$runner.ec" || fail "the static initializer runner of $artifact was not written"
+# The crash handler (plain C, compiled by gcc)
+perl -e '
+    print "/* A crash of the static initializer program fails the build (written by build-cygwin.sh) */\n";
+    print "#include <windows.h>\n";
+    print "static void jrCrash(const char * text, int code)\n{\n   DWORD written;\n   HANDLE out = GetStdHandle(STD_ERROR_HANDLE);\n";
+    print "   WriteFile(out, text, (DWORD)lstrlenA(text), &written, NULL);\n   TerminateProcess(GetCurrentProcess(), (UINT)code);\n}\n";
+    print "static LONG CALLBACK jrVectoredHandler(PEXCEPTION_POINTERS pointers)\n{\n";
+    print "   DWORD code = pointers->ExceptionRecord->ExceptionCode;\n";
+    print "   if(code == EXCEPTION_ACCESS_VIOLATION)\n   {\n";
+    print "      ULONG_PTR address = pointers->ExceptionRecord->NumberParameters > 1 ? pointers->ExceptionRecord->ExceptionInformation[1] : 0;\n";
+    print "      /* a null dereference (a field or a vtable read of null, an array header before null): the SIGSEGV handler throws NullPointerException */\n";
+    print "      if(address < (ULONG_PTR)0x10000 || address >= (ULONG_PTR)0 - (ULONG_PTR)0x10000) return EXCEPTION_CONTINUE_SEARCH;\n";
+    print "      jrCrash(\"\\neC crash: access violation (not a null dereference)\\n\", 3);\n   }\n";
+    print "   /* an integer division by zero: the SIGFPE handler throws ArithmeticException */\n";
+    print "   if(code == EXCEPTION_INT_DIVIDE_BY_ZERO) return EXCEPTION_CONTINUE_SEARCH;\n";
+    print "   if(code == EXCEPTION_STACK_OVERFLOW) jrCrash(\"\\neC crash: stack overflow\\n\", 3);\n";
+    print "   if((code & 0xF0000000) == 0xC0000000)\n   {\n";
+    print "      static char text[] = \"\\neC crash: exception 0x00000000\\n\";\n      int digit;\n";
+    print "      for(digit = 0; digit < 8; digit++) text[30 - digit] = \"0123456789ABCDEF\"[(code >> (4 * digit)) & 15];\n      jrCrash(text, 3);\n   }\n";
+    print "   return EXCEPTION_CONTINUE_SEARCH;\n}\n";
+    print "void JR_installCrashHandler(void)\n{\n   AddVectoredExceptionHandler(1, jrVectoredHandler);\n}\n";
+' > "$object_dir/$crash.c" || fail "the crash handler generator failed for $artifact"
 cp "$runner.ec" "$object_dir/$runner.ec"
+echo "eC static initializers to run: $clinit_count"
 "$ecp" -cpp gcc -I. -c "$runner.ec" -o "../obj/$runner.sym" -symbols ../obj > /dev/null 2>&1
 # The modules the runner reaches through the imports
 perl -e '
@@ -284,22 +338,32 @@ if [ -n "$compile_output" ]; then
     fail "the static initializer program of $artifact does not compile"
 fi
 # The module loader (ecs) and the link
-(cd ../obj && sed 's/$/.sym/' "$object_dir/reached.txt" > ecs_inputs.txt && sed 's/$/.imp/' "$object_dir/reached.txt" >> ecs_inputs.txt && \
-    "$sdk_dir/bin/ecs.exe" -console @ecs_inputs.txt -symbols . -o "$runner.main.ec") > "$object_dir/ecs.log" 2>&1 || { cat "$object_dir/ecs.log"; fail "ecs failed for $artifact"; }
+{ while IFS= read -r m; do echo "$m.sym"; done < "$object_dir/reached.txt"; while IFS= read -r m; do echo "$m.imp"; done < "$object_dir/reached.txt"; } > ../obj/ecs_inputs.txt
+(cd ../obj && "$sdk_dir/bin/ecs.exe" -console @ecs_inputs.txt -symbols . -o "$runner.main.ec") > "$object_dir/ecs.log" 2>&1 || { cat "$object_dir/ecs.log"; fail "ecs failed for $artifact"; }
 (cd ../obj && "$ecp" -cpp gcc -I../flat -c "$runner.main.ec" -o "$runner.main.sym" -symbols . && \
     "$ecc" -cpp gcc -I../flat -c "$runner.main.ec" -o "$runner.main.c" -symbols . && \
     "$gcc" -c $ec_cflags -w "$runner.main.c" -o "$runner.main.o") > "$object_dir/main.log" 2>&1 || { head -40 "$object_dir/main.log"; fail "the module loader of $artifact does not compile"; }
 exe="allbinary_ec_clinits.exe"
-(cd ../obj && sed 's/$/.o/' "$object_dir/reached.txt" > link_inputs.txt && echo "$runner.main.o" >> link_inputs.txt && \
-    "$gcc" -o "$exe" @link_inputs.txt -L"$(cygpath -w "$sdk_dir/bin")" -lecereCOM -lm) > "$object_dir/link.log" 2>&1 || { head -40 "$object_dir/link.log"; fail "the static initializer program of $artifact does not link"; }
-(cd ../obj && timeout 120 "./$exe" < /dev/null) > "$object_dir/clinits_run.log" 2>&1
+# shellcheck disable=SC2086
+"$gcc" -c $ec_cflags -Wall -Werror=implicit-function-declaration "../$crash.c" -o "../obj/$crash.o" > "$object_dir/crash.log" 2>&1 || { head -40 "$object_dir/crash.log"; fail "the crash handler of $artifact does not compile"; }
+{ while IFS= read -r m; do echo "$m.o"; done < "$object_dir/reached.txt"; echo "$runner.main.o"; echo "$crash.o"; } > ../obj/link_inputs.txt
+(cd ../obj && "$gcc" -o "$exe" @link_inputs.txt -L"$(cygpath -w "$sdk_dir/bin")" -lecereCOM -lm) > "$object_dir/link.log" 2>&1 || { head -40 "$object_dir/link.log"; fail "the static initializer program of $artifact does not link"; }
+[ -s "../obj/$exe" ] || fail "the static initializer program of $artifact was not written"
+(cd ../obj && timeout -k 10 "${EC_RUN_TIMEOUT:-600}" "./$exe" < /dev/null) > "$object_dir/clinits_run.log" 2>&1
 run_status=$?
 tr -d '\r' < "$object_dir/clinits_run.log" > "$object_dir/clinits_run_lf.log"
-grep -E '^eC static initializer .* \(reset\)$' "$object_dir/clinits_run_lf.log" | head -100
-count_line="$(grep -E '^eC static initializers run: [0-9]+ \([0-9]+ left an exception\)$' "$object_dir/clinits_run_lf.log" | tail -1)"
-if [ "$run_status" != "0" ] || [ -z "$count_line" ]; then
-    grep -v -E '^eC static initializer .* \(reset\)$' "$object_dir/clinits_run_lf.log" | tail -20 | cut -c1-300
-    [ -z "$count_line" ] && echo "eC static initializers: no count line (run exit $run_status)"
+# The report lines the program printed (first line of each: a message can span lines) and its last two non-empty lines
+report_count="$(grep -c -E '^eC static initializer [A-Za-z0-9_]+ left exception ' "$object_dir/clinits_run_lf.log")"
+grep -E '^eC static initializer [A-Za-z0-9_]+ left exception ' "$object_dir/clinits_run_lf.log" | head -100
+expected_key="eC static initializers key: $key"
+expected_count="eC static initializers run: $clinit_count ($report_count left an exception)"
+last_lines="$(perl -ne 'chomp; push @l, $_ if /\S/; END { print join("\n", @l[-2..-1]) if @l >= 2; print $l[0] if @l == 1; }' "$object_dir/clinits_run_lf.log")"
+if [ "$run_status" != "0" ] || [ "$last_lines" != "$expected_key
+$expected_count" ]; then
+    grep -v -E '^eC static initializer [A-Za-z0-9_]+ left exception ' "$object_dir/clinits_run_lf.log" | tail -20 | perl -pe '$_ = substr($_, 0, 300) . "\n" if length($_) > 301'
+    [ "$run_status" = "124" ] && echo "eC static initializers: timeout after ${EC_RUN_TIMEOUT:-600} s"
+    echo "eC static initializers: the last two lines are not the key line and \"$expected_count\" (run exit $run_status)"
     fail "the static initializers of $artifact did not run (exit $run_status)"
 fi
-echo "$count_line"
+echo "$expected_count"
+echo "eC run checked: $artifact $clinit_count initializers, $report_count left an exception"

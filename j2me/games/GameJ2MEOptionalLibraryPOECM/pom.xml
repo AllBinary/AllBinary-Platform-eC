@@ -63,7 +63,7 @@
         <module>../../../../workec/j2me/media/graphics/FormJSEJavaLibraryECM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryECM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryECM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryECM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryECM</module>-->
 
