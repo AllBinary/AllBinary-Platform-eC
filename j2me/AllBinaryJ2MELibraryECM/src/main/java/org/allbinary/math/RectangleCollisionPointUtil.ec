@@ -53,7 +53,7 @@ bool RectangleCollisionPointUtil_allPointsInside(int rectX1, int rectY1, int rec
         point = null;
         
         { int index; for (index = list.size(); --index >= 0; ) {
-            point = ((GPoint)(list.objectArray[index]));
+            point = ((GPoint)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             if (!rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY())) {
                 return false;
             }
@@ -69,7 +69,7 @@ bool RectangleCollisionPointUtil_allPointsInsideCell(int rectX1, int rectY1, int
         point = null;
         
         { int index; for (index = list.size(); --index >= 0; ) {
-            point = ((GPoint)(list.objectArray[index]));
+            point = ((GPoint)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             if (!rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize)) {
                 return false;
             }

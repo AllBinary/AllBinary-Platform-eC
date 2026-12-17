@@ -152,7 +152,7 @@ public:
         mappedToInput = null;
         gameActionInput = null;
         { int index; for (index = 0; index < size; index++) {
-            hashtable = ((ABHashtable)(list.objectArray[index]));
+            hashtable = ((ABHashtable)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             enumeration = hashtable.keys();
             while (this.enumerationUtil.hasMoreElements(enumeration)) {
                 mappedToInput = ((Input)(this.enumerationUtil.nextElement(enumeration)));

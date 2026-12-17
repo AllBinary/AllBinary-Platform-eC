@@ -105,7 +105,7 @@ public:
         layerInterface = null;
         charArray = null;
         { int index; for (index = this.startIndex; index < size; index++) {
-            countedLayerInterfaceFactory = ((CountedLayerInterfaceFactoryPart)(this.partInterfaceArray[index]));
+            countedLayerInterfaceFactory = ((CountedLayerInterfaceFactoryPart)(this.partInterfaceArray[JR_index((void *)(this.partInterfaceArray), index)]));
             if (countedLayerInterfaceFactory.getTotal() > 0) {
                 pickedUpLayerInterfaceFactoryInterface = countedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory();
                 layerInterface = ((AllBinaryLayer)((void * (*)(void *))JR_method(pickedUpLayerInterfaceFactoryInterface, "getIconLayer"))(pickedUpLayerInterfaceFactoryInterface));

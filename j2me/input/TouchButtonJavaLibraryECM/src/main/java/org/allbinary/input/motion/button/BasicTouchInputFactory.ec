@@ -120,7 +120,7 @@ public:
         this.logUtil.putF(jtemp4.toString(), this, JR_lit("updateAll"));
         touchButtonInput = null;
         { int index; for (index = list.size() - 1; index >= 0; index--) {
-            touchButtonInput = ((TouchButtonInput)(list.objectArray[index]));
+            touchButtonInput = ((TouchButtonInput)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             touchButtonInput.update(inputToGameKeyMapping);
         } }
    }

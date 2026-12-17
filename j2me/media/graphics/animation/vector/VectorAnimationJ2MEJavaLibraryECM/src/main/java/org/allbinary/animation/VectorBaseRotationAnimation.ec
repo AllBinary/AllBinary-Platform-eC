@@ -109,17 +109,17 @@ public:
             nextPointY = 0;
             nextPoint = null;
             point = null;
-            currentPointsFrame = this.currentPoints[this.circularIndexUtil.getIndex()];
+            currentPointsFrame = this.currentPoints[JR_index((void *)(this.currentPoints), this.circularIndexUtil.getIndex())];
             size = JR_len(currentPointsFrame);
             index = size - 2;
             
             while (--index >= 0) {
-                nextPoint = currentPointsFrame[index];
-                point = currentPointsFrame[index + 1];
-                nextPointX = nextPoint[0];
-                nextPointY = nextPoint[1];
+                nextPoint = currentPointsFrame[JR_index((void *)(currentPointsFrame), index)];
+                point = currentPointsFrame[JR_index((void *)(currentPointsFrame), index + 1)];
+                nextPointX = nextPoint[JR_index((void *)(nextPoint), 0)];
+                nextPointY = nextPoint[JR_index((void *)(nextPoint), 1)];
                 if (nextPointX != 1000) {
-                    graphics.drawLine(point[0] + x, point[1] + y, nextPointX + x, nextPointY + y);
+                    graphics.drawLine(point[JR_index((void *)(point), 0)] + x, point[JR_index((void *)(point), 1)] + y, nextPointX + x, nextPointY + y);
                 } else {
                     index--;
                 }
@@ -138,7 +138,7 @@ public:
    }
    virtual int * * getPoints(int frame)
    {
-        return this.currentPoints[frame];
+        return this.currentPoints[JR_index((void *)(this.currentPoints), frame)];
    }
    virtual void setPoints(int * * * currentPoints)
    {

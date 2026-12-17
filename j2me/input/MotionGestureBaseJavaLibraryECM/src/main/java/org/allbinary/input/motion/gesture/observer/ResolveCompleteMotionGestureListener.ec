@@ -71,7 +71,7 @@ public:
         size = commandActionsList.size();
         { int index; for (index = size - 1; index >= 0; index--) {
             MotionGestureToMotionGestureActionAssociation association;
-            association = ((MotionGestureToMotionGestureActionAssociation)(commandActionsList.objectArray[index]));
+            association = ((MotionGestureToMotionGestureActionAssociation)(commandActionsList.objectArray[JR_index((void *)(commandActionsList.objectArray), index)]));
             if (association.isMotionGestureArrayEquals(list) == true) {
                 GameKeyCompleteMotionGestureInputEvent completeMotionGestureInputEvent;
                 completeMotionGestureInputEvent = ((GameKeyCompleteMotionGestureInputEvent)(association.getCommandAction()));

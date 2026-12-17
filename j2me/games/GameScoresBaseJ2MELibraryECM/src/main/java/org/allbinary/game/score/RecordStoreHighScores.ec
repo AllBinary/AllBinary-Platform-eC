@@ -295,7 +295,7 @@ public:
                         lastIndex = size;
                         { int index; for (index = 0; index < size; index++) {
                             HighScore highScore;
-                            highScore = ((HighScore)(list.objectArray[index]));
+                            highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
                             if (((int (*)(void *, void *, void *))JR_method(this.recordComparatorInterface, "compare"))(this.recordComparatorInterface, (void *)(newHighScore.getAsBytes()), (void *)(highScore.getAsBytes())) == (RecordComparator_jclinit(), RecordComparator_PRECEDES)) {
                                 lastIndex = index;
                                 break;
@@ -394,7 +394,7 @@ public:
                 size = list.size();
                 { int index; for (index = 0; index < size; index++) {
                     HighScore highScore;
-                    highScore = ((HighScore)(list.objectArray[index]));
+                    highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
                     if (((int (*)(void *, void *, void *))JR_method(this.recordComparatorInterface, "compare"))(this.recordComparatorInterface, (void *)(newHighScore.getAsBytes()), (void *)(highScore.getAsBytes())) == (RecordComparator_jclinit(), RecordComparator_FOLLOWS)) {
                         this.logUtil.putF(JR_lit("Obtained a High Score"), this, JR_lit("isBestScore"));
                         { bool jreturnValue = true; JR_pop(&jtry8); return jreturnValue; }
@@ -428,7 +428,7 @@ public:
         size = list.size();
         { int index; for (index = 0; index < size; index++) {
             HighScore highScore;
-            highScore = ((HighScore)(list.objectArray[index]));
+            highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             stringBuffer.append(highScore.getScoreString());
             jtemp17 = CommonSeps_getInstance();
             stringBuffer.append(jtemp17.COMMA_SEP);

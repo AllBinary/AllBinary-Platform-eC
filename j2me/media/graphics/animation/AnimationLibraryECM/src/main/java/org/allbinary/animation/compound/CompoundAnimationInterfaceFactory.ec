@@ -54,8 +54,8 @@ public:
         size = JR_len(this.basicAnimationInterfaceFactoryInterfaceArrayP);
         animationInterfaceArray = (void *)(this.createArray(size));
         { int index; for (index = 0; index < size; index++) {
-            jtemp1 = this.basicAnimationInterfaceFactoryInterfaceArrayP[index];
-            animationInterfaceArray[index] = ((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, instanceId));
+            jtemp1 = this.basicAnimationInterfaceFactoryInterfaceArrayP[JR_index((void *)(this.basicAnimationInterfaceFactoryInterfaceArrayP), index)];
+            animationInterfaceArray[JR_index((void *)(animationInterfaceArray), index)] = ((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, instanceId));
         } }
         return this.createAnimation((void *)(animationInterfaceArray));
    }
@@ -81,7 +81,7 @@ public:
         int size;
         size = JR_len(this.basicAnimationInterfaceFactoryInterfaceArrayP);
         { int index; for (index = 0; index < size; index++) {
-            jtemp4 = this.basicAnimationInterfaceFactoryInterfaceArrayP[index];
+            jtemp4 = this.basicAnimationInterfaceFactoryInterfaceArrayP[JR_index((void *)(this.basicAnimationInterfaceFactoryInterfaceArrayP), index)];
             ((void (*)(void *, void *))JR_method(jtemp4, "setInitialScale"))(jtemp4, scaleProperties);
         } }
    }

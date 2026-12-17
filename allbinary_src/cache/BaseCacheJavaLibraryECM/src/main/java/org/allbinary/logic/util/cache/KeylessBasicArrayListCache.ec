@@ -79,7 +79,7 @@ public:
         IndexedBasicArrayListCache::clear();
         basicArrayList = null;
         { int index; for (index = this.list.size() - 1; index >= 0; index--) {
-            basicArrayList = (((BasicArrayList)(this.list.objectArray[index])));
+            basicArrayList = (((BasicArrayList)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)])));
             basicArrayList.clear();
         } }
    }
@@ -95,7 +95,7 @@ public:
         basicArrayList = null;
         { int index; for (index = this.list.size() - 1; index >= 0; index--) {
             stringBuffer.append(S_LABEL);
-            basicArrayList = (((BasicArrayList)(this.list.objectArray[index])));
+            basicArrayList = (((BasicArrayList)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)])));
             stringBuffer.appendint(basicArrayList.size());
         } }
         return stringBuffer.toString();

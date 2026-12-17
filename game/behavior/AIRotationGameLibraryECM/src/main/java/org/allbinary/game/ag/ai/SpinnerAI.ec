@@ -43,7 +43,7 @@ public:
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {
         if (this.isEven) {
-            BasicAI::processKeyAI(this.direction[0]);
+            BasicAI::processKeyAI(this.direction[JR_index((void *)(this.direction), 0)]);
             this.isEven = 0;
         } else {
             BasicAI::processKeyAI((Canvas_jclinit(), Canvas_KEY_NUM1));

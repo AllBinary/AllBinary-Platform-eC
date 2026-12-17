@@ -52,11 +52,11 @@ public:
    {
         HighScores highScores;
         int index;
-        highScores = this.highScoresArrayP[this.circularIndexUtil.getIndex()];
+        highScores = this.highScoresArrayP[JR_index((void *)(this.highScoresArrayP), this.circularIndexUtil.getIndex())];
         index = 0;
         while ((highScores.getTotal() < 1 || this.lastIndex == this.circularIndexUtil.getIndex()) && index < JR_len(this.highScoresArrayP)) {
             this.circularIndexUtil.next();
-            highScores = this.highScoresArrayP[this.circularIndexUtil.getIndex()];
+            highScores = this.highScoresArrayP[JR_index((void *)(this.highScoresArrayP), this.circularIndexUtil.getIndex())];
             index++;
         }
         this.lastIndex = this.circularIndexUtil.getIndex();
@@ -72,7 +72,7 @@ public:
         anyScores = false;
         highScores = null;
         { int index; for (index = JR_len(this.highScoresArrayP) - 1; index >= 0; index--) {
-            highScores = this.highScoresArrayP[index];
+            highScores = this.highScoresArrayP[JR_index((void *)(this.highScoresArrayP), index)];
             if (highScores.getTotal() > 0) {
                 anyScores = 1;
             }

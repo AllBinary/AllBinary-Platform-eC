@@ -56,15 +56,15 @@ public:
    {
         int * * customMapArray;
         customMapArray = (void *)(this.customMapGenerator.getCustomMapArray());
-        if (geographicMapCellPosition.getColumn() >= JR_len(customMapArray[0])) {
+        if (geographicMapCellPosition.getColumn() >= JR_len(customMapArray[JR_index((void *)(customMapArray), 0)])) {
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             stringBuffer.append(JR_lit("Column: "));
             stringBuffer.appendint(geographicMapCellPosition.getColumn());
             stringBuffer.append(JR_lit(" not in: "));
-            stringBuffer.appendint(JR_len(customMapArray[0]));
+            stringBuffer.appendint(JR_len(customMapArray[JR_index((void *)(customMapArray), 0)]));
             this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID);
-            if (geographicMapCellPosition.getColumn() == JR_len(customMapArray[0])) {
+            if (geographicMapCellPosition.getColumn() == JR_len(customMapArray[JR_index((void *)(customMapArray), 0)])) {
                 return true;
             } else {
                 return false;

@@ -25,7 +25,7 @@ public:
         int pointCount;
         pointCount = PathParser_parsePath(svgPath, (void *)(pathX), (void *)(pathY), JR_len(pathX));
         { int i; for (i = 0; i < JR_len(pixelBuffer); i++) {
-            pixelBuffer[i] = ((int32_t) 0xFFFFFFFFu);
+            pixelBuffer[JR_index((void *)(pixelBuffer), i)] = ((int32_t) 0xFFFFFFFFu);
         } }
         jtemp1 = PolygonRasterizer_getInstance();
         jtemp1.fillPolygon((void *)(pathX), (void *)(pathY), pointCount, (void *)(pixelBuffer), width, height, ((int32_t) 0xFFFF00FFu));
@@ -49,13 +49,13 @@ public:
         minY = height;
         maxY = 0;
         { int i; for (i = 0; i < numPoints; i++) {
-            x[i] = fixedPoint.toInt(polyX[i]);
-            y[i] = fixedPoint.toInt(polyY[i]);
-            if (y[i] < minY) {
-                minY = y[i];
+            x[JR_index((void *)(x), i)] = fixedPoint.toInt(polyX[JR_index((void *)(polyX), i)]);
+            y[JR_index((void *)(y), i)] = fixedPoint.toInt(polyY[JR_index((void *)(polyY), i)]);
+            if (y[JR_index((void *)(y), i)] < minY) {
+                minY = y[JR_index((void *)(y), i)];
             }
-            if (y[i] > maxY) {
-                maxY = y[i];
+            if (y[JR_index((void *)(y), i)] > maxY) {
+                maxY = y[JR_index((void *)(y), i)];
             }
         } }
         if (minY < 0) {
@@ -75,26 +75,26 @@ public:
                 int x2;
                 int y2;
                 next = (i + 1) % numPoints;
-                x1 = x[i];
-                y1 = y[i];
-                x2 = x[next];
-                y2 = y[next];
+                x1 = x[JR_index((void *)(x), i)];
+                y1 = y[JR_index((void *)(y), i)];
+                x2 = x[JR_index((void *)(x), next)];
+                y2 = y[JR_index((void *)(y), next)];
                 if ((y1 < scanY && y2 >= scanY) || (y2 < scanY && y1 >= scanY)) {
                     if (y2 != y1) {
                         int interX;
                         interX = x1 + (scanY - y1) * (x2 - x1) / (y2 - y1);
                         jtemp2 = intersectCount; intersectCount++;
-                        scanlineX[jtemp2] = interX;
+                        scanlineX[JR_index((void *)(scanlineX), jtemp2)] = interX;
                     }
                 }
             } }
             { int i; for (i = 0; i < intersectCount - 1; i++) {
                 { int j; for (j = i + 1; j < intersectCount; j++) {
-                    if (scanlineX[i] > scanlineX[j]) {
+                    if (scanlineX[JR_index((void *)(scanlineX), i)] > scanlineX[JR_index((void *)(scanlineX), j)]) {
                         int temp;
-                        temp = scanlineX[i];
-                        scanlineX[i] = scanlineX[j];
-                        scanlineX[j] = temp;
+                        temp = scanlineX[JR_index((void *)(scanlineX), i)];
+                        scanlineX[JR_index((void *)(scanlineX), i)] = scanlineX[JR_index((void *)(scanlineX), j)];
+                        scanlineX[JR_index((void *)(scanlineX), j)] = temp;
                     }
                 } }
             } }
@@ -105,8 +105,8 @@ public:
                 if (i + 1 >= intersectCount) {
                     break;
                 }
-                startX = scanlineX[i];
-                endX = scanlineX[i + 1];
+                startX = scanlineX[JR_index((void *)(scanlineX), i)];
+                endX = scanlineX[JR_index((void *)(scanlineX), i + 1)];
                 if (startX < 0) {
                     startX = 0;
                 }
@@ -115,7 +115,7 @@ public:
                 }
                 rowOffset = scanY * width;
                 { int pixelX; for (pixelX = startX; pixelX <= endX; pixelX++) {
-                    buffer[rowOffset + pixelX] = colorRGB;
+                    buffer[JR_index((void *)(buffer), rowOffset + pixelX)] = colorRGB;
                 } }
             } }
         } }

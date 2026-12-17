@@ -41,10 +41,10 @@ public:
             t3 = fixedPoint.mul(fixedPoint.mul(t, t), t);
             x = fixedPoint.mul(mt3, x0) + fixedPoint.mul(mt2t3, x1) + fixedPoint.mul(mtt23, x2) + fixedPoint.mul(t3, x3);
             y = fixedPoint.mul(mt3, y0) + fixedPoint.mul(mt2t3, y1) + fixedPoint.mul(mtt23, y2) + fixedPoint.mul(t3, y3);
-            if (count[0] < maxPoints) {
-                outX[count[0]] = x;
-                outY[count[0]] = y;
-                count[0]++;
+            if (count[JR_index((void *)(count), 0)] < maxPoints) {
+                outX[JR_index((void *)(outX), count[JR_index((void *)(count), 0)])] = x;
+                outY[JR_index((void *)(outY), count[JR_index((void *)(count), 0)])] = y;
+                count[JR_index((void *)(count), 0)]++;
             }
         } }
    }

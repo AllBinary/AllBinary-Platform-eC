@@ -87,7 +87,7 @@ public:
         size = this.nameBasicArrayList.size();
         { int index; for (index = 0; index < size; index++) {
             Integer integer;
-            integer = ((Integer)(this.nameBasicArrayList.objectArray[index]));
+            integer = ((Integer)(this.nameBasicArrayList.objectArray[JR_index((void *)(this.nameBasicArrayList.objectArray), index)]));
             this.delete_(abeClientInformation, gameInfo, integer.intValue());
         } }
         this.clear();

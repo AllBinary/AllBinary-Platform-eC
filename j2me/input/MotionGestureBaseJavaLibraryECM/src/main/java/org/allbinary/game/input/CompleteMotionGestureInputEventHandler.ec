@@ -75,7 +75,7 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 CompleteMotionGestureInputEventListener completeMotionGestureInputEventListener;
-                completeMotionGestureInputEventListener = ((CompleteMotionGestureInputEventListener)(this.list.objectArray[index]));
+                completeMotionGestureInputEventListener = ((CompleteMotionGestureInputEventListener)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 completeMotionGestureInputEventListener.onCompleteMotionGestureInputEvent(((CompleteMotionGestureInputEvent)(eventObject)));
                 JR_pop(&jtry1);
                 } else {

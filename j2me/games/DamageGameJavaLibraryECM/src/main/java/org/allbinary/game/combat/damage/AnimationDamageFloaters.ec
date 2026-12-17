@@ -54,8 +54,8 @@ public:
       {
         this.animationInterfaceArray = animationInterfaceArray;
         { int index; for (index = JR_len(this.animationInterfaceArray) - 1; index >= 0; index--) {
-            jtemp2 = this.animationInterfaceArray[index];
-            jtemp1 = this.animationInterfaceArray[index];
+            jtemp2 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
+            jtemp1 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp1.setFrame(jtemp2.getSize() - 1);
         } }
         this.layerInterface = layerInterface;
@@ -70,7 +70,7 @@ public:
       IndexedAnimation jtemp3;
         int i;
         i = this.circularIndexUtil.getIndex();
-        jtemp3 = this.animationInterfaceArray[i];
+        jtemp3 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), i)];
         jtemp3.setFrame(0);
         this.circularIndexUtil.next();
    }
@@ -89,7 +89,7 @@ public:
             y = viewPosition.getY();
             { int index; for (index = 0; index < JR_len(this.animationInterfaceArray); index++) {
                 IndexedAnimation animationInterface;
-                animationInterface = this.animationInterfaceArray[index];
+                animationInterface = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
                 if (animationInterface.getFrame() < animationInterface.getAnimationSize() - 1) {
                     int delta;
                     delta = animationInterface.getFrame() * 20;

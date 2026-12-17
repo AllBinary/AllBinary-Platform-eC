@@ -73,7 +73,7 @@ public:
         geographicMapCellTypeFactory = GeographicMapCellTypeFactory_getInstance();
         geographicMapCellTypeArray = (void *)(geographicMapCellTypeFactory.getGeographicMapCellTypeArray());
         type = 0;
-        if (geographicMapCellTypeArray[type] == null) {
+        if (geographicMapCellTypeArray[JR_index((void *)(geographicMapCellTypeArray), type)] == null) {
             jtemp1 = CommonStrings_getInstance();
             (RaceTrackGeographicMapCellType { }).jinit_RaceTrackGeographicMapCellType_4(jtemp1.UNKNOWN, type, 999, 0);
         } else {
@@ -92,7 +92,7 @@ public:
         key = null;
         basicPlatormGeographicMapCellType = null;
         { int index; for (index = 0; index < size; index++) {
-            key = ((JString)(keyArray[index]));
+            key = ((JString)(keyArray[JR_index((void *)(keyArray), index)]));
             idsWithTypeList = ((BasicArrayList)(tileTypeToTileIdsMap.get_(key)));
             if (JR_equals(key, basicTopViewGeographicMapStrings.WALL)) {
                 basicPlatormGeographicMapCellType = (BasicTopViewGeographicMapCellType { }).jinit_BasicTopViewGeographicMapCellType_3(basicTopViewGeographicMapStrings.WALL, idsWithTypeList, 1000);
@@ -125,12 +125,12 @@ public:
         this.STAIRS_DOWN_CELL_TYPE = STAIRS_DOWN_CELL_TYPE;
         this.OTHER_CELL_TYPE = OTHER_CELL_TYPE;
         type = this.maxTileId - 1;
-        if (geographicMapCellTypeArray[type] == null) {
+        if (geographicMapCellTypeArray[JR_index((void *)(geographicMapCellTypeArray), type)] == null) {
             (RaceTrackGeographicMapCellType { }).jinit_RaceTrackGeographicMapCellType_4(commonStrings.START, type, 1, 0);
         } else {
         }
         type = this.maxTileId - 2;
-        if (geographicMapCellTypeArray[type] == null) {
+        if (geographicMapCellTypeArray[JR_index((void *)(geographicMapCellTypeArray), type)] == null) {
             (RaceTrackGeographicMapCellType { }).jinit_RaceTrackGeographicMapCellType_4(commonStrings.START, type, 1, 0);
         } else {
         }

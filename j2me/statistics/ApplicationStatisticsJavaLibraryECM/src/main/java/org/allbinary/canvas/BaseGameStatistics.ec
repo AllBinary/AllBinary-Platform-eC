@@ -121,33 +121,33 @@ public:
             int refreshesPerSec;
             framesPerSec = ((int) (this.totalFrames / totalTime));
             if (framesPerSec < 10) {
-                this.CHAR_ARRAY[1][0] = this.SPACE_CHAR;
-                this.CHAR_ARRAY[1][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec];
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 1)][0] = this.SPACE_CHAR;
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 1)][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[JR_index((void *)(this.primitiveLongSingleton.NUMBER_CHAR_ARRAY), framesPerSec)];
             } else if (framesPerSec < 100) {
                 int tens;
                 int removeTens;
                 tens = framesPerSec / 10;
                 removeTens = tens * 10;
-                this.CHAR_ARRAY[1][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[tens];
-                this.CHAR_ARRAY[1][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec - removeTens];
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 1)][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[JR_index((void *)(this.primitiveLongSingleton.NUMBER_CHAR_ARRAY), tens)];
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 1)][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[JR_index((void *)(this.primitiveLongSingleton.NUMBER_CHAR_ARRAY), framesPerSec - removeTens)];
             } else {
-                this.CHAR_ARRAY[1][0] = this.PLUS_CHAR;
-                this.CHAR_ARRAY[1][1] = this.PLUS_CHAR;
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 1)][0] = this.PLUS_CHAR;
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 1)][1] = this.PLUS_CHAR;
             }
             refreshesPerSec = ((int) (this.totalRefreshes / totalTime));
             if (refreshesPerSec < 10) {
-                this.CHAR_ARRAY[3][0] = this.X_CHAR;
-                this.CHAR_ARRAY[3][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec];
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 3)][0] = this.X_CHAR;
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 3)][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[JR_index((void *)(this.primitiveLongSingleton.NUMBER_CHAR_ARRAY), refreshesPerSec)];
             } else if (refreshesPerSec < 100) {
                 int tens;
                 int removeTens;
                 tens = refreshesPerSec / 10;
                 removeTens = tens * 10;
-                this.CHAR_ARRAY[3][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec / 10];
-                this.CHAR_ARRAY[3][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec - removeTens];
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 3)][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[JR_index((void *)(this.primitiveLongSingleton.NUMBER_CHAR_ARRAY), refreshesPerSec / 10)];
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 3)][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[JR_index((void *)(this.primitiveLongSingleton.NUMBER_CHAR_ARRAY), refreshesPerSec - removeTens)];
             } else {
-                this.CHAR_ARRAY[3][0] = this.PLUS_CHAR;
-                this.CHAR_ARRAY[3][1] = this.PLUS_CHAR;
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 3)][0] = this.PLUS_CHAR;
+                this.CHAR_ARRAY[JR_index((void *)(this.CHAR_ARRAY), 3)][1] = this.PLUS_CHAR;
             }
         }
         return this.CHAR_ARRAY;
@@ -158,19 +158,19 @@ public:
         totalTime = this.timeDelayHelper.getElapsed(this.gameTickTimeDelayHelper.startTime);
         totalTime = (totalTime / 10000LL);
         if (totalTime > 0LL) {
-            this.STRING_ARRAY[1] = JR_ofLong(totalTime);
-            this.STRING_ARRAY[3] = JR_ofLong(this.totalFrames);
-            this.STRING_ARRAY[5] = JR_ofLong(this.totalFrames / totalTime);
-            this.STRING_ARRAY[7] = JR_ofLong(this.totalRefreshes);
-            this.STRING_ARRAY[9] = JR_ofLong(this.totalRefreshes / totalTime);
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 1)] = JR_ofLong(totalTime);
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 3)] = JR_ofLong(this.totalFrames);
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 5)] = JR_ofLong(this.totalFrames / totalTime);
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 7)] = JR_ofLong(this.totalRefreshes);
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 9)] = JR_ofLong(this.totalRefreshes / totalTime);
         } else {
             JString string;
             string = this.EMPTY_STRING;
-            this.STRING_ARRAY[1] = string;
-            this.STRING_ARRAY[3] = string;
-            this.STRING_ARRAY[5] = string;
-            this.STRING_ARRAY[7] = string;
-            this.STRING_ARRAY[9] = string;
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 1)] = string;
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 3)] = string;
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 5)] = string;
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 7)] = string;
+            this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 9)] = string;
         }
         return this.STRING_ARRAY;
    }
@@ -179,16 +179,16 @@ public:
       CommonSeps jtemp3;
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-        stringBuffer.append(this.STRING_ARRAY[0]);
+        stringBuffer.append(this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 0)]);
         stringBuffer.appendlong(totalTime);
-        stringBuffer.append(this.STRING_ARRAY[2]);
+        stringBuffer.append(this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 2)]);
         stringBuffer.appendlong(this.totalFrames);
-        stringBuffer.append(this.STRING_ARRAY[4]);
+        stringBuffer.append(this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 4)]);
         stringBuffer.appendlong(this.totalFrames / totalTime);
         if (this.totalRefreshes > 0LL) {
-            stringBuffer.append(this.STRING_ARRAY[6]);
+            stringBuffer.append(this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 6)]);
             stringBuffer.appendlong(this.totalRefreshes);
-            stringBuffer.append(this.STRING_ARRAY[8]);
+            stringBuffer.append(this.STRING_ARRAY[JR_index((void *)(this.STRING_ARRAY), 8)]);
             stringBuffer.appendlong(this.totalRefreshes / totalTime);
             jtemp3 = CommonSeps_getInstance();
             stringBuffer.append(jtemp3.NEW_LINE);

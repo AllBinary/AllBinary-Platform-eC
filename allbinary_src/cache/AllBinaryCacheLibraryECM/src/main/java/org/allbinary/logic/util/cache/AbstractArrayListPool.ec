@@ -69,7 +69,7 @@ public:
    virtual void addArray(JObject * cacheableInterfaces)
    {
         { int index; for (index = 0; index < JR_len(cacheableInterfaces); index++) {
-            this.buffers.add(cacheableInterfaces[index]);
+            this.buffers.add(cacheableInterfaces[JR_index((void *)(cacheableInterfaces), index)]);
         } }
    }
 };

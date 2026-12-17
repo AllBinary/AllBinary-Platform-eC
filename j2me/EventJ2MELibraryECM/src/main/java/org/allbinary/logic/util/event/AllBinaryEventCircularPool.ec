@@ -43,7 +43,7 @@ public:
         this.circularIndexUtil.setIndex(0);
         size = this.circularIndexUtil.getSize();
         { int index; for (index = 0; index < size; index++) {
-            this.OBJECT_ARRAY[index] = ((AllBinaryEventObject)((void * (*)(void *))JR_method(allBinaryEventObjectFactoryInterface, "getInstance"))(allBinaryEventObjectFactoryInterface));
+            this.OBJECT_ARRAY[JR_index((void *)(this.OBJECT_ARRAY), index)] = ((AllBinaryEventObject)((void * (*)(void *))JR_method(allBinaryEventObjectFactoryInterface, "getInstance"))(allBinaryEventObjectFactoryInterface));
         } }
    }
 };

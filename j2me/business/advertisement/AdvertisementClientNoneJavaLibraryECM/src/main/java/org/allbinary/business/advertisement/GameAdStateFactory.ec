@@ -27,7 +27,7 @@ public:
    void jfields_GameAdStateFactory()
    {
     this.gameAdStateArray = ((GameAdState *) JR_arrayOfRef(1, (GameAdState { }).jinit_GameAdState_1((AppNameLicensingAdConfiguration { }).jinit_AppNameLicensingAdConfiguration_0())));
-    this.gameAdState = this.gameAdStateArray[0];
+    this.gameAdState = this.gameAdStateArray[JR_index((void *)(this.gameAdStateArray), 0)];
    }
 
    GameAdStateFactory jinit_GameAdStateFactory_0()
@@ -42,8 +42,8 @@ public:
    }
    virtual GameAdStateBase getInstanceForApp(SoftwareInformation softwareInformation)
    {
-        this.gameAdState = this.gameAdStateArray[0];
-        return this.gameAdStateArray[0];
+        this.gameAdState = this.gameAdStateArray[JR_index((void *)(this.gameAdStateArray), 0)];
+        return this.gameAdStateArray[JR_index((void *)(this.gameAdStateArray), 0)];
    }
    virtual bool isEnabled()
    {

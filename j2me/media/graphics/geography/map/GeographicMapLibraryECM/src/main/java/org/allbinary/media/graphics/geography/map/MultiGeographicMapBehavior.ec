@@ -43,9 +43,9 @@ public:
         cellType = (GeographicMapCellType_jclinit(), GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE);
         
         { int index; for (index = size; --index >= 0; ) {
-            jtemp1 = geographicMapInterfaceArray[index];
+            jtemp1 = geographicMapInterfaceArray[JR_index((void *)(geographicMapInterfaceArray), index)];
             cellType = jtemp1.getCellTypeAt(geographicMapCellPosition);
-            geographicMapCellTypeArray[index] = cellType;
+            geographicMapCellTypeArray[JR_index((void *)(geographicMapCellTypeArray), index)] = cellType;
         } }
         return geographicMapCellTypeArray;
    }

@@ -258,7 +258,7 @@ public:
             }
             maxTextureSizeArray = ((int *) JR_newArray(sizeof(int), 1));
             ((void (*)(void *, int, void *, int))JR_method(gl, "glGetIntegerv_3"))(gl, (GL10_jclinit(), GL10_GL_MAX_TEXTURE_SIZE), (void *)(maxTextureSizeArray), 0);
-            this.maxTextureSize = maxTextureSizeArray[0];
+            this.maxTextureSize = maxTextureSizeArray[JR_index((void *)(maxTextureSizeArray), 0)];
             this.initialized = 1;
             JR_pop(&jtry1);
             } else {
@@ -374,7 +374,7 @@ public:
             size = list.size();
             { int index; for (index = 0; index < size; index++) {
                 stringBuffer.append(commonSeps.NEW_LINE);
-                stringBuffer.append(this.stringUtil.toString1(list.objectArray[index]));
+                stringBuffer.append(this.stringUtil.toString1(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             } }
             JR_pop(&jtry3);
             } else {

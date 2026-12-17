@@ -49,7 +49,7 @@ public:
         if (pathFindingNodeCostInfo == null) {
             pathFindingNodeCostInfo = (PathFindingNodeCostInfo { }).jinit_PathFindingNodeCostInfo_2(costFromStart, costToEnd);
             pathFindingNodeCostInfo.setCalculatedTotalCost();
-            this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo;
+            this.pathFindingNodeCostInfoAdjacencyList[JR_index((void *)(this.pathFindingNodeCostInfoAdjacencyList), geographicMapCellPosition.getId())][goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo;
         } else {
             pathFindingNodeCostInfo.setCostFromStart(costFromStart);
             pathFindingNodeCostInfo.setCostToEnd(costToEnd);
@@ -59,7 +59,7 @@ public:
    }
    virtual PathFindingNodeCostInfo getInstance2(GeographicMapCellPosition goingToFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition)
    {
-        return this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToFromGeographicMapCellPosition.getId()];
+        return this.pathFindingNodeCostInfoAdjacencyList[JR_index((void *)(this.pathFindingNodeCostInfoAdjacencyList), geographicMapCellPosition.getId())][goingToFromGeographicMapCellPosition.getId()];
    }
    virtual int64 getTotalCost(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition)
    {

@@ -71,7 +71,7 @@ public:
             jtemp3 = jtemp4.SCALE.getValue();
             scale = jtemp3.intValue();
             if (scale > 1 && scale - 1 < JR_len(SIZE)) {
-                this.append(ROOT, SIZE[scale - 1]);
+                this.append(ROOT, SIZE[JR_index((void *)(SIZE), scale - 1)]);
             } else {
                 jtemp7 = (StringMaker { }).jinit_StringMaker_0();
                 jtemp6 = jtemp7.append(JR_lit("Invalid Value: "));

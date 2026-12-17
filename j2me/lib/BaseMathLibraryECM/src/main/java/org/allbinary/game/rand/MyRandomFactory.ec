@@ -85,9 +85,9 @@ public:
         { int index; for (index = 0; index < shuffleTotal; index++) {
             randomIndex = this.getAbsoluteNextIntAllowZero(size);
             randomIndex2 = this.getAbsoluteNextIntAllowZero(size);
-            value = intArray[randomIndex];
-            intArray[randomIndex] = intArray[randomIndex2];
-            intArray[randomIndex2] = value;
+            value = intArray[JR_index((void *)(intArray), randomIndex)];
+            intArray[JR_index((void *)(intArray), randomIndex)] = intArray[JR_index((void *)(intArray), randomIndex2)];
+            intArray[JR_index((void *)(intArray), randomIndex2)] = value;
         } }
    }
    virtual void shuffle2(int * intArray, int * intArray2)
@@ -109,12 +109,12 @@ public:
         { int index; for (index = 0; index < shuffleTotal; index++) {
             randomIndex = this.getAbsoluteNextIntAllowZero(size);
             randomIndex2 = this.getAbsoluteNextIntAllowZero(size);
-            value = intArray[randomIndex];
-            value2 = intArray2[randomIndex];
-            intArray[randomIndex] = intArray[randomIndex2];
-            intArray[randomIndex2] = value;
-            intArray2[randomIndex] = intArray2[randomIndex2];
-            intArray2[randomIndex2] = value2;
+            value = intArray[JR_index((void *)(intArray), randomIndex)];
+            value2 = intArray2[JR_index((void *)(intArray2), randomIndex)];
+            intArray[JR_index((void *)(intArray), randomIndex)] = intArray[JR_index((void *)(intArray), randomIndex2)];
+            intArray[JR_index((void *)(intArray), randomIndex2)] = value;
+            intArray2[JR_index((void *)(intArray2), randomIndex)] = intArray2[JR_index((void *)(intArray2), randomIndex2)];
+            intArray2[JR_index((void *)(intArray2), randomIndex2)] = value2;
         } }
    }
 };
@@ -162,18 +162,18 @@ void MyRandomFactory_main_(JString * args)
         intArray2 = ((int *) JR_newArray(sizeof(int), 52));
         size = JR_len(intArray);
         { int index; for (index = 0; index < size; index++) {
-            intArray[index] = index;
-            intArray2[index] = index;
+            intArray[JR_index((void *)(intArray), index)] = index;
+            intArray2[JR_index((void *)(intArray2), index)] = index;
         } }
         randomFactory.shuffle2((void *)(intArray), (void *)(intArray2));
         { int index; for (index = 0; index < size; index++) {
-            jtemp2 = stringBuilder.appendint(intArray[index]);
+            jtemp2 = stringBuilder.appendint(intArray[JR_index((void *)(intArray), index)]);
             jtemp2.append(commonSeps.COMMA);
         } }
         JR_println(JR_ofString(stringBuilder.toString()));
         stringBuilder.delete_(0, stringBuilder.length());
         { int index; for (index = 0; index < size; index++) {
-            jtemp3 = stringBuilder.appendint(intArray2[index]);
+            jtemp3 = stringBuilder.appendint(intArray2[JR_index((void *)(intArray2), index)]);
             jtemp3.append(commonSeps.COMMA);
         } }
         JR_println(JR_ofString(stringBuilder.toString()));
@@ -181,7 +181,7 @@ void MyRandomFactory_main_(JString * args)
         { int index; for (index = 0; index < size; index++) {
             found = 0;
             { int index2; for (index2 = 0; index2 < size; index2++) {
-                if (intArray[index2] == index) {
+                if (intArray[JR_index((void *)(intArray), index2)] == index) {
                     found = 1;
                 }
             } }

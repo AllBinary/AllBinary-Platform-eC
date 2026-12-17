@@ -53,7 +53,7 @@ public:
         eventListenerInterface = (NullEventListener_jclinit(), NullEventListener_NULL_EVENT_LISTENER);
         list = this.eventListenerInterfaceList;
         if (list.size() > 0) {
-            eventListenerInterface = ((JObject)(list.objectArray[0]));
+            eventListenerInterface = ((JObject)(list.objectArray[JR_index((void *)(list.objectArray), 0)]));
         }
         BasicEventHandler::removeAllListeners();
         if (eventListenerInterface != (NullEventListener_jclinit(), NullEventListener_NULL_EVENT_LISTENER)) {

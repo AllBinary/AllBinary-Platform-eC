@@ -95,7 +95,7 @@ public:
         textItemArray = ((ABCustomItem *) JR_newArray(sizeof(ABCustomItem), this.list.size()));
         size2 = JR_len(textItemArray);
         { int index; for (index = 0; index < size2; index++) {
-            textItemArray[index] = ((ABCustomItem)(this.list.objectArray[index]));
+            textItemArray[JR_index((void *)(textItemArray), index)] = ((ABCustomItem)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
         } }
         return textItemArray;
    }

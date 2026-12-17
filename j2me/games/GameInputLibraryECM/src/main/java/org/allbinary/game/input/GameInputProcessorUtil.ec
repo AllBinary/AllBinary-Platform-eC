@@ -53,9 +53,9 @@ void GameInputProcessorUtil_init(GameInputProcessor * inputProcessorArray)
         total = jtemp1.MAX;
         { int index; for (index = 0; index < total; index++) {
             GameInputProcessor inputProcessorCanBeNull;
-            inputProcessorCanBeNull = inputProcessorArray[index];
+            inputProcessorCanBeNull = inputProcessorArray[JR_index((void *)(inputProcessorArray), index)];
             if (inputProcessorCanBeNull == null) {
-                inputProcessorArray[index] = noInputProcessor;
+                inputProcessorArray[JR_index((void *)(inputProcessorArray), index)] = noInputProcessor;
             }
         } }
 }

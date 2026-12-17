@@ -101,7 +101,7 @@ public:
             
             { int rowIndex; for (rowIndex = JR_len(this.paths); --rowIndex >= 0; ) {
                 BasicArrayList pathsList;
-                pathsList = this.paths[columnIndex][rowIndex];
+                pathsList = this.paths[JR_index((void *)(this.paths), columnIndex)][rowIndex];
                 if (pathsList != this.basicArrayListUtil.getImmutableInstance()) {
                     jtemp1 = BasicGeographicMapExtractedPathsCacheFactory_getInstance();
                     jtemp1.release(pathsList);
@@ -111,15 +111,15 @@ public:
    }
    virtual BasicArrayList getPathsListFromCacheOnly(GeographicMapCellPosition geographicMapCellPosition)
    {
-        return this.paths[geographicMapCellPosition.getColumn()][geographicMapCellPosition.getRow()];
+        return this.paths[JR_index((void *)(this.paths), geographicMapCellPosition.getColumn())][geographicMapCellPosition.getRow()];
    }
    virtual BasicArrayList getPathsListRunnable(GeographicMapCellPosition geographicMapCellPosition)
    {
         BasicArrayList pathsList;
-        pathsList = this.paths[geographicMapCellPosition.getColumn()][geographicMapCellPosition.getRow()];
+        pathsList = this.paths[JR_index((void *)(this.paths), geographicMapCellPosition.getColumn())][geographicMapCellPosition.getRow()];
         if (pathsList == this.basicArrayListUtil.getImmutableInstance()) {
             pathsList = this.createPaths(geographicMapCellPosition);
-            this.paths[geographicMapCellPosition.getColumn()][geographicMapCellPosition.getRow()] = pathsList;
+            this.paths[JR_index((void *)(this.paths), geographicMapCellPosition.getColumn())][geographicMapCellPosition.getRow()] = pathsList;
         }
         return pathsList;
    }
@@ -171,8 +171,8 @@ public:
         customMapGenerator = ((CustomMapGenerator)(raceTrackGeographicMap.getCustomMapGenerator()));
         customMapGenerator.copyMapIntoCustomMap();
         customMapArray = (void *)(customMapGenerator.getCustomMapArray());
-        customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
-        customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
+        customMapArray[JR_index((void *)(customMapArray), startGeographicMapCellPosition.getRow())][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
+        customMapArray[JR_index((void *)(customMapArray), endGeographicMapCellPosition.getRow())][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
         jtemp4 = PathFindingInfoFactory_getInstance();
         pathFindingInfo = jtemp4.getInstancePathFindingInfo(raceTrackGeographicMap, (void *)(customMapArray));
         jtemp5 = PathGenerator_getInstance();
@@ -198,7 +198,7 @@ public:
         { int columnIndex; for (columnIndex = JR_len(this.paths); --columnIndex >= 0; ) {
             
             { int rowIndex; for (rowIndex = JR_len(this.paths); --rowIndex >= 0; ) {
-                this.paths[columnIndex][rowIndex] = this.basicArrayListUtil.getImmutableInstance();
+                this.paths[JR_index((void *)(this.paths), columnIndex)][rowIndex] = this.basicArrayListUtil.getImmutableInstance();
             } }
         } }
    }

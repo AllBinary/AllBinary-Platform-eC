@@ -86,7 +86,7 @@ public:
         basicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
         node = null;
         sizeX = JR_len(this.costArray);
-        sizeY = JR_len(this.costArray[0]);
+        sizeY = JR_len(this.costArray[JR_index((void *)(this.costArray), 0)]);
         { int column; for (column = 0; column < sizeX; column++) {
             { int row; for (row = 0; row < sizeY; row++) {
                 GeographicMapCellType geographicMapCellType;
@@ -95,7 +95,7 @@ public:
                 raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType)(geographicMapCellType));
                 jtemp2 = NullUtil_getInstance();
                 node = (PathFindingNodeCost { }).jinit_PathFindingNodeCost_3(jtemp2.NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt(column, row), (PathFindingNodeCostInfo { }).jinit_PathFindingNodeCostInfo_2(((int64) raceTrackGeographicMapCellType.getTravelCost()), ((int64) (-1))));
-                this.costArray[column][row] = node;
+                this.costArray[JR_index((void *)(this.costArray), column)][row] = node;
             } }
         } }
    }
@@ -181,21 +181,21 @@ public:
         targetColumn = target.getColumn();
         targetRow = target.getRow();
         sizeX = JR_len(this.costArray);
-        sizeY = JR_len(this.costArray[0]);
+        sizeY = JR_len(this.costArray[JR_index((void *)(this.costArray), 0)]);
         { int column; for (column = 0; column < sizeX; column++) {
             { int row; for (row = 0; row < sizeY; row++) {
                 discoveryCalculation = ((int64) this.mathUtil.abs(column - targetColumn)) + ((int64) this.mathUtil.abs(row - targetRow));
-                node = this.costArray[column][row];
+                node = this.costArray[JR_index((void *)(this.costArray), column)][row];
                 node.pathFindingNodeCostInfoP.totalCostP = 0LL;
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation;
             } }
         } }
-        startNode = this.costArray[start.getColumn()][start.getRow()];
+        startNode = this.costArray[JR_index((void *)(this.costArray), start.getColumn())][start.getRow()];
         this.openPriorityQueue.add(startNode);
         geographicMapInterface = ((BasicGeographicMap)(this.geographicMapInterface));
         basicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        targetNode = this.costArray[target.getColumn()][target.getRow()];
+        targetNode = this.costArray[JR_index((void *)(this.costArray), target.getColumn())][target.getRow()];
         current = null;
         do {
             PathFindingNodeCost neighbor;
@@ -212,7 +212,7 @@ public:
             { int column; for (column = current.geographicMapCellPosition.getColumn() - 1; column < current.geographicMapCellPosition.getColumn() + 2; column++) {
                 { int row; for (row = current.geographicMapCellPosition.getRow() - 1; row < current.geographicMapCellPosition.getRow() + 2; row++) {
                     if (column > 0 && row > 0 && column < allBinaryTiledLayer.getColumns() && row < allBinaryTiledLayer.getRows() && geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row))) {
-                        neighbor = this.costArray[column][row];
+                        neighbor = this.costArray[JR_index((void *)(this.costArray), column)][row];
                         if (this.closedSet.contains(neighbor)) {
                             continue;
                         }
@@ -249,16 +249,16 @@ public:
         targetColumn = target.getColumn();
         targetRow = target.getRow();
         sizeX = JR_len(this.costArray);
-        sizeY = JR_len(this.costArray[0]);
+        sizeY = JR_len(this.costArray[JR_index((void *)(this.costArray), 0)]);
         { int column; for (column = 0; column < sizeX; column++) {
             { int row; for (row = 0; row < sizeY; row++) {
                 discoveryCalculation = ((int64) this.mathUtil.abs(column - targetColumn)) + ((int64) this.mathUtil.abs(row - targetRow));
-                node = this.costArray[column][row];
+                node = this.costArray[JR_index((void *)(this.costArray), column)][row];
                 node.pathFindingNodeCostInfoP.totalCostP = 0LL;
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation;
             } }
         } }
-        startNode = this.costArray[start.getColumn()][start.getRow()];
+        startNode = this.costArray[JR_index((void *)(this.costArray), start.getColumn())][start.getRow()];
         this.openPriorityQueue.add(startNode);
         multipassState.step++;
    }
@@ -273,7 +273,7 @@ public:
         geographicMapInterface = ((BasicGeographicMap)(this.geographicMapInterface));
         basicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        targetNode = this.costArray[target.getColumn()][target.getRow()];
+        targetNode = this.costArray[JR_index((void *)(this.costArray), target.getColumn())][target.getRow()];
         current = null;
         total = 0;
         do {
@@ -291,7 +291,7 @@ public:
             { int column; for (column = current.geographicMapCellPosition.getColumn() - 1; column < current.geographicMapCellPosition.getColumn() + 2; column++) {
                 { int row; for (row = current.geographicMapCellPosition.getRow() - 1; row < current.geographicMapCellPosition.getRow() + 2; row++) {
                     if (column > 0 && row > 0 && column < allBinaryTiledLayer.getColumns() && row < allBinaryTiledLayer.getRows() && geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row))) {
-                        neighbor = this.costArray[column][row];
+                        neighbor = this.costArray[JR_index((void *)(this.costArray), column)][row];
                         if (this.closedSet.contains(neighbor)) {
                             continue;
                         }

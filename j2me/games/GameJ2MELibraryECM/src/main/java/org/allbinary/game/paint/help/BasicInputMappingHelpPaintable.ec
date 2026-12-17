@@ -83,7 +83,7 @@ public:
         gameKey = null;
         list = null;
         { int index; for (index = 0; index < size; index++) {
-            gameInputMapping = this.gameInputMappingArray[index];
+            gameInputMapping = this.gameInputMappingArray[JR_index((void *)(this.gameInputMappingArray), index)];
             gameKey = gameInputMapping.getGameKey();
             jtemp4 = gameKeyMapping.getInputMapping();
             list = jtemp4.getMappedInput(gameKey);
@@ -91,7 +91,7 @@ public:
             jtemp7 = stringMaker.append(gameInputMapping.getName());
             jtemp6 = jtemp7.append(EQUAL);
             jtemp5 = jtemp6.append(this.get_(list));
-            keyInfo[index] = jtemp5.toString();
+            keyInfo[JR_index((void *)(keyInfo), index)] = jtemp5.toString();
         } }
         HelpPaintable::setInputInfoP((void *)(keyInfo));
    }
@@ -109,7 +109,7 @@ public:
         key = null;
         size = keyList.size();
         { int index; for (index = 0; index < size; index++) {
-            key = ((Input)(keyList.objectArray[index]));
+            key = ((Input)(keyList.objectArray[JR_index((void *)(keyList.objectArray), index)]));
             stringBuffer.append(key.getName());
             if (index + 1 < keyList.size()) {
                 if (keyList.size() == 2) {

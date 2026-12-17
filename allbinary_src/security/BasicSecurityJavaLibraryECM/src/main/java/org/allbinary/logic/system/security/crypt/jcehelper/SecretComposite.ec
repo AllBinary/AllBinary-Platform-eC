@@ -64,7 +64,7 @@ public:
    {
         { int index; for (index = 0; index < JR_len(this.key); index++) {
             char value;
-            value = this.key[index];
+            value = this.key[JR_index((void *)(this.key), index)];
             if (((int) value) < 8 && ((int) value) > 0) {
                 array = (void *)(this.byteUtil.xorByte((void *)(array), ((int) value)));
             }

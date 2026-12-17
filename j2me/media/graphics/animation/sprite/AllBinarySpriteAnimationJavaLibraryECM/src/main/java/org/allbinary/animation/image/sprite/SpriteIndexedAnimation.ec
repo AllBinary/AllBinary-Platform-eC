@@ -76,7 +76,7 @@ public:
    virtual void setBasicColorP(BasicColor basicColor)
    {
         { int index; for (index = 0; index < JR_len(this.basicColorArray); index++) {
-            if (basicColor == this.basicColorArray[index]) {
+            if (basicColor == this.basicColorArray[JR_index((void *)(this.basicColorArray), index)]) {
                 this.setFrame(index);
                 break;
             }
@@ -86,7 +86,7 @@ public:
    {
       BasicColorFactory jtemp7;
         if (JR_len(this.basicColorArray) < this.getFrame()) {
-            return this.basicColorArray[this.getFrame()];
+            return this.basicColorArray[JR_index((void *)(this.basicColorArray), this.getFrame())];
         } else {
             jtemp7 = BasicColorFactory_getInstance();
             return jtemp7.WHITE;

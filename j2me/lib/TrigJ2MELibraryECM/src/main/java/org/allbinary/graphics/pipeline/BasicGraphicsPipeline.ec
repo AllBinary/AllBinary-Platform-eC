@@ -65,7 +65,7 @@ public:
         pointFactory = PointFactory_getInstance();
         secondPoint = null;
         { int index; for (index = 0; index < size; index++) {
-            secondPoint = ((GPoint)(this.pointBasicArrayList.objectArray[index]));
+            secondPoint = ((GPoint)(this.pointBasicArrayList.objectArray[JR_index((void *)(this.pointBasicArrayList.objectArray), index)]));
             if (secondPoint.getX() != 1000) {
                 newBasicArrayList.add(pointFactory.createXY(secondPoint.getX() + x, secondPoint.getY() + y));
             } else {
@@ -101,7 +101,7 @@ public:
         sin = 0;
         cos = 0;
         { int index; for (index = 0; index < size; index++) {
-            secondPoint = ((GPoint)(this.pointBasicArrayList.objectArray[index]));
+            secondPoint = ((GPoint)(this.pointBasicArrayList.objectArray[JR_index((void *)(this.pointBasicArrayList.objectArray), index)]));
             if (secondPoint.getX() != 1000) {
                 sin = this.noDecimalTrigTable.sin(angle);
                 cos = this.noDecimalTrigTable.cos(angle);
@@ -133,7 +133,7 @@ public:
         point = null;
         size = this.pointBasicArrayList.size();
         { int index; for (index = 0; index < size; index++) {
-            secondPoint = ((GPoint)(this.pointBasicArrayList.objectArray[index]));
+            secondPoint = ((GPoint)(this.pointBasicArrayList.objectArray[JR_index((void *)(this.pointBasicArrayList.objectArray), index)]));
             if (secondPoint.getX() != 1000) {
                 newX = 0;
                 if (secondPoint.getX() > halfWidth) {

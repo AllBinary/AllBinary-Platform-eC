@@ -128,7 +128,7 @@ public:
         char value;
         value = 0;
         { int index; for (index = 0; index < JR_len(this.key); index++) {
-            value = this.key[index];
+            value = this.key[JR_index((void *)(this.key), index)];
             array = (void *)(this.byteUtil.xor((void *)(array), value));
         } }
         return array;

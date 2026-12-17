@@ -63,7 +63,7 @@ public:
         this.logUtil.putF(jtemp1.toString(), this, JR_lit("updateAll"));
         { int index; for (index = this.eventList.size() - 1; index >= 0; index--) {
             GameKeyCompleteMotionGestureInputEvent gameKeyCompleteMotionGestureInputEvent;
-            gameKeyCompleteMotionGestureInputEvent = ((GameKeyCompleteMotionGestureInputEvent)(this.eventList.objectArray[index]));
+            gameKeyCompleteMotionGestureInputEvent = ((GameKeyCompleteMotionGestureInputEvent)(this.eventList.objectArray[JR_index((void *)(this.eventList.objectArray), index)]));
             gameKeyCompleteMotionGestureInputEvent.update();
         } }
    }

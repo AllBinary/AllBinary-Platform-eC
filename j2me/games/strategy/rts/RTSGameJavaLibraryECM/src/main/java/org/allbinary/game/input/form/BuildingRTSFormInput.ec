@@ -206,17 +206,17 @@ public:
                 raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory)(geographicMapInterface.getGeographicMapCellTypeFactory()));
                 if (!raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)) {
                     RTSLayer rtsLayer;
-                    if (this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
-                        this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance3(layerManager, item, geographicMapCellPosition);
+                    if (this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] == CollidableDestroyableDamageableLayer_getNullInstance()) {
+                        this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] = this.getInstance3(layerManager, item, geographicMapCellPosition);
                     } else {
                         RTSLayer positionedLayer;
                         GPoint cellPoint;
-                        positionedLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]));
+                        positionedLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)]));
                         cellPoint = geographicMapCellPosition.getPoint();
                         positionedLayer.setPosition(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ());
                         positionedLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface);
                     }
-                    rtsLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]));
+                    rtsLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)]));
                     this.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex);
                 } else {
                     ((void (*)(void *, void *))JR_method(rtsPlayerLayerInterface, "add"))(rtsPlayerLayerInterface, ErrorSound_getInstance());
@@ -294,7 +294,7 @@ public:
         this.logUtil.putF(stringBuffer.toString(), this, JR_lit("attemptBuild"));
         if (cost <= capital.getTotalMoney()) {
             layerInterface.construct(rtsPlayerLayerInterface);
-            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_getNullInstance();
+            this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] = CollidableDestroyableDamageableLayer_getNullInstance();
             capital.removeMoney(cost);
             this.add(rtsPlayerLayerInterface, layerManager, layerInterface);
             return true;

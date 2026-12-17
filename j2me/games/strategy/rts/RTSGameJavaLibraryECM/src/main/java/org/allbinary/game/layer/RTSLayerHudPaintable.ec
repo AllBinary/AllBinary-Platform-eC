@@ -93,7 +93,7 @@ public:
         SelectionHudPaintable::paint(graphics);
         size = JR_len(this.weaponProperties);
         { int index; for (index = 0; index < size; index++) {
-            graphics.drawString(this.weaponProperties[index], this.textX, this.y + ((index + 1) * this.fontHeight), 0);
+            graphics.drawString(this.weaponProperties[JR_index((void *)(this.weaponProperties), index)], this.textX, this.y + ((index + 1) * this.fontHeight), 0);
         } }
    }
    virtual void setRtsLayer(RTSLayer rtsLayer)

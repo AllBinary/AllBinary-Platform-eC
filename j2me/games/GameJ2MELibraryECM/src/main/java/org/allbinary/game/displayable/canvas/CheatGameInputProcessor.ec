@@ -69,7 +69,7 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 JObject anyType;
                 int key;
-                anyType = list.objectArray[index];
+                anyType = list.objectArray[JR_index((void *)(list.objectArray), index)];
                 key = GameKeyEventUtil_getKey(anyType);
                 if (key == this.gameKeyFactory.LEVEL_DOWN.getId()) {
                     ((void (*)(void *))JR_method((CheatGameInputProcessor_jclinit(), CheatGameInputProcessor_inputProcessor), "strafeLeft"))((CheatGameInputProcessor_jclinit(), CheatGameInputProcessor_inputProcessor));

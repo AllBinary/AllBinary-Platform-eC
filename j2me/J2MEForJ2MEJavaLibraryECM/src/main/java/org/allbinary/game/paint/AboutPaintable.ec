@@ -84,11 +84,11 @@ public:
         this.aboutBeginWidth = (font.stringWidth(this.ABOUT) >> 1);
         infoSize = JR_len(this.info);
         { int index; for (index = 0; index < infoSize; index++) {
-            this.infoBeginWidth[index] = (font.stringWidth(this.info[index]) >> 1);
+            this.infoBeginWidth[JR_index((void *)(this.infoBeginWidth), index)] = (font.stringWidth(this.info[JR_index((void *)(this.info), index)]) >> 1);
         } }
         size = JR_len(this.developers);
         { int index; for (index = 0; index < size; index++) {
-            this.developersBeginWidth[index] = (font.stringWidth(this.developers[index]) >> 1);
+            this.developersBeginWidth[JR_index((void *)(this.developersBeginWidth), index)] = (font.stringWidth(this.developers[JR_index((void *)(this.developers), index)]) >> 1);
         } }
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
@@ -106,11 +106,11 @@ public:
         graphics.drawString(this.ABOUT, halfWidth - this.aboutBeginWidth, 2 * this.charHeight, this.anchor);
         infoSize = JR_len(this.info);
         { int index; for (index = 0; index < infoSize; index++) {
-            graphics.drawString(this.info[index], halfWidth - this.infoBeginWidth[index], (4 + index) * this.charHeight, this.anchor);
+            graphics.drawString(this.info[JR_index((void *)(this.info), index)], halfWidth - this.infoBeginWidth[JR_index((void *)(this.infoBeginWidth), index)], (4 + index) * this.charHeight, this.anchor);
         } }
         size = JR_len(this.developers);
         { int index; for (index = 0; index < size; index++) {
-            graphics.drawString(this.developers[index], halfWidth - this.developersBeginWidth[index], (5 + infoSize + index) * this.charHeight, this.anchor);
+            graphics.drawString(this.developers[JR_index((void *)(this.developers), index)], halfWidth - this.developersBeginWidth[JR_index((void *)(this.developersBeginWidth), index)], (5 + infoSize + index) * this.charHeight, this.anchor);
         } }
    }
 };

@@ -79,7 +79,7 @@ public:
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         { int i; for (i = 0; i < JR_len(soundInterfaceArray); i++) {
             Sound soundInterface;
-            soundInterface = soundInterfaceArray[i];
+            soundInterface = soundInterfaceArray[JR_index((void *)(soundInterfaceArray), i)];
             if (soundInterface != null) {
                 indexInteger = smallIntegerSingletonFactory.getAt(i);
                 indexString = indexInteger.toString();
@@ -111,8 +111,8 @@ public:
         progressCanvas = ProgressCanvasFactory_getInstance();
         player = null;
         { int index; for (index = 0; index < JR_len(soundInterfaceArray); index++) {
-            if (soundInterfaceArray[index] != null) {
-                jtemp5 = soundInterfaceArray[index];
+            if (soundInterfaceArray[JR_index((void *)(soundInterfaceArray), index)] != null) {
+                jtemp5 = soundInterfaceArray[JR_index((void *)(soundInterfaceArray), index)];
                 player = jtemp5.getPlayerP();
                 if (player != null) {
                     ((void (*)(void *))JR_method(player, "stop"))(player);
@@ -132,8 +132,8 @@ public:
         progressCanvas = ProgressCanvasFactory_getInstance();
         player = null;
         { int index; for (index = 0; index < JR_len(soundInterfaceArray); index++) {
-            if (soundInterfaceArray[index] != null) {
-                jtemp6 = soundInterfaceArray[index];
+            if (soundInterfaceArray[JR_index((void *)(soundInterfaceArray), index)] != null) {
+                jtemp6 = soundInterfaceArray[JR_index((void *)(soundInterfaceArray), index)];
                 player = jtemp6.getPlayerP();
                 if (player != null) {
                     ((void (*)(void *))JR_method(player, "close"))(player);

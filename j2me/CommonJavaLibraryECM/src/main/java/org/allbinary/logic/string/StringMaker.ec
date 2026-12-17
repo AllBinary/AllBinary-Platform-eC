@@ -35,7 +35,7 @@ public:
       int jtemp1;
         this.ensureCapacity(this.currentLength + 1);
         jtemp1 = this.currentLength; this.currentLength++;
-        this.charArray[jtemp1] = c;
+        this.charArray[JR_index((void *)(this.charArray), jtemp1)] = c;
         return this;
    }
    virtual StringMaker appendCharArray(uint16 * charArray, int start, int end)
@@ -44,7 +44,7 @@ public:
         this.ensureCapacity(this.currentLength + (end - start));
         { int index; for (index = start; index < end; index++) {
             jtemp2 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp2] = charArray[index];
+            this.charArray[JR_index((void *)(this.charArray), jtemp2)] = charArray[JR_index((void *)(charArray), index)];
         } }
         return this;
    }
@@ -87,25 +87,25 @@ public:
         if (bool_) {
             this.ensureCapacity(this.currentLength + 4);
             jtemp8 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp8] = ((uint16) 't');
+            this.charArray[JR_index((void *)(this.charArray), jtemp8)] = ((uint16) 't');
             jtemp9 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp9] = ((uint16) 'r');
+            this.charArray[JR_index((void *)(this.charArray), jtemp9)] = ((uint16) 'r');
             jtemp10 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp10] = ((uint16) 'u');
+            this.charArray[JR_index((void *)(this.charArray), jtemp10)] = ((uint16) 'u');
             jtemp11 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp11] = ((uint16) 'e');
+            this.charArray[JR_index((void *)(this.charArray), jtemp11)] = ((uint16) 'e');
         } else {
             this.ensureCapacity(this.currentLength + 5);
             jtemp3 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp3] = ((uint16) 'f');
+            this.charArray[JR_index((void *)(this.charArray), jtemp3)] = ((uint16) 'f');
             jtemp4 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp4] = ((uint16) 'a');
+            this.charArray[JR_index((void *)(this.charArray), jtemp4)] = ((uint16) 'a');
             jtemp5 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp5] = ((uint16) 'l');
+            this.charArray[JR_index((void *)(this.charArray), jtemp5)] = ((uint16) 'l');
             jtemp6 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp6] = ((uint16) 's');
+            this.charArray[JR_index((void *)(this.charArray), jtemp6)] = ((uint16) 's');
             jtemp7 = this.currentLength; this.currentLength++;
-            this.charArray[jtemp7] = ((uint16) 'e');
+            this.charArray[JR_index((void *)(this.charArray), jtemp7)] = ((uint16) 'e');
         }
         return this;
    }

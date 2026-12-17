@@ -71,7 +71,7 @@ public:
             this.i_random = this.myRandomFactory.getAbsoluteNextInt(this.inputProbability.getMax());
             repeat = false;
             repeatLikelyhoodIntegerArray = (void *)(this.inputProbability.getRepeatLikelyhoodIntegerArray());
-            jtemp3 = repeatLikelyhoodIntegerArray[this.getLastKey()];
+            jtemp3 = repeatLikelyhoodIntegerArray[JR_index((void *)(repeatLikelyhoodIntegerArray), this.getLastKey())];
             if (this.getLastKey() != -1 && jtemp3.intValue() >= this.i_random) {
                 repeat = 1;
             }
@@ -85,11 +85,11 @@ public:
                 likelyhoodIntegerKeyArray = null;
                 { int index; for (index = 0; index < size; index++) {
                     int key;
-                    key = this.keyArray[index];
-                    likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key];
-                    if (JR_len(likelyhoodIntegerArray) >= key && likelyhoodIntegerKeyArray[0] != null) {
-                        jtemp4 = likelyhoodIntegerKeyArray[0];
-                        jtemp5 = likelyhoodIntegerKeyArray[1];
+                    key = this.keyArray[JR_index((void *)(this.keyArray), index)];
+                    likelyhoodIntegerKeyArray = likelyhoodIntegerArray[JR_index((void *)(likelyhoodIntegerArray), key)];
+                    if (JR_len(likelyhoodIntegerArray) >= key && likelyhoodIntegerKeyArray[JR_index((void *)(likelyhoodIntegerKeyArray), 0)] != null) {
+                        jtemp4 = likelyhoodIntegerKeyArray[JR_index((void *)(likelyhoodIntegerKeyArray), 0)];
+                        jtemp5 = likelyhoodIntegerKeyArray[JR_index((void *)(likelyhoodIntegerKeyArray), 1)];
                         if (this.i_random >= jtemp4.intValue() && this.i_random < jtemp5.intValue()) {
                             this.setLastKey(key);
                             break;

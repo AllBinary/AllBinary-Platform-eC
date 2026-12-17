@@ -66,7 +66,7 @@ public:
         groupList = null;
         size = this.list.size();
         { int index; for (index = size - 1; index >= 0; index--) {
-            groupList = ((BasicArrayList)(this.list.objectArray[index]));
+            groupList = ((BasicArrayList)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
             groupList.clear();
         } }
    }
@@ -74,7 +74,7 @@ public:
    {
         Group * groupInterfaceArray;
         groupInterfaceArray = (void *)(((Group *)((void * (*)(void *))JR_method(groupInterfaceCompositeInterface, "getGroupInterface"))(groupInterfaceCompositeInterface)));
-        return this.getGroupSize(groupInterfaceArray[0]);
+        return this.getGroupSize(groupInterfaceArray[JR_index((void *)(groupInterfaceArray), 0)]);
    }
    virtual int getGroupSize(Group groupInterface)
    {
@@ -91,14 +91,14 @@ public:
    BasicArrayList getListById(int groupId)
    {
         BasicArrayList groupList;
-        groupList = ((BasicArrayList)(this.list.objectArray[groupId]));
+        groupList = ((BasicArrayList)(this.list.objectArray[JR_index((void *)(this.list.objectArray), groupId)]));
         return groupList;
    }
    int getGroupSizeById(int groupId)
    {
         BasicArrayList groupList;
         int size;
-        groupList = ((BasicArrayList)(this.list.objectArray[groupId]));
+        groupList = ((BasicArrayList)(this.list.objectArray[JR_index((void *)(this.list.objectArray), groupId)]));
         size = groupList.size();
         return size;
    }
@@ -138,10 +138,10 @@ public:
         groupId = 0;
         { int index; for (index = size - 1; index >= 0; index--) {
             int size2;
-            groupInterfaceArray = ((Group *)(excludeGroupList.objectArray[index]));
+            groupInterfaceArray = ((Group *)(excludeGroupList.objectArray[JR_index((void *)(excludeGroupList.objectArray), index)]));
             size2 = JR_len(groupInterfaceArray);
             { int index2; for (index2 = 0; index2 < size2; index2++) {
-                groupInterface = groupInterfaceArray[index2];
+                groupInterface = groupInterfaceArray[JR_index((void *)(groupInterfaceArray), index2)];
                 groupId = ((int) groupInterface.getGroupId());
                 if (groupId == id) {
                     return true;
@@ -194,9 +194,9 @@ public:
         id = 0;
         groupList = null;
         { int index; for (index = 0; index < size; index++) {
-            jtemp6 = groupInterfaceArray[index];
+            jtemp6 = groupInterfaceArray[JR_index((void *)(groupInterfaceArray), index)];
             id = ((int) jtemp6.getGroupId());
-            groupList = ((BasicArrayList)(this.list.objectArray[id]));
+            groupList = ((BasicArrayList)(this.list.objectArray[JR_index((void *)(this.list.objectArray), id)]));
             if (groupList == null) {
                 jtemp9 = (StringMaker { }).jinit_StringMaker_0();
                 jtemp8 = jtemp9.append(JR_lit("id: "));
@@ -223,9 +223,9 @@ public:
         id = 0;
         groupList = null;
         { int index; for (index = 0; index < size; index++) {
-            jtemp10 = groupInterfaceArray[index];
+            jtemp10 = groupInterfaceArray[JR_index((void *)(groupInterfaceArray), index)];
             id = ((int) jtemp10.getGroupId());
-            groupList = ((BasicArrayList)(this.list.objectArray[id]));
+            groupList = ((BasicArrayList)(this.list.objectArray[JR_index((void *)(this.list.objectArray), id)]));
             groupList.remove(layerInterface);
         } }
    }
@@ -247,7 +247,7 @@ public:
         size = this.list.size();
         { int index; for (index = size - 1; index >= 0; index--) {
             BasicArrayList groupList;
-            groupList = ((BasicArrayList)(this.list.objectArray[index]));
+            groupList = ((BasicArrayList)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
             stringBuffer.append(GROUP);
             stringBuffer.appendint(index);
             stringBuffer.append(SPACE);

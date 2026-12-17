@@ -101,8 +101,8 @@ public:
         row = 0;
         column = 0;
         { int index; for (index = 0; index < 8; index++) {
-            column = layerGeographicMapCellPosition.getColumn() + this.surroundArray[index][0];
-            row = layerGeographicMapCellPosition.getRow() + this.surroundArray[index][1];
+            column = layerGeographicMapCellPosition.getColumn() + this.surroundArray[JR_index((void *)(this.surroundArray), index)][0];
+            row = layerGeographicMapCellPosition.getRow() + this.surroundArray[JR_index((void *)(this.surroundArray), index)][1];
             if (tiledLayer.isOnTileLayer(column, row)) {
                 GeographicMapCellPosition geographicMapCellPosition;
                 geographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row);

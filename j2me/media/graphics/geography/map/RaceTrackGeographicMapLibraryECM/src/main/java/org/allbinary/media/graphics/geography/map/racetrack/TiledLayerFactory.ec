@@ -37,13 +37,13 @@ public:
    {
         int * * mapArray;
         mapArray = (void *)(raceTrackData.getMapArray());
-        return (TiledLayer { }).jinit_TiledLayer_5(JR_len(mapArray[0]), JR_len(mapArray), raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight());
+        return (TiledLayer { }).jinit_TiledLayer_5(JR_len(mapArray[JR_index((void *)(mapArray), 0)]), JR_len(mapArray), raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight());
    }
    virtual TiledLayer getMiniInstance(RaceTrackData raceTrackData)
    {
         int * * mapArray;
         mapArray = (void *)(raceTrackData.getMapArray());
-        return (TiledLayer { }).jinit_TiledLayer_5(JR_len(mapArray[0]), JR_len(mapArray), raceTrackData.getMiniTileSetImage(), raceTrackData.getMiniCellWidth(), raceTrackData.getMiniCellHeight());
+        return (TiledLayer { }).jinit_TiledLayer_5(JR_len(mapArray[JR_index((void *)(mapArray), 0)]), JR_len(mapArray), raceTrackData.getMiniTileSetImage(), raceTrackData.getMiniCellWidth(), raceTrackData.getMiniCellHeight());
    }
 };
 

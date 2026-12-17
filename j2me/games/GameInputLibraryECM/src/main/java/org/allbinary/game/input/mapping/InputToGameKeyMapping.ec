@@ -66,7 +66,7 @@ public:
    void clear()
    {
         { int index; for (index = JR_len(this.platformToGameKeyMapping) - 1; index >= 0; index--) {
-            this.platformToGameKeyMapping[index] = this.gameKeyFactory.NONE;
+            this.platformToGameKeyMapping[JR_index((void *)(this.platformToGameKeyMapping), index)] = this.gameKeyFactory.NONE;
         } }
    }
    virtual void removeAll()
@@ -88,7 +88,7 @@ public:
    {
         { int index; for (index = list.size() - 1; index >= 0; index--) {
             Input mappedToInput;
-            mappedToInput = ((Input)(list.objectArray[index]));
+            mappedToInput = ((Input)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             this.add(input, mappedToInput);
         } }
    }
@@ -124,7 +124,7 @@ public:
         int id;
         id = mappedToInput.getId();
         if (id >= 0 && id < JR_len(this.platformToGameKeyMapping)) {
-            this.platformToGameKeyMapping[id] = ((GameKey)(input));
+            this.platformToGameKeyMapping[JR_index((void *)(this.platformToGameKeyMapping), id)] = ((GameKey)(input));
         }
    }
    virtual int getMaxMappable()
@@ -139,7 +139,7 @@ public:
         list = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         inputFactory = InputFactory_getInstance();
         { int index; for (index = 0; index < JR_len(this.platformToGameKeyMapping); index++) {
-            jtemp12 = this.platformToGameKeyMapping[index];
+            jtemp12 = this.platformToGameKeyMapping[JR_index((void *)(this.platformToGameKeyMapping), index)];
             if (jtemp12.getId() == id) {
                 Input input;
                 input = inputFactory.getInstanceById(index);
@@ -160,10 +160,10 @@ public:
         int key;
         key = canvas.getKeyCode(gameKey.getId());
         if (key < 0 && -key < JR_len(this.negativePlatformToGameKeyMapping)) {
-            this.negativePlatformToGameKeyMapping[-key] = gameKey;
+            this.negativePlatformToGameKeyMapping[JR_index((void *)(this.negativePlatformToGameKeyMapping), -key)] = gameKey;
         } else if (key > 0) {
-            if (this.platformToGameKeyMapping[key] == this.gameKeyFactory.NONE) {
-                this.platformToGameKeyMapping[key] = gameKey;
+            if (this.platformToGameKeyMapping[JR_index((void *)(this.platformToGameKeyMapping), key)] == this.gameKeyFactory.NONE) {
+                this.platformToGameKeyMapping[JR_index((void *)(this.platformToGameKeyMapping), key)] = gameKey;
             }
         } else {
             jtemp17 = CommonSeps_getInstance();
@@ -183,7 +183,7 @@ public:
         smallestKey = 0;
         
         { int index; for (index = JR_len(this.mappedGameKeys); --index >= 0; ) {
-            jtemp18 = this.mappedGameKeys[index];
+            jtemp18 = this.mappedGameKeys[JR_index((void *)(this.mappedGameKeys), index)];
             nextKey = canvas.getKeyCode(jtemp18.getId());
             if (nextKey < smallestKey) {
                 smallestKey = nextKey;
@@ -210,13 +210,13 @@ public:
                 negativePlatformToGameKeyMapping = ((GameKey *) JR_newArray(sizeof(GameKey), -smallestKey));
                 
                 { int index; for (index = JR_len(negativePlatformToGameKeyMapping); --index >= 0; ) {
-                    negativePlatformToGameKeyMapping[index] = this.gameKeyFactory.NONE;
+                    negativePlatformToGameKeyMapping[JR_index((void *)(negativePlatformToGameKeyMapping), index)] = this.gameKeyFactory.NONE;
                 } }
                 this.negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping;
             }
             
             { int index; for (index = JR_len(this.mappedGameKeys); --index >= 0; ) {
-                this.initGameKey(canvas, this.mappedGameKeys[index]);
+                this.initGameKey(canvas, this.mappedGameKeys[JR_index((void *)(this.mappedGameKeys), index)]);
             } }
             JR_pop(&jtry1);
             } else {
@@ -233,9 +233,9 @@ public:
    virtual GameKey getInstanceForCanvas(Canvas canvas, int id)
    {
         if (id >= 0 && id < JR_len(this.platformToGameKeyMapping)) {
-            return this.platformToGameKeyMapping[id];
+            return this.platformToGameKeyMapping[JR_index((void *)(this.platformToGameKeyMapping), id)];
         } else if (id < 0 && -id < JR_len(this.negativePlatformToGameKeyMapping)) {
-            return this.negativePlatformToGameKeyMapping[-id];
+            return this.negativePlatformToGameKeyMapping[JR_index((void *)(this.negativePlatformToGameKeyMapping), -id)];
         } else {
             return this.gameKeyFactory.NONE;
         }
@@ -243,9 +243,9 @@ public:
    virtual GameKey getInstance1(int id)
    {
         if (id >= 0 && id < JR_len(this.platformToGameKeyMapping)) {
-            return this.platformToGameKeyMapping[id];
+            return this.platformToGameKeyMapping[JR_index((void *)(this.platformToGameKeyMapping), id)];
         } else if (id < 0 && -id < JR_len(this.negativePlatformToGameKeyMapping)) {
-            return this.negativePlatformToGameKeyMapping[-id];
+            return this.negativePlatformToGameKeyMapping[JR_index((void *)(this.negativePlatformToGameKeyMapping), -id)];
         } else {
             return this.gameKeyFactory.NONE;
         }

@@ -571,12 +571,12 @@ public:
    }
    virtual void initInputProcessors()
    {
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)] = (SpecialRightGameInputProcessor { }).jinit_SpecialRightGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_LEFT)] = (SpecialLeftGameInputProcessor { }).jinit_SpecialLeftGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM0)] = (SpecialFireGameInputProcessor { }).jinit_SpecialFireGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_POUND)] = this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM0)];
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_DOWN)] = (SpecialDownGameInputProcessor { }).jinit_SpecialDownGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_UP)] = (SpecialUpGameInputProcessor { }).jinit_SpecialUpGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_RIGHT))] = (SpecialRightGameInputProcessor { }).jinit_SpecialRightGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_LEFT))] = (SpecialLeftGameInputProcessor { }).jinit_SpecialLeftGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM0))] = (SpecialFireGameInputProcessor { }).jinit_SpecialFireGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_POUND))] = this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM0))];
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_DOWN))] = (SpecialDownGameInputProcessor { }).jinit_SpecialDownGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_UP))] = (SpecialUpGameInputProcessor { }).jinit_SpecialUpGameInputProcessor_1(this);
         AdvancedRTSGameLayer::initInputProcessors();
    }
    virtual void processInput(AllBinaryLayerManager layerManager)
@@ -591,7 +591,7 @@ public:
             int key;
             anyType = list.get_(index);
             key = GameKeyEventUtil_getKey(anyType);
-            jtemp32 = this.inputProcessorArray[key];
+            jtemp32 = this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), key)];
             jtemp32.processEvent(layerManager, (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
         } }
         list.clear();

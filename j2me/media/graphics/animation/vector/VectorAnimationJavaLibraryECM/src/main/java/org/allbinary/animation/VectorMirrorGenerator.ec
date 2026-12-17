@@ -71,16 +71,16 @@ public:
             size = JR_len(points);
             pointsBasicArrayList = (BasicArrayListS { }).jinit_BasicArrayListS_1(size);
             { int frame; for (frame = 0; frame < size; frame++) {
-                nextPoints = points[frame];
+                nextPoints = points[JR_index((void *)(points), frame)];
                 size2 = JR_len(nextPoints);
                 pointBasicArrayList = (BasicArrayListS { }).jinit_BasicArrayListS_1(size2);
                 { int index; for (index = 0; index < size2; index++) {
-                    pointBasicArrayList.add(pointFactory.createXY(nextPoints[index][0], nextPoints[index][1]));
+                    pointBasicArrayList.add(pointFactory.createXY(nextPoints[JR_index((void *)(nextPoints), index)][0], nextPoints[JR_index((void *)(nextPoints), index)][1]));
                 } }
                 pointsBasicArrayList.add(pointBasicArrayList);
             } }
             { int index; for (index = 0; index < JR_len(points); index++) {
-                pointsBasicArrayList.add(this.getInstance_2_BasicArrayListint(((BasicArrayList)(pointsBasicArrayList.objectArray[index])), width));
+                pointsBasicArrayList.add(this.getInstance_2_BasicArrayListint(((BasicArrayList)(pointsBasicArrayList.objectArray[JR_index((void *)(pointsBasicArrayList.objectArray), index)])), width));
             } }
             newPoints = (void *)(this.vectorAnimationUtil.toAnimationArrayFromListOfPointList(pointsBasicArrayList));
             { int * * * jreturnValue = newPoints; JR_pop(&jtry1); return jreturnValue; }

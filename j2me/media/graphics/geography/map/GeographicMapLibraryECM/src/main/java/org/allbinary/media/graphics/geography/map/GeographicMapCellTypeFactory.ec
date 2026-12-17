@@ -44,7 +44,7 @@ public:
    }
    virtual GeographicMapCellType get_(int type)
    {
-        return this.geographicMapCellTypeArray[type];
+        return this.geographicMapCellTypeArray[JR_index((void *)(this.geographicMapCellTypeArray), type)];
    }
    virtual GeographicMapCellType * getGeographicMapCellTypeArray()
    {

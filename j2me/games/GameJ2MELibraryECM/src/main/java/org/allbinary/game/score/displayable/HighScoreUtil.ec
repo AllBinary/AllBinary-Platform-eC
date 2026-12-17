@@ -114,7 +114,7 @@ public:
         highScores = null;
         highScoresAsString = null;
         { int index; for (index = 0; index < size; index++) {
-            highScores = this.highScoresArray[index];
+            highScores = this.highScoresArray[JR_index((void *)(this.highScoresArray), index)];
             highScores.addHighScore(this.highScore);
             highScoresAsString = highScores.toString();
             jtemp9 = (StringMaker { }).jinit_StringMaker_0();

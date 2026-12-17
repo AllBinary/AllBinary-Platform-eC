@@ -59,20 +59,20 @@ public:
    }
    virtual void init(int x, int y)
    {
-        this.newLine[0][0] = x;
-        this.newLine[0][1] = y;
-        this.newLine[1][0] = x;
-        this.newLine[1][1] = y;
+        this.newLine[JR_index((void *)(this.newLine), 0)][0] = x;
+        this.newLine[JR_index((void *)(this.newLine), 0)][1] = y;
+        this.newLine[JR_index((void *)(this.newLine), 1)][0] = x;
+        this.newLine[JR_index((void *)(this.newLine), 1)][1] = y;
         this.tempLine = this.line;
         this.line = this.newLine;
         this.newLine = this.tempLine;
    }
    virtual void setPosition(int x, int y, int z)
    {
-        this.newLine[0][0] = this.line[1][0];
-        this.newLine[0][1] = this.line[1][1];
-        this.newLine[1][0] = x;
-        this.newLine[1][1] = y;
+        this.newLine[JR_index((void *)(this.newLine), 0)][0] = this.line[JR_index((void *)(this.line), 1)][0];
+        this.newLine[JR_index((void *)(this.newLine), 0)][1] = this.line[JR_index((void *)(this.line), 1)][1];
+        this.newLine[JR_index((void *)(this.newLine), 1)][0] = x;
+        this.newLine[JR_index((void *)(this.newLine), 1)][1] = y;
         this.tempLine = this.line;
         this.line = this.newLine;
         this.newLine = this.tempLine;
@@ -82,7 +82,7 @@ public:
         int * * currentLine;
         currentLine = this.line;
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
-        graphics.drawLine(currentLine[0][0], currentLine[0][1], currentLine[1][0], currentLine[1][1]);
+        graphics.drawLine(currentLine[JR_index((void *)(currentLine), 0)][0], currentLine[JR_index((void *)(currentLine), 0)][1], currentLine[JR_index((void *)(currentLine), 1)][0], currentLine[JR_index((void *)(currentLine), 1)][1]);
    }
    virtual void nextFrame()
    {

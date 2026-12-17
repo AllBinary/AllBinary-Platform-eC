@@ -62,7 +62,7 @@ public:
         size = jtemp1.size();
         { int index; for (index = 0; index < size; index++) {
             JObject featureInterface;
-            featureInterface = ((JObject)(featureReleaseList.objectArray[index]));
+            featureInterface = ((JObject)(featureReleaseList.objectArray[JR_index((void *)(featureReleaseList.objectArray), index)]));
             if (((bool (*)(void *))JR_method(featureInterface, "isFeature"))(featureInterface)) {
                 BasicArrayList list;
                 list = ((BasicArrayList)((void * (*)(void *, void *))JR_method(featureInterface, "getResourceRelativeRelationshipList"))(featureInterface, resource));
@@ -87,7 +87,7 @@ public:
         size = list.size();
         { int index; for (index = 0; index < size; index++) {
             RelativeRelationship relativeRelationship;
-            relativeRelationship = ((RelativeRelationship)(list.objectArray[index]));
+            relativeRelationship = ((RelativeRelationship)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             jtemp5 = BasicArrayListUtil_getInstance();
             newList.add((RelativeLayerRelationship { }).jinit_RelativeLayerRelationship_3(layer, pointFactory.createXY(relativeRelationship.getX(), relativeRelationship.getY()), jtemp5.getImmutableInstance()));
         } }

@@ -55,9 +55,9 @@ public:
         this.geographicMapCellTypeFactory = this.raceTrackGeographicMap.getGeographicMapCellTypeFactory();
         jtemp1 = raceTrackGeographicMap.getRaceTrackData();
         mapArray = (void *)(jtemp1.getMapArray());
-        size2 = JR_len(mapArray[0]);
+        size2 = JR_len(mapArray[JR_index((void *)(mapArray), 0)]);
         this.customMapArray = ((int * *) JR_newArray2(sizeof(int), 2, JR_len(mapArray), size2));
-        if (JR_len(mapArray) != JR_len(this.customMapArray) || JR_len(mapArray[0]) != JR_len(this.customMapArray[0])) {
+        if (JR_len(mapArray) != JR_len(this.customMapArray) || JR_len(mapArray[JR_index((void *)(mapArray), 0)]) != JR_len(this.customMapArray[JR_index((void *)(this.customMapArray), 0)])) {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Array Incorrect")));
         }
       }
@@ -70,10 +70,10 @@ public:
         int startIndex2;
         jtemp2 = this.raceTrackGeographicMap.getRaceTrackData();
         mapArray = (void *)(jtemp2.getMapArray());
-        startIndex2 = JR_len(mapArray[0]) - 1;
+        startIndex2 = JR_len(mapArray[JR_index((void *)(mapArray), 0)]) - 1;
         { int index; for (index = JR_len(mapArray) - 1; index >= 0; index--) {
             { int index2; for (index2 = startIndex2; index2 >= 0; index2--) {
-                this.customMapArray[index][index2] = this.getCustomType(index2, index, mapArray[index][index2]);
+                this.customMapArray[JR_index((void *)(this.customMapArray), index)][index2] = this.getCustomType(index2, index, mapArray[JR_index((void *)(mapArray), index)][index2]);
             } }
         } }
    }

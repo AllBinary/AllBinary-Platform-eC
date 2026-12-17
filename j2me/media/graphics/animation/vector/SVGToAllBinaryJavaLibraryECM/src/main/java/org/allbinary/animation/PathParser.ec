@@ -102,15 +102,15 @@ int PathParser_parsePath(JString d, int * outX, int * outY, int maxPoints)
             JString tok;
             uint16 cmd;
             jtemp1 = idx; idx++;
-            tok = tokens[jtemp1];
+            tok = tokens[JR_index((void *)(tokens), jtemp1)];
             cmd = tok.charAt(0);
             if (cmd == ((uint16) 'M') || cmd == ((uint16) 'm')) {
                 int x;
                 int y;
                 jtemp12 = idx; idx++;
-                x = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp12]));
+                x = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp12)]));
                 jtemp13 = idx; idx++;
-                y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp13]));
+                y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp13)]));
                 if (cmd == ((uint16) 'm')) {
                     x += curX;
                     y += curY;
@@ -119,36 +119,36 @@ int PathParser_parsePath(JString d, int * outX, int * outY, int maxPoints)
                 curY = y;
                 startX = x;
                 startY = y;
-                outX[count[0]] = curX;
-                outY[count[0]] = curY;
-                count[0]++;
+                outX[JR_index((void *)(outX), count[JR_index((void *)(count), 0)])] = curX;
+                outY[JR_index((void *)(outY), count[JR_index((void *)(count), 0)])] = curY;
+                count[JR_index((void *)(count), 0)]++;
             } else if (cmd == ((uint16) 'L') || cmd == ((uint16) 'l')) {
                 int x;
                 int y;
                 jtemp10 = idx; idx++;
-                x = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp10]));
+                x = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp10)]));
                 jtemp11 = idx; idx++;
-                y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp11]));
+                y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp11)]));
                 if (cmd == ((uint16) 'l')) {
                     x += curX;
                     y += curY;
                 }
                 curX = x;
                 curY = y;
-                outX[count[0]] = curX;
-                outY[count[0]] = curY;
-                count[0]++;
+                outX[JR_index((void *)(outX), count[JR_index((void *)(count), 0)])] = curX;
+                outY[JR_index((void *)(outY), count[JR_index((void *)(count), 0)])] = curY;
+                count[JR_index((void *)(count), 0)]++;
             } else if (cmd == ((uint16) 'V') || cmd == ((uint16) 'v')) {
                 int y;
                 jtemp9 = idx; idx++;
-                y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp9]));
+                y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp9)]));
                 if (cmd == ((uint16) 'v')) {
                     y += curY;
                 }
                 curY = y;
-                outX[count[0]] = curX;
-                outY[count[0]] = curY;
-                count[0]++;
+                outX[JR_index((void *)(outX), count[JR_index((void *)(count), 0)])] = curX;
+                outY[JR_index((void *)(outY), count[JR_index((void *)(count), 0)])] = curY;
+                count[JR_index((void *)(count), 0)]++;
             } else if (cmd == ((uint16) 'C') || cmd == ((uint16) 'c')) {
                 int x1;
                 int y1;
@@ -157,17 +157,17 @@ int PathParser_parsePath(JString d, int * outX, int * outY, int maxPoints)
                 int x3;
                 int y3;
                 jtemp2 = idx; idx++;
-                x1 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp2]));
+                x1 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp2)]));
                 jtemp3 = idx; idx++;
-                y1 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp3]));
+                y1 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp3)]));
                 jtemp4 = idx; idx++;
-                x2 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp4]));
+                x2 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp4)]));
                 jtemp5 = idx; idx++;
-                y2 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp5]));
+                y2 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp5)]));
                 jtemp6 = idx; idx++;
-                x3 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp6]));
+                x3 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp6)]));
                 jtemp7 = idx; idx++;
-                y3 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp7]));
+                y3 = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp7)]));
                 if (cmd == ((uint16) 'c')) {
                     x1 += curX;
                     y1 += curY;
@@ -183,42 +183,42 @@ int PathParser_parsePath(JString d, int * outX, int * outY, int maxPoints)
             } else if (cmd == ((uint16) 'Z') || cmd == ((uint16) 'z')) {
                 curX = startX;
                 curY = startY;
-                outX[count[0]] = curX;
-                outY[count[0]] = curY;
-                count[0]++;
+                outX[JR_index((void *)(outX), count[JR_index((void *)(count), 0)])] = curX;
+                outY[JR_index((void *)(outY), count[JR_index((void *)(count), 0)])] = curY;
+                count[JR_index((void *)(count), 0)]++;
             }
-            while (idx < JR_len(tokens) && !PathParser_isCommand(tokens[idx])) {
+            while (idx < JR_len(tokens) && !PathParser_isCommand(tokens[JR_index((void *)(tokens), idx)])) {
                 if (cmd == ((uint16) 'M') || cmd == ((uint16) 'm') || cmd == ((uint16) 'L') || cmd == ((uint16) 'l')) {
                     int x;
                     int y;
                     jtemp15 = idx; idx++;
-                    x = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp15]));
+                    x = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp15)]));
                     jtemp16 = idx; idx++;
-                    y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp16]));
+                    y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp16)]));
                     if (cmd == ((uint16) 'm') || cmd == ((uint16) 'l')) {
                         x += curX;
                         y += curY;
                     }
                     curX = x;
                     curY = y;
-                    outX[count[0]] = curX;
-                    outY[count[0]] = curY;
-                    count[0]++;
+                    outX[JR_index((void *)(outX), count[JR_index((void *)(count), 0)])] = curX;
+                    outY[JR_index((void *)(outY), count[JR_index((void *)(count), 0)])] = curY;
+                    count[JR_index((void *)(count), 0)]++;
                 } else if (cmd == ((uint16) 'V') || cmd == ((uint16) 'v')) {
                     int y;
                     jtemp14 = idx; idx++;
-                    y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[jtemp14]));
+                    y = fixedPoint.toFixed_1_double(Double_parseDouble(tokens[JR_index((void *)(tokens), jtemp14)]));
                     if (cmd == ((uint16) 'v')) {
                         y += curY;
                     }
                     curY = y;
-                    outX[count[0]] = curX;
-                    outY[count[0]] = curY;
-                    count[0]++;
+                    outX[JR_index((void *)(outX), count[JR_index((void *)(count), 0)])] = curX;
+                    outY[JR_index((void *)(outY), count[JR_index((void *)(count), 0)])] = curY;
+                    count[JR_index((void *)(count), 0)]++;
                 }
             }
         }
-        return count[0];
+        return count[JR_index((void *)(count), 0)];
 }
 
 bool PathParser_isCommand(JString tok)

@@ -43,8 +43,8 @@ public:
         index = 0;
         currentByte = 0;
         while (index < size) {
-            currentByte = array[index];
-            bytes[index] = ((char) (currentByte ^ mask));
+            currentByte = array[JR_index((void *)(array), index)];
+            bytes[JR_index((void *)(bytes), index)] = ((char) (currentByte ^ mask));
             index++;
         }
         return bytes;
@@ -58,7 +58,7 @@ public:
         size = JR_len(array);
         index = 0;
         while (index < size) {
-            bytes[index] = ((char) (~array[index]));
+            bytes[JR_index((void *)(bytes), index)] = ((char) (~array[JR_index((void *)(array), index)]));
             index++;
         }
         return bytes;
@@ -102,7 +102,7 @@ public:
         }
         size = JR_len(newByteArray);
         { int index; for (index = 0; index < size; index++) {
-            if (newByteArray[index] != oldByteArray[index]) {
+            if (newByteArray[JR_index((void *)(newByteArray), index)] != oldByteArray[JR_index((void *)(oldByteArray), index)]) {
                 return false;
             }
         } }
@@ -112,20 +112,20 @@ public:
    {
         int size;
         if (newSize != JR_len(oldByteArray)) {
-            stats[0] = -1;
-            stats[2] = newSize;
-            stats[3] = JR_len(oldByteArray);
+            stats[JR_index((void *)(stats), 0)] = -1;
+            stats[JR_index((void *)(stats), 2)] = newSize;
+            stats[JR_index((void *)(stats), 3)] = JR_len(oldByteArray);
             return false;
         } else {
-            stats[0] = newSize;
+            stats[JR_index((void *)(stats), 0)] = newSize;
         }
-        stats[1] = 0;
+        stats[JR_index((void *)(stats), 1)] = 0;
         size = newSize;
         { int index; for (index = 0; index < size; index++) {
-            if (newByteArray[index] != oldByteArray[index]) {
+            if (newByteArray[JR_index((void *)(newByteArray), index)] != oldByteArray[JR_index((void *)(oldByteArray), index)]) {
                 return false;
             }
-            stats[1]++;
+            stats[JR_index((void *)(stats), 1)]++;
         } }
         return true;
    }

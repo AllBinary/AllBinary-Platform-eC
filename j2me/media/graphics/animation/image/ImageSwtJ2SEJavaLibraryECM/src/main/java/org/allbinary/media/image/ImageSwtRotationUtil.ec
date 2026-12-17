@@ -92,7 +92,7 @@ public:
         size = JR_len(bufferedImageArray);
         { int index; for (index = 0; index < size; index++) {
             angle = (totalAngle / size) * index;
-            bufferedImageArray[index] = this.getRotatedImage(bufferedImage, angle);
+            bufferedImageArray[JR_index((void *)(bufferedImageArray), index)] = this.getRotatedImage(bufferedImage, angle);
         } }
         return bufferedImageArray;
    }
@@ -120,7 +120,7 @@ public:
         if (size % columns != 0) {
             rows++;
         }
-        firstBufferedImage = bufferedImageArray[0];
+        firstBufferedImage = bufferedImageArray[JR_index((void *)(bufferedImageArray), 0)];
         imageData = firstBufferedImage.getImageData();
         bufferedImage = this.imageUtil.create(imageData.width * columns, imageData.height * rows);
         gc = (GC { }).jinit_GC_1(bufferedImage);
@@ -134,7 +134,7 @@ public:
                 rowIndex++;
                 columnIndex = 0;
             }
-            nextBufferedImage = bufferedImageArray[index];
+            nextBufferedImage = bufferedImageArray[JR_index((void *)(bufferedImageArray), index)];
             imageData = nextBufferedImage.getImageData();
             jtemp1 = bufferedImage.getBounds();
             jtemp2 = bufferedImage.getBounds();

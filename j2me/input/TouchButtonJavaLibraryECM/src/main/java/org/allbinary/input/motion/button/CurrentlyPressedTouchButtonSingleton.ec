@@ -56,7 +56,7 @@ public:
    }
    virtual TouchButtonInput get_(int index)
    {
-        return ((TouchButtonInput)(this.list.objectArray[index]));
+        return ((TouchButtonInput)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
    }
    virtual bool contains(TouchButtonInput touchButtonInput)
    {

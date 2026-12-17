@@ -150,7 +150,7 @@ public:
             key = 0;
             gameKeyEvent = null;
             { int index; for (index = 0; index < size; index++) {
-                gameKeyEvent = ((GameKeyEvent)(list.objectArray[index]));
+                gameKeyEvent = ((GameKeyEvent)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
                 key = gameKeyEvent.getKey();
                 if (gameKeyEvent.getSourceId() != this.MOTION_GESTURE_SOURCE_ID) {
                     if (this.processInput(key) == 1) {
@@ -183,7 +183,7 @@ public:
         lastIndex = this.motionGestureEventList.size() - 1;
         if (lastIndex >= 0) {
             MotionGestureEvent motionGestureEvent;
-            motionGestureEvent = ((MotionGestureEvent)(this.motionGestureEventList.objectArray[lastIndex]));
+            motionGestureEvent = ((MotionGestureEvent)(this.motionGestureEventList.objectArray[JR_index((void *)(this.motionGestureEventList.objectArray), lastIndex)]));
             this.processMotionInput(motionGestureEvent);
         }
         this.motionGestureEventList.clear();

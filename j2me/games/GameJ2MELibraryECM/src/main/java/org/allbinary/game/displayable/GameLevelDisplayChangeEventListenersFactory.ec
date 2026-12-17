@@ -58,7 +58,7 @@ public:
         displayChangeEventListener = null;
         
         { int index; for (index = this.list.size(); --index >= 0; ) {
-            displayChangeEventListener = ((JObject)(this.list.objectArray[index]));
+            displayChangeEventListener = ((JObject)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
             displayChangeEventHandler.removeListener(displayChangeEventListener);
         } }
         this.list.clear();

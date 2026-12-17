@@ -76,7 +76,7 @@ public:
     jtemp1 = BasicColorFactory_getInstance();
     this.waitPaintable = (SimpleTextPaintable { }).jinit_SimpleTextPaintable_2(this.commonStrings.PLEASE_WAIT_FOR_SERVER, jtemp1.WHITE);
     this.highScoresHelper = (HighScoresHelperBase { }).jinit_HighScoresHelperBase_0();
-    this.currentCommand = this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[0];
+    this.currentCommand = this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[JR_index((void *)(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS), 0)];
     this.hasPainted = false;
    }
    HighScoresCanvas jinit_HighScoresCanvas_6(JObject commandListener, AllBinaryGameLayerManager allBinaryGameLayerManager, GameInfo gameInfo, HighScoresPaintable paintable, JObject highScoresFactoryInterface, JObject highScoresCanvasInputProcessorFactoryInterface)
@@ -222,7 +222,7 @@ public:
             }
             if (JR_len(highScoresArray) > 0) {
                 jtemp15 = this.getHighScoresPaintable();
-                jtemp15.setHighScores(highScoresArray[index]);
+                jtemp15.setHighScores(highScoresArray[JR_index((void *)(highScoresArray), index)]);
             } else {
                 jtemp14 = this.getHighScoresPaintable();
                 jtemp14.setHighScores(NullHighScoresSingletonFactory_getInstance());
@@ -230,7 +230,7 @@ public:
             if (index != nextIndex) {
                 this.removeAllCommands();
                 this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
-                this.addCommand(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[nextIndex]);
+                this.addCommand(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[JR_index((void *)(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS), nextIndex)]);
             }
         }
         this.currentCommand = command;

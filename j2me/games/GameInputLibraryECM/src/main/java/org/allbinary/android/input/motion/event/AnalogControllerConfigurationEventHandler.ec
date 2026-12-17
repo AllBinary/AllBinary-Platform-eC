@@ -74,7 +74,7 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 JObject playerGameInput;
-                playerGameInput = ((JObject)(this.list.objectArray[index]));
+                playerGameInput = ((JObject)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 ((void (*)(void *, void *))JR_method(playerGameInput, "onAnalogControllerConfigurationEvent"))(playerGameInput, ((AnalogControllerConfigurationEvent)(eventObject)));
                 JR_pop(&jtry1);
                 } else {

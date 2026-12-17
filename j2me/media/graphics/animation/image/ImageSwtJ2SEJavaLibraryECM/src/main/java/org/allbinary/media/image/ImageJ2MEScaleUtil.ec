@@ -40,7 +40,7 @@ public:
         scaledImages = ((Image *) JR_newArray(sizeof(Image), JR_len(images)));
         
         { int index; for (index = JR_len(images); --index >= 0; ) {
-            scaledImages[index] = this.scale(images[index], width, height);
+            scaledImages[JR_index((void *)(scaledImages), index)] = this.scale(images[JR_index((void *)(images), index)], width, height);
         } }
         return scaledImages;
    }

@@ -202,7 +202,7 @@ public:
    {
         int index;
         index = this.circularIndexUtil.getIndex();
-        this.string = ((JString)(this.permanentGameNotification.stringList.objectArray[index]));
+        this.string = ((JString)(this.permanentGameNotification.stringList.objectArray[JR_index((void *)(this.permanentGameNotification.stringList.objectArray), index)]));
         this.processor = this.nextUnremoveableProcessor;
    }
    virtual void setNextUnremoveableProcess()
@@ -213,9 +213,9 @@ public:
         this.setX((this.displayInfo.getLastWidth() - this.width) >> 1);
         this.point.setX(this.getX());
         this.point.setY(this.getY());
-        time = ((Integer)(this.permanentGameNotification.timeList.objectArray[index]));
+        time = ((Integer)(this.permanentGameNotification.timeList.objectArray[JR_index((void *)(this.permanentGameNotification.timeList.objectArray), index)]));
         this.timeDelayHelper.delay = time.intValue() * 1000;
-        this.setBasicColorP(((BasicColor)(this.permanentGameNotification.colorList.objectArray[index])));
+        this.setBasicColorP(((BasicColor)(this.permanentGameNotification.colorList.objectArray[JR_index((void *)(this.permanentGameNotification.colorList.objectArray), index)])));
         this.circularIndexUtil.next();
    }
    virtual void clear()

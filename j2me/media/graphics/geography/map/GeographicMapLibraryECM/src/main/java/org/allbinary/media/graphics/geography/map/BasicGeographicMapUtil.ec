@@ -119,9 +119,9 @@ public:
         count = 0;
         
         { int index; for (index = size + startIndex; --index >= startIndex; ) {
-            geographicMapInterface = geographicMapInterfaceArray[index];
+            geographicMapInterface = geographicMapInterfaceArray[JR_index((void *)(geographicMapInterfaceArray), index)];
             jtemp1 = count; count++;
-            tiledLayerArray[jtemp1] = geographicMapInterface.getAllBinaryTiledLayer();
+            tiledLayerArray[JR_index((void *)(tiledLayerArray), jtemp1)] = geographicMapInterface.getAllBinaryTiledLayer();
         } }
         return tiledLayerArray;
    }
@@ -134,7 +134,7 @@ public:
         size = JR_len(geographicMapInterfaceArray);
         
         { int index; for (index = size; --index >= 0; ) {
-            geographicMapInterface = geographicMapInterfaceArray[index];
+            geographicMapInterface = geographicMapInterfaceArray[JR_index((void *)(geographicMapInterfaceArray), index)];
             jtemp3 = geographicMapInterface.getAllBinaryTiledLayer();
             jtemp3.moveDXY(dx, dy);
         } }
@@ -149,7 +149,7 @@ public:
         size = JR_len(geographicMapInterfaceArray);
         
         { int index; for (index = size; --index >= 0; ) {
-            geographicMapInterface = geographicMapInterfaceArray[index];
+            geographicMapInterface = geographicMapInterfaceArray[JR_index((void *)(geographicMapInterfaceArray), index)];
             jtemp6 = geographicMapInterface.getAllBinaryTiledLayer();
             jtemp5 = geographicMapInterface.getAllBinaryTiledLayer();
             jtemp5.setPosition(x, y, jtemp6.getZP());

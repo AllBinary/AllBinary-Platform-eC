@@ -594,7 +594,7 @@ public:
         items = (void *)(commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor()));
         size = JR_len(items);
         { int index; for (index = 0; index < size; index++) {
-            scrollSelectionForm.append(items[index]);
+            scrollSelectionForm.append(items[JR_index((void *)(items), index)]);
         } }
         jtemp20 = FormTypeFactory_getInstance();
         formType = jtemp20.getFormType();

@@ -75,7 +75,7 @@ public:
         jtemp2 = jtemp3.append(jtemp5.toString1(hashtable));
         this.logUtil.putF(jtemp2.toString(), this, commonStrings.GET_INSTANCE);
         typeInteger = ((Integer)(hashtable.get_(((JObject)((Layer_jclinit(), Layer_ID))))));
-        layerInterfaceFactoryInterface = ((JObject)(this.list.objectArray[typeInteger.intValue() - 1]));
+        layerInterfaceFactoryInterface = ((JObject)(this.list.objectArray[JR_index((void *)(this.list.objectArray), typeInteger.intValue() - 1)]));
         return ((AllBinaryLayer)((void * (*)(void *, void *, int, int, int))JR_method(layerInterfaceFactoryInterface, "getNextInstance"))(layerInterfaceFactoryInterface, hashtable, x, y, z));
    }
    virtual void add(JObject layerInterfaceFactoryInterface)

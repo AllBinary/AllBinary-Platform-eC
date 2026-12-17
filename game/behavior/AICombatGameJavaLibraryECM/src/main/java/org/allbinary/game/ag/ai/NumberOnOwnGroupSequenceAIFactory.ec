@@ -62,7 +62,7 @@ public:
         list = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         { int index; for (index = 0; index < JR_len(integerArray); index++) {
             JObject integerCanBeNull;
-            integerCanBeNull = hashtable.get_(((JObject)(integerArray[index])));
+            integerCanBeNull = hashtable.get_(((JObject)(integerArray[JR_index((void *)(integerArray), index)])));
             if (integerCanBeNull == null) {
                 break;
             }
@@ -84,7 +84,7 @@ public:
         }
         numberOnSameTeam = ((Integer *) JR_newArray(sizeof(Integer), list.size()));
         { int index; for (index = 0; index < JR_len(numberOnSameTeam); index++) {
-            numberOnSameTeam[index] = ((Integer)(list.objectArray[index]));
+            numberOnSameTeam[JR_index((void *)(numberOnSameTeam), index)] = ((Integer)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
         } }
         return (NumberOnOwnGroupSequenceAI { }).jinit_NumberOnOwnGroupSequenceAI_4((void *)(numberOnSameTeam), (void *)(artificialIntelligenceInterface), ownerLayerInterface, gameInput);
    }

@@ -67,10 +67,10 @@ public:
             return;
         }
         this.circularIndexUtil.next();
-        highScores = this.highScoresArrayP[this.circularIndexUtil.getIndex()];
+        highScores = this.highScoresArrayP[JR_index((void *)(this.highScoresArrayP), this.circularIndexUtil.getIndex())];
         index = 0;
         while (highScores.getTotal() < 1 && index < JR_len(this.highScoresArrayP)) {
-            highScores = this.highScoresArrayP[this.circularIndexUtil.next()];
+            highScores = this.highScoresArrayP[JR_index((void *)(this.highScoresArrayP), this.circularIndexUtil.next())];
             index++;
         }
         this.setSelectedHighScores(highScores);

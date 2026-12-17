@@ -99,7 +99,7 @@ public:
    virtual int getWidth()
    {
         if (this.hasChanged) {
-            this.textWidth = this.font.stringWidth(this.textArrayP[0]);
+            this.textWidth = this.font.stringWidth(this.textArrayP[JR_index((void *)(this.textArrayP), 0)]);
             this.hasChanged = 0;
         }
         return this.textWidth;

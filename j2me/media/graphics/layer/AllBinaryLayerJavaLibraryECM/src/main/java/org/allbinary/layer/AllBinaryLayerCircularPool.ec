@@ -40,7 +40,7 @@ public:
         this.circularIndexUtil = CircularIndexUtil_createInstance(total);
         this.OBJECT_ARRAY = ((JObject *) JR_newArray(sizeof(JObject), total));
         { int localIndex; for (localIndex = 0; localIndex < total; localIndex++) {
-            this.OBJECT_ARRAY[localIndex] = ((AllBinaryLayer)((void * (*)(void *))JR_method(allbinaryLayerFactoryInterface, "getInstance"))(allbinaryLayerFactoryInterface));
+            this.OBJECT_ARRAY[JR_index((void *)(this.OBJECT_ARRAY), localIndex)] = ((AllBinaryLayer)((void * (*)(void *))JR_method(allbinaryLayerFactoryInterface, "getInstance"))(allbinaryLayerFactoryInterface));
         } }
    }
 };

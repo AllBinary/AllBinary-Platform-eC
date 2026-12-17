@@ -92,11 +92,11 @@ public:
         if (cellTypeId < 0) {
             cellTypeId = this.tiledLayer.getAnimatedTile(cellTypeId);
         }
-        return this.geographicMapCellTypeFactory.get_(this.cellTypeIdToGeographicMapCellType[cellTypeId]);
+        return this.geographicMapCellTypeFactory.get_(this.cellTypeIdToGeographicMapCellType[JR_index((void *)(this.cellTypeIdToGeographicMapCellType), cellTypeId)]);
    }
    virtual int getCellTypeFromMapCellTypeInt(int cellTypeId)
    {
-        return this.cellTypeIdToGeographicMapCellType[cellTypeId];
+        return this.cellTypeIdToGeographicMapCellType[JR_index((void *)(this.cellTypeIdToGeographicMapCellType), cellTypeId)];
    }
    virtual BasicColor getForegroundBasicColor()
    {

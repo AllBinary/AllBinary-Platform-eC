@@ -99,11 +99,11 @@ public:
         { int index; for (index = 0; index < size; index++) {
             int newWidth;
             int newHeight;
-            bufferedImage = bufferedImageArray[index];
+            bufferedImage = bufferedImageArray[JR_index((void *)(bufferedImageArray), index)];
             imageData = bufferedImage.getImageData();
             newWidth = (imageData.width * percent / 100);
             newHeight = (imageData.height * percent / 100);
-            scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
+            scaledBufferedImageArray[JR_index((void *)(scaledBufferedImageArray), index)] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
         } }
         return scaledBufferedImageArray;
    }
@@ -120,11 +120,11 @@ public:
         { int index; for (index = 0; index < size; index++) {
             int newWidth;
             int newHeight;
-            bufferedImage = bufferedImageArray[index];
+            bufferedImage = bufferedImageArray[JR_index((void *)(bufferedImageArray), index)];
             imageData = bufferedImage.getImageData();
             newWidth = ((int) (((float) imageData.width) * percent));
             newHeight = ((int) (((float) imageData.height) * percent));
-            scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
+            scaledBufferedImageArray[JR_index((void *)(scaledBufferedImageArray), index)] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
         } }
         return scaledBufferedImageArray;
    }
@@ -135,7 +135,7 @@ public:
         size = JR_len(bufferedImageArray);
         scaledBufferedImageArray = ((EclipseImage *) JR_newArray(sizeof(EclipseImage), size));
         { int index; for (index = 0; index < size; index++) {
-            scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImageArray[index], width, height, scale);
+            scaledBufferedImageArray[JR_index((void *)(scaledBufferedImageArray), index)] = this.createBufferedImage5(bufferedImageArray[JR_index((void *)(bufferedImageArray), index)], width, height, scale);
         } }
         return scaledBufferedImageArray;
    }

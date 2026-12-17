@@ -84,7 +84,7 @@ public:
         { int index; for (index = size - 1; index >= 0; index--) {
             aChar = string.charAt(index);
             if (openGLFeatureUtil.isAnyThreed()) {
-                offsetXArray[index] = font.charWidth(aChar) / 2;
+                offsetXArray[JR_index((void *)(offsetXArray), index)] = font.charWidth(aChar) / 2;
             }
         } }
         this.offsetXArray = offsetXArray;
@@ -97,7 +97,7 @@ public:
         aChar = 0;
         { int index; for (index = size - 1; index >= 0; index--) {
             aChar = string.charAt(index);
-            graphics.drawChar(aChar, x + this.offsetXArray[index], y + (this.charHeight * index) + this.offsetY, anchor);
+            graphics.drawChar(aChar, x + this.offsetXArray[JR_index((void *)(this.offsetXArray), index)], y + (this.charHeight * index) + this.offsetY, anchor);
         } }
    }
    virtual void drawCenterString(Graphics graphics, JString string, int offset, int length, int x, int y)
@@ -146,7 +146,7 @@ public:
         extraLines = 0;
         { int index; for (index = 0; index < JR_len(stringArray); index++) {
             JString string;
-            string = stringArray[index];
+            string = stringArray[JR_index((void *)(stringArray), index)];
             if (string != this.EMPTY_STRING) {
                 int width;
                 int minTotalLines;
@@ -169,7 +169,7 @@ public:
                         currentLength = size - offset;
                     }
                     if (offset + currentLength != size) {
-                        while (currentLength > 0 && stringArray[index].charAt(offset + currentLength) != ((uint16) ' ')) {
+                        while (currentLength > 0 && stringArray[JR_index((void *)(stringArray), index)].charAt(offset + currentLength) != ((uint16) ' ')) {
                             currentLength--;
                         }
                         if (currentLength <= 4) {

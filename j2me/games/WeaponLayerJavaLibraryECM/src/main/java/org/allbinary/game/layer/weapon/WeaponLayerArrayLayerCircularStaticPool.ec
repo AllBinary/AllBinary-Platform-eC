@@ -51,9 +51,9 @@ public:
    virtual void init()
    {
         { int index; for (index = 0; index < this.MAX; index++) {
-            this.WEAPONLAYER_ARRAY[index] = ((WeaponLayer *) JR_newArray(sizeof(WeaponLayer), 1));
-            this.TWO_WEAPONLAYER_ARRAY[index] = ((WeaponLayer *) JR_newArray(sizeof(WeaponLayer), 2));
-            this.THREE_WEAPONLAYER_ARRAY[index] = ((WeaponLayer *) JR_newArray(sizeof(WeaponLayer), 3));
+            this.WEAPONLAYER_ARRAY[JR_index((void *)(this.WEAPONLAYER_ARRAY), index)] = ((WeaponLayer *) JR_newArray(sizeof(WeaponLayer), 1));
+            this.TWO_WEAPONLAYER_ARRAY[JR_index((void *)(this.TWO_WEAPONLAYER_ARRAY), index)] = ((WeaponLayer *) JR_newArray(sizeof(WeaponLayer), 2));
+            this.THREE_WEAPONLAYER_ARRAY[JR_index((void *)(this.THREE_WEAPONLAYER_ARRAY), index)] = ((WeaponLayer *) JR_newArray(sizeof(WeaponLayer), 3));
         } }
         this.WEAPONLAYER_ARRAY = this.WEAPONLAYER_ARRAY;
         this.TWO_WEAPONLAYER_ARRAY = this.TWO_WEAPONLAYER_ARRAY;

@@ -45,11 +45,11 @@ public:
         nextBasicArrayList = null;
         framePoints = null;
         { int index; for (index = 0; index < size; index++) {
-            nextBasicArrayList = ((BasicArrayList)(vector.objectArray[index]));
+            nextBasicArrayList = ((BasicArrayList)(vector.objectArray[JR_index((void *)(vector.objectArray), index)]));
             framePoints = (void *)(this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList));
             { int pointIndex; for (pointIndex = 0; pointIndex < JR_len(framePoints); pointIndex++) {
-                points[index][pointIndex][0] = framePoints[pointIndex][0];
-                points[index][pointIndex][1] = framePoints[pointIndex][1];
+                points[JR_index((void *)(points), index)][pointIndex][0] = framePoints[JR_index((void *)(framePoints), pointIndex)][0];
+                points[JR_index((void *)(points), index)][pointIndex][1] = framePoints[JR_index((void *)(framePoints), pointIndex)][1];
             } }
         } }
         return points;
@@ -65,12 +65,12 @@ public:
         nextBasicArrayList = null;
         framePoints = null;
         { int index; for (index = 0; index < size; index++) {
-            nextBasicArrayList = ((BasicArrayList)(vector.objectArray[index]));
+            nextBasicArrayList = ((BasicArrayList)(vector.objectArray[JR_index((void *)(vector.objectArray), index)]));
             framePoints = (void *)(this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList));
-            points[index] = ((int * *) JR_newArray2(sizeof(int), 2, JR_len(framePoints), 2));
+            points[JR_index((void *)(points), index)] = ((int * *) JR_newArray2(sizeof(int), 2, JR_len(framePoints), 2));
             { int pointIndex; for (pointIndex = 0; pointIndex < JR_len(framePoints); pointIndex++) {
-                points[index][pointIndex][0] = framePoints[pointIndex][0];
-                points[index][pointIndex][1] = framePoints[pointIndex][1];
+                points[JR_index((void *)(points), index)][pointIndex][0] = framePoints[JR_index((void *)(framePoints), pointIndex)][0];
+                points[JR_index((void *)(points), index)][pointIndex][1] = framePoints[JR_index((void *)(framePoints), pointIndex)][1];
             } }
         } }
         return points;
@@ -83,9 +83,9 @@ public:
         size = list.size();
         { int index; for (index = 0; index < size; index++) {
             GPoint nextPoint;
-            nextPoint = ((GPoint)(list.objectArray[index]));
-            points[index][0] = nextPoint.getX();
-            points[index][1] = nextPoint.getY();
+            nextPoint = ((GPoint)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
+            points[JR_index((void *)(points), index)][0] = nextPoint.getX();
+            points[JR_index((void *)(points), index)][1] = nextPoint.getY();
         } }
         return points;
    }

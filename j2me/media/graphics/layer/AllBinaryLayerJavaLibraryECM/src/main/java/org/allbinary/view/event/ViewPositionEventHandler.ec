@@ -75,7 +75,7 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 AllBinaryLayer layerInterface;
-                layerInterface = ((AllBinaryLayer)(this.list.objectArray[index]));
+                layerInterface = ((AllBinaryLayer)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 layerInterface.onChangeEvent(((ViewPositionEvent)(eventObject)));
                 JR_pop(&jtry1);
                 } else {

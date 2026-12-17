@@ -44,9 +44,9 @@ public:
         soundInterfaceArray = ((Sound *) JR_newArray(sizeof(Sound), 2));
         index = 0;
         jtemp1 = index; index++;
-        soundInterfaceArray[jtemp1] = SelectSound_getInstance();
+        soundInterfaceArray[JR_index((void *)(soundInterfaceArray), jtemp1)] = SelectSound_getInstance();
         jtemp2 = index; index++;
-        soundInterfaceArray[jtemp2] = ErrorSound_getInstance();
+        soundInterfaceArray[JR_index((void *)(soundInterfaceArray), jtemp2)] = ErrorSound_getInstance();
         return soundInterfaceArray;
    }
 };

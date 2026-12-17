@@ -75,7 +75,7 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer;
-                collidableDestroyableDamageableLayer = ((CollidableDestroyableDamageableLayer)(this.list.objectArray[index]));
+                collidableDestroyableDamageableLayer = ((CollidableDestroyableDamageableLayer)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 collidableDestroyableDamageableLayer.onDestroyed(((DestroyedEvent)(eventObject)));
                 JR_pop(&jtry1);
                 } else {

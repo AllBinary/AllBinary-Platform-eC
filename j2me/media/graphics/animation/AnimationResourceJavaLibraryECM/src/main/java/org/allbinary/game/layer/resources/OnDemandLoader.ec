@@ -106,7 +106,7 @@ public:
         onDemandResources = null;
         
         { int onDemandIndex; for (onDemandIndex = JR_len(onDemandArray); --onDemandIndex >= 0; ) {
-            onDemandResources = this.onDemandResourcesFactory.remove(onDemandArray[onDemandIndex]);
+            onDemandResources = this.onDemandResourcesFactory.remove(onDemandArray[JR_index((void *)(onDemandArray), onDemandIndex)]);
             if (onDemandResources != (OnDemandResources_jclinit(), OnDemandResources_NULL_ON_DEMAND_RESOURCES)) {
                 index = onDemandResources.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);
             }

@@ -136,7 +136,7 @@ public:
             progressCanvas.addNormalPortion(localPortion, JR_lit("Motion Input"));
             GameFeatureImageCacheFactory_init();
             progressCanvas.addNormalPortion(localPortion, JR_lit("Image Cache"));
-            jtemp13 = this.resourceInitializationArray[this.EARLY_RESOURCES];
+            jtemp13 = this.resourceInitializationArray[JR_index((void *)(this.resourceInitializationArray), this.EARLY_RESOURCES)];
             jtemp13.init();
         }
    }
@@ -151,7 +151,7 @@ public:
         resourceLoadingLevelFactory = ResourceLoadingLevelFactory_getInstance();
         if (this.resourceAnimationChange() && level == resourceLoadingLevelFactory.LOAD_EARLY.getLevel()) {
             this.clearResources();
-            jtemp14 = this.resourceInitializationArray[this.EARLY_CHANGABLE_RESOURCES];
+            jtemp14 = this.resourceInitializationArray[JR_index((void *)(this.resourceInitializationArray), this.EARLY_CHANGABLE_RESOURCES)];
             jtemp14.init();
         }
         if (this.resourceAnimationChange() && level == resourceLoadingLevelFactory.LOAD_ALL.getLevel()) {
@@ -161,10 +161,10 @@ public:
             jtemp16 = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
             jtemp15 = jtemp16.getList();
             if (jtemp15.size() == 0) {
-                jtemp17 = this.resourceInitializationArray[this.EARLY_CHANGABLE_RESOURCES];
+                jtemp17 = this.resourceInitializationArray[JR_index((void *)(this.resourceInitializationArray), this.EARLY_CHANGABLE_RESOURCES)];
                 jtemp17.init();
             }
-            jtemp18 = this.resourceInitializationArray[this.GAME_CHANGABLE_RESOURCES];
+            jtemp18 = this.resourceInitializationArray[JR_index((void *)(this.resourceInitializationArray), this.GAME_CHANGABLE_RESOURCES)];
             jtemp18.init();
             this.allLoaded = 1;
         }

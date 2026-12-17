@@ -80,7 +80,7 @@ public:
             rotationAnimationInterface = ((IndexedAnimation)(animationInterface));
             frame = rotationAnimationInterface.getFrame();
         }
-        points = (void *)(this.vectorExplosionGenerator.getInstance3((void *)(this.framePoints[frame]), 6, this.vectorExplosionGenerator.ROTATION));
+        points = (void *)(this.vectorExplosionGenerator.getInstance3((void *)(this.framePoints[JR_index((void *)(this.framePoints), frame)]), 6, this.vectorExplosionGenerator.ROTATION));
         return ((VectorAnimation)((void * (*)(void *, void *, void *))JR_method(this.vectorAnimationFactoryInterface, "getInstance2"))(this.vectorAnimationFactoryInterface, (void *)(points), this.basicColor));
    }
 };

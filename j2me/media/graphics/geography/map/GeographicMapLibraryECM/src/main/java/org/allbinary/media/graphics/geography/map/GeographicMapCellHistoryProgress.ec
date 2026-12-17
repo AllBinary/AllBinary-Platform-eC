@@ -64,12 +64,12 @@ public:
         currentTotalVisited = 0;
         totalVisited = 0;
         { int index; for (index = 0; index < size; index++) {
-            jtemp2 = this.geographicMapCellHistoryArray[index];
+            jtemp2 = this.geographicMapCellHistoryArray[JR_index((void *)(this.geographicMapCellHistoryArray), index)];
             totalVisited = jtemp2.getTotalVisited();
-            currentTotalVisited = this.totalVisitedArray[index];
+            currentTotalVisited = this.totalVisitedArray[JR_index((void *)(this.totalVisitedArray), index)];
             if (currentTotalVisited < totalVisited) {
                 isProgressing = 1;
-                this.totalVisitedArray[index] = totalVisited;
+                this.totalVisitedArray[JR_index((void *)(this.totalVisitedArray), index)] = totalVisited;
             }
         } }
         return isProgressing;

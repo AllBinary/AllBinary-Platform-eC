@@ -53,7 +53,7 @@ public:
         int resources;
         tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         jtemp1 = MyRandomFactory_getInstance();
-        resources = this.resourcePerMapCellType[tiledLayer.getCell(i_column, i_row)] + jtemp1.getAbsoluteNextInt(1000);
+        resources = this.resourcePerMapCellType[JR_index((void *)(this.resourcePerMapCellType), tiledLayer.getCell(i_column, i_row))] + jtemp1.getAbsoluteNextInt(1000);
         return (GeologicalGeographicMapCellPosition { }).jinit_GeologicalGeographicMapCellPosition_7(i_column, i_row, columns, rows, width, height, (GeologicalResource { }).jinit_GeologicalResource_1(resources));
    }
 };

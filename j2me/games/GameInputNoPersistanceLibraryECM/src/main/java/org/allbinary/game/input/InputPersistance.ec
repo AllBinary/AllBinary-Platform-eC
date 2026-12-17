@@ -109,8 +109,8 @@ public:
         inputObjectArray = (void *)(this.hashtableUtil.getKeysAsArray(hashtable));
         size = JR_len(inputObjectArray);
         { int index; for (index = 0; index < size; index++) {
-            gameActionInput = ((Input)(inputObjectArray[index]));
-            list = ((BasicArrayList)(hashtable.get_(inputObjectArray[index])));
+            gameActionInput = ((Input)(inputObjectArray[JR_index((void *)(inputObjectArray), index)]));
+            list = ((BasicArrayList)(hashtable.get_(inputObjectArray[JR_index((void *)(inputObjectArray), index)])));
             { int index2; for (index2 = 0; index2 < list.size(); index2++) {
                 input = ((Input)(list.get_(index2)));
             } }

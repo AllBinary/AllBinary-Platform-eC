@@ -56,9 +56,9 @@ public:
       ResourceLoadingLevel jtemp1;
       ResourceLoadingLevel jtemp2;
         { int index; for (index = 0; index < JR_len(this.RESOURCE_LOADING_LEVEL_ARRAY); index++) {
-            jtemp1 = this.RESOURCE_LOADING_LEVEL_ARRAY[index];
+            jtemp1 = this.RESOURCE_LOADING_LEVEL_ARRAY[JR_index((void *)(this.RESOURCE_LOADING_LEVEL_ARRAY), index)];
             if (level == jtemp1.getLevel()) {
-                jtemp2 = this.RESOURCE_LOADING_LEVEL_ARRAY[index];
+                jtemp2 = this.RESOURCE_LOADING_LEVEL_ARRAY[JR_index((void *)(this.RESOURCE_LOADING_LEVEL_ARRAY), index)];
                 return jtemp2.getName();
             }
         } }

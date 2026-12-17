@@ -347,7 +347,7 @@ public:
         commandArray = (void *)(this.getCustomCommands());
         size = JR_len(commandArray);
         { int index; for (index = 0; index < size; index++) {
-            this.addCommand(((Command)(commandArray[index])));
+            this.addCommand(((Command)(commandArray[JR_index((void *)(commandArray), index)])));
         } }
         CustomGameMenuUtil_add(this);
         this.setCommandListener(cmdListener);

@@ -55,11 +55,11 @@ public:
         length = JR_len(data);
         i = length - 1;
         tsUtil = TsUtil_getInstance();
-        while (tsUtil.hashCode1(data[i - 1]) >= tsUtil.hashCode1(data[i])) {
+        while (tsUtil.hashCode1(data[JR_index((void *)(data), i - 1)]) >= tsUtil.hashCode1(data[JR_index((void *)(data), i)])) {
             i = i - 1;
         }
         j = length;
-        while (tsUtil.hashCode1(data[j - 1]) <= tsUtil.hashCode1(data[i - 1])) {
+        while (tsUtil.hashCode1(data[JR_index((void *)(data), j - 1)]) <= tsUtil.hashCode1(data[JR_index((void *)(data), i - 1)])) {
             j = j - 1;
         }
         this.swap((void *)(data), i - 1, j - 1);
@@ -74,9 +74,9 @@ public:
    virtual void swap(JObject * data, int a, int b)
    {
         JObject temp;
-        temp = data[a];
-        data[a] = data[b];
-        data[b] = temp;
+        temp = data[JR_index((void *)(data), a)];
+        data[JR_index((void *)(data), a)] = data[JR_index((void *)(data), b)];
+        data[JR_index((void *)(data), b)] = temp;
    }
    virtual int64 factorial(int dataLength)
    {
@@ -129,7 +129,7 @@ void OrderedObjectArrayPermutationUtil_main_(JString * args)
         TOTAL = 7;
         data = ((JObject *) JR_newArray(sizeof(JObject), TOTAL));
         { int i; for (i = 0; i < TOTAL; i++) {
-            data[i] = (ComparableObject { }).jinit_ComparableObject_0();
+            data[JR_index((void *)(data), i)] = (ComparableObject { }).jinit_ComparableObject_0();
         } }
         Arrays_sort((void *)(data));
         permutationVisitor = (ObjectPermutationVisitor { }).jinit_ObjectPermutationVisitor_1((void *)(data));

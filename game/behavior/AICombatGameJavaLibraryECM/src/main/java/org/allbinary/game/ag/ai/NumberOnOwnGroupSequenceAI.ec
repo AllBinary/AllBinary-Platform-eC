@@ -52,7 +52,7 @@ public:
             int size;
             jtemp1 = GroupLayerManagerListener_getInstance();
             size = jtemp1.getGroupSizeFromInterface(layerInterface);
-            jtemp2 = this.numberOnSameTeam[index];
+            jtemp2 = this.numberOnSameTeam[JR_index((void *)(this.numberOnSameTeam), index)];
             if (jtemp2.intValue() > size) {
                 this.next();
             }

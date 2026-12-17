@@ -84,7 +84,7 @@ public:
         this.charHeight = font.getHeight();
         size = JR_len(this.inputInfo);
         { int index; for (index = 0; index < size; index++) {
-            this.beginWidthArray[index] = (font.stringWidth(this.inputInfo[index]) >> 1);
+            this.beginWidthArray[JR_index((void *)(this.beginWidthArray), index)] = (font.stringWidth(this.inputInfo[JR_index((void *)(this.inputInfo), index)]) >> 1);
         } }
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
@@ -104,7 +104,7 @@ public:
         graphics.drawString(this.title, halfWidth - this.titleBeginWidth, this.charHeight, this.anchor);
         size = JR_len(this.inputInfo);
         { int index; for (index = 0; index < size; index++) {
-            graphics.drawString(this.inputInfo[index], halfWidth - this.beginWidthArray[index], (index + 3) * this.charHeight, this.anchor);
+            graphics.drawString(this.inputInfo[JR_index((void *)(this.inputInfo), index)], halfWidth - this.beginWidthArray[JR_index((void *)(this.beginWidthArray), index)], (index + 3) * this.charHeight, this.anchor);
         } }
    }
 };

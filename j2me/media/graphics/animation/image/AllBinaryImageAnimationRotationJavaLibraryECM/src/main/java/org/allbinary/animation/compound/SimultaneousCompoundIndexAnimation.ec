@@ -44,26 +44,26 @@ public:
       IndexedAnimation jtemp1;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            jtemp1 = this.animationInterfaceArray[index];
+            jtemp1 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp1.setFrame(frameIndex);
         } }
    }
    virtual int getFrame()
    {
       IndexedAnimation jtemp3;
-        jtemp3 = this.animationInterfaceArray[0];
+        jtemp3 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), 0)];
         return jtemp3.getFrame();
    }
    virtual int getAnimationSize()
    {
       IndexedAnimation jtemp4;
-        jtemp4 = this.animationInterfaceArray[0];
+        jtemp4 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), 0)];
         return jtemp4.getAnimationSize();
    }
    virtual int getSize()
    {
       IndexedAnimation jtemp5;
-        jtemp5 = this.animationInterfaceArray[0];
+        jtemp5 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), 0)];
         return jtemp5.getSize();
    }
    virtual void previousFrame()
@@ -71,7 +71,7 @@ public:
       IndexedAnimation jtemp6;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            jtemp6 = this.animationInterfaceArray[index];
+            jtemp6 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp6.previousFrame();
         } }
    }
@@ -80,7 +80,7 @@ public:
       IndexedAnimation jtemp8;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            jtemp8 = this.animationInterfaceArray[index];
+            jtemp8 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp8.nextFrame();
         } }
    }
@@ -96,7 +96,7 @@ public:
       IndexedAnimation jtemp10;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            jtemp10 = this.animationInterfaceArray[index];
+            jtemp10 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp10.paintXY(graphics, x, y);
         } }
    }
@@ -105,7 +105,7 @@ public:
       IndexedAnimation jtemp12;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            jtemp12 = this.animationInterfaceArray[index];
+            jtemp12 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp12.paintThreedXYZ(graphics, x, y, z);
         } }
    }
@@ -114,7 +114,7 @@ public:
       IndexedAnimation jtemp14;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            jtemp14 = this.animationInterfaceArray[index];
+            jtemp14 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp14.set_(gl);
         } }
    }

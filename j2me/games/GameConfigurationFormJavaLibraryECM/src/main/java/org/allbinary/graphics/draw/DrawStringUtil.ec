@@ -93,7 +93,7 @@ public:
         extraLines = 0;
         { int index; for (index = 0; index < JR_len(stringArray); index++) {
             JString string;
-            string = stringArray[index];
+            string = stringArray[JR_index((void *)(stringArray), index)];
             if (string != this.EMPTY_STRING) {
                 int width;
                 int minTotalLines;
@@ -116,7 +116,7 @@ public:
                         currentLength = size - offset;
                     }
                     if (offset + currentLength != size) {
-                        while (currentLength > 0 && stringArray[index].charAt(offset + currentLength) != ((uint16) ' ')) {
+                        while (currentLength > 0 && stringArray[JR_index((void *)(stringArray), index)].charAt(offset + currentLength) != ((uint16) ' ')) {
                             currentLength--;
                         }
                         if (currentLength <= 4) {

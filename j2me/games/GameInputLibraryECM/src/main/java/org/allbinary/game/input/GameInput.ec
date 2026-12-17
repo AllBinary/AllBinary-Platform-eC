@@ -88,7 +88,7 @@ public:
         gameKeyEvent = null;
         
         { int index; for (index = list.size(); --index >= 0; ) {
-            gameKeyEvent = ((GameKeyEvent)(list.objectArray[index]));
+            gameKeyEvent = ((GameKeyEvent)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             if (gameKeyEvent.getSourceId() != 1) {
                 list.removeAt(index);
             }
@@ -104,10 +104,10 @@ public:
         size = removeList.size();
         { int index; for (index = 0; index < size; index++) {
             JObject anyType;
-            anyType = removeList.objectArray[index];
+            anyType = removeList.objectArray[JR_index((void *)(removeList.objectArray), index)];
             
             { int index2; for (index2 = list.size(); --index2 >= 0; ) {
-                if (list.objectArray[index2] == anyType) {
+                if (list.objectArray[JR_index((void *)(list.objectArray), index2)] == anyType) {
                     list.removeAt(index2);
                 }
             } }

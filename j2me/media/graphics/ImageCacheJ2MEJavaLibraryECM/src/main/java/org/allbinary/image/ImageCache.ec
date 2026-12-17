@@ -69,7 +69,7 @@ public:
         resourceStringArray = gdResources.resourceStringArray;
         size = JR_len(resourceStringArray);
         { int index; for (index = 0; index < size; index++) {
-            if (resourceStringArray[index] == key) {
+            if (resourceStringArray[JR_index((void *)(resourceStringArray), index)] == key) {
                 return index;
             }
         } }
@@ -99,11 +99,11 @@ public:
             if (this.nextIndex > JR_len(widths) - 1) {
                 if (foundIndex == -1) {
                     foundIndex = this.nextIndex;
-                    widths[this.nextIndex] = width;
-                    this.heights[this.nextIndex] = height;
+                    widths[JR_index((void *)(widths), this.nextIndex)] = width;
+                    this.heights[JR_index((void *)(this.heights), this.nextIndex)] = height;
                     this.nextIndex++;
                 }
-                jtemp5 = this.listOfList[foundIndex];
+                jtemp5 = this.listOfList[JR_index((void *)(this.listOfList), foundIndex)];
                 jtemp5.add(image);
             }
         }

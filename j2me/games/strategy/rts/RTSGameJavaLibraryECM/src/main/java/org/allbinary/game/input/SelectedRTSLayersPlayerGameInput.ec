@@ -211,15 +211,15 @@ public:
    }
    virtual void initInputProcessors()
    {
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)] = (SelectedRTSLayersPlayerUpgradeGameInputProcessor { }).jinit_SelectedRTSLayersPlayerUpgradeGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM3)] = (SelectedRTSLayersPlayerDowngradeGameInputProcessor { }).jinit_SelectedRTSLayersPlayerDowngradeGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM1))] = (SelectedRTSLayersPlayerUpgradeGameInputProcessor { }).jinit_SelectedRTSLayersPlayerUpgradeGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM3))] = (SelectedRTSLayersPlayerDowngradeGameInputProcessor { }).jinit_SelectedRTSLayersPlayerDowngradeGameInputProcessor_1(this);
         GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
    }
    virtual void processInputKey(int key)
    {
       GameInputProcessor jtemp17;
         if (this.selectedRTSLayersList != null) {
-            jtemp17 = this.inputProcessorArray[key];
+            jtemp17 = this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), key)];
             jtemp17.processEvent(AllBinaryGameLayerManager_getNullInstance(), (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
         }
    }

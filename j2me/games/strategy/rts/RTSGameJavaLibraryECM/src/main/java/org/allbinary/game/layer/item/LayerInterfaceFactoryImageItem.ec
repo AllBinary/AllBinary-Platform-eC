@@ -52,7 +52,7 @@ public:
         ABCustomImageItem::paintXY(graphics, x, y);
         
         { int index; for (index = JR_len(this.animationArray); --index >= 0; ) {
-            jtemp1 = this.animationArray[index];
+            jtemp1 = this.animationArray[JR_index((void *)(this.animationArray), index)];
             jtemp1.paintXY(graphics, x, y);
         } }
    }

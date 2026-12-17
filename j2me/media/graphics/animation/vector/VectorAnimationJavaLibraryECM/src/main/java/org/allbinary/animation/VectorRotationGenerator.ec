@@ -81,7 +81,7 @@ public:
             pointFactory = PointFactory_getInstance();
             size = JR_len(points);
             { int index; for (index = 0; index < size; index++) {
-                pointBasicArrayList.add(pointFactory.createXY(points[index][0], points[index][1]));
+                pointBasicArrayList.add(pointFactory.createXY(points[JR_index((void *)(points), index)][0], points[JR_index((void *)(points), index)][1]));
             } }
             index = 0;
             while (index < ((int) totalAngle)) {

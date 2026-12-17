@@ -66,7 +66,7 @@ public:
         if (this.isOn()) {
             { int index; for (index = 0; index < size; index++) {
                 int key;
-                jtemp2 = keys[index];
+                jtemp2 = keys[JR_index((void *)(keys), index)];
                 key = jtemp2.intValue();
                 if (key != -1) {
                     gameInput.add(this.gameKeyEventFactory.getInstanceForKey(this, key));
@@ -75,7 +75,7 @@ public:
         } else {
             { int index; for (index = 0; index < size; index++) {
                 int key;
-                jtemp1 = keys[index];
+                jtemp1 = keys[JR_index((void *)(keys), index)];
                 key = jtemp1.intValue();
                 if (key != -1) {
                     gameInput.addForRemoval(this.gameKeyEventFactory.getInstanceForKey(this, key));

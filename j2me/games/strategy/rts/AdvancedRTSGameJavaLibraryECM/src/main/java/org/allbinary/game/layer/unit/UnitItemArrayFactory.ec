@@ -102,7 +102,7 @@ public:
    virtual int indexOf(BasicGameResources basicGameResources)
    {
         { int index; for (index = JR_len(this.resources) - 1; index >= 0; index--) {
-            if (this.resources[index] == basicGameResources) {
+            if (this.resources[JR_index((void *)(this.resources), index)] == basicGameResources) {
                 return index;
             }
         } }

@@ -55,8 +55,8 @@ public:
         size = JR_len(this.basicAnimationInterfaceFactoryInterfaceArray);
         animationInterfaceArray = ((IndexedAnimation *) JR_newArray(sizeof(IndexedAnimation), size));
         { int index; for (index = 0; index < size; index++) {
-            jtemp1 = this.basicAnimationInterfaceFactoryInterfaceArray[index];
-            animationInterfaceArray[index] = ((IndexedAnimation)(((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, instanceId))));
+            jtemp1 = this.basicAnimationInterfaceFactoryInterfaceArray[JR_index((void *)(this.basicAnimationInterfaceFactoryInterfaceArray), index)];
+            animationInterfaceArray[JR_index((void *)(animationInterfaceArray), index)] = ((IndexedAnimation)(((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, instanceId))));
         } }
         return this.getOrCreate((void *)(animationInterfaceArray));
    }

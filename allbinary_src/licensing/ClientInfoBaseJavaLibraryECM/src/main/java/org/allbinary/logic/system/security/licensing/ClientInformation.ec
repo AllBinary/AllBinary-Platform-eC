@@ -119,7 +119,7 @@ public:
    }
    virtual JString getLicenseServer(int index)
    {
-        return ((JString)(this.licenseServers.objectArray[index]));
+        return ((JString)(this.licenseServers.objectArray[JR_index((void *)(this.licenseServers.objectArray), index)]));
    }
    virtual int getNumberOfLicenseServers()
    {
@@ -171,10 +171,10 @@ public:
         }
         { int index; for (index = size; index >= 0; index--) {
             JString newServerName;
-            newServerName = ((JString)(list.objectArray[index]));
+            newServerName = ((JString)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             { int index2; for (index2 = currentSize; index2 >= 0; index2--) {
                 JString nextOldServerName;
-                nextOldServerName = ((JString)(this.licenseServers.objectArray[index]));
+                nextOldServerName = ((JString)(this.licenseServers.objectArray[JR_index((void *)(this.licenseServers.objectArray), index)]));
                 if (this.tsUtil.compareTo(newServerName, nextOldServerName) != 0) {
                     return true;
                 }

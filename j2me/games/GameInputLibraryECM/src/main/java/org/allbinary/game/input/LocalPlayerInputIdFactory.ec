@@ -52,14 +52,14 @@ public:
       jfields_LocalPlayerInputIdFactory();
       {
         { int index; for (index = JR_len(this.deviceIdToplayerId) - 1; index >= 0; index--) {
-            this.deviceIdToplayerId[index] = -1;
+            this.deviceIdToplayerId[JR_index((void *)(this.deviceIdToplayerId), index)] = -1;
         } }
       }
       return this;
    }
    virtual int getDeviceId(int playerInputId)
    {
-        return this.playerIdToDeviceId[playerInputId];
+        return this.playerIdToDeviceId[JR_index((void *)(this.playerIdToDeviceId), playerInputId)];
    }
    virtual int getPlayerForDevice(int deviceId)
    {
@@ -79,20 +79,20 @@ public:
         index = 0;
         if (deviceId < this.MAX_FAST_DEVICEID) {
             int playerInputId;
-            playerInputId = this.deviceIdToplayerId[deviceId];
+            playerInputId = this.deviceIdToplayerId[JR_index((void *)(this.deviceIdToplayerId), deviceId)];
             if (playerInputId != -1) {
                 return playerInputId;
             }
         } else {
             for (index = this.totalDevicesMapped - 1; index >= 0; index--) {
-                if (this.playerIdToDeviceId[index] == deviceId) {
+                if (this.playerIdToDeviceId[JR_index((void *)(this.playerIdToDeviceId), index)] == deviceId) {
                     return index;
                 }
             }
         }
         index = this.totalDevicesMapped;
         if (deviceId < this.MAX_FAST_DEVICEID) {
-            this.deviceIdToplayerId[deviceId] = index;
+            this.deviceIdToplayerId[JR_index((void *)(this.deviceIdToplayerId), deviceId)] = index;
         } else {
             jtemp4 = (StringMaker { }).jinit_StringMaker_0();
             jtemp3 = jtemp4.append(JR_lit("Added DeviceId: "));
@@ -100,7 +100,7 @@ public:
             jtemp1 = jtemp2.append(JR_lit(" beyond fast Id list"));
             this.logUtil.putF(jtemp1.toString(), this, JR_lit("getPlayerForDevice"));
         }
-        this.playerIdToDeviceId[index] = deviceId;
+        this.playerIdToDeviceId[JR_index((void *)(this.playerIdToDeviceId), index)] = deviceId;
         jtemp5 = AnalogLocationInputFactory_getInstance();
         jtemp5.addPlayer(this.totalDevicesMapped);
         this.totalDevicesMapped++;
@@ -119,7 +119,7 @@ public:
         int total;
         total = 0;
         { int index; for (index = this.totalDevicesMapped - 1; index >= 0; index--) {
-            if (this.playersInPlay[index] == true) {
+            if (this.playersInPlay[JR_index((void *)(this.playersInPlay), index)] == true) {
                 total++;
             }
         } }
@@ -127,7 +127,7 @@ public:
    }
    virtual bool isPlayerInPlay(int playerInputId)
    {
-        return this.playersInPlay[playerInputId];
+        return this.playersInPlay[JR_index((void *)(this.playersInPlay), playerInputId)];
    }
    virtual void setPlayerInPlay(int playerInputId)
    {
@@ -138,7 +138,7 @@ public:
         jtemp14 = jtemp15.append(JR_lit("Setting PlayerInPlay with playerInputId: "));
         jtemp13 = jtemp14.appendint(playerInputId);
         this.logUtil.putF(jtemp13.toString(), this, JR_lit("setPlayerInPlay"));
-        this.playersInPlay[playerInputId] = 1;
+        this.playersInPlay[JR_index((void *)(this.playersInPlay), playerInputId)] = 1;
    }
    virtual void setPlayerOutOfPlay(int playerInputId)
    {
@@ -149,7 +149,7 @@ public:
         jtemp17 = jtemp18.append(JR_lit("Setting PlayerOutOfPlay with playerInputId: "));
         jtemp16 = jtemp17.appendint(playerInputId);
         this.logUtil.putF(jtemp16.toString(), this, JR_lit("setPlayerOutOfPlay"));
-        this.playersInPlay[playerInputId] = 0;
+        this.playersInPlay[JR_index((void *)(this.playersInPlay), playerInputId)] = 0;
    }
    virtual bool * getPlayersInPlay()
    {

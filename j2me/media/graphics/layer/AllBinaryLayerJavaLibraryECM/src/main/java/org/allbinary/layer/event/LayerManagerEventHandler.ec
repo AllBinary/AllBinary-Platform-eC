@@ -79,7 +79,7 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 LayerManagerEventListener layerManagerEventListener;
-                layerManagerEventListener = ((LayerManagerEventListener)(this.list.objectArray[index]));
+                layerManagerEventListener = ((LayerManagerEventListener)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 layerManagerEventListener.onCreateLayerManagerEvent(((LayerManagerEvent)(eventObject)));
                 JR_pop(&jtry1);
                 } else {
@@ -112,7 +112,7 @@ public:
                 JR_push(&jtry2);
                 if (setjmp(jtry2.buf) == 0) {
                 LayerManagerEventListener layerManagerEventListener;
-                layerManagerEventListener = ((LayerManagerEventListener)(this.list.objectArray[index]));
+                layerManagerEventListener = ((LayerManagerEventListener)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 layerManagerEventListener.onDeleteLayerManagerEvent(((LayerManagerEvent)(eventObject)));
                 JR_pop(&jtry2);
                 } else {
@@ -137,7 +137,7 @@ public:
                 Throwable jrethrow3 = null;
                 JR_push(&jtry3);
                 if (setjmp(jtry3.buf) == 0) {
-                eventListenerInterface = ((JObject)(eventListenerInterfaceList.objectArray[listenerIndex]));
+                eventListenerInterface = ((JObject)(eventListenerInterfaceList.objectArray[JR_index((void *)(eventListenerInterfaceList.objectArray), listenerIndex)]));
                 layerManagerEventListenerInterface = (((JObject)(eventListenerInterface)));
                 ((void (*)(void *, void *))JR_method(layerManagerEventListenerInterface, "onDeleteLayerManagerEvent"))(layerManagerEventListenerInterface, ((LayerManagerEvent)(eventObject)));
                 JR_pop(&jtry3);

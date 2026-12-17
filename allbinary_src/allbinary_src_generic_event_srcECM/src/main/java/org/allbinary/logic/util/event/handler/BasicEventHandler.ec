@@ -75,7 +75,7 @@ public:
                 Throwable jrethrow1 = null;
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
-                eventListenerInterface = ((JObject)(this.eventListenerInterfaceList.objectArray[index]));
+                eventListenerInterface = ((JObject)(this.eventListenerInterfaceList.objectArray[JR_index((void *)(this.eventListenerInterfaceList.objectArray), index)]));
                 stringBuffer.append(LISTENER);
                 jtemp1 = StringUtil_getInstance();
                 stringBuffer.append(jtemp1.toString1(eventListenerInterface));
@@ -133,7 +133,7 @@ public:
                 Throwable jrethrow2 = null;
                 JR_push(&jtry2);
                 if (setjmp(jtry2.buf) == 0) {
-                eventListenerInterface = ((JObject)(this.eventListenerInterfaceList.objectArray[index]));
+                eventListenerInterface = ((JObject)(this.eventListenerInterfaceList.objectArray[JR_index((void *)(this.eventListenerInterfaceList.objectArray), index)]));
                 this.process(eventObject, eventListenerInterface);
                 JR_pop(&jtry2);
                 } else {

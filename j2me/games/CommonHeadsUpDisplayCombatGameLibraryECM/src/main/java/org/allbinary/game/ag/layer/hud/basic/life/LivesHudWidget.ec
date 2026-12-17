@@ -66,7 +66,7 @@ public:
         jtemp3 = this.getLifeInterface();
         maxLives = ((int) jtemp3.getMaxlives());
         { int index; for (index = 0; index < maxLives; index++) {
-            this.xArray[index] = this.getX() + (index * 16);
+            this.xArray[JR_index((void *)(this.xArray), index)] = this.getX() + (index * 16);
         } }
    }
    virtual void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent)
@@ -86,7 +86,7 @@ public:
         jtemp5 = this.getLifeInterface();
         
         { int index; for (index = ((int) jtemp5.get_()); --index >= 0; ) {
-            this.animationInterface.paintXY(graphics, this.xArray[index], this.getY());
+            this.animationInterface.paintXY(graphics, this.xArray[JR_index((void *)(this.xArray), index)], this.getY());
         } }
    }
    virtual void paintThreed(Graphics graphics)

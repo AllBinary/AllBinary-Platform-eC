@@ -69,10 +69,10 @@ public:
       jfields_ImageCacheBase();
       {
         { int index; for (index = JR_len(this.listOfList) - 1; index >= 0; index--) {
-            this.listOfList[index] = (BasicArrayListD { }).jinit_BasicArrayListD_0();
+            this.listOfList[JR_index((void *)(this.listOfList), index)] = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         } }
         { int index; for (index = JR_len(this.availableListOfList) - 1; index >= 0; index--) {
-            this.availableListOfList[index] = (BasicArrayListD { }).jinit_BasicArrayListD_0();
+            this.availableListOfList[JR_index((void *)(this.availableListOfList), index)] = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         } }
       }
       return this;
@@ -94,10 +94,10 @@ public:
       StringMaker jtemp5;
       StringMaker jtemp6;
         { int index; for (index = JR_len(this.listOfList) - 1; index >= 0; index--) {
-            jtemp2 = this.availableListOfList[index];
+            jtemp2 = this.availableListOfList[JR_index((void *)(this.availableListOfList), index)];
             jtemp2.clear();
-            jtemp3 = this.availableListOfList[index];
-            jtemp3.addAllList(this.listOfList[index]);
+            jtemp3 = this.availableListOfList[JR_index((void *)(this.availableListOfList), index)];
+            jtemp3.addAllList(this.listOfList[JR_index((void *)(this.listOfList), index)]);
         } }
         jtemp6 = (StringMaker { }).jinit_StringMaker_0();
         jtemp5 = jtemp6.append(JR_lit("ImageCache: "));
@@ -111,7 +111,7 @@ public:
         foundIndex = -1;
         size = JR_len(this.widths);
         { int index; for (index = 0; index < size; index++) {
-            if (this.widths[index] == width && this.heights[index] == height) {
+            if (this.widths[JR_index((void *)(this.widths), index)] == width && this.heights[JR_index((void *)(this.heights), index)] == height) {
                 foundIndex = index;
                 return foundIndex;
             }
@@ -122,10 +122,10 @@ public:
    {
       BasicArrayList jtemp7;
         if (foundIndex != -1) {
-            jtemp7 = this.availableListOfList[foundIndex];
+            jtemp7 = this.availableListOfList[JR_index((void *)(this.availableListOfList), foundIndex)];
             if (jtemp7.size() > 0) {
                 BasicArrayList list;
-                list = this.availableListOfList[foundIndex];
+                list = this.availableListOfList[JR_index((void *)(this.availableListOfList), foundIndex)];
                 return ((Image)(list.removeAt(list.size() - 1)));
             }
         }
@@ -160,11 +160,11 @@ public:
             int height;
             int total;
             int totalAvailable;
-            width = this.widths[index];
-            height = this.heights[index];
-            jtemp8 = this.listOfList[index];
+            width = this.widths[JR_index((void *)(this.widths), index)];
+            height = this.heights[JR_index((void *)(this.heights), index)];
+            jtemp8 = this.listOfList[JR_index((void *)(this.listOfList), index)];
             total = jtemp8.size();
-            jtemp9 = this.availableListOfList[index];
+            jtemp9 = this.availableListOfList[JR_index((void *)(this.availableListOfList), index)];
             totalAvailable = jtemp9.size();
             stringBuffer.append(JR_lit(" w: "));
             stringBuffer.appendint(width);

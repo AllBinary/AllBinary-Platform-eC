@@ -48,7 +48,7 @@ public:
    virtual JObject getNextInstance()
    {
         JObject anyType;
-        anyType = this.OBJECT_ARRAY[this.circularIndexUtil.getIndex()];
+        anyType = this.OBJECT_ARRAY[JR_index((void *)(this.OBJECT_ARRAY), this.circularIndexUtil.getIndex())];
         this.circularIndexUtil.next();
         return anyType;
    }
@@ -58,12 +58,12 @@ public:
         this.circularIndexUtil.setIndex(0);
         size = this.circularIndexUtil.getSize();
         { int index; for (index = 0; index < size; index++) {
-            this.OBJECT_ARRAY[index] = ((JObject)((void * (*)(void *))JR_method(allBinaryObjectFactoryInterface, "getInstance"))(allBinaryObjectFactoryInterface));
+            this.OBJECT_ARRAY[JR_index((void *)(this.OBJECT_ARRAY), index)] = ((JObject)((void * (*)(void *))JR_method(allBinaryObjectFactoryInterface, "getInstance"))(allBinaryObjectFactoryInterface));
         } }
    }
    virtual JObject getInstance1(int index)
    {
-        return this.OBJECT_ARRAY[index];
+        return this.OBJECT_ARRAY[JR_index((void *)(this.OBJECT_ARRAY), index)];
    }
 };
 

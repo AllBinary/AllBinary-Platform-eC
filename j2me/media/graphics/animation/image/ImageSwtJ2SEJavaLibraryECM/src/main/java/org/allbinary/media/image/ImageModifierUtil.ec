@@ -96,13 +96,13 @@ public:
             { int index; for (index = 0; index < width; index++) {
                 { int index2; for (index2 = 0; index2 < height; index2++) {
                     index3 = (index2 * imageData.bytesPerLine) + (index * 4);
-                    rx = (imageData.data[index3] & 0xFF) << 16;
-                    gx = (imageData.data[index3 + 1] & 0xFF) << 8;
-                    bx = (imageData.data[index3 + 2] & 0xFF);
+                    rx = (imageData.data[JR_index((void *)(imageData.data), index3)] & 0xFF) << 16;
+                    gx = (imageData.data[JR_index((void *)(imageData.data), index3 + 1)] & 0xFF) << 8;
+                    bx = (imageData.data[JR_index((void *)(imageData.data), index3 + 2)] & 0xFF);
                     if (rx != 0 || gx != 0 || bx != 0) {
-                        imageData.data[index3] = ((char) r);
-                        imageData.data[index3 + 1] = ((char) g);
-                        imageData.data[index3 + 2] = ((char) b);
+                        imageData.data[JR_index((void *)(imageData.data), index3)] = ((char) r);
+                        imageData.data[JR_index((void *)(imageData.data), index3 + 1)] = ((char) g);
+                        imageData.data[JR_index((void *)(imageData.data), index3 + 2)] = ((char) b);
                     }
                 } }
             } }
@@ -154,15 +154,15 @@ public:
             int size;
             size = JR_len(imageData.data);
             { int index; for (index = 0; index < size; index += 4) {
-                rx = (imageData.data[index] & 0xFF) << 16;
-                gx = (imageData.data[index + 1] & 0xFF) << 8;
-                bx = (imageData.data[index + 2] & 0xFF);
+                rx = (imageData.data[JR_index((void *)(imageData.data), index)] & 0xFF) << 16;
+                gx = (imageData.data[JR_index((void *)(imageData.data), index + 1)] & 0xFF) << 8;
+                bx = (imageData.data[JR_index((void *)(imageData.data), index + 2)] & 0xFF);
                 rx = ((int) (rx * r));
                 gx = ((int) (gx * g));
                 bx = ((int) (bx * b));
-                imageData.data[index] = ((char) rx);
-                imageData.data[index + 1] = ((char) gx);
-                imageData.data[index + 2] = ((char) bx);
+                imageData.data[JR_index((void *)(imageData.data), index)] = ((char) rx);
+                imageData.data[JR_index((void *)(imageData.data), index + 1)] = ((char) gx);
+                imageData.data[JR_index((void *)(imageData.data), index + 2)] = ((char) bx);
             } }
         }
    }
@@ -215,9 +215,9 @@ public:
             originalImage = null;
             { int index; for (index = 0; index < size; index++) {
                 Image image;
-                originalImage = originalImageArray[index];
+                originalImage = originalImageArray[JR_index((void *)(originalImageArray), index)];
                 image = this.imageCopyUtil.createImage(originalImage);
-                newImageArray[index] = image;
+                newImageArray[JR_index((void *)(newImageArray), index)] = image;
             } }
             { Image * jreturnValue = newImageArray; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);

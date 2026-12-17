@@ -82,7 +82,7 @@ public:
             bool isSelected;
             JString selectedChoiceLabel;
             Feature gameFeature;
-            isSelected = selectedArray_return[index];
+            isSelected = selectedArray_return[JR_index((void *)(selectedArray_return), index)];
             stringBuffer.delete_(0, stringBuffer.length());
             stringBuffer.append(SELECTED_ARRAY_RETURN);
             stringBuffer.appendint(index);
@@ -123,7 +123,7 @@ public:
             bool isSelected;
             JString selectedChoiceLabel;
             Feature gameFeature;
-            isSelected = selectedArray_return[index];
+            isSelected = selectedArray_return[JR_index((void *)(selectedArray_return), index)];
             stringBuffer.delete_(0, stringBuffer.length());
             stringBuffer.append(SELECTED_ARRAY_RETURN);
             stringBuffer.appendint(index);
@@ -158,7 +158,7 @@ public:
         this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
         { int index; for (index = 0; index < JR_len(selectedArray_return); index++) {
             bool isSelected;
-            isSelected = selectedArray_return[index];
+            isSelected = selectedArray_return[JR_index((void *)(selectedArray_return), index)];
             stringBuffer.delete_(0, stringBuffer.length());
             stringBuffer.append(SELECTED_ARRAY_RETURN);
             stringBuffer.appendint(index);
@@ -218,7 +218,7 @@ public:
         anyType = null;
         size = JR_len(objectArray);
         { int index; for (index = 0; index < size; index++) {
-            anyType = ((JObject)(objectArray[index]));
+            anyType = ((JObject)(objectArray[JR_index((void *)(objectArray), index)]));
             basicArrayList = ((BasicArrayList)(hashtable.get_(anyType)));
             this.updateExclusiveList(gameFeature, basicArrayList);
         } }
@@ -234,9 +234,9 @@ public:
             size = list.size();
             { int index; for (index = 0; index < size; index++) {
                 if (addIndex != index) {
-                    features.remove(((Feature)(list.objectArray[index])));
+                    features.remove(((Feature)(list.objectArray[JR_index((void *)(list.objectArray), index)])));
                 } else {
-                    features.add(((Feature)(list.objectArray[index])));
+                    features.add(((Feature)(list.objectArray[JR_index((void *)(list.objectArray), index)])));
                 }
             } }
         }

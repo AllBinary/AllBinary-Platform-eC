@@ -77,9 +77,9 @@ public:
         size = JR_len(geographicMapInterfaceArray);
         basicTopViewGeographicMapCellTypeFactory = null;
         { int index; for (index = 0; index < size; index++) {
-            jtemp1 = geographicMapInterfaceArray[index];
+            jtemp1 = geographicMapInterfaceArray[JR_index((void *)(geographicMapInterfaceArray), index)];
             basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory)(jtemp1.getGeographicMapCellTypeFactory()));
-            if (basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index])) {
+            if (basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[JR_index((void *)(geographicMapCellTypeArray), index)])) {
                 return true;
             }
         } }
@@ -93,9 +93,9 @@ public:
         size = JR_len(geographicMapInterfaceArray);
         basicTopViewGeographicMapCellTypeFactory = null;
         { int index; for (index = 0; index < size; index++) {
-            jtemp2 = geographicMapInterfaceArray[index];
+            jtemp2 = geographicMapInterfaceArray[JR_index((void *)(geographicMapInterfaceArray), index)];
             basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory)(jtemp2.getGeographicMapCellTypeFactory()));
-            if (basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray[index])) {
+            if (basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray[JR_index((void *)(geographicMapCellTypeArray), index)])) {
                 return true;
             }
         } }

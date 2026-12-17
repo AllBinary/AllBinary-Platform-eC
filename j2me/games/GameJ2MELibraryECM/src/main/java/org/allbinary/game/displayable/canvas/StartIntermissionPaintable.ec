@@ -120,10 +120,10 @@ public:
         { int index; for (index = JR_len(this.lineYOffsetArray) - 1; index >= 0; index--) {
             if (this.hasChanged) {
                 jtemp3 = graphics.getFont();
-                this.lastWidth[index] = (jtemp3.stringWidth(this.stringArray[index]) >> 1);
+                this.lastWidth[JR_index((void *)(this.lastWidth), index)] = (jtemp3.stringWidth(this.stringArray[JR_index((void *)(this.stringArray), index)]) >> 1);
             }
-            beginWidth = this.lastWidth[index];
-            graphics.drawString(this.stringArray[index], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - this.lineYOffsetArray[index], this.anchor);
+            beginWidth = this.lastWidth[JR_index((void *)(this.lastWidth), index)];
+            graphics.drawString(this.stringArray[JR_index((void *)(this.stringArray), index)], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - this.lineYOffsetArray[JR_index((void *)(this.lineYOffsetArray), index)], this.anchor);
         } }
         this.hasChanged = 0;
         this.fontDebugFactory.setFont(existingFont, graphics);
@@ -142,9 +142,9 @@ public:
         jtemp9 = (StringMaker { }).jinit_StringMaker_0();
         jtemp8 = jtemp9.append(this.BEGIN_LEVEL);
         jtemp7 = jtemp8.appendint(level);
-        this.stringArray[0] = jtemp7.toString();
+        this.stringArray[JR_index((void *)(this.stringArray), 0)] = jtemp7.toString();
         { int index; for (index = JR_len(this.stringArray) - 1; index >= 1; index--) {
-            this.stringArray[index] = this.EMPTY_STRING;
+            this.stringArray[JR_index((void *)(this.stringArray), index)] = this.EMPTY_STRING;
         } }
    }
    virtual void setBasicColorP(BasicColor basicColor)

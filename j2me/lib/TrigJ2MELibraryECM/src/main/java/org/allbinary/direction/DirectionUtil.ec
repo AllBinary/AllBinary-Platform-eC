@@ -46,24 +46,24 @@ public:
         DirectionFactory directionFactory;
         angleFactory = AngleFactory_getInstance();
         directionFactory = DirectionFactory_getInstance();
-        this.directionArray[directionFactory.LEFT.getValue()] = angleFactory.LEFT;
-        this.directionArray[directionFactory.RIGHT.getValue()] = angleFactory.RIGHT;
-        this.directionArray[directionFactory.UP.getValue()] = angleFactory.UP;
-        this.directionArray[directionFactory.DOWN.getValue()] = angleFactory.DOWN;
-        this.directionArray2[directionFactory.LEFT.getValue()] = angleFactory.LEFT;
-        this.directionArray2[directionFactory.RIGHT.getValue()] = angleFactory.RIGHT;
-        this.directionArray2[directionFactory.UP.getValue()] = angleFactory.UP;
-        this.directionArray2[directionFactory.DOWN.getValue()] = angleFactory.DOWN;
+        this.directionArray[JR_index((void *)(this.directionArray), directionFactory.LEFT.getValue())] = angleFactory.LEFT;
+        this.directionArray[JR_index((void *)(this.directionArray), directionFactory.RIGHT.getValue())] = angleFactory.RIGHT;
+        this.directionArray[JR_index((void *)(this.directionArray), directionFactory.UP.getValue())] = angleFactory.UP;
+        this.directionArray[JR_index((void *)(this.directionArray), directionFactory.DOWN.getValue())] = angleFactory.DOWN;
+        this.directionArray2[JR_index((void *)(this.directionArray2), directionFactory.LEFT.getValue())] = angleFactory.LEFT;
+        this.directionArray2[JR_index((void *)(this.directionArray2), directionFactory.RIGHT.getValue())] = angleFactory.RIGHT;
+        this.directionArray2[JR_index((void *)(this.directionArray2), directionFactory.UP.getValue())] = angleFactory.UP;
+        this.directionArray2[JR_index((void *)(this.directionArray2), directionFactory.DOWN.getValue())] = angleFactory.DOWN;
       }
       return this;
    }
    virtual MathAngle getAngle(Direction direction)
    {
-        return this.directionArray2[direction.getValue()];
+        return this.directionArray2[JR_index((void *)(this.directionArray2), direction.getValue())];
    }
    virtual MathAngle getFrameAngle(Direction direction)
    {
-        return this.directionArray[direction.getValue()];
+        return this.directionArray[JR_index((void *)(this.directionArray), direction.getValue())];
    }
 };
 

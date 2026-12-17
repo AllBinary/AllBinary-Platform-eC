@@ -46,7 +46,7 @@ public:
             typeAsInteger = (((Integer)(types.get_(index))));
             type = typeAsInteger.intValue();
             (GeographicMapCellType { }).jinit_GeographicMapCellType_2(type, 0);
-            typeArray[index] = type;
+            typeArray[JR_index((void *)(typeArray), index)] = type;
         } }
         this.types = typeArray;
       }
@@ -61,7 +61,7 @@ public:
         int size;
         size = JR_len(this.types);
         { int index; for (index = 0; index < size; index++) {
-            if (this.types[index] == type) {
+            if (this.types[JR_index((void *)(this.types), index)] == type) {
                 return true;
             }
         } }

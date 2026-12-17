@@ -245,7 +245,7 @@ public:
         groupInterfaceArray = (void *)(this.getGroupInterface());
         size = JR_len(groupInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
-            jtemp5 = groupInterfaceArray[index];
+            jtemp5 = groupInterfaceArray[JR_index((void *)(groupInterfaceArray), index)];
             stringBuffer.append(jtemp5.toString());
             stringBuffer.append(commonSeps.COMMA);
         } }

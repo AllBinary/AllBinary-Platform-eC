@@ -57,7 +57,7 @@ public:
         JObject artificialIntelligenceInterfaceFactoryInterface;
         typeInteger = ((Integer)(hashtable.get_(((JObject)((BasicAI_jclinit(), BasicAI_ID))))));
         type = typeInteger.intValue();
-        artificialIntelligenceInterfaceFactoryInterface = ((JObject)(this.list.objectArray[type - 1]));
+        artificialIntelligenceInterfaceFactoryInterface = ((JObject)(this.list.objectArray[JR_index((void *)(this.list.objectArray), type - 1)]));
         return artificialIntelligenceInterfaceFactoryInterface;
    }
    virtual void add(JObject artificialIntelligenceInterfaceFactoryInterface)

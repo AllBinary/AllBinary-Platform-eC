@@ -58,7 +58,7 @@ public:
         size = list.size();
         gameKeyEvent = null;
         { int index; for (index = 0; index < size; index++) {
-            gameKeyEvent = ((GameKeyEvent)(list.objectArray[index]));
+            gameKeyEvent = ((GameKeyEvent)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             jtemp4 = StringUtil_getInstance();
             jtemp3 = (StringMaker { }).jinit_StringMaker_0();
             jtemp2 = jtemp3.append(JR_lit("Start GameKey: "));

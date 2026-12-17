@@ -53,7 +53,7 @@ public:
    virtual Group getNextGroup()
    {
         Group group;
-        group = ((Group)(this.list.objectArray[this.index]));
+        group = ((Group)(this.list.objectArray[JR_index((void *)(this.list.objectArray), this.index)]));
         this.index++;
         return group;
    }
@@ -83,7 +83,7 @@ public:
         while (size < ((int) groups)) {
             name = stringUtil.EMPTY_STRING;
             if (size < JR_len(nameArray)) {
-                name = nameArray[size];
+                name = nameArray[JR_index((void *)(nameArray), size)];
             } else {
                 stringMaker.delete_(0, stringMaker.length());
                 jtemp2 = stringMaker.append(TEAM);

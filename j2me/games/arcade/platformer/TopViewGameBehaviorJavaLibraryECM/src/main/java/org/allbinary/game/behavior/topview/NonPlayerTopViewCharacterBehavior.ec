@@ -67,7 +67,7 @@ public:
       TerrainEventCircularStaticPool jtemp7;
       TerrainEventHandler jtemp8;
         int maxColumns;
-        jtemp3 = geographicMapInterfaceArray[0];
+        jtemp3 = geographicMapInterfaceArray[JR_index((void *)(geographicMapInterfaceArray), 0)];
         jtemp2 = jtemp3.getAllBinaryTiledLayer();
         maxColumns = jtemp2.getColumns();
         if (geographicMapCellPosition.getColumn() > 0 && geographicMapCellPosition.getColumn() < maxColumns) {
@@ -75,7 +75,7 @@ public:
             BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
             bool hasSolidBlock;
             nextTerrainGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
-            jtemp4 = geographicMapInterfaceArray[0];
+            jtemp4 = geographicMapInterfaceArray[JR_index((void *)(geographicMapInterfaceArray), 0)];
             geographicMapCellPositionFactory = jtemp4.getGeographicMapCellPositionFactory();
             jtemp5 = DirectionFactory_getInstance();
             if (direction == jtemp5.LEFT) {

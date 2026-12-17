@@ -46,7 +46,7 @@ public:
    virtual bool isHighScoreCommand(Command command)
    {
         { int index; for (index = JR_len(this.HIGH_SCORE_COMMANDS) - 1; index >= 0; index--) {
-            if (command == this.HIGH_SCORE_COMMANDS[index]) {
+            if (command == this.HIGH_SCORE_COMMANDS[JR_index((void *)(this.HIGH_SCORE_COMMANDS), index)]) {
                 return true;
             }
         } }
@@ -55,7 +55,7 @@ public:
    virtual int getIndex(Command command)
    {
         { int index; for (index = JR_len(this.HIGH_SCORE_COMMANDS) - 1; index >= 0; index--) {
-            if (command == this.HIGH_SCORE_COMMANDS[index]) {
+            if (command == this.HIGH_SCORE_COMMANDS[JR_index((void *)(this.HIGH_SCORE_COMMANDS), index)]) {
                 return index;
             }
         } }

@@ -58,8 +58,8 @@ void DemoCanvasProgressUtil_showProgressOptionallyInTheBackground(DemoCanvas dem
         progressCanvas = ProgressCanvasFactory_getInstance();
         progressCanvas.startBackground(background);
         paintableArray = ((JObject *) JR_newArray(sizeof(JObject), 2));
-        paintableArray[0] = progressCanvas;
-        paintableArray[1] = demoCanvas.getDefaultPaintableInterface();
+        paintableArray[JR_index((void *)(paintableArray), 0)] = progressCanvas;
+        paintableArray[JR_index((void *)(paintableArray), 1)] = demoCanvas.getDefaultPaintableInterface();
         demoCanvas.setDefaultPaintableInterface((PaintableComposite { }).jinit_PaintableComposite_1((void *)(paintableArray)));
         demoCanvas.setPaintableInterface(demoCanvas.getDefaultPaintableInterface());
 }

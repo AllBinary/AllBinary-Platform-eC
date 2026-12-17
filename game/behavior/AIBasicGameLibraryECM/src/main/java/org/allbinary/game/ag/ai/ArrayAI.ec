@@ -45,7 +45,7 @@ public:
         int size;
         size = JR_len(this.artificialIntelligenceInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
-            jtemp1 = this.artificialIntelligenceInterfaceArray[index];
+            jtemp1 = this.artificialIntelligenceInterfaceArray[JR_index((void *)(this.artificialIntelligenceInterfaceArray), index)];
             ((void (*)(void *, void *))JR_method(jtemp1, "processAI"))(jtemp1, allBinaryLayerManager);
         } }
    }

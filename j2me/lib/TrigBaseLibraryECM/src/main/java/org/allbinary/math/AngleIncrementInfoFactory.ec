@@ -49,10 +49,10 @@ public:
         AngleIncrementInfo angleIncrementInfoCanBeNull;
         halfAngleIncrement = (((int) angleIncrement) >> 1);
         angleIncrementInfo = null;
-        angleIncrementInfoCanBeNull = this.angleIncrementInfo[halfAngleIncrement];
+        angleIncrementInfoCanBeNull = this.angleIncrementInfo[JR_index((void *)(this.angleIncrementInfo), halfAngleIncrement)];
         if (angleIncrementInfoCanBeNull == null) {
             angleIncrementInfo = (AngleIncrementInfo { }).jinit_AngleIncrementInfo_1(angleIncrement);
-            this.angleIncrementInfo[halfAngleIncrement] = angleIncrementInfo;
+            this.angleIncrementInfo[JR_index((void *)(this.angleIncrementInfo), halfAngleIncrement)] = angleIncrementInfo;
             return angleIncrementInfo;
         } else {
             angleIncrementInfo = angleIncrementInfoCanBeNull;

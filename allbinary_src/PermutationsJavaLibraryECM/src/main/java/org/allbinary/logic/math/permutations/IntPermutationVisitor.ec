@@ -52,7 +52,7 @@ public:
         commonSeps = CommonSeps_getInstance();
         size = JR_len(data);
         { int i; for (i = 0; i < size; i++) {
-            stringBuilder.appendint(data[i]);
+            stringBuilder.appendint(data[JR_index((void *)(data), i)]);
             stringBuilder.append(commonSeps.SPACE);
         } }
         JR_println(JR_ofString(stringBuilder.toString()));

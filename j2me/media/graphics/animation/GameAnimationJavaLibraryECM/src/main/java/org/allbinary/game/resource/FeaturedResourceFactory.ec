@@ -95,7 +95,7 @@ public:
             JObject featureInterface;
             bool isLoadingLevel;
             bool isFeature;
-            featureInterface = ((JObject)(this.list.objectArray[index]));
+            featureInterface = ((JObject)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
             isLoadingLevel = ((bool (*)(void *, int))JR_method(featureInterface, "isLoadingLevel"))(featureInterface, level);
             isFeature = ((bool (*)(void *))JR_method(featureInterface, "isFeature"))(featureInterface);
             jtemp9 = (StringMaker { }).jinit_StringMaker_0();

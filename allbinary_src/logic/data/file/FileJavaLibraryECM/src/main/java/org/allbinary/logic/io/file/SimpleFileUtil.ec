@@ -111,11 +111,11 @@ public:
         while (index < size) {
             JString s;
             startIndex = index;
-            while (index < size - 1 && byteArray[index] != ((char) ((uint16) '\n'))) {
+            while (index < size - 1 && byteArray[JR_index((void *)(byteArray), index)] != ((char) ((uint16) '\n'))) {
                 index++;
             }
             if (includeReturnLine == 0) {
-                if (index > 0 && byteArray[index - 1] == ((char) ((uint16) '\r'))) {
+                if (index > 0 && byteArray[JR_index((void *)(byteArray), index - 1)] == ((char) ((uint16) '\r'))) {
                     returnLine = 1;
                 } else {
                     returnLine = 0;
@@ -134,7 +134,7 @@ public:
         stringMaker = (StringMaker { }).jinit_StringMaker_0();
         size = JR_len(stringArray);
         { int index; for (index = 0; index < size; index++) {
-            stringMaker.append(stringArray[index]);
+            stringMaker.append(stringArray[JR_index((void *)(stringArray), index)]);
         } }
         return stringMaker.toString();
    }

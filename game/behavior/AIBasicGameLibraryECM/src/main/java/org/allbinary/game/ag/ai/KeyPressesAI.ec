@@ -51,7 +51,7 @@ public:
         objectArray = (void *)(jtemp1.getKeysAsArray(hashtable));
         size = JR_len(objectArray);
         { int index; for (index = 0; index < size; index++) {
-            this.keys[index] = ((Integer)(hashtable.get_(((JObject)(objectArray[index])))));
+            this.keys[JR_index((void *)(this.keys), index)] = ((Integer)(hashtable.get_(((JObject)(objectArray[JR_index((void *)(objectArray), index)])))));
         } }
       }
       return this;
@@ -61,7 +61,7 @@ public:
       Integer jtemp2;
         if (this.on) {
             { int index; for (index = 0; index < JR_len(this.keys); index++) {
-                jtemp2 = this.keys[index];
+                jtemp2 = this.keys[JR_index((void *)(this.keys), index)];
                 BasicAI::processKeyAI(jtemp2.intValue());
             } }
         }

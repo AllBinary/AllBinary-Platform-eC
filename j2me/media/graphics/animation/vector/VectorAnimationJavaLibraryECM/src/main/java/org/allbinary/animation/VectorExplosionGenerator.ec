@@ -63,9 +63,9 @@ public:
         size = list.size();
         points = ((int * *) JR_newArray2(sizeof(int), 2, size, 2));
         { int index; for (index = 0; index < size; index++) {
-            point = ((GPoint)(list.objectArray[index]));
-            points[index][0] = point.getX();
-            points[index][1] = point.getY();
+            point = ((GPoint)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
+            points[JR_index((void *)(points), index)][0] = point.getX();
+            points[JR_index((void *)(points), index)][1] = point.getY();
         } }
         return this.createListFromPoints(list, (void *)(points), howMuch, type);
    }
@@ -75,7 +75,7 @@ public:
         BasicArrayList tempBasicArrayList;
         int * * * newPoints;
         pointsBasicArrayList = this.getInstanceStartFrame((void *)(points), howMuch, type, true);
-        tempBasicArrayList = ((BasicArrayList)(pointsBasicArrayList.objectArray[0]));
+        tempBasicArrayList = ((BasicArrayList)(pointsBasicArrayList.objectArray[JR_index((void *)(pointsBasicArrayList.objectArray), 0)]));
         newPoints = (void *)(this.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, tempBasicArrayList.size()));
         return newPoints;
    }
@@ -96,7 +96,7 @@ public:
             tempBasicArrayList = null;
             pointBasicArrayList = null;
             while (frameIndex < howMuch) {
-                tempBasicArrayList = ((BasicArrayList)(pointsBasicArrayList.objectArray[frameIndex]));
+                tempBasicArrayList = ((BasicArrayList)(pointsBasicArrayList.objectArray[JR_index((void *)(pointsBasicArrayList.objectArray), frameIndex)]));
                 pointBasicArrayList = this.createListFromPoints(tempBasicArrayList, (void *)(points), howMuch, type);
                 pointsBasicArrayList.add(pointBasicArrayList);
                 frameIndex++;
@@ -128,8 +128,8 @@ public:
         while (index < JR_len(points)) {
             int size;
             sectionBasicArrayList = (BasicArrayListD { }).jinit_BasicArrayListD_0();
-            while (points[index][0] != 1000) {
-                sectionBasicArrayList.add(tempBasicArrayList.objectArray[index]);
+            while (points[JR_index((void *)(points), index)][0] != 1000) {
+                sectionBasicArrayList.add(tempBasicArrayList.objectArray[JR_index((void *)(tempBasicArrayList.objectArray), index)]);
                 index++;
                 if (index >= JR_len(points)) {
                     break;
@@ -141,12 +141,12 @@ public:
             }
             size = sectionBasicArrayList.size();
             { int index2; for (index2 = 0; index2 < size; index2++) {
-                pointBasicArrayList.add(sectionBasicArrayList.objectArray[index2]);
+                pointBasicArrayList.add(sectionBasicArrayList.objectArray[JR_index((void *)(sectionBasicArrayList.objectArray), index2)]);
             } }
             if (index >= JR_len(points)) {
                 break;
-            } else if (points[index][0] == 1000) {
-                pointBasicArrayList.add(tempBasicArrayList.objectArray[index]);
+            } else if (points[JR_index((void *)(points), index)][0] == 1000) {
+                pointBasicArrayList.add(tempBasicArrayList.objectArray[JR_index((void *)(tempBasicArrayList.objectArray), index)]);
                 index++;
             }
         }
@@ -162,7 +162,7 @@ public:
         firstPointBasicArrayList = (BasicArrayListS { }).jinit_BasicArrayListS_1(JR_len(points));
         pointFactory = PointFactory_getInstance();
         { int index; for (index = 0; index < JR_len(points); index++) {
-            firstPointBasicArrayList.add(pointFactory.createXY(points[index][0], points[index][1]));
+            firstPointBasicArrayList.add(pointFactory.createXY(points[JR_index((void *)(points), index)][0], points[JR_index((void *)(points), index)][1]));
         } }
         return firstPointBasicArrayList;
    }

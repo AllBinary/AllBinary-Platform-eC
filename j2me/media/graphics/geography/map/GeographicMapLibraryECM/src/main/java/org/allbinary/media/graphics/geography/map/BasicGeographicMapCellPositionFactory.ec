@@ -130,7 +130,7 @@ public:
    }
    virtual GeographicMapCellPosition getAt(int i_column, int i_row)
    {
-        return this.geographicMapCellPositionArray[i_row][i_column];
+        return this.geographicMapCellPositionArray[JR_index((void *)(this.geographicMapCellPositionArray), i_row)][i_column];
    }
    virtual GeographicMapCellPosition getInstance1(GeographicMapCellPosition anotherMapGeographicMapCellPosition)
    {
@@ -139,10 +139,10 @@ public:
    virtual GeographicMapCellPosition createInstance(int i_column, int i_row, int width, int height)
    {
         JObject cellPositionCanBeNull;
-        cellPositionCanBeNull = this.geographicMapCellPositionArray[i_row][i_column];
+        cellPositionCanBeNull = this.geographicMapCellPositionArray[JR_index((void *)(this.geographicMapCellPositionArray), i_row)][i_column];
         if (cellPositionCanBeNull == null) {
             cellPositionCanBeNull = ((GeographicMapCellPosition)((void * (*)(void *, void *, int, int, int, int, int, int))JR_method(this.geographicMapCellPositionFactoryInterface, "getInstance7"))(this.geographicMapCellPositionFactoryInterface, this.geographicMapInterface, i_column, i_row, this.columns, this.rows, width, height));
-            this.geographicMapCellPositionArray[i_row][i_column] = ((GeographicMapCellPosition)(cellPositionCanBeNull));
+            this.geographicMapCellPositionArray[JR_index((void *)(this.geographicMapCellPositionArray), i_row)][i_column] = ((GeographicMapCellPosition)(cellPositionCanBeNull));
         }
         return ((GeographicMapCellPosition)(cellPositionCanBeNull));
    }

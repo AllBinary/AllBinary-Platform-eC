@@ -98,7 +98,7 @@ public:
         { int index; for (index = 0; index < size; index++) {
             JObject anyType;
             int key;
-            anyType = list.objectArray[index];
+            anyType = list.objectArray[JR_index((void *)(list.objectArray), index)];
             key = GameKeyEventUtil_getKey(anyType);
             if (key == (Canvas_jclinit(), Canvas_RIGHT)) {
                 jtemp6 = this.getHighScoresCanvas();

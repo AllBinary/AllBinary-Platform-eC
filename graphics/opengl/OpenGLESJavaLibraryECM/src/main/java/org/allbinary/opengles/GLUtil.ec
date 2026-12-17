@@ -110,14 +110,14 @@ public:
             float dv;
             float ru;
             float rv;
-            u = uvs[i];
-            v = uvs[i + 1];
+            u = uvs[JR_index((void *)(uvs), i)];
+            v = uvs[JR_index((void *)(uvs), i + 1)];
             du = u - pivotU;
             dv = v - pivotV;
             ru = ((float) (((double) du) * cosA - ((double) dv) * sinA)) + pivotU;
             rv = ((float) (((double) du) * sinA + ((double) dv) * cosA)) + pivotV;
-            uvs[i] = ru;
-            uvs[i + 1] = rv;
+            uvs[JR_index((void *)(uvs), i)] = ru;
+            uvs[JR_index((void *)(uvs), i + 1)] = rv;
         } }
    }
 };

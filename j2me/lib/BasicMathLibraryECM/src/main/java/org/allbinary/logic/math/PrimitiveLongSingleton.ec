@@ -38,7 +38,7 @@ public:
     this.NUMBER_ARRAY = ((char *) JR_arrayOfInt(sizeof(char), 10, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9));
     this.NUMBER_CHAR_ARRAY = ((uint16 *) JR_arrayOfInt(sizeof(uint16), 10, ((uint16) '0'), ((uint16) '1'), ((uint16) '2'), ((uint16) '3'), ((uint16) '4'), ((uint16) '5'), ((uint16) '6'), ((uint16) '7'), ((uint16) '8'), ((uint16) '9')));
     this.NUMBER_CHAR_ARRAYS = ((uint16 * *) JR_arrayOfRef(10, ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '0'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '1'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '2'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '3'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '4'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '5'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '6'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '7'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '8'))), ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, ((uint16) '9')))));
-    this.ZERO = ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, this.NUMBER_CHAR_ARRAY[0]));
+    this.ZERO = ((uint16 *) JR_arrayOfInt(sizeof(uint16), 1, this.NUMBER_CHAR_ARRAY[JR_index((void *)(this.NUMBER_CHAR_ARRAY), 0)]));
    }
 
    PrimitiveLongSingleton jinit_PrimitiveLongSingleton_0()
@@ -55,8 +55,8 @@ public:
         int size;
         size = JR_len(this.NUMBER_CHAR_ARRAY);
         { int index; for (index = 0; index < size; index++) {
-            if (this.NUMBER_CHAR_ARRAY[index] == numberAsChar) {
-                return this.NUMBER_ARRAY[index];
+            if (this.NUMBER_CHAR_ARRAY[JR_index((void *)(this.NUMBER_CHAR_ARRAY), index)] == numberAsChar) {
+                return this.NUMBER_ARRAY[JR_index((void *)(this.NUMBER_ARRAY), index)];
             }
         } }
         jtemp3 = (StringMaker { }).jinit_StringMaker_0();

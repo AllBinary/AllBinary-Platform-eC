@@ -54,7 +54,7 @@ public:
    }
    virtual JString getServer(int index)
    {
-        return ((JString)(this.serverVector.objectArray[index]));
+        return ((JString)(this.serverVector.objectArray[JR_index((void *)(this.serverVector.objectArray), index)]));
    }
    virtual int getNumberOfServers()
    {

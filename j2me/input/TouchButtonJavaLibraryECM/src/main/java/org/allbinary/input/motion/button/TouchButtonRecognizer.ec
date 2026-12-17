@@ -108,7 +108,7 @@ public:
             point = null;
             touchButton = null;
             { int index; for (index = list.size() - 1; index >= 0; index--) {
-                touchButton = ((TouchButton)(list.objectArray[index]));
+                touchButton = ((TouchButton)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
                 rectangle = touchButton.getRectangle();
                 point = rectangle.getPoint();
                 if (this.rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y)) {
@@ -138,7 +138,7 @@ public:
         touchButtonInput = null;
         gameKeyEvent = null;
         { int index; for (index = list.size() - 1; index >= 0; index--) {
-            touchButton = ((TouchButton)(list.objectArray[index]));
+            touchButton = ((TouchButton)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             rectangle = touchButton.getRectangle();
             point = rectangle.getPoint();
             if (this.rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y)) {

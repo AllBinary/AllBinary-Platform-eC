@@ -34,9 +34,9 @@ public:
    {
       jinit_JObject_0();
       {
-        this.INNERACTIVE = ((JString)(advertIdArray[0]));
-        this.ADMOB = ((JString)(advertIdArray[1]));
-        this.LEADBOLT = ((JString)(advertIdArray[2]));
+        this.INNERACTIVE = ((JString)(advertIdArray[JR_index((void *)(advertIdArray), 0)]));
+        this.ADMOB = ((JString)(advertIdArray[JR_index((void *)(advertIdArray), 1)]));
+        this.LEADBOLT = ((JString)(advertIdArray[JR_index((void *)(advertIdArray), 2)]));
       }
       return this;
    }

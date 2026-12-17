@@ -46,8 +46,8 @@ public:
             GeographicMapCellType * geographicMapCellTypeArray;
             geographicMapCellTypeFactory = GeographicMapCellTypeFactory_getInstance();
             geographicMapCellTypeArray = (void *)(geographicMapCellTypeFactory.getGeographicMapCellTypeArray());
-            if (geographicMapCellTypeArray[type] == null || reset == 1) {
-                geographicMapCellTypeArray[type] = this;
+            if (geographicMapCellTypeArray[JR_index((void *)(geographicMapCellTypeArray), type)] == null || reset == 1) {
+                geographicMapCellTypeArray[JR_index((void *)(geographicMapCellTypeArray), type)] = this;
             } else {
                 if (reset != -1) {
                     JR_throw((RuntimeException { }).jinit_RuntimeException_0());

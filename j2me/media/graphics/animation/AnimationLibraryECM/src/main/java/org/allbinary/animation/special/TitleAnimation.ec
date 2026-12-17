@@ -88,7 +88,7 @@ public:
             this.previousFrame();
             this.lastFrameStartTime = currentTime;
         }
-        jtemp1 = this.animationInterfaceArray[0];
+        jtemp1 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), 0)];
         if (jtemp1.getFrame() == 0) {
             indexedAnimationBehavior.loopIndex++;
         }
@@ -113,20 +113,20 @@ public:
    virtual int getSize()
    {
       IndexedAnimation jtemp2;
-        jtemp2 = this.animationInterfaceArray[0];
+        jtemp2 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), 0)];
         return jtemp2.getSize();
    }
    virtual int getFrame()
    {
       IndexedAnimation jtemp3;
-        jtemp3 = this.animationInterfaceArray[0];
+        jtemp3 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), 0)];
         return jtemp3.getFrame();
    }
    virtual void setFrame(int frame)
    {
       IndexedAnimation jtemp4;
         { int index; for (index = 0; index < this.sizeP; index++) {
-            jtemp4 = this.animationInterfaceArray[index];
+            jtemp4 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp4.setFrame(frame);
         } }
    }
@@ -145,7 +145,7 @@ public:
    {
       IndexedAnimation jtemp5;
         { int index; for (index = 0; index < this.sizeP; index++) {
-            jtemp5 = this.animationInterfaceArray[index];
+            jtemp5 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp5.previousFrame();
         } }
    }
@@ -167,12 +167,12 @@ public:
         deltaX = 0;
         deltaY = 0;
         { int index; for (index = 0; index < this.sizeP; index++) {
-            deltaX = this.dxArray[index] + x;
-            deltaY = this.dyArray[index] + this.y;
-            if (this.basicColorArray[index] != this.CLEAR_COLOR) {
-                this.basicSetColorUtil.setBasicColorP(graphics, this.basicColorArray[index]);
+            deltaX = this.dxArray[JR_index((void *)(this.dxArray), index)] + x;
+            deltaY = this.dyArray[JR_index((void *)(this.dyArray), index)] + this.y;
+            if (this.basicColorArray[JR_index((void *)(this.basicColorArray), index)] != this.CLEAR_COLOR) {
+                this.basicSetColorUtil.setBasicColorP(graphics, this.basicColorArray[JR_index((void *)(this.basicColorArray), index)]);
             }
-            jtemp7 = this.animationInterfaceArray[index];
+            jtemp7 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp7.paintXY(graphics, deltaX, deltaY);
         } }
    }

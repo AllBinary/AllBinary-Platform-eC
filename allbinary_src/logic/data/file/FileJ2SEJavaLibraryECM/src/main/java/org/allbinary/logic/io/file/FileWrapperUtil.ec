@@ -54,7 +54,7 @@ AbFile * FileWrapperUtil_wrapFiles(JObject * files)
             AbFile * abFileArray;
             abFileArray = ((AbFile *) JR_newArray(sizeof(AbFile), JR_len(files)));
             { int index; for (index = JR_len(files) - 1; index >= 0; index--) {
-                abFileArray[index] = (AbFile { }).jinit_AbFile_1(((File)(files[index])));
+                abFileArray[JR_index((void *)(abFileArray), index)] = (AbFile { }).jinit_AbFile_1(((File)(files[JR_index((void *)(files), index)])));
             } }
             { AbFile * jreturnValue = abFileArray; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);

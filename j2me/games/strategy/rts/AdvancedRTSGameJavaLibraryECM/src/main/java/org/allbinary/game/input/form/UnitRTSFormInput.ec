@@ -108,22 +108,22 @@ public:
         jtemp7.put((Layer_jclinit(), Layer_ID), associatedRtsLayer);
         jtemp8 = this.getHashtable();
         jtemp8.put((UnitRTSFormInput_jclinit(), UnitRTSFormInput_DECAL_ID), ((BasicColor)((void * (*)(void *))JR_method((((JObject)(rtsPlayerLayerInterface))), "getDecalBasicColor"))((((JObject)(rtsPlayerLayerInterface))))));
-        if (this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
-            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance3(layerManager, item, geographicMapCellPosition);
+        if (this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] == CollidableDestroyableDamageableLayer_getNullInstance()) {
+            this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] = this.getInstance3(layerManager, item, geographicMapCellPosition);
         } else {
             GPoint selectedCellPoint;
             RTSLayer positionedLayer;
             JObject geographicMapCompositeInterface;
             BasicGeographicMap geographicMapInterface;
             selectedCellPoint = geographicMapCellPosition.getPoint();
-            positionedLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]));
+            positionedLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)]));
             positionedLayer.setPosition(selectedCellPoint.getX(), selectedCellPoint.getY(), positionedLayer.getZP());
             geographicMapCompositeInterface = ((JObject)(positionedLayer.allBinaryGameLayerManagerP));
             geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
             positionedLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface);
         }
         cellPoint = geographicMapCellPosition.getMidPoint();
-        rtsLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]));
+        rtsLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)]));
         rtsLayer.setPosition(cellPoint.getX() - rtsLayer.getHalfWidth(), cellPoint.getY() - rtsLayer.getHalfHeight(), rtsLayer.getZP());
         this.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, ((RTSLayer)(rtsLayer)), itemIndex);
    }
@@ -149,7 +149,7 @@ public:
             JObject advancedRTSPlayerLayerInterface;
             AdvancedPlayerOwnedRTSLayers advancedPlayerOwnedRTSLayers;
             layerInterface.construct(rtsPlayerLayerInterface);
-            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_getNullInstance();
+            this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] = CollidableDestroyableDamageableLayer_getNullInstance();
             ((void (*)(void *, void *))JR_method(rtsPlayerLayerInterface, "add"))(rtsPlayerLayerInterface, BuildingSound_getInstance());
             capital.removeMoney(cost);
             jtemp10 = AssignWaypointsUtil_getInstance();

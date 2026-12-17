@@ -47,7 +47,7 @@ JString PrimitiveArrayToString_toString1(float * floats)
         StringMaker stringBuffer;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         { int index; for (index = 0; index < JR_len(floats); index++) {
-            stringBuffer.appendfloat(floats[index]);
+            stringBuffer.appendfloat(floats[JR_index((void *)(floats), index)]);
         } }
         return stringBuffer.toString();
 }

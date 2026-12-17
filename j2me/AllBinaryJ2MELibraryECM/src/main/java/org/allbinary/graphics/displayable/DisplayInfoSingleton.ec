@@ -127,9 +127,9 @@ public:
         int size;
         size = JR_len(this.last);
         { int index; for (index = 0; index < size; index++) {
-            this.last[index] = 0;
-            this.lastHalf[index] = 0;
-            this.full[index] = 0;
+            this.last[JR_index((void *)(this.last), index)] = 0;
+            this.lastHalf[JR_index((void *)(this.lastHalf), index)] = 0;
+            this.full[JR_index((void *)(this.full), index)] = 0;
         } }
         if (AndroidUtil_isAndroid()) {
             this.scaleLargestTo = 640.0f;
@@ -161,7 +161,7 @@ public:
    }
    virtual void setLastSize(int aLastWidth, int aLastHeight, JString reason)
    {
-        if (this.full[this.WIDTH] != aLastWidth || this.full[this.HEIGHT] != aLastHeight) {
+        if (this.full[JR_index((void *)(this.full), this.WIDTH)] != aLastWidth || this.full[JR_index((void *)(this.full), this.HEIGHT)] != aLastHeight) {
             this.setLastSizeForce(aLastWidth, aLastHeight, reason);
         }
    }
@@ -252,12 +252,12 @@ public:
         this.yOffset = aFullHeight - aLastHeight;
         this.left = this.scalableListener.getLeft(this.xOffset);
         this.top = this.scalableListener.getTop(this.yOffset);
-        this.full[this.WIDTH] = aFullWidth;
-        this.full[this.HEIGHT] = aFullHeight;
-        this.last[this.WIDTH] = aLastWidth;
-        this.lastHalf[this.WIDTH] = (this.last[this.WIDTH] >> 1);
-        this.last[this.HEIGHT] = aLastHeight;
-        this.lastHalf[this.HEIGHT] = (this.last[this.HEIGHT] >> 1);
+        this.full[JR_index((void *)(this.full), this.WIDTH)] = aFullWidth;
+        this.full[JR_index((void *)(this.full), this.HEIGHT)] = aFullHeight;
+        this.last[JR_index((void *)(this.last), this.WIDTH)] = aLastWidth;
+        this.lastHalf[JR_index((void *)(this.lastHalf), this.WIDTH)] = (this.last[JR_index((void *)(this.last), this.WIDTH)] >> 1);
+        this.last[JR_index((void *)(this.last), this.HEIGHT)] = aLastHeight;
+        this.lastHalf[JR_index((void *)(this.lastHalf), this.HEIGHT)] = (this.last[JR_index((void *)(this.last), this.HEIGHT)] >> 1);
         jtemp18 = SWTJOGLProcessor_getInstance();
         jtemp18.setCustom(aLastWidth, aLastHeight, this.ratio);
         this.add(this.SET_LAST_SIZE_METHOD_NAME);
@@ -272,7 +272,7 @@ public:
    }
    virtual bool isPortrait()
    {
-        return this.isPortraitWH(this.last[this.WIDTH], this.last[this.HEIGHT]);
+        return this.isPortraitWH(this.last[JR_index((void *)(this.last), this.WIDTH)], this.last[JR_index((void *)(this.last), this.HEIGHT)]);
    }
    virtual void add(JString reason)
    {
@@ -387,7 +387,7 @@ public:
             OpenGLFeatureFactory openGLFeatureFactory;
             features = Features_getInstance();
             openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
-            if (!features.isDefault(openGLFeatureFactory.OPENGL) || this.last[this.WIDTH] != aLastWidth || this.last[this.HEIGHT] != aLastHeight) {
+            if (!features.isDefault(openGLFeatureFactory.OPENGL) || this.last[JR_index((void *)(this.last), this.WIDTH)] != aLastWidth || this.last[JR_index((void *)(this.last), this.HEIGHT)] != aLastHeight) {
                 GenericOperatingSystem operatingSystemInterface;
                 stringMaker.delete_(0, stringMaker.length());
                 jtemp32 = stringMaker.append(this.UPDATE_FROM_ORIENTATION_CHANGE);
@@ -442,12 +442,12 @@ public:
                 this.yOffset = aFullHeight - aLastHeight;
                 this.left = this.scalableListener.getLeft(this.xOffset);
                 this.top = this.scalableListener.getTop(this.yOffset);
-                this.full[this.WIDTH] = aFullWidth;
-                this.full[this.HEIGHT] = aFullHeight;
-                this.last[this.WIDTH] = aLastWidth;
-                this.lastHalf[this.WIDTH] = (this.last[this.WIDTH] >> 1);
-                this.last[this.HEIGHT] = aLastHeight;
-                this.lastHalf[this.HEIGHT] = (this.last[this.HEIGHT] >> 1);
+                this.full[JR_index((void *)(this.full), this.WIDTH)] = aFullWidth;
+                this.full[JR_index((void *)(this.full), this.HEIGHT)] = aFullHeight;
+                this.last[JR_index((void *)(this.last), this.WIDTH)] = aLastWidth;
+                this.lastHalf[JR_index((void *)(this.lastHalf), this.WIDTH)] = (this.last[JR_index((void *)(this.last), this.WIDTH)] >> 1);
+                this.last[JR_index((void *)(this.last), this.HEIGHT)] = aLastHeight;
+                this.lastHalf[JR_index((void *)(this.lastHalf), this.HEIGHT)] = (this.last[JR_index((void *)(this.last), this.HEIGHT)] >> 1);
                 jtemp43 = SWTJOGLProcessor_getInstance();
                 jtemp43.setCustom(aLastWidth, aLastHeight, this.ratio);
                 this.add(this.commonStrings.UPDATE);
@@ -465,27 +465,27 @@ public:
         stringBuffer.append(this.DISPLAY_INFO);
         stringBuffer.append(this.FULL);
         stringBuffer.append(this.commonLabels.WIDTH_LABEL);
-        stringBuffer.appendint(this.full[this.WIDTH]);
+        stringBuffer.appendint(this.full[JR_index((void *)(this.full), this.WIDTH)]);
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.FULL);
         stringBuffer.append(this.commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint(this.full[this.HEIGHT]);
+        stringBuffer.appendint(this.full[JR_index((void *)(this.full), this.HEIGHT)]);
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.LAST);
         stringBuffer.append(this.commonLabels.WIDTH_LABEL);
-        stringBuffer.appendint(this.last[this.WIDTH]);
+        stringBuffer.appendint(this.last[JR_index((void *)(this.last), this.WIDTH)]);
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.LAST);
         stringBuffer.append(this.commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint(this.last[this.HEIGHT]);
+        stringBuffer.appendint(this.last[JR_index((void *)(this.last), this.HEIGHT)]);
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.LAST_HALF);
         stringBuffer.append(this.commonLabels.WIDTH_LABEL);
-        stringBuffer.appendint(this.lastHalf[this.WIDTH]);
+        stringBuffer.appendint(this.lastHalf[JR_index((void *)(this.lastHalf), this.WIDTH)]);
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.LAST_HALF);
         stringBuffer.append(this.commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint(this.lastHalf[this.HEIGHT]);
+        stringBuffer.appendint(this.lastHalf[JR_index((void *)(this.lastHalf), this.HEIGHT)]);
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append((this.isPortrait() ? this.PORTRAIT : this.LANDSCAPE));
         return stringBuffer.toString();
@@ -500,42 +500,42 @@ public:
    }
    virtual int getLastWidth()
    {
-        return this.last[this.WIDTH];
+        return this.last[JR_index((void *)(this.last), this.WIDTH)];
    }
    virtual int getLastHeight()
    {
-        return this.last[this.HEIGHT];
+        return this.last[JR_index((void *)(this.last), this.HEIGHT)];
    }
    virtual int getLastHalfWidth()
    {
-        return this.lastHalf[this.WIDTH];
+        return this.lastHalf[JR_index((void *)(this.lastHalf), this.WIDTH)];
    }
    virtual int getLastHalfHeight()
    {
-        return this.lastHalf[this.HEIGHT];
+        return this.lastHalf[JR_index((void *)(this.lastHalf), this.HEIGHT)];
    }
    virtual int getCustomLastWidth()
    {
-        return this.last[this.CUSTOM_WIDTH];
+        return this.last[JR_index((void *)(this.last), this.CUSTOM_WIDTH)];
    }
    virtual int getCustomLastHeight()
    {
-        return this.last[this.CUSTOM_HEIGHT];
+        return this.last[JR_index((void *)(this.last), this.CUSTOM_HEIGHT)];
    }
    virtual int getRawLastWidth()
    {
-        return this.last[this.WIDTH];
+        return this.last[JR_index((void *)(this.last), this.WIDTH)];
    }
    virtual int getRawLastHeight()
    {
-        return this.last[this.HEIGHT];
+        return this.last[JR_index((void *)(this.last), this.HEIGHT)];
    }
    virtual void setCustom(int width, int height)
    {
-        this.last[this.CUSTOM_WIDTH] = width;
-        this.lastHalf[this.CUSTOM_WIDTH] = (this.last[this.CUSTOM_WIDTH] >> 1);
-        this.last[this.CUSTOM_HEIGHT] = height;
-        this.lastHalf[this.CUSTOM_HEIGHT] = (this.last[this.CUSTOM_HEIGHT] >> 1);
+        this.last[JR_index((void *)(this.last), this.CUSTOM_WIDTH)] = width;
+        this.lastHalf[JR_index((void *)(this.lastHalf), this.CUSTOM_WIDTH)] = (this.last[JR_index((void *)(this.last), this.CUSTOM_WIDTH)] >> 1);
+        this.last[JR_index((void *)(this.last), this.CUSTOM_HEIGHT)] = height;
+        this.lastHalf[JR_index((void *)(this.lastHalf), this.CUSTOM_HEIGHT)] = (this.last[JR_index((void *)(this.last), this.CUSTOM_HEIGHT)] >> 1);
    }
    virtual void setScalableListener(BaseScalable scalableListener)
    {

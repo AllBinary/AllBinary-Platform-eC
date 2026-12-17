@@ -64,14 +64,14 @@ public:
         int newSize;
         this.list = (BasicArrayListD { }).jinit_BasicArrayListD_0();
         { int index; for (index = 0; index < JR_len(partInterfaceArray); index++) {
-            this.list.add(partInterfaceArray[index]);
+            this.list.add(partInterfaceArray[JR_index((void *)(partInterfaceArray), index)]);
         } }
         jtemp2 = CountedPickedUpLayerInterfaceFactoryPool_getInstance();
         countedBasicArrayList = jtemp2.getList();
         layerInterfaceFactoryInterface = null;
         size = countedBasicArrayList.size();
         { int index; for (index = 0; index < size; index++) {
-            layerInterfaceFactoryInterface = ((CountedPickedUpLayerInterfaceFactory)(countedBasicArrayList.objectArray[index]));
+            layerInterfaceFactoryInterface = ((CountedPickedUpLayerInterfaceFactory)(countedBasicArrayList.objectArray[JR_index((void *)(countedBasicArrayList.objectArray), index)]));
             this.list.add((CountedLayerInterfaceFactoryPart { }).jinit_CountedLayerInterfaceFactoryPart_2(0, layerInterfaceFactoryInterface));
         } }
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
@@ -84,7 +84,7 @@ public:
         newPartInterfaceArray = ((JObject *) JR_newArray(sizeof(JObject), this.list.size()));
         newSize = JR_len(newPartInterfaceArray);
         { int index; for (index = 0; index < newSize; index++) {
-            newPartInterfaceArray[index] = ((JObject)(this.list.get_(index)));
+            newPartInterfaceArray[JR_index((void *)(newPartInterfaceArray), index)] = ((JObject)(this.list.get_(index)));
         } }
         return newPartInterfaceArray;
    }

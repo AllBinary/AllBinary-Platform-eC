@@ -59,14 +59,14 @@ public:
         int size;
         size = JR_len(this.inputIntegerArray);
         { int index; for (index = 0; index < size; index++) {
-            this.inputIntegerArray[index] = this.NO_INPUT;
+            this.inputIntegerArray[JR_index((void *)(this.inputIntegerArray), index)] = this.NO_INPUT;
         } }
       }
       return this;
    }
    virtual void add(int id, Input input)
    {
-        this.inputIntegerArray[id] = input;
+        this.inputIntegerArray[JR_index((void *)(this.inputIntegerArray), id)] = input;
    }
    virtual Input getInstanceById(int id)
    {
@@ -83,7 +83,7 @@ public:
             this.logUtil.putF(jtemp4.toString(), this, this.commonStrings.GET_INSTANCE);
             return this.NO_INPUT;
         }
-        return this.inputIntegerArray[id];
+        return this.inputIntegerArray[JR_index((void *)(this.inputIntegerArray), id)];
    }
 };
 

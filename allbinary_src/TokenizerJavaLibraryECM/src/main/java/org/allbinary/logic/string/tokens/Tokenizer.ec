@@ -121,7 +121,7 @@ public:
         end = 0;
         size = stringVector.size();
         { int index; for (index = 0; index < size; index++) {
-            string = ((JString)(stringVector.objectArray[index]));
+            string = ((JString)(stringVector.objectArray[JR_index((void *)(stringVector.objectArray), index)]));
             end = string.indexOf_1(this.sep);
             if (end >= 0) {
                 tokenHashtable.put(string.substring_2(0, end), string.substring_2(end + 1, string.length()));

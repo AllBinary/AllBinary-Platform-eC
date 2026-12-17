@@ -95,7 +95,7 @@ public:
         { int index; for (index = totalColumns - 1; index >= 0; index--) {
             { int rowIndex; for (rowIndex = totalRows - 1; rowIndex >= 0; rowIndex--) {
                 jtemp1 = BasicTouchInputFactory_getInstance();
-                this.paintableTable[index][rowIndex] = TouchButton_createButton(jtemp1.NONE, TouchButtonBlankResource_getInstance(), commonButtons.NORMAL_BUTTON, cellPositionFactory.getInstanceColRow(index, rowIndex), this.touchButtonLocationHelper.getColumnsRemainderHalf(), this.touchButtonLocationHelper.getRowsRemainderHalf());
+                this.paintableTable[JR_index((void *)(this.paintableTable), index)][rowIndex] = TouchButton_createButton(jtemp1.NONE, TouchButtonBlankResource_getInstance(), commonButtons.NORMAL_BUTTON, cellPositionFactory.getInstanceColRow(index, rowIndex), this.touchButtonLocationHelper.getColumnsRemainderHalf(), this.touchButtonLocationHelper.getRowsRemainderHalf());
             } }
         } }
         return paintableTable;
@@ -109,7 +109,7 @@ public:
         totalRows = this.touchButtonLocationHelper.getTotalRows();
         { int index; for (index = totalColumns - 1; index >= 0; index--) {
             { int rowIndex; for (rowIndex = totalRows - 1; rowIndex >= 0; rowIndex--) {
-                jtemp2 = this.paintableTable[index][rowIndex];
+                jtemp2 = this.paintableTable[JR_index((void *)(this.paintableTable), index)][rowIndex];
                 jtemp2.paint(graphics);
             } }
         } }

@@ -41,7 +41,7 @@ public:
    {
       JObject jtemp1;
         { int index; for (index = JR_len(this.paintableArray) - 1; index >= 0; index--) {
-            jtemp1 = this.paintableArray[index];
+            jtemp1 = this.paintableArray[JR_index((void *)(this.paintableArray), index)];
             ((void (*)(void *, void *))JR_method(jtemp1, "paint"))(jtemp1, graphics);
         } }
    }
@@ -49,7 +49,7 @@ public:
    {
       JObject jtemp2;
         { int index; for (index = JR_len(this.paintableArray) - 1; index >= 0; index--) {
-            jtemp2 = this.paintableArray[index];
+            jtemp2 = this.paintableArray[JR_index((void *)(this.paintableArray), index)];
             ((void (*)(void *, void *))JR_method(jtemp2, "paintThreed"))(jtemp2, graphics);
         } }
    }

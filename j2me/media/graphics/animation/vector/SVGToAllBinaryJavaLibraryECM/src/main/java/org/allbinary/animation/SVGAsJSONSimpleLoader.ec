@@ -115,7 +115,7 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 JString key;
                 JObject value;
-                key = ((JString)(objectArray[index]));
+                key = ((JString)(objectArray[JR_index((void *)(objectArray), index)]));
                 value = svg.opt(key);
                 if (JR_equals(this.shapeTypeFactory.KEY_LINE, key)) {
                     this.addShapes(pointVector, value, this.shapeTypeFactory.LINE);
@@ -212,7 +212,7 @@ public:
    }
    void addSeparator(BasicArrayList pointVector)
    {
-        pointVector.add((void *)(((int *) JR_arrayOfInt(sizeof(int), 2, this.SHAPE_SEPARATOR[0], this.SHAPE_SEPARATOR[1]))));
+        pointVector.add((void *)(((int *) JR_arrayOfInt(sizeof(int), 2, this.SHAPE_SEPARATOR[JR_index((void *)(this.SHAPE_SEPARATOR), 0)], this.SHAPE_SEPARATOR[JR_index((void *)(this.SHAPE_SEPARATOR), 1)]))));
    }
    int readInt_2(JsonMeJSONObject anyType, JString key)
    {
@@ -275,7 +275,7 @@ public:
         { int index; for (index = 0; index < pointVector.size(); index++) {
             int * point;
             point = ((int *)(pointVector.get_(index)));
-            points[index] = point;
+            points[JR_index((void *)(points), index)] = point;
         } }
         return points;
    }
@@ -312,9 +312,9 @@ void SVGAsJSONSimpleLoader_main_(JString * args)
         size = JR_len(points);
         { int index; for (index = 0; index < size; index++) {
             int size2;
-            size2 = JR_len(points[index]);
+            size2 = JR_len(points[JR_index((void *)(points), index)]);
             { int index2; for (index2 = 0; index2 < size2; index2++) {
-                stringBuilder.appendint(((int) points[index][index2]));
+                stringBuilder.appendint(((int) points[JR_index((void *)(points), index)][index2]));
                 jtemp4 = CommonSeps_getInstance();
                 stringBuilder.append(jtemp4.COMMA);
             } }

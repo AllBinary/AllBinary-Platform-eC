@@ -58,7 +58,7 @@ public:
         jfields_ImageArrayBaseRotationAnimation();
         this.originalImageArray = originalImageArray;
         this.setImageArray((void *)(this.imageModifierUtil.getImageArray((void *)(originalImageArray))));
-        this.currentImage = this.imageArray[this.circularIndexUtil.getIndex()];
+        this.currentImage = this.imageArray[JR_index((void *)(this.imageArray), this.circularIndexUtil.getIndex())];
       }
       return this;
    }
@@ -73,7 +73,7 @@ public:
             RotationAnimation::setAlpha(alpha);
             this.imageModifierUtil.reset();
             index = this.circularIndexUtil.getIndex();
-            this.imageModifierUtil.setAlpha(this.originalImageArray[index], this.imageArray[index], index, this.alphaP);
+            this.imageModifierUtil.setAlpha(this.originalImageArray[JR_index((void *)(this.originalImageArray), index)], this.imageArray[JR_index((void *)(this.imageArray), index)], index, this.alphaP);
         }
    }
    virtual void nextRotation()
@@ -81,24 +81,24 @@ public:
         int index;
         RotationAnimation::nextRotation();
         index = this.circularIndexUtil.getIndex();
-        this.imageModifierUtil.setAlpha(this.originalImageArray[index], this.imageArray[index], index, this.alphaP);
-        this.currentImage = this.imageArray[index];
+        this.imageModifierUtil.setAlpha(this.originalImageArray[JR_index((void *)(this.originalImageArray), index)], this.imageArray[JR_index((void *)(this.imageArray), index)], index, this.alphaP);
+        this.currentImage = this.imageArray[JR_index((void *)(this.imageArray), index)];
    }
    virtual void previousRotation()
    {
         int index;
         RotationAnimation::previousRotation();
         index = this.circularIndexUtil.getIndex();
-        this.imageModifierUtil.setAlpha(this.originalImageArray[index], this.imageArray[index], index, this.alphaP);
-        this.currentImage = this.imageArray[index];
+        this.imageModifierUtil.setAlpha(this.originalImageArray[JR_index((void *)(this.originalImageArray), index)], this.imageArray[JR_index((void *)(this.imageArray), index)], index, this.alphaP);
+        this.currentImage = this.imageArray[JR_index((void *)(this.imageArray), index)];
    }
    virtual void setFrame(int index2)
    {
         int index;
         RotationAnimation::setFrame(index2);
         index = this.circularIndexUtil.getIndex();
-        this.imageModifierUtil.setAlpha(this.originalImageArray[index], this.imageArray[index], index, this.alphaP);
-        this.currentImage = this.imageArray[index];
+        this.imageModifierUtil.setAlpha(this.originalImageArray[JR_index((void *)(this.originalImageArray), index)], this.imageArray[JR_index((void *)(this.imageArray), index)], index, this.alphaP);
+        this.currentImage = this.imageArray[JR_index((void *)(this.imageArray), index)];
    }
    virtual void setSequence(int * sequence)
    {
@@ -125,11 +125,11 @@ public:
         disposalUtil = DisposalUtil_getInstance();
         size2 = JR_len(this.imageArray);
         { int index; for (index = 0; index < size2; index++) {
-            disposalUtil.disposeImage(this.imageArray[index]);
+            disposalUtil.disposeImage(this.imageArray[JR_index((void *)(this.imageArray), index)]);
         } }
         size = JR_len(this.originalImageArray);
         { int index; for (index = 0; index < size; index++) {
-            disposalUtil.disposeImage(this.originalImageArray[index]);
+            disposalUtil.disposeImage(this.originalImageArray[JR_index((void *)(this.originalImageArray), index)]);
         } }
         disposalUtil.disposeImage(this.currentImage);
    }
@@ -141,11 +141,11 @@ public:
         disposalUtil = DisposalUtil_getInstance();
         size2 = JR_len(this.imageArray);
         { int index; for (index = 0; index < size2; index++) {
-            disposalUtil.disposeImage(this.imageArray[index]);
+            disposalUtil.disposeImage(this.imageArray[JR_index((void *)(this.imageArray), index)]);
         } }
         size = JR_len(this.originalImageArray);
         { int index; for (index = 0; index < size; index++) {
-            disposalUtil.disposeImage(this.originalImageArray[index]);
+            disposalUtil.disposeImage(this.originalImageArray[JR_index((void *)(this.originalImageArray), index)]);
         } }
         disposalUtil.disposeImage(this.currentImage);
    }

@@ -85,7 +85,7 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            { CellPosition jreturnValue = this.cellPositionArray[i_column][i_row]; JR_pop(&jtry1); return jreturnValue; }
+            { CellPosition jreturnValue = this.cellPositionArray[JR_index((void *)(this.cellPositionArray), i_column)][i_row]; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -113,10 +113,10 @@ public:
    virtual CellPosition createInstance(int i_column, int i_row)
    {
         CellPosition cellPositionCanBeNull;
-        cellPositionCanBeNull = this.cellPositionArray[i_column][i_row];
+        cellPositionCanBeNull = this.cellPositionArray[JR_index((void *)(this.cellPositionArray), i_column)][i_row];
         if (cellPositionCanBeNull == null) {
             cellPositionCanBeNull = (CellPosition { }).jinit_CellPosition_4(i_column, i_row, this.columns, this.rows);
-            this.cellPositionArray[i_column][i_row] = cellPositionCanBeNull;
+            this.cellPositionArray[JR_index((void *)(this.cellPositionArray), i_column)][i_row] = cellPositionCanBeNull;
         }
         return cellPositionCanBeNull;
    }

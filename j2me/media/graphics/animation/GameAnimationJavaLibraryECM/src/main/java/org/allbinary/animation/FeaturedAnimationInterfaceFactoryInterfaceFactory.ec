@@ -72,7 +72,7 @@ public:
         size = jtemp3.size();
         { int index; for (index = 0; index < size; index++) {
             JObject featureInterface;
-            featureInterface = ((JObject)(list.objectArray[index]));
+            featureInterface = ((JObject)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             if (((bool (*)(void *))JR_method(featureInterface, "isFeature"))(featureInterface)) {
                 Rectangle rectangle;
                 rectangle = ((Rectangle)((void * (*)(void *, void *))JR_method(featureInterface, "getRectangle"))(featureInterface, resource));
@@ -120,7 +120,7 @@ public:
         featureInterface = null;
         animationInterfaceFactoryInterface = null;
         { int index; for (index = 0; index < size; index++) {
-            featureInterface = ((JObject)(list.objectArray[index]));
+            featureInterface = ((JObject)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             if (((bool (*)(void *))JR_method(featureInterface, "isFeature"))(featureInterface)) {
                 resourceTypeAvailableList.add(featureInterface);
                 animationInterfaceFactoryInterface = ((JObject)((void * (*)(void *, void *))JR_method(featureInterface, "getBasicAnimationInterfaceFactoryInstance"))(featureInterface, resource));
@@ -161,7 +161,7 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 jtemp16 = CommonSeps_getInstance();
                 stringBuffer.append(jtemp16.NEW_LINE);
-                featureInterface = ((JObject)(list.objectArray[index]));
+                featureInterface = ((JObject)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
                 if (((bool (*)(void *))JR_method(featureInterface, "isFeature"))(featureInterface)) {
                     jtemp17 = StringUtil_getInstance();
                     stringBuffer.append(jtemp17.toString1(featureInterface));
@@ -177,7 +177,7 @@ public:
             JString result;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             { int index; for (index = 0; index < size; index++) {
-                featureInterface = ((JObject)(list.objectArray[index]));
+                featureInterface = ((JObject)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
                 stringBuffer.append(((JString)((void * (*)(void *))JR_method(featureInterface, "toString"))(featureInterface)));
                 jtemp8 = CommonSeps_getInstance();
                 stringBuffer.append(jtemp8.SPACE);

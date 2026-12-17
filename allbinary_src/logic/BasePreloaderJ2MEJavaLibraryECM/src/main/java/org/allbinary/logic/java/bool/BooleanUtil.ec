@@ -80,7 +80,7 @@ public:
         stringMaker = (StringMaker { }).jinit_StringMaker_0();
         size = JR_len(booleanArray);
         { int index; for (index = 0; index < size; index++) {
-            stringMaker.appendboolean(booleanArray[index]);
+            stringMaker.appendboolean(booleanArray[JR_index((void *)(booleanArray), index)]);
         } }
         return stringMaker.toString();
    }

@@ -111,7 +111,7 @@ public:
         size = list.size();
         { int index; for (index = 0; index < size; index++) {
             JObject anyType;
-            anyType = list.objectArray[index];
+            anyType = list.objectArray[JR_index((void *)(list.objectArray), index)];
             jtemp6 = (StringMaker { }).jinit_StringMaker_0();
             jtemp5 = jtemp6.append(ADDING_CHOICE);
             jtemp4 = jtemp5.append(anyType.toString());

@@ -38,16 +38,16 @@ public:
         int size;
         int size2;
         size = JR_len(mapData);
-        size2 = JR_len(mapData[0]) - 7;
+        size2 = JR_len(mapData[JR_index((void *)(mapData), 0)]) - 7;
         { int index; for (index = 0; index < size; index++) {
             { int index2; for (index2 = 0; index2 < size2; index2 += 7) {
-                mapData[index][index2] = 1;
-                mapData[index][index2 + 1] = 17;
-                mapData[index][index2 + 2] = 33;
-                mapData[index][index2 + 3] = 49;
-                mapData[index][index2 + 4] = 65;
-                mapData[index][index2 + 5] = 81;
-                mapData[index][index2 + 6] = 97;
+                mapData[JR_index((void *)(mapData), index)][index2] = 1;
+                mapData[JR_index((void *)(mapData), index)][index2 + 1] = 17;
+                mapData[JR_index((void *)(mapData), index)][index2 + 2] = 33;
+                mapData[JR_index((void *)(mapData), index)][index2 + 3] = 49;
+                mapData[JR_index((void *)(mapData), index)][index2 + 4] = 65;
+                mapData[JR_index((void *)(mapData), index)][index2 + 5] = 81;
+                mapData[JR_index((void *)(mapData), index)][index2 + 6] = 97;
             } }
         } }
    }

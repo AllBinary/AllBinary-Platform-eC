@@ -127,17 +127,17 @@ public:
         jtemp6 = stringBuffer.append((WeaponProperties_jclinit(), WeaponProperties_DAMAGE));
         jtemp4 = index; index++;
         jtemp5 = jtemp6.appendint(this.getDamage());
-        stringArray[jtemp4] = jtemp5.toString();
+        stringArray[JR_index((void *)(stringArray), jtemp4)] = jtemp5.toString();
         stringBuffer.delete_(0, stringBuffer.length());
         jtemp9 = stringBuffer.append((WeaponProperties_jclinit(), WeaponProperties_RANGE));
         jtemp7 = index; index++;
         jtemp8 = jtemp9.appendint(this.getRange());
-        stringArray[jtemp7] = jtemp8.toString();
+        stringArray[JR_index((void *)(stringArray), jtemp7)] = jtemp8.toString();
         stringBuffer.delete_(0, stringBuffer.length());
         jtemp12 = stringBuffer.append((WeaponProperties_jclinit(), WeaponProperties_RELOAD));
         jtemp10 = index; index++;
         jtemp11 = jtemp12.appendlong(this.getReloadTime());
-        stringArray[jtemp10] = jtemp11.toString();
+        stringArray[JR_index((void *)(stringArray), jtemp10)] = jtemp11.toString();
         return stringArray;
    }
    virtual JString toString()

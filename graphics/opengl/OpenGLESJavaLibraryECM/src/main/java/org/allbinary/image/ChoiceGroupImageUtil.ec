@@ -54,7 +54,7 @@ public:
             preResourceImageUtil = PreResourceImageUtil_getInstance();
             size = JR_len(imageArray);
             { int index; for (index = 0; index < size; index++) {
-                imageArray[index] = preResourceImageUtil.encapsulate(imageArray[index]);
+                imageArray[JR_index((void *)(imageArray), index)] = preResourceImageUtil.encapsulate(imageArray[JR_index((void *)(imageArray), index)]);
             } }
             choiceGroupFactory.init((void *)(imageArray));
         }
@@ -75,7 +75,7 @@ public:
             preResourceImageUtil = PreResourceImageUtil_getInstance();
             size = JR_len(imageArray);
             { int index; for (index = 0; index < size; index++) {
-                preResourceImageUtil.updateGL(gl, imageArray[index]);
+                preResourceImageUtil.updateGL(gl, imageArray[JR_index((void *)(imageArray), index)]);
             } }
         }
         choiceGroupFactory.init((void *)(imageArray));
@@ -96,7 +96,7 @@ public:
             preResourceImageUtil = PreResourceImageUtil_getInstance();
             size = JR_len(imageArray);
             { int index; for (index = 0; index < size; index++) {
-                preResourceImageUtil.update(graphics, imageArray[index]);
+                preResourceImageUtil.update(graphics, imageArray[JR_index((void *)(imageArray), index)]);
             } }
         }
         choiceGroupFactory.init((void *)(imageArray));

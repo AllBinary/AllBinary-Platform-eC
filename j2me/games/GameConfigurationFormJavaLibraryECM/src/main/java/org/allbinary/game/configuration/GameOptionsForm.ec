@@ -127,7 +127,7 @@ public:
         gameConfigurationTextInput = null;
         textField = null;
         { int index; for (index = 0; index < size; index++) {
-            gameConfigurationTextInput = ((GameConfigurationTextInput)(hashtable.get_(((JObject)(objectArray[index])))));
+            gameConfigurationTextInput = ((GameConfigurationTextInput)(hashtable.get_(((JObject)(objectArray[JR_index((void *)(objectArray), index)])))));
             textField = (TextField { }).jinit_TextField_4(gameConfigurationTextInput.getLabel(), gameConfigurationTextInput.getText(), 30, (TextField_jclinit(), TextField_ANY));
             this.meUtil.appendItem(this, textField);
         } }
@@ -157,7 +157,7 @@ public:
         gameConfiguration = null;
         gauge = null;
         { int index; for (index = 0; index < size; index++) {
-            gameConfiguration = ((GameConfiguration)(list.objectArray[index]));
+            gameConfiguration = ((GameConfiguration)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             stringMaker.delete_(0, stringMaker.length());
             jtemp10 = stringMaker.append(NAME);
             jtemp9 = jtemp10.append(gameConfiguration.toString());
@@ -219,7 +219,7 @@ public:
         size2 = list.size();
         integer = null;
         { int index; for (index = 0; index < size2; index++) {
-            integer = ((Integer)(list.objectArray[index]));
+            integer = ((Integer)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             keyValuePersistance.delete_(abeClientInformation, integer.intValue());
         } }
    }

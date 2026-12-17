@@ -113,7 +113,7 @@ public:
         { int index; for (index = list.size() - 1; index >= 0; index--) {
             CellPosition cellPosition;
             cellPosition = ((CellPosition)(list.get_(index)));
-            this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]++;
+            this.stationaryVisibleCellPositions[JR_index((void *)(this.stationaryVisibleCellPositions), cellPosition.getRow())][cellPosition.getColumn()]++;
         } }
    }
    virtual void removeStationaryCellPositions(BasicArrayList list)
@@ -121,7 +121,7 @@ public:
         { int index; for (index = list.size() - 1; index >= 0; index--) {
             CellPosition cellPosition;
             cellPosition = ((CellPosition)(list.get_(index)));
-            this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]--;
+            this.stationaryVisibleCellPositions[JR_index((void *)(this.stationaryVisibleCellPositions), cellPosition.getRow())][cellPosition.getColumn()]--;
         } }
    }
    virtual void update()
@@ -132,8 +132,8 @@ public:
             this.currentlyVisibleCellPositions = this.visibleCellPositions;
             this.visibleCellPositions = temp;
             { int index; for (index = JR_len(this.visibleCellPositions) - 1; index >= 0; index--) {
-                { int index2; for (index2 = JR_len(this.visibleCellPositions[0]) - 1; index2 >= 0; index2--) {
-                    this.visibleCellPositions[index][index2] = this.stationaryVisibleCellPositions[index][index2];
+                { int index2; for (index2 = JR_len(this.visibleCellPositions[JR_index((void *)(this.visibleCellPositions), 0)]) - 1; index2 >= 0; index2--) {
+                    this.visibleCellPositions[JR_index((void *)(this.visibleCellPositions), index)][index2] = this.stationaryVisibleCellPositions[JR_index((void *)(this.stationaryVisibleCellPositions), index)][index2];
                 } }
             } }
         }
@@ -155,12 +155,12 @@ public:
         { int index; for (index = list.size() - 1; index >= 0; index--) {
             CellPosition cellPosition;
             cellPosition = ((CellPosition)(list.get_(index)));
-            this.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]++;
+            this.visibleCellPositions[JR_index((void *)(this.visibleCellPositions), cellPosition.getRow())][cellPosition.getColumn()]++;
         } }
    }
    virtual bool isVisible(CellPosition cellPosition)
    {
-        if (this.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] > 0) {
+        if (this.visibleCellPositions[JR_index((void *)(this.visibleCellPositions), cellPosition.getRow())][cellPosition.getColumn()] > 0) {
             return true;
         } else {
             return false;

@@ -64,7 +64,7 @@ public:
    }
    virtual JObject getAt(int index)
    {
-        return this.list.objectArray[index];
+        return this.list.objectArray[JR_index((void *)(this.list.objectArray), index)];
    }
    virtual void addDefault()
    {

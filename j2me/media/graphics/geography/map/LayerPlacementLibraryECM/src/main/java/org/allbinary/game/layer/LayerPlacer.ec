@@ -62,7 +62,7 @@ public:
         size = list.size();
         layerPlacementInterface = null;
         { int index; for (index = 0; index < size; index++) {
-            layerPlacementInterface = ((JObject)(list.objectArray[index]));
+            layerPlacementInterface = ((JObject)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             this.process(layerPlacementInterface);
         } }
    }

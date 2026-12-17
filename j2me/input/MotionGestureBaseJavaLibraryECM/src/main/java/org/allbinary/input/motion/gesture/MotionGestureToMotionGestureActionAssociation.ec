@@ -62,7 +62,7 @@ public:
             return false;
         }
         { int i; for (i = size - 1; i >= 0; i--) {
-            if (aList.objectArray[i] != this.list.objectArray[i]) {
+            if (aList.objectArray[JR_index((void *)(aList.objectArray), i)] != this.list.objectArray[JR_index((void *)(this.list.objectArray), i)]) {
                 return false;
             }
         } }

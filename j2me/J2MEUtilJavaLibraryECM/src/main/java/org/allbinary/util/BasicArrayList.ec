@@ -50,7 +50,7 @@ public:
         }
         this.ensureCapacity(this.currentIndex + 1);
         JR_arraycopy((void *)(this.objectArray), index, (void *)(this.objectArray), index + 1, this.currentIndex - index);
-        this.objectArray[index] = element;
+        this.objectArray[JR_index((void *)(this.objectArray), index)] = element;
         this.currentIndex++;
    }
    virtual bool add(JObject anyType)
@@ -58,7 +58,7 @@ public:
       int jtemp2;
         this.ensureCapacity(this.currentIndex + 1);
         jtemp2 = this.currentIndex; this.currentIndex++;
-        this.objectArray[jtemp2] = anyType;
+        this.objectArray[JR_index((void *)(this.objectArray), jtemp2)] = anyType;
         return true;
    }
    virtual JObject removeAt(int index)
@@ -77,13 +77,13 @@ public:
             stringBuffer.appendint(this.currentIndex);
             JR_throw((IndexOutOfBoundsException { }).jinit_IndexOutOfBoundsException_1(stringBuffer.toString()));
         }
-        oldValue = this.objectArray[index];
+        oldValue = this.objectArray[JR_index((void *)(this.objectArray), index)];
         numMoved = this.currentIndex - index - 1;
         if (numMoved > 0) {
             JR_arraycopy((void *)(this.objectArray), index + 1, (void *)(this.objectArray), index, numMoved);
         }
         this.currentIndex--; jtemp4 = this.currentIndex;
-        this.objectArray[jtemp4] = null;
+        this.objectArray[JR_index((void *)(this.objectArray), jtemp4)] = null;
         return oldValue;
    }
    virtual bool remove(JObject anyType)
@@ -92,27 +92,27 @@ public:
       int jtemp6;
         if (anyType == null) {
             { int index; for (index = 0; index < this.currentIndex; index++) {
-                if (this.objectArray[index] == null) {
+                if (this.objectArray[JR_index((void *)(this.objectArray), index)] == null) {
                     int numMoved;
                     numMoved = this.currentIndex - index - 1;
                     if (numMoved > 0) {
                         JR_arraycopy((void *)(this.objectArray), index + 1, (void *)(this.objectArray), index, numMoved);
                     }
                     this.currentIndex--; jtemp6 = this.currentIndex;
-                    this.objectArray[jtemp6] = null;
+                    this.objectArray[JR_index((void *)(this.objectArray), jtemp6)] = null;
                     return true;
                 }
             } }
         } else {
             { int index; for (index = 0; index < this.currentIndex; index++) {
-                if (anyType == this.objectArray[index] || anyType.equals(this.objectArray[index])) {
+                if (anyType == this.objectArray[JR_index((void *)(this.objectArray), index)] || anyType.equals(this.objectArray[JR_index((void *)(this.objectArray), index)])) {
                     int numMoved;
                     numMoved = this.currentIndex - index - 1;
                     if (numMoved > 0) {
                         JR_arraycopy((void *)(this.objectArray), index + 1, (void *)(this.objectArray), index, numMoved);
                     }
                     this.currentIndex--; jtemp5 = this.currentIndex;
-                    this.objectArray[jtemp5] = null;
+                    this.objectArray[JR_index((void *)(this.objectArray), jtemp5)] = null;
                     return true;
                 }
             } }
@@ -141,7 +141,7 @@ public:
         listSize = list.currentIndex;
         { int index; for (index = 0; index < listSize; index++) {
             jtemp7 = this.currentIndex; this.currentIndex++;
-            this.objectArray[jtemp7] = list.objectArray[index];
+            this.objectArray[JR_index((void *)(this.objectArray), jtemp7)] = list.objectArray[JR_index((void *)(list.objectArray), index)];
         } }
         return true;
    }
@@ -185,13 +185,13 @@ public:
    {
         if (anyType == null) {
             { int i; for (i = 0; i < this.currentIndex; i++) {
-                if (this.objectArray[i] == null) {
+                if (this.objectArray[JR_index((void *)(this.objectArray), i)] == null) {
                     return i;
                 }
             } }
         } else {
             { int i; for (i = 0; i < this.currentIndex; i++) {
-                if (anyType.equals(this.objectArray[i])) {
+                if (anyType.equals(this.objectArray[JR_index((void *)(this.objectArray), i)])) {
                     return i;
                 }
             } }
@@ -202,13 +202,13 @@ public:
    {
         if (anyType == null) {
             { int i; for (i = this.currentIndex - 1; i >= 0; i--) {
-                if (this.objectArray[i] == null) {
+                if (this.objectArray[JR_index((void *)(this.objectArray), i)] == null) {
                     return i;
                 }
             } }
         } else {
             { int i; for (i = this.currentIndex - 1; i >= 0; i--) {
-                if (anyType.equals(this.objectArray[i])) {
+                if (anyType.equals(this.objectArray[JR_index((void *)(this.objectArray), i)])) {
                     return i;
                 }
             } }
@@ -228,7 +228,7 @@ public:
             stringBuffer.appendint(this.currentIndex);
             JR_throw((IndexOutOfBoundsException { }).jinit_IndexOutOfBoundsException_1(stringBuffer.toString()));
         }
-        return this.objectArray[index];
+        return this.objectArray[JR_index((void *)(this.objectArray), index)];
    }
    virtual JObject set_(int index, JObject element)
    {
@@ -244,14 +244,14 @@ public:
             stringBuffer.appendint(this.currentIndex);
             JR_throw((IndexOutOfBoundsException { }).jinit_IndexOutOfBoundsException_1(stringBuffer.toString()));
         }
-        oldValue = this.objectArray[index];
-        this.objectArray[index] = element;
+        oldValue = this.objectArray[JR_index((void *)(this.objectArray), index)];
+        this.objectArray[JR_index((void *)(this.objectArray), index)] = element;
         return oldValue;
    }
    virtual void clear()
    {
         { int i; for (i = 0; i < this.currentIndex; i++) {
-            this.objectArray[i] = null;
+            this.objectArray[JR_index((void *)(this.objectArray), i)] = null;
         } }
         this.currentIndex = 0;
    }
@@ -278,7 +278,7 @@ public:
         }
         JR_arraycopy((void *)(this.objectArray), 0, (void *)(objectArray), 0, this.currentIndex);
         if (JR_len(objectArray) > this.currentIndex) {
-            objectArray[this.currentIndex] = null;
+            objectArray[JR_index((void *)(objectArray), this.currentIndex)] = null;
         }
         return objectArray;
    }
@@ -291,7 +291,7 @@ public:
         list = (BasicArrayListS { }).jinit_BasicArrayListS_1(size);
         anyType = null;
         { int index; for (index = 0; index < size; index++) {
-            anyType = this.objectArray[index];
+            anyType = this.objectArray[JR_index((void *)(this.objectArray), index)];
             list.add(anyType);
         } }
         return list;
@@ -306,7 +306,7 @@ public:
         COMMA_SEP = jtemp10.COMMA_SEP;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         { int index; for (index = 0; index < this.currentIndex; index++) {
-            jtemp11 = this.objectArray[index];
+            jtemp11 = this.objectArray[JR_index((void *)(this.objectArray), index)];
             stringBuffer.append(jtemp11.toString());
             stringBuffer.append(COMMA_SEP);
         } }

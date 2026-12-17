@@ -52,8 +52,8 @@ public:
         inputFactory = InputFactory_getInstance();
         
         { int index; for (index = JR_len(gameKeyArray); --index >= 0; ) {
-            jtemp1 = gameKeyArray[index];
-            inputFactory.add(jtemp1.getId(), gameKeyArray[index]);
+            jtemp1 = gameKeyArray[JR_index((void *)(gameKeyArray), index)];
+            inputFactory.add(jtemp1.getId(), gameKeyArray[JR_index((void *)(gameKeyArray), index)]);
         } }
    }
    virtual bool isSubmission(Input input)

@@ -96,12 +96,12 @@ public:
         size3 = 0;
         size = JR_len(this.baseRefreshHelperCharArray) - 2;
         { int index; for (index = size; index >= 0; index -= 2) {
-            charArray = this.baseRefreshHelperCharArray[index];
-            charArray2 = this.baseRefreshHelperCharArray[index + 1];
+            charArray = this.baseRefreshHelperCharArray[JR_index((void *)(this.baseRefreshHelperCharArray), index)];
+            charArray2 = this.baseRefreshHelperCharArray[JR_index((void *)(this.baseRefreshHelperCharArray), index + 1)];
             size2 = JR_len(charArray);
             size3 = JR_len(charArray2);
-            graphics.drawChars((void *)(charArray), 0, size2, 0, this.yArray[index], 0);
-            graphics.drawChars((void *)(charArray2), 0, size3, size2 * this.defaultStringWidth, this.yArray[index + 1], 0);
+            graphics.drawChars((void *)(charArray), 0, size2, 0, this.yArray[JR_index((void *)(this.yArray), index)], 0);
+            graphics.drawChars((void *)(charArray2), 0, size3, size2 * this.defaultStringWidth, this.yArray[JR_index((void *)(this.yArray), index + 1)], 0);
         } }
    }
 };

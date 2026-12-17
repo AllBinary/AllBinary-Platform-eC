@@ -85,17 +85,17 @@ public:
         RaceTrackGeographicMapCellType raceTrackGeographicMapCellType;
         nonRoadGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
         geographicMapCellPositionFactory = ((BasicGeographicMapCellPositionFactory)((void * (*)(void *))JR_method(this.raceTrackGeographicMap, "getGeographicMapCellPositionFactory"))(this.raceTrackGeographicMap));
-        this.surroundingCellPositions[0] = geographicMapCellPositionFactory.getAt(column, row - 1);
-        this.surroundingCellPositions[1] = geographicMapCellPositionFactory.getAt(column, row + 1);
-        this.surroundingCellPositions[2] = geographicMapCellPositionFactory.getAt(column - 1, row);
-        this.surroundingCellPositions[3] = geographicMapCellPositionFactory.getAt(column + 1, row);
+        this.surroundingCellPositions[JR_index((void *)(this.surroundingCellPositions), 0)] = geographicMapCellPositionFactory.getAt(column, row - 1);
+        this.surroundingCellPositions[JR_index((void *)(this.surroundingCellPositions), 1)] = geographicMapCellPositionFactory.getAt(column, row + 1);
+        this.surroundingCellPositions[JR_index((void *)(this.surroundingCellPositions), 2)] = geographicMapCellPositionFactory.getAt(column - 1, row);
+        this.surroundingCellPositions[JR_index((void *)(this.surroundingCellPositions), 3)] = geographicMapCellPositionFactory.getAt(column + 1, row);
         baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap)(this.raceTrackGeographicMap));
         raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory)(baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory()));
         geographicMapCellPosition = null;
         raceTrackGeographicMapCellType = null;
         
         { int index; for (index = JR_len(this.surroundingCellPositions); --index >= 0; ) {
-            geographicMapCellPosition = this.surroundingCellPositions[index];
+            geographicMapCellPosition = this.surroundingCellPositions[JR_index((void *)(this.surroundingCellPositions), index)];
             raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType)(((GeographicMapCellType)((void * (*)(void *, void *))JR_method(this.raceTrackGeographicMap, "getCellTypeAt"))(this.raceTrackGeographicMap, geographicMapCellPosition))));
             if (!raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType)) {
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition;

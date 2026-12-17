@@ -48,21 +48,21 @@ public:
    }
    virtual void disable(GameInputProcessor * inputProcessorArray, CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer)
    {
-        inputProcessorArray[(Canvas_jclinit(), Canvas_UP)] = (SpecialUpGameInputProcessor { }).jinit_SpecialUpGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_DOWN)] = (SpecialDownGameInputProcessor { }).jinit_SpecialDownGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)] = (SpecialRightGameInputProcessor { }).jinit_SpecialRightGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_LEFT)] = (SpecialLeftGameInputProcessor { }).jinit_SpecialLeftGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM0)] = (Special1GameInputProcessor { }).jinit_Special1GameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM5)] = (Special3GameInputProcessor { }).jinit_Special3GameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_UP))] = (SpecialUpGameInputProcessor { }).jinit_SpecialUpGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_DOWN))] = (SpecialDownGameInputProcessor { }).jinit_SpecialDownGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_RIGHT))] = (SpecialRightGameInputProcessor { }).jinit_SpecialRightGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_LEFT))] = (SpecialLeftGameInputProcessor { }).jinit_SpecialLeftGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM0))] = (Special1GameInputProcessor { }).jinit_Special1GameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM5))] = (Special3GameInputProcessor { }).jinit_Special3GameInputProcessor_1(collidableDestroyableDamageableLayer);
    }
    virtual void enable(GameInputProcessor * inputProcessorArray, CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer)
    {
-        inputProcessorArray[(Canvas_jclinit(), Canvas_UP)] = (SpecialAnalogUpGameInputProcessor { }).jinit_SpecialAnalogUpGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_DOWN)] = (SpecialAnalogDownGameInputProcessor { }).jinit_SpecialAnalogDownGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)] = (SpecialAnalogRightGameInputProcessor { }).jinit_SpecialAnalogRightGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_LEFT)] = (SpecialAnalogLeftGameInputProcessor { }).jinit_SpecialAnalogLeftGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM0)] = (SpecialAnalogLeftTriggerGameInputProcessor { }).jinit_SpecialAnalogLeftTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM5)] = (SpecialAnalogRightTriggerGameInputProcessor { }).jinit_SpecialAnalogRightTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_UP))] = (SpecialAnalogUpGameInputProcessor { }).jinit_SpecialAnalogUpGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_DOWN))] = (SpecialAnalogDownGameInputProcessor { }).jinit_SpecialAnalogDownGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_RIGHT))] = (SpecialAnalogRightGameInputProcessor { }).jinit_SpecialAnalogRightGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_LEFT))] = (SpecialAnalogLeftGameInputProcessor { }).jinit_SpecialAnalogLeftGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM0))] = (SpecialAnalogLeftTriggerGameInputProcessor { }).jinit_SpecialAnalogLeftTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        inputProcessorArray[JR_index((void *)(inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM5))] = (SpecialAnalogRightTriggerGameInputProcessor { }).jinit_SpecialAnalogRightTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer);
    }
 };
 

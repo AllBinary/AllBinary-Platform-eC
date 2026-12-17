@@ -61,7 +61,7 @@ public:
             int random;
             AdvertisementProcessorInterface advertisementProcessorInterface;
             random = this.myRandomFactory.getAbsoluteNextInt(size);
-            advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.pageList.objectArray[random]));
+            advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.pageList.objectArray[JR_index((void *)(this.pageList.objectArray), random)]));
             advertisementProcessorInterface.start();
         }
    }
@@ -76,7 +76,7 @@ public:
                 int random;
                 AdvertisementProcessorInterface advertisementProcessorInterface;
                 random = this.myRandomFactory.getAbsoluteNextInt(size);
-                advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.pageList.objectArray[random]));
+                advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.pageList.objectArray[JR_index((void *)(this.pageList.objectArray), random)]));
                 advertisementProcessorInterface.process();
             }
         }
@@ -86,7 +86,7 @@ public:
         
         { int index; for (index = this.pageList.size(); --index >= 0; ) {
             AdvertisementProcessorInterface advertisementProcessorInterface;
-            advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.pageList.objectArray[index]));
+            advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.pageList.objectArray[JR_index((void *)(this.pageList.objectArray), index)]));
             advertisementProcessorInterface.stop();
         } }
    }
@@ -101,7 +101,7 @@ public:
         
         { int index; for (index = this.bannerList.size(); --index >= 0; ) {
             AdvertisementProcessorInterface advertisementProcessorInterface;
-            advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.bannerList.objectArray[index]));
+            advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.bannerList.objectArray[JR_index((void *)(this.bannerList.objectArray), index)]));
             advertisementProcessorInterface.start();
         } }
    }
@@ -110,14 +110,14 @@ public:
         
         { int index; for (index = this.bannerList.size(); --index >= 0; ) {
             AdvertisementProcessorInterface advertisementProcessorInterface;
-            advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.bannerList.objectArray[index]));
+            advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.bannerList.objectArray[JR_index((void *)(this.bannerList.objectArray), index)]));
             advertisementProcessorInterface.stop();
         } }
    }
    virtual AdvertisementProcessorInterface getBanner(int index)
    {
         AdvertisementProcessorInterface advertisementProcessorInterface;
-        advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.bannerList.objectArray[index]));
+        advertisementProcessorInterface = ((AdvertisementProcessorInterface)(this.bannerList.objectArray[JR_index((void *)(this.bannerList.objectArray), index)]));
         return advertisementProcessorInterface;
    }
    virtual void stopAll()

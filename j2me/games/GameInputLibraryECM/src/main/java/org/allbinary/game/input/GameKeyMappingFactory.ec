@@ -73,11 +73,11 @@ public:
    }
    virtual GameKey getGameKey(int key)
    {
-        return this.intKeyToGameKey[key];
+        return this.intKeyToGameKey[JR_index((void *)(this.intKeyToGameKey), key)];
    }
    void setGameKey(GameKey gameKey)
    {
-        this.intKeyToGameKey[gameKey.getId()] = gameKey;
+        this.intKeyToGameKey[JR_index((void *)(this.intKeyToGameKey), gameKey.getId())] = gameKey;
    }
 };
 

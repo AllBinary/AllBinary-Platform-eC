@@ -85,7 +85,7 @@ public:
         partInterface = null;
         
         { int index; for (index = size; --index >= 0; ) {
-            partInterface = ((BasicWeaponPart)(partInterfaceArray[index]));
+            partInterface = ((BasicWeaponPart)(partInterfaceArray[JR_index((void *)(partInterfaceArray), index)]));
             partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() + 1));
         } }
         rtsLayer.select();
@@ -101,7 +101,7 @@ public:
         partInterface = null;
         
         { int index; for (index = size; --index >= 0; ) {
-            partInterface = ((BasicWeaponPart)(partInterfaceArray[index]));
+            partInterface = ((BasicWeaponPart)(partInterfaceArray[JR_index((void *)(partInterfaceArray), index)]));
             partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() - 1));
         } }
         rtsLayer.select();
@@ -130,7 +130,7 @@ public:
         partInterface = null;
         weaponProperties = null;
         { int index; for (index = size - 1; index >= 0; index--) {
-            partInterface = ((BasicWeaponPart)(partInterfaceArray[index]));
+            partInterface = ((BasicWeaponPart)(partInterfaceArray[JR_index((void *)(partInterfaceArray), index)]));
             weaponProperties = partInterface.getWeaponProperties();
             total += this.getWeaponPropertiesCost(weaponProperties);
         } }
@@ -156,7 +156,7 @@ public:
         downgradeWeaponCost = 0;
         currentWeaponCost = 0;
         { int index; for (index = size - 1; index >= 0; index--) {
-            partInterface = ((BasicWeaponPart)(partInterfaceArray[index]));
+            partInterface = ((BasicWeaponPart)(partInterfaceArray[JR_index((void *)(partInterfaceArray), index)]));
             weaponProperties = partInterface.getWeaponProperties();
             downgradeWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer.getLevel() - 1, rtsLayer.getLevel()));
             currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties);
@@ -189,7 +189,7 @@ public:
         upgradedWeaponCost = 0;
         currentWeaponCost = 0;
         { int index; for (index = size - 1; index >= 0; index--) {
-            partInterface = ((BasicWeaponPart)(partInterfaceArray[index]));
+            partInterface = ((BasicWeaponPart)(partInterfaceArray[JR_index((void *)(partInterfaceArray), index)]));
             weaponProperties = partInterface.getWeaponProperties();
             upgradedWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer.getLevel() + 1, rtsLayer.getLevel()));
             currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties);

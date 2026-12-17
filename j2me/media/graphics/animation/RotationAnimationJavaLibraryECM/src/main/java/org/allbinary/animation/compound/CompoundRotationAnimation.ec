@@ -57,49 +57,49 @@ public:
    virtual void setFrame(int index)
    {
       RotationAnimation jtemp2;
-        jtemp2 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp2 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp2.setFrame(index);
    }
    virtual int getFrame()
    {
       RotationAnimation jtemp3;
-        jtemp3 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp3 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         return jtemp3.getFrame();
    }
    virtual int getAnimationSize()
    {
       RotationAnimation jtemp4;
-        jtemp4 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp4 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         return jtemp4.getAnimationSize();
    }
    virtual int getSize()
    {
       RotationAnimation jtemp5;
-        jtemp5 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp5 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         return jtemp5.getSize();
    }
    virtual void previousFrame()
    {
       RotationAnimation jtemp6;
-        jtemp6 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp6 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp6.previousFrame();
    }
    virtual void nextFrame()
    {
       RotationAnimation jtemp7;
-        jtemp7 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp7 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp7.nextFrame();
    }
    virtual void previousRotation()
    {
       RotationAnimation jtemp8;
-        jtemp8 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp8 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp8.previousRotation();
    }
    virtual void nextRotation()
    {
       RotationAnimation jtemp9;
-        jtemp9 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp9 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp9.nextRotation();
    }
    virtual void setSequence(int * sequence)
@@ -112,18 +112,18 @@ public:
    virtual void paintXY(Graphics graphics, int x, int y)
    {
       RotationAnimation jtemp10;
-        jtemp10 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp10 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp10.paintXY(graphics, x, y);
    }
    virtual void paintThreedXYZ(Graphics graphics, int x, int y, int z)
    {
       RotationAnimation jtemp11;
-        jtemp11 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp11 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp11.paintThreedXYZ(graphics, x, y, z);
    }
    virtual IndexedAnimation getCurrentAnimation()
    {
-        return this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        return this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
    }
    virtual void nextAnimation()
    {
@@ -149,13 +149,13 @@ public:
    virtual void setFrameByDirection(Direction direction)
    {
       RotationAnimation jtemp12;
-        jtemp12 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp12 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp12.setFrameByDirection(direction);
    }
    virtual void setFrameToAngle(MathAngle angle)
    {
       RotationAnimation jtemp13;
-        jtemp13 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp13 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp13.setFrameToAngle(angle);
    }
    virtual void adjustFrameToAngle(MathAngle newAngle)
@@ -165,13 +165,13 @@ public:
    virtual void adjustFrame(short angle)
    {
       RotationAnimation jtemp14;
-        jtemp14 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp14 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         jtemp14.adjustFrame(angle);
    }
    virtual AngleInfo getAngleInfoP()
    {
       RotationAnimation jtemp15;
-        jtemp15 = this.animationInterfaceArray[this.circularIndexUtil.getIndex()];
+        jtemp15 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), this.circularIndexUtil.getIndex())];
         return jtemp15.getAngleInfoP();
    }
    virtual RotationAnimation * getAnimationInterfaceArray()
@@ -187,7 +187,7 @@ public:
       RotationAnimation jtemp16;
         
         { int index; for (index = JR_len(this.animationInterfaceArray); --index >= 0; ) {
-            jtemp16 = this.animationInterfaceArray[index];
+            jtemp16 = this.animationInterfaceArray[JR_index((void *)(this.animationInterfaceArray), index)];
             jtemp16.set_(gl);
         } }
    }

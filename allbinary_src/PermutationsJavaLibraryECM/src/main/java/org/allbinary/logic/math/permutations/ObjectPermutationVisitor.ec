@@ -54,7 +54,7 @@ public:
         tsUtil = TsUtil_getInstance();
         size = JR_len(data);
         { int i; for (i = 0; i < size; i++) {
-            stringBuilder.appendint(tsUtil.hashCode1(data[i]));
+            stringBuilder.appendint(tsUtil.hashCode1(data[JR_index((void *)(data), i)]));
             jtemp2 = CommonSeps_getInstance();
             stringBuilder.append(jtemp2.SPACE);
         } }

@@ -100,7 +100,7 @@ public:
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
         size = JR_len(this.textArrayP);
         { int index; for (index = 0; index < size; index++) {
-            graphics.drawString(this.textArrayP[index], x, y + this.offsetY + (index * this.fontHeight), this.anchor);
+            graphics.drawString(this.textArrayP[JR_index((void *)(this.textArrayP), index)], x, y + this.offsetY + (index * this.fontHeight), this.anchor);
         } }
    }
    virtual void setTextWithOnMeasure(JString text, TextChangeListener textChangeListener)
@@ -140,7 +140,7 @@ public:
             textArray = ((JString *) JR_newArray(sizeof(JString), list.size()));
             size = list.size();
             { int index; for (index = 0; index < size; index++) {
-                textArray[index] = ((JString)(list.get_(index)));
+                textArray[JR_index((void *)(textArray), index)] = ((JString)(list.get_(index)));
             } }
             this.textArrayP = textArray;
         } else {

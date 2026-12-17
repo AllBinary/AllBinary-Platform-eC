@@ -42,9 +42,9 @@ public:
         imageRotationUtil = ImageRotationUtil_getInstance();
         totalFrames = totalAngle / angleIncrement;
         imageArray = ((Image *) JR_newArray(sizeof(Image), totalFrames));
-        imageArray[0] = image;
+        imageArray[JR_index((void *)(imageArray), 0)] = image;
         { int index; for (index = 1; index < totalFrames; index++) {
-            imageArray[index] = imageRotationUtil.createRotatedImage(image, index * angleIncrement);
+            imageArray[JR_index((void *)(imageArray), index)] = imageRotationUtil.createRotatedImage(image, index * angleIncrement);
         } }
         return imageArray;
    }

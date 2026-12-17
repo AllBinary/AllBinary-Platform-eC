@@ -110,7 +110,7 @@ public:
    }
    virtual Layer getLayerAt(int index)
    {
-        return ((Layer)(this.list.objectArray[index]));
+        return ((Layer)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
    }
    virtual int getSize()
    {
@@ -135,7 +135,7 @@ public:
             comp = null;
             
             { int index; for (index = this.list.size(); --index >= 0; ) {
-                comp = ((Layer)(this.list.objectArray[index]));
+                comp = ((Layer)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 if (comp != null && comp.isVisible()) {
                     comp.paint(g);
                 }

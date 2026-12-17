@@ -43,7 +43,7 @@ public:
       Layer jtemp1;
         
         { int index; for (index = JR_len(this.paintableArray); --index >= 0; ) {
-            jtemp1 = this.paintableArray[index];
+            jtemp1 = this.paintableArray[JR_index((void *)(this.paintableArray), index)];
             jtemp1.paint(graphics);
         } }
    }
@@ -53,7 +53,7 @@ public:
         paintableInterface = null;
         
         { int index; for (index = JR_len(this.paintableArray); --index >= 0; ) {
-            paintableInterface = ((JObject)(this.paintableArray[index]));
+            paintableInterface = ((JObject)(this.paintableArray[JR_index((void *)(this.paintableArray), index)]));
             ((void (*)(void *, void *))JR_method(paintableInterface, "paintThreed"))(paintableInterface, graphics);
         } }
    }

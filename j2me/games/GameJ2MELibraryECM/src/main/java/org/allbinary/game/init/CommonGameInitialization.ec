@@ -71,7 +71,7 @@ public:
             AngleFactory_getInstance();
             progressCanvas.addNormalPortion(50, JR_lit("Angles"));
             this.initGame();
-            jtemp3 = this.resourceInitializationArray[this.GAME_RESOURCES];
+            jtemp3 = this.resourceInitializationArray[JR_index((void *)(this.resourceInitializationArray), this.GAME_RESOURCES)];
             jtemp3.init();
         }
         BaseGameInitialization::resourceInitialization(level);

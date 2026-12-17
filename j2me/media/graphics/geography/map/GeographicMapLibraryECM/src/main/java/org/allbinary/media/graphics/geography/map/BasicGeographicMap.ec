@@ -218,7 +218,7 @@ public:
         int yPortion;
         hasChanged = false;
         size = JR_len(cellPositionArray);
-        size2 = JR_len(cellPositionArray[0]);
+        size2 = JR_len(cellPositionArray[JR_index((void *)(cellPositionArray), 0)]);
         xPortion = layer.getXP() / (size - 1);
         yPortion = layer.getYP() / (size - 1);
         { int index; for (index = 0; index < size; index++) {
@@ -227,8 +227,8 @@ public:
                 int y;
                 x = xPortion * index;
                 y = yPortion * index;
-                cellPositionArray[index][index2] = this.getCellPositionAtXY(x, y);
-                if (currentCellPositionArray[index][index2] != cellPositionArray[index][index2]) {
+                cellPositionArray[JR_index((void *)(cellPositionArray), index)][index2] = this.getCellPositionAtXY(x, y);
+                if (currentCellPositionArray[JR_index((void *)(currentCellPositionArray), index)][index2] != cellPositionArray[JR_index((void *)(cellPositionArray), index)][index2]) {
                     hasChanged = 1;
                 }
             } }

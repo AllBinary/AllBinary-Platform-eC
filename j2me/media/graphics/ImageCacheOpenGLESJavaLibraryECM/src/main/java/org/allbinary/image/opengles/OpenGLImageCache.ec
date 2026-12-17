@@ -74,7 +74,7 @@ public:
         {
             { int index; for (index = this.list.size() - 1; index >= 0; index--) {
                 OpenGLESImage openGLESImage;
-                openGLESImage = (((OpenGLESImage)(this.list.objectArray[index])));
+                openGLESImage = (((OpenGLESImage)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)])));
                 if (openGLESImage != (OpenGLESImage_jclinit(), OpenGLESImage_NULL_OPENGL_IMAGE)) {
                     openGLESImage.set_(gl);
                 }

@@ -64,7 +64,7 @@ public:
                 (RaceTrackGeographicMapCellType { }).jinit_RaceTrackGeographicMapCellType_4(name, type, cost, 0);
             } else {
             }
-            typeArray[index] = type;
+            typeArray[JR_index((void *)(typeArray), index)] = type;
         } }
         this.name = name;
         this.cost = cost;
@@ -81,7 +81,7 @@ public:
         int size;
         size = JR_len(this.types);
         { int index; for (index = 0; index < size; index++) {
-            if (this.types[index] == type) {
+            if (this.types[JR_index((void *)(this.types), index)] == type) {
                 return true;
             }
         } }
@@ -101,7 +101,7 @@ public:
         size = JR_len(this.types);
         { int index; for (index = 0; index < size; index++) {
             jtemp3 = CommonSeps_getInstance();
-            jtemp2 = stringMaker.appendint(this.types[index]);
+            jtemp2 = stringMaker.appendint(this.types[JR_index((void *)(this.types), index)]);
             jtemp2.append(jtemp3.COMMA);
         } }
         return stringMaker.toString();

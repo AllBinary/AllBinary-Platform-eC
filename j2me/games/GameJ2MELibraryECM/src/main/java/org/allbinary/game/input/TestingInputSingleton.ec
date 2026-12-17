@@ -75,12 +75,12 @@ public:
         JObject testInputInterface;
         testInputInterface = aTestInputInterface;
         this.testInputPaintable = testInputInterface;
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_UP)] = null /* Java anonymous class of GameInputProcessor: not converted */;
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_DOWN)] = null /* Java anonymous class of GameInputProcessor: not converted */;
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_LEFT)] = null /* Java anonymous class of GameInputProcessor: not converted */;
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)] = null /* Java anonymous class of GameInputProcessor: not converted */;
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM7)] = null /* Java anonymous class of GameInputProcessor: not converted */;
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM9)] = null /* Java anonymous class of GameInputProcessor: not converted */;
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_UP))] = null /* Java anonymous class of GameInputProcessor: not converted */;
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_DOWN))] = null /* Java anonymous class of GameInputProcessor: not converted */;
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_LEFT))] = null /* Java anonymous class of GameInputProcessor: not converted */;
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_RIGHT))] = null /* Java anonymous class of GameInputProcessor: not converted */;
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM7))] = null /* Java anonymous class of GameInputProcessor: not converted */;
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM9))] = null /* Java anonymous class of GameInputProcessor: not converted */;
         GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
    }
    virtual void processInputList(AllBinaryLayerManager allbinaryLayerManager, BasicArrayList list)
@@ -93,9 +93,9 @@ public:
         gameKeyEvent = null;
         size = list.size();
         { int index; for (index = 0; index < size; index++) {
-            gameKeyEvent = (((GameKeyEvent)(list.objectArray[index])));
+            gameKeyEvent = (((GameKeyEvent)(list.objectArray[JR_index((void *)(list.objectArray), index)])));
             key = gameKeyEvent.getKey();
-            jtemp3 = this.inputProcessorArray[key];
+            jtemp3 = this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), key)];
             jtemp3.processEvent(allbinaryLayerManager, (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
         } }
    }

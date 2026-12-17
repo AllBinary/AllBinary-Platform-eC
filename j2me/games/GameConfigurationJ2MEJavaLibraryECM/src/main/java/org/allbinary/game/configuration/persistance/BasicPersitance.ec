@@ -72,7 +72,7 @@ public:
         size = this.idList.size();
         { int index; for (index = 0; index < size; index++) {
             Integer integer;
-            integer = ((Integer)(this.idList.objectArray[index]));
+            integer = ((Integer)(this.idList.objectArray[JR_index((void *)(this.idList.objectArray), index)]));
             this.delete_(abeClientInformation, integer.intValue());
         } }
         this.clear();

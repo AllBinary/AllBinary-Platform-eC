@@ -56,7 +56,7 @@ public:
         
         { int index; for (index = usedList.size(); --index >= 0; ) {
             JObject anyType;
-            anyType = ((JObject)(usedList.objectArray[index]));
+            anyType = ((JObject)(usedList.objectArray[JR_index((void *)(usedList.objectArray), index)]));
             this.add(anyType);
         } }
         usedList.clear();
@@ -66,7 +66,7 @@ public:
         
         { int index; for (index = usedList.size(); --index >= 0; ) {
             BasicArrayListCacheable list;
-            list = ((BasicArrayListCacheable)(usedList.objectArray[index]));
+            list = ((BasicArrayListCacheable)(usedList.objectArray[JR_index((void *)(usedList.objectArray), index)]));
             if (list.size() == 0) {
                 usedList.removeAt(index);
                 this.add(list);

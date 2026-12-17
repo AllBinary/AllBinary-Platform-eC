@@ -83,7 +83,7 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 PlayerGameInput playerGameInput;
-                playerGameInput = ((PlayerGameInput)(this.list.objectArray[index]));
+                playerGameInput = ((PlayerGameInput)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 playerGameInput.onDownKey(eventObject);
                 JR_pop(&jtry1);
                 } else {
@@ -139,7 +139,7 @@ public:
                 JR_push(&jtry3);
                 if (setjmp(jtry3.buf) == 0) {
                 PlayerGameInput playerGameInput;
-                playerGameInput = ((PlayerGameInput)(this.list.objectArray[index]));
+                playerGameInput = ((PlayerGameInput)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 playerGameInput.onDownKeyEvent(eventObject);
                 JR_pop(&jtry3);
                 } else {

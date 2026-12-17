@@ -56,7 +56,7 @@ public:
         this.prependString = prependString;
         this.PREPEND_STRING = (void *)(prependString.toCharArray());
         jtemp1 = PrimitiveLongSingleton_getInstance();
-        this.valueString = jtemp1.NUMBER_CHAR_ARRAYS[0];
+        this.valueString = jtemp1.NUMBER_CHAR_ARRAYS[JR_index((void *)(jtemp1.NUMBER_CHAR_ARRAYS), 0)];
         this.primitiveLongUtil = PrimitiveLongUtil_createPowerOfTen(max + 1);
         this.max = max;
         this.value = 0;

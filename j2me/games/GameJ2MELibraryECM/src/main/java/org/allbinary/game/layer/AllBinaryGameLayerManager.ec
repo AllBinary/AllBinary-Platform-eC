@@ -104,7 +104,7 @@ public:
         layerProcessorInterfaceArray = ((LayerProcessor *) JR_newArray(sizeof(LayerProcessor), list.size()));
         size = JR_len(layerProcessorInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
-            layerProcessorInterfaceArray[index] = ((LayerProcessor)(list.objectArray[index]));
+            layerProcessorInterfaceArray[JR_index((void *)(layerProcessorInterfaceArray), index)] = ((LayerProcessor)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
         } }
         this.setLayerProcessorArray((void *)(layerProcessorInterfaceArray));
    }

@@ -51,7 +51,7 @@ public:
         this.colorFillPaintable.paint(graphics);
         graphics.setColor(this.foregroundColor);
         { int index; for (index = JR_len(this.paintableArray) - 1; index >= 0; index--) {
-            jtemp2 = this.paintableArray[index];
+            jtemp2 = this.paintableArray[JR_index((void *)(this.paintableArray), index)];
             jtemp2.paint(graphics);
         } }
         GameCommandCanvas::paint(graphics);

@@ -51,7 +51,7 @@ public:
                 stringBuffer.append(this.MAX_TEXTURE);
                 maxTextureSize = ((int *) JR_newArray(sizeof(int), 1));
                 ((void (*)(void *, int, void *, int))JR_method(gl, "glGetIntegerv_3"))(gl, (GL10_jclinit(), GL10_GL_MAX_TEXTURE_SIZE), (void *)(maxTextureSize), 0);
-                stringBuffer.appendint(maxTextureSize[0]);
+                stringBuffer.appendint(maxTextureSize[JR_index((void *)(maxTextureSize), 0)]);
             }
             if (error == 1280) {
                 jtemp2 = OpenGLStrings_getInstance();
@@ -77,7 +77,7 @@ public:
                 stringBuffer.append(this.MAX_TEXTURE);
                 maxTextureSize = ((int *) JR_newArray(sizeof(int), 1));
                 ((void (*)(void *, int, void *, int))JR_method(gl, "glGetIntegerv_3"))(gl, (GL10_jclinit(), GL10_GL_MAX_TEXTURE_SIZE), (void *)(maxTextureSize), 0);
-                stringBuffer.appendint(maxTextureSize[0]);
+                stringBuffer.appendint(maxTextureSize[JR_index((void *)(maxTextureSize), 0)]);
             }
             stringBuffer.append(this.IMAGE);
             stringBuffer.append(image.toString());

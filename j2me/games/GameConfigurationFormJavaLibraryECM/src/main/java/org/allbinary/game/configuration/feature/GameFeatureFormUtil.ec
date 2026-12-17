@@ -79,7 +79,7 @@ public:
         size = list.size();
         { int index; for (index = 0; index < size; index++) {
             Feature gameFeature;
-            gameFeature = ((Feature)(list.objectArray[index]));
+            gameFeature = ((Feature)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             stringMaker.delete_(0, stringMaker.length());
             jtemp4 = stringMaker.append(name);
             jtemp3 = jtemp4.append(ADD_CHOICE);
@@ -111,7 +111,7 @@ public:
         objectArray = (void *)(jtemp5.getKeysAsArray(hashtable));
         name = null;
         { int index; for (index = 0; index < size; index++) {
-            name = ((JString)(objectArray[index]));
+            name = ((JString)(objectArray[JR_index((void *)(objectArray), index)]));
             stringMaker.delete_(0, stringMaker.length());
             jtemp7 = stringMaker.append(ADDING_CHOICE_GROUP);
             jtemp6 = jtemp7.append(name);

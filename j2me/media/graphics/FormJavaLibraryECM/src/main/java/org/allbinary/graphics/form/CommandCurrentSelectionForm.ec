@@ -75,18 +75,18 @@ public:
         nullAnimation = jtemp1.getInstance1(0);
         
         { int index; for (index = JR_len(this.selectedAnimationArray); --index >= 0; ) {
-            this.selectedAnimationArray[index] = nullAnimation;
+            this.selectedAnimationArray[JR_index((void *)(this.selectedAnimationArray), index)] = nullAnimation;
         } }
         
         { int index; for (index = JR_len(this.unSelectedAnimationArray); --index >= 0; ) {
-            this.unSelectedAnimationArray[index] = nullAnimation;
+            this.unSelectedAnimationArray[JR_index((void *)(this.unSelectedAnimationArray), index)] = nullAnimation;
         } }
    }
    void addAll(ABCustomItem * items)
    {
         
         { int index; for (index = JR_len(items); --index >= 0; ) {
-            this.addAt(index, items[index]);
+            this.addAt(index, items[JR_index((void *)(items), index)]);
         } }
    }
    void addAt(int index, ABCustomItem item)
@@ -110,15 +110,15 @@ public:
         rectWidth = width + this.border - adjustedBorder;
         rectHeight = height + this.border - adjustedBorder;
         if (J2MEUtil_isJ2ME() || J2MEUtil_isHTML()) {
-            this.selectedAnimationArray[index] = (RectangleAdjustedAnimation { }).jinit_RectangleAdjustedAnimation_5(rectWidth, rectHeight, offset, offset, selectedButtonColor);
+            this.selectedAnimationArray[JR_index((void *)(this.selectedAnimationArray), index)] = (RectangleAdjustedAnimation { }).jinit_RectangleAdjustedAnimation_5(rectWidth, rectHeight, offset, offset, selectedButtonColor);
         } else {
-            this.selectedAnimationArray[index] = (RectangleFilledAdjustedAnimation { }).jinit_RectangleFilledAdjustedAnimation_5(rectWidth, rectHeight, offset, offset, selectedButtonColor);
+            this.selectedAnimationArray[JR_index((void *)(this.selectedAnimationArray), index)] = (RectangleFilledAdjustedAnimation { }).jinit_RectangleFilledAdjustedAnimation_5(rectWidth, rectHeight, offset, offset, selectedButtonColor);
         }
         adjustedBorder = 4;
         if (J2MEUtil_isJ2ME() || J2MEUtil_isHTML()) {
-            this.unSelectedAnimationArray[index] = (RectangleAdjustedAnimation { }).jinit_RectangleAdjustedAnimation_5(rectWidth, rectHeight, offset, offset, buttonColor);
+            this.unSelectedAnimationArray[JR_index((void *)(this.unSelectedAnimationArray), index)] = (RectangleAdjustedAnimation { }).jinit_RectangleAdjustedAnimation_5(rectWidth, rectHeight, offset, offset, buttonColor);
         } else {
-            this.unSelectedAnimationArray[index] = (RectangleFilledAdjustedAnimation { }).jinit_RectangleFilledAdjustedAnimation_5(rectWidth, rectHeight, offset, offset, buttonColor);
+            this.unSelectedAnimationArray[JR_index((void *)(this.unSelectedAnimationArray), index)] = (RectangleFilledAdjustedAnimation { }).jinit_RectangleFilledAdjustedAnimation_5(rectWidth, rectHeight, offset, offset, buttonColor);
         }
    }
    void updateAll(Graphics graphics, ABCustomItem * items)
@@ -126,9 +126,9 @@ public:
       ABCustomItem jtemp5;
         
         { int index; for (index = JR_len(items); --index >= 0; ) {
-            jtemp5 = items[index];
+            jtemp5 = items[JR_index((void *)(items), index)];
             jtemp5.preMeasurement(graphics);
-            this.updateAt(index, items[index]);
+            this.updateAt(index, items[JR_index((void *)(items), index)]);
         } }
    }
    void updateAt(int index, ABCustomItem item)
@@ -153,7 +153,7 @@ public:
         rectHeight = height + this.border - adjustedBorder;
         if (J2MEUtil_isJ2ME() || J2MEUtil_isHTML()) {
             RectangleAdjustedAnimation rectangleAdjustedAnimation;
-            rectangleAdjustedAnimation = ((RectangleAdjustedAnimation)(this.selectedAnimationArray[index]));
+            rectangleAdjustedAnimation = ((RectangleAdjustedAnimation)(this.selectedAnimationArray[JR_index((void *)(this.selectedAnimationArray), index)]));
             rectangleAdjustedAnimation.setWidth(rectWidth);
             rectangleAdjustedAnimation.setHeight(rectHeight);
             rectangleAdjustedAnimation.setOffsetX(offset);
@@ -161,7 +161,7 @@ public:
             rectangleAdjustedAnimation.setBasicColorP(selectedButtonColor);
         } else {
             RectangleFilledAdjustedAnimation rectangleAdjustedAnimation;
-            rectangleAdjustedAnimation = ((RectangleFilledAdjustedAnimation)(this.selectedAnimationArray[index]));
+            rectangleAdjustedAnimation = ((RectangleFilledAdjustedAnimation)(this.selectedAnimationArray[JR_index((void *)(this.selectedAnimationArray), index)]));
             rectangleAdjustedAnimation.setWidth(rectWidth);
             rectangleAdjustedAnimation.setHeight(rectHeight);
             rectangleAdjustedAnimation.setOffsetX(offset);
@@ -171,7 +171,7 @@ public:
         adjustedBorder = 4;
         if (J2MEUtil_isJ2ME() || J2MEUtil_isHTML()) {
             RectangleAdjustedAnimation rectangleAdjustedAnimation;
-            rectangleAdjustedAnimation = ((RectangleAdjustedAnimation)(this.unSelectedAnimationArray[index]));
+            rectangleAdjustedAnimation = ((RectangleAdjustedAnimation)(this.unSelectedAnimationArray[JR_index((void *)(this.unSelectedAnimationArray), index)]));
             rectangleAdjustedAnimation.setWidth(rectWidth);
             rectangleAdjustedAnimation.setHeight(rectHeight);
             rectangleAdjustedAnimation.setOffsetX(offset);
@@ -179,7 +179,7 @@ public:
             rectangleAdjustedAnimation.setBasicColorP(buttonColor);
         } else {
             RectangleFilledAdjustedAnimation rectangleAdjustedAnimation;
-            rectangleAdjustedAnimation = ((RectangleFilledAdjustedAnimation)(this.unSelectedAnimationArray[index]));
+            rectangleAdjustedAnimation = ((RectangleFilledAdjustedAnimation)(this.unSelectedAnimationArray[JR_index((void *)(this.unSelectedAnimationArray), index)]));
             rectangleAdjustedAnimation.setWidth(rectWidth);
             rectangleAdjustedAnimation.setHeight(rectHeight);
             rectangleAdjustedAnimation.setOffsetX(offset);
@@ -227,14 +227,14 @@ public:
    virtual int paintItem(Graphics graphics, int index, ABCustomItem item, int x, int y)
    {
       Animation jtemp7;
-        jtemp7 = this.selectedAnimationArray[index];
+        jtemp7 = this.selectedAnimationArray[JR_index((void *)(this.selectedAnimationArray), index)];
         jtemp7.paintXY(graphics, x, y);
         return ScrollCurrentSelectionForm::paintItem(graphics, index, item, x, y);
    }
    virtual int paintUnselectedItem(Graphics graphics, int index, ABCustomItem item, int x, int y)
    {
       Animation jtemp8;
-        jtemp8 = this.unSelectedAnimationArray[index];
+        jtemp8 = this.unSelectedAnimationArray[JR_index((void *)(this.unSelectedAnimationArray), index)];
         jtemp8.paintXY(graphics, x, y);
         return ScrollCurrentSelectionForm::paintUnselectedItem(graphics, index, item, x, y);
    }

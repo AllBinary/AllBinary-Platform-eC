@@ -86,7 +86,7 @@ public:
    }
    virtual Image getImage(int index)
    {
-        return this.imageArray[index];
+        return this.imageArray[JR_index((void *)(this.imageArray), index)];
    }
    virtual Image * getImageArray()
    {
@@ -100,7 +100,7 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        graphics.drawImage(this.imageArray[this.circularIndexUtil.getIndex()], x, y, this.anchor);
+        graphics.drawImage(this.imageArray[JR_index((void *)(this.imageArray), this.circularIndexUtil.getIndex())], x, y, this.anchor);
    }
 };
 

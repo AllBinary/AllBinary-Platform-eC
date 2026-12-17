@@ -65,7 +65,7 @@ public:
         int lastValue;
         if (value < 10) {
             this.setCurrentTotalDigits(1);
-            return this.primitiveLongSingleton.NUMBER_CHAR_ARRAYS[value];
+            return this.primitiveLongSingleton.NUMBER_CHAR_ARRAYS[JR_index((void *)(this.primitiveLongSingleton.NUMBER_CHAR_ARRAYS), value)];
         }
         if (value > this.maxValue) {
             this.setCurrentTotalDigits(3);
@@ -81,7 +81,7 @@ public:
                 if (digit == 0 && index == 0) {
                 } else {
                     jtemp3 = index; index++;
-                    this.charArray[jtemp3] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit];
+                    this.charArray[JR_index((void *)(this.charArray), jtemp3)] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[JR_index((void *)(this.primitiveLongSingleton.NUMBER_CHAR_ARRAY), digit)];
                 }
                 lastValue += digit * div;
             }

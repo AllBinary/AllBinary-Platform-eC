@@ -127,7 +127,7 @@ public:
         highScore = null;
         while (vectorIndex < size && charHeight * index < height - (charHeight * 2)) {
             int nextScoreWidth;
-            highScore = ((HighScore)(list.objectArray[vectorIndex]));
+            highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), vectorIndex)]));
             jtemp5 = graphics.getFont();
             nextScoreWidth = jtemp5.stringWidth(highScore.getScoreString());
             if (nextScoreWidth > largestSecondColumnWidth) {
@@ -137,7 +137,7 @@ public:
         }
         vectorIndex = 0;
         while (vectorIndex < size && charHeight * index < height - (charHeight * 2)) {
-            highScore = ((HighScore)(list.objectArray[vectorIndex]));
+            highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), vectorIndex)]));
             graphics.drawString(highScore.getName(), 10, charHeight * index, this.anchor);
             graphics.drawString(highScore.getScoreString(), width - 10 - largestSecondColumnWidth, charHeight * index, this.anchor);
             index++;

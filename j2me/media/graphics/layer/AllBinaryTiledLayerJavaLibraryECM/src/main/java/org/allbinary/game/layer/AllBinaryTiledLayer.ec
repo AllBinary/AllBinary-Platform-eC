@@ -68,7 +68,7 @@ public:
         stringBuffer.append(JR_lit("Start: r: "));
         stringBuffer.appendint(JR_len(mapTwoDArray));
         stringBuffer.append(JR_lit(" c: "));
-        stringBuffer.appendint(JR_len(mapTwoDArray[0]));
+        stringBuffer.appendint(JR_len(mapTwoDArray[JR_index((void *)(mapTwoDArray), 0)]));
         stringBuffer.append(JR_lit(" rows: "));
         stringBuffer.appendint(this.getRows());
         stringBuffer.append(JR_lit(" columns: "));
@@ -78,7 +78,7 @@ public:
         columns = this.getColumns();
         { int col; for (col = 0; col < columns; col++) {
             { int row; for (row = 0; row < rows; row++) {
-                this.setCell(col, row, mapTwoDArray[row][col]);
+                this.setCell(col, row, mapTwoDArray[JR_index((void *)(mapTwoDArray), row)][col]);
             } }
         } }
    }
@@ -90,9 +90,9 @@ public:
         columns = this.getColumns();
         { int col; for (col = 0; col < columns; col++) {
             { int row; for (row = 0; row < rows; row++) {
-                if (fromTileId == mapTwoDArray[row][col]) {
-                    mapTwoDArray[row][col] = toTileId;
-                    this.setCell(col, row, mapTwoDArray[row][col]);
+                if (fromTileId == mapTwoDArray[JR_index((void *)(mapTwoDArray), row)][col]) {
+                    mapTwoDArray[JR_index((void *)(mapTwoDArray), row)][col] = toTileId;
+                    this.setCell(col, row, mapTwoDArray[JR_index((void *)(mapTwoDArray), row)][col]);
                 }
             } }
         } }

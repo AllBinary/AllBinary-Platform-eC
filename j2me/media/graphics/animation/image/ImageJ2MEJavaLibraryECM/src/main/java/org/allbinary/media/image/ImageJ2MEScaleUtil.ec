@@ -39,7 +39,7 @@ public:
         scaledImages = ((Image *) JR_newArray(sizeof(Image), JR_len(images)));
         
         { int index; for (index = JR_len(images); --index >= 0; ) {
-            scaledImages[index] = this.scale(images[index], width, height);
+            scaledImages[JR_index((void *)(scaledImages), index)] = this.scale(images[JR_index((void *)(images), index)], width, height);
         } }
         return scaledImages;
    }
@@ -73,7 +73,7 @@ public:
             { int index2; for (index2 = width; --index2 >= 0; ) {
                 dx = (index2 * widthRatioFactor) >> 3;
                 jtemp2 = scaledIndex; scaledIndex--;
-                scaledData[jtemp2] = originalData[(sourceWidth * dy) + dx];
+                scaledData[JR_index((void *)(scaledData), jtemp2)] = originalData[JR_index((void *)(originalData), (sourceWidth * dy) + dx)];
             } }
         } }
         scaledImage = Image_createRGBImage((void *)(scaledData), width, height, true);

@@ -156,7 +156,7 @@ public:
                     int geographicCellType;
                     GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory;
                     GeographicMapCellTypeFactory geographicMapCellTypeFactory;
-                    cellTypeId = this.mapArray[row][column];
+                    cellTypeId = this.mapArray[JR_index((void *)(this.mapArray), row)][column];
                     geographicCellType = this.geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId);
                     if (geographicCellType == this.startLineId) {
                         this.pathFindingInfoFactory.addStartPathFindingNode(this.pathFindingInfo, cellPosition);
@@ -193,7 +193,7 @@ public:
                     jtemp7 = jtemp8.appendint(JR_len(this.mapArray));
                     jtemp6 = jtemp7.append(commonSeps.BRACKET_CLOSE);
                     jtemp5 = jtemp6.append(commonSeps.BRACKET_OPEN);
-                    jtemp4 = jtemp5.appendint(JR_len(this.mapArray[0]));
+                    jtemp4 = jtemp5.appendint(JR_len(this.mapArray[JR_index((void *)(this.mapArray), 0)]));
                     jtemp3 = jtemp4.append(commonSeps.BRACKET_CLOSE);
                     this.pathFindingInfoFactory.logUtil.put(jtemp3.toString(), this, JR_lit("visit"), e);
                     JR_throw(e);

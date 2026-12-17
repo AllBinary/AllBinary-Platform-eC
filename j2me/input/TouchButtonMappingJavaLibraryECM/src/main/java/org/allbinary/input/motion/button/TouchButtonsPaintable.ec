@@ -61,12 +61,12 @@ public:
         touchButton = null;
         
         { int index; for (index = list.size(); --index >= 0; ) {
-            touchButton = ((TouchButton)(list.objectArray[index]));
+            touchButton = ((TouchButton)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             touchButton.paint(graphics);
         } }
         
         { int index; for (index = list.size(); --index >= 0; ) {
-            touchButton = ((TouchButton)(list.objectArray[index]));
+            touchButton = ((TouchButton)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             touchButton.paintHint(graphics);
         } }
    }

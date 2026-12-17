@@ -324,7 +324,7 @@ public:
             } }
             { int index; for (index = halfWidthDelta; index < width; index++) {
                 { int index2; for (index2 = halfHeightDelta; index2 < height; index2++) {
-                    newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
+                    newPixelArray[JR_index((void *)(newPixelArray), index + (index2 * width))] = originalPixelArray[JR_index((void *)(originalPixelArray), (index - halfWidthDelta) + ((index2 - halfHeightDelta) * width))];
                 } }
             } }
             jtemp9 = (((Image)(mutableImage2.getImage())));
@@ -354,7 +354,7 @@ public:
             } }
             { int index; for (index = halfWidthDelta; index < width; index++) {
                 { int index2; for (index2 = halfHeightDelta; index2 < height; index2++) {
-                    newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
+                    newPixelArray[JR_index((void *)(newPixelArray), index + (index2 * width))] = originalPixelArray[JR_index((void *)(originalPixelArray), (index - halfWidthDelta) + ((index2 - halfHeightDelta) * width))];
                 } }
             } }
             jtemp6 = (((Image)(originalImmutableImage.getImage())));

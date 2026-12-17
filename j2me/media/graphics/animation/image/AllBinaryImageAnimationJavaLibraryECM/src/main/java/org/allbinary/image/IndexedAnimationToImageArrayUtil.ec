@@ -54,7 +54,7 @@ Image * IndexedAnimationToImageArrayUtil_getInstance3(int width, int height, Ind
         { int index; for (index = 0; index < size; index++) {
             sequentialAnimationInterface.setFrame(index);
             jtemp1 = AnimationFrameToImageUtil_getInstance();
-            imageArray[index] = jtemp1.getInstanceWH(width, height, sequentialAnimationInterface);
+            imageArray[JR_index((void *)(imageArray), index)] = jtemp1.getInstanceWH(width, height, sequentialAnimationInterface);
         } }
         return imageArray;
 }

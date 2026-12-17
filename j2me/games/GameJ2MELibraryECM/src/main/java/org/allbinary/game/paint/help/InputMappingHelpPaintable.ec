@@ -130,41 +130,41 @@ public:
         input = null;
         size2 = 0;
         { int index; for (index = 0; index < size; index++) {
-            list = this.keyMappingArray[index];
+            list = this.keyMappingArray[JR_index((void *)(this.keyMappingArray), index)];
             keyMappings = this.get_(list);
             stringMaker.delete_(0, stringMaker.length());
-            jtemp7 = stringMaker.append(inputInfo[index]);
+            jtemp7 = stringMaker.append(inputInfo[JR_index((void *)(inputInfo), index)]);
             jtemp6 = jtemp7.append(this.commonSeps.COLON);
             jtemp5 = jtemp6.append(this.commonSeps.SPACE);
             jtemp4 = jtemp5.append(this.commonSeps.SPACE);
             actionString = jtemp4.toString();
-            updateMyFontProperties.actionStringArray[index] = actionString;
+            updateMyFontProperties.actionStringArray[JR_index((void *)(updateMyFontProperties.actionStringArray), index)] = actionString;
             stringMaker.delete_(0, stringMaker.length());
-            jtemp9 = stringMaker.append(updateMyFontProperties.actionStringArray[index]);
+            jtemp9 = stringMaker.append(updateMyFontProperties.actionStringArray[JR_index((void *)(updateMyFontProperties.actionStringArray), index)]);
             jtemp8 = jtemp9.append(keyMappings);
-            updateMyFontProperties.keymappingBeginWidthArray[index] = (font.stringWidth(jtemp8.toString()) >> 1);
-            updateMyFontProperties.actionStringDeltaXArray[index] = font.stringWidth(actionString);
+            updateMyFontProperties.keymappingBeginWidthArray[JR_index((void *)(updateMyFontProperties.keymappingBeginWidthArray), index)] = (font.stringWidth(jtemp8.toString()) >> 1);
+            updateMyFontProperties.actionStringDeltaXArray[JR_index((void *)(updateMyFontProperties.actionStringDeltaXArray), index)] = font.stringWidth(actionString);
             size2 = list.size();
-            updateMyFontProperties.inputDeltaXArray[index] = ((int *) JR_newArray(sizeof(int), size2));
-            updateMyFontProperties.sepArray[index] = ((JString *) JR_newArray(sizeof(JString), size2));
-            updateMyFontProperties.sepWidthArray[index] = ((int *) JR_newArray(sizeof(int), size2));
+            updateMyFontProperties.inputDeltaXArray[JR_index((void *)(updateMyFontProperties.inputDeltaXArray), index)] = ((int *) JR_newArray(sizeof(int), size2));
+            updateMyFontProperties.sepArray[JR_index((void *)(updateMyFontProperties.sepArray), index)] = ((JString *) JR_newArray(sizeof(JString), size2));
+            updateMyFontProperties.sepWidthArray[JR_index((void *)(updateMyFontProperties.sepWidthArray), index)] = ((int *) JR_newArray(sizeof(int), size2));
             { int index2; for (index2 = 0; index2 < size2; index2++) {
-                input = ((Input)(list.objectArray[index2]));
-                updateMyFontProperties.inputDeltaXArray[index][index2] = font.stringWidth(input.getName());
-                updateMyFontProperties.sepArray[index][index2] = this.EMPTY_STRING;
+                input = ((Input)(list.objectArray[JR_index((void *)(list.objectArray), index2)]));
+                updateMyFontProperties.inputDeltaXArray[JR_index((void *)(updateMyFontProperties.inputDeltaXArray), index)][index2] = font.stringWidth(input.getName());
+                updateMyFontProperties.sepArray[JR_index((void *)(updateMyFontProperties.sepArray), index)][index2] = this.EMPTY_STRING;
                 if (index2 + 1 < list.size()) {
                     if (list.size() == 2) {
-                        updateMyFontProperties.sepArray[index][index2] = (InputMappingHelpPaintable_jclinit(), InputMappingHelpPaintable_AND);
+                        updateMyFontProperties.sepArray[JR_index((void *)(updateMyFontProperties.sepArray), index)][index2] = (InputMappingHelpPaintable_jclinit(), InputMappingHelpPaintable_AND);
                     } else {
                         if (index2 + 2 == list.size()) {
-                            updateMyFontProperties.sepArray[index][index2] = (InputMappingHelpPaintable_jclinit(), InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_AND);
+                            updateMyFontProperties.sepArray[JR_index((void *)(updateMyFontProperties.sepArray), index)][index2] = (InputMappingHelpPaintable_jclinit(), InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_AND);
                         } else {
-                            updateMyFontProperties.sepArray[index][index2] = (InputMappingHelpPaintable_jclinit(), InputMappingHelpPaintable_SEP);
+                            updateMyFontProperties.sepArray[JR_index((void *)(updateMyFontProperties.sepArray), index)][index2] = (InputMappingHelpPaintable_jclinit(), InputMappingHelpPaintable_SEP);
                         }
                     }
                 }
-                if (updateMyFontProperties.sepArray[index][index2] != this.EMPTY_STRING) {
-                    updateMyFontProperties.sepWidthArray[index][index2] = font.stringWidth(updateMyFontProperties.sepArray[index][index2]);
+                if (updateMyFontProperties.sepArray[JR_index((void *)(updateMyFontProperties.sepArray), index)][index2] != this.EMPTY_STRING) {
+                    updateMyFontProperties.sepWidthArray[JR_index((void *)(updateMyFontProperties.sepWidthArray), index)][index2] = font.stringWidth(updateMyFontProperties.sepArray[JR_index((void *)(updateMyFontProperties.sepArray), index)][index2]);
                 }
             } }
         } }
@@ -215,14 +215,14 @@ public:
         list = null;
         { int index; for (index = 0; index < size; index++) {
             int size2;
-            gameInputMapping = this.gameInputMappingArray[index];
+            gameInputMapping = this.gameInputMappingArray[JR_index((void *)(this.gameInputMappingArray), index)];
             gameKey = gameInputMapping.getGameKey();
             jtemp17 = gameKeyMapping.getInputMapping();
             list = jtemp17.getMappedInput(gameKey);
             size2 = list.size();
-            inputBasicColorArray[index] = ((BasicColor *) JR_newArray(sizeof(BasicColor), size2));
+            inputBasicColorArray[JR_index((void *)(inputBasicColorArray), index)] = ((BasicColor *) JR_newArray(sizeof(BasicColor), size2));
             { int index2; for (index2 = 0; index2 < size2; index2++) {
-                inputBasicColorArray[index][index2] = this.basicColor;
+                inputBasicColorArray[JR_index((void *)(inputBasicColorArray), index)][index2] = this.basicColor;
             } }
             if (gameKey == selectedGameKey) {
                 int indexOfSelectedInput;
@@ -230,20 +230,20 @@ public:
                 jtemp19 = stringMaker.append(JR_lit("Found: selected GameKey: "));
                 jtemp18 = jtemp19.append(this.stringUtil.toString1(selectedGameKey));
                 this.logUtil.putF(jtemp18.toString(), this, this.commonStrings.UPDATE);
-                actionBasicColor[index] = this.selectedBasicColor;
+                actionBasicColor[JR_index((void *)(actionBasicColor), index)] = this.selectedBasicColor;
                 indexOfSelectedInput = list.indexOf(selectedInput);
                 if (indexOfSelectedInput >= 0) {
                     stringMaker.delete_(0, stringMaker.length());
                     jtemp21 = stringMaker.append(JR_lit("Found: selected Input: "));
                     jtemp20 = jtemp21.append(this.stringUtil.toString1(selectedInput));
                     this.logUtil.putF(jtemp20.toString(), this, this.commonStrings.UPDATE);
-                    inputBasicColorArray[index][indexOfSelectedInput] = this.selectedBasicColor;
+                    inputBasicColorArray[JR_index((void *)(inputBasicColorArray), index)][indexOfSelectedInput] = this.selectedBasicColor;
                 }
             } else {
-                actionBasicColor[index] = this.basicColor;
+                actionBasicColor[JR_index((void *)(actionBasicColor), index)] = this.basicColor;
             }
-            keyInfo[index] = gameInputMapping.getName();
-            keyMappingArray[index] = list;
+            keyInfo[JR_index((void *)(keyInfo), index)] = gameInputMapping.getName();
+            keyMappingArray[JR_index((void *)(keyMappingArray), index)] = list;
         } }
         this.keyMappingArray = keyMappingArray;
         this.actionBasicColor = actionBasicColor;
@@ -260,7 +260,7 @@ public:
         key = null;
         size = keyList.size();
         { int index; for (index = 0; index < size; index++) {
-            key = ((Input)(keyList.objectArray[index]));
+            key = ((Input)(keyList.objectArray[JR_index((void *)(keyList.objectArray), index)]));
             stringBuffer.append(key.getName());
             if (index + 1 < keyList.size()) {
                 if (keyList.size() == 2) {
@@ -308,24 +308,24 @@ public:
         { int index; for (index = 0; index < size; index++) {
             y = (index + 3) * this.updateMyFontProperties.charHeight;
             deltaX = 0;
-            list = this.keyMappingArray[index];
+            list = this.keyMappingArray[JR_index((void *)(this.keyMappingArray), index)];
             size2 = list.size();
-            beginWidth = this.updateMyFontProperties.keymappingBeginWidthArray[index];
-            jtemp22 = this.actionBasicColor[index];
+            beginWidth = this.updateMyFontProperties.keymappingBeginWidthArray[JR_index((void *)(this.updateMyFontProperties.keymappingBeginWidthArray), index)];
+            jtemp22 = this.actionBasicColor[JR_index((void *)(this.actionBasicColor), index)];
             graphics.setColor(jtemp22.intValue());
-            actionString = this.updateMyFontProperties.actionStringArray[index];
+            actionString = this.updateMyFontProperties.actionStringArray[JR_index((void *)(this.updateMyFontProperties.actionStringArray), index)];
             graphics.drawString(actionString, halfWidth - beginWidth + deltaX, y, this.anchor);
-            deltaX += this.updateMyFontProperties.actionStringDeltaXArray[index];
+            deltaX += this.updateMyFontProperties.actionStringDeltaXArray[JR_index((void *)(this.updateMyFontProperties.actionStringDeltaXArray), index)];
             { int index2; for (index2 = 0; index2 < size2; index2++) {
-                input = ((Input)(list.objectArray[index2]));
-                jtemp23 = this.inputBasicColorArray[index][index2];
+                input = ((Input)(list.objectArray[JR_index((void *)(list.objectArray), index2)]));
+                jtemp23 = this.inputBasicColorArray[JR_index((void *)(this.inputBasicColorArray), index)][index2];
                 graphics.setColor(jtemp23.intValue());
                 graphics.drawString(input.getName(), halfWidth - beginWidth + deltaX, y, this.anchor);
-                deltaX += this.updateMyFontProperties.inputDeltaXArray[index][index2];
-                sep = this.updateMyFontProperties.sepArray[index][index2];
+                deltaX += this.updateMyFontProperties.inputDeltaXArray[JR_index((void *)(this.updateMyFontProperties.inputDeltaXArray), index)][index2];
+                sep = this.updateMyFontProperties.sepArray[JR_index((void *)(this.updateMyFontProperties.sepArray), index)][index2];
                 graphics.setColor(this.basicColor.intValue());
                 graphics.drawString(sep, halfWidth - beginWidth + deltaX, y, this.anchor);
-                deltaX += this.updateMyFontProperties.sepWidthArray[index][index2];
+                deltaX += this.updateMyFontProperties.sepWidthArray[JR_index((void *)(this.updateMyFontProperties.sepWidthArray), index)][index2];
             } }
         } }
    }

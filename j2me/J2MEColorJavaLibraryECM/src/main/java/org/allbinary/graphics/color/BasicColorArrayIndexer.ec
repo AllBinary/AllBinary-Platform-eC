@@ -44,7 +44,7 @@ public:
    }
    virtual BasicColor get_()
    {
-        return this.basicColorArray[this.circularIndexUtil.getIndex()];
+        return this.basicColorArray[JR_index((void *)(this.basicColorArray), this.circularIndexUtil.getIndex())];
    }
    virtual BasicColor * getBasicColorArray()
    {

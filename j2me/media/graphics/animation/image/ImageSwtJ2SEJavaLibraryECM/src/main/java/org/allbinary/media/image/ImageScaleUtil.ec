@@ -90,7 +90,7 @@ public:
         width = originalImage.getWidth();
         height = originalImage.getHeight();
         scaledImage = this.imageCopyUtil.createImageWH(originalImage, ((int) (scaleX * ((float) width))), ((int) (scaleY * ((float) height))), mutable);
-        originalImageArray[0] = scaledImage;
+        originalImageArray[JR_index((void *)(originalImageArray), 0)] = scaledImage;
    }
 };
 

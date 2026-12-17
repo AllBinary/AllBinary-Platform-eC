@@ -76,7 +76,7 @@ public:
         int size;
         size = JR_len(this.newUnconstructedRTSLayerInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
-            this.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer_getNullInstance();
+            this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), index)] = CollidableDestroyableDamageableLayer_getNullInstance();
         } }
         this.groupInterfaceArray = groupInterfaceArray;
         jtemp2 = DirectionFactory_getInstance();

@@ -174,21 +174,21 @@ public:
    {
         int itemIndex;
         itemIndex = this.getSelectedStickyItemIndex();
-        if (this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
-            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance3(layerManager, this.getSelectedStickyItem(), geographicMapCellPosition);
+        if (this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] == CollidableDestroyableDamageableLayer_getNullInstance()) {
+            this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] = this.getInstance3(layerManager, this.getSelectedStickyItem(), geographicMapCellPosition);
         } else {
             GPoint cellPoint;
             RTSLayer rtsLayer;
             JObject geographicMapCompositeInterface;
             BasicGeographicMap geographicMapInterface;
             cellPoint = geographicMapCellPosition.getPoint();
-            rtsLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]));
+            rtsLayer = ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)]));
             rtsLayer.setPosition(cellPoint.getX(), cellPoint.getY(), rtsLayer.getZP());
             geographicMapCompositeInterface = ((JObject)(rtsLayer.allBinaryGameLayerManagerP));
             geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
             rtsLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface);
         }
-        this.attemptBuild(rtsPlayerLayerInterface, layerManager, ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[itemIndex])), itemIndex);
+        this.attemptBuild(rtsPlayerLayerInterface, layerManager, ((RTSLayer)(this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)])), itemIndex);
    }
    virtual void processStickyGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, JObject rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index)
    {
@@ -272,7 +272,7 @@ public:
             JObject advancedRTSPlayerLayerInterface;
             AdvancedRTSGameLayer waypointAvancedRTSGameLayer;
             layerInterface.construct(rtsPlayerLayerInterface);
-            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_getNullInstance();
+            this.newUnconstructedRTSLayerInterfaceArray[JR_index((void *)(this.newUnconstructedRTSLayerInterfaceArray), itemIndex)] = CollidableDestroyableDamageableLayer_getNullInstance();
             capital.removeMoney(cost);
             jtemp22 = WaypointCellPositionHistory_getInstance();
             jtemp22.addList(list, layerInterface);

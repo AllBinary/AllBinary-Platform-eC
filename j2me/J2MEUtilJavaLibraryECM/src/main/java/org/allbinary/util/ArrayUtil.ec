@@ -104,9 +104,9 @@ public:
         temp = 0;
         size = length / 2;
         { int index; for (index = 0; index <= size; index++) {
-            temp = intArray[index];
-            intArray[index] = intArray[length - index];
-            intArray[length - index] = temp;
+            temp = intArray[JR_index((void *)(intArray), index)];
+            intArray[JR_index((void *)(intArray), index)] = intArray[JR_index((void *)(intArray), length - index)];
+            intArray[JR_index((void *)(intArray), length - index)] = temp;
         } }
    }
    virtual void flip(int * intArray, int width, int height)
@@ -123,9 +123,9 @@ public:
             { int x; for (x = 0; x < width; x++) {
                 rowIndex = ((length - y) * width);
                 index = x + (y * width);
-                temp = intArray[index];
-                intArray[index] = intArray[rowIndex + x];
-                intArray[rowIndex + x] = temp;
+                temp = intArray[JR_index((void *)(intArray), index)];
+                intArray[JR_index((void *)(intArray), index)] = intArray[JR_index((void *)(intArray), rowIndex + x)];
+                intArray[JR_index((void *)(intArray), rowIndex + x)] = temp;
             } }
         } }
    }
@@ -138,11 +138,11 @@ public:
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         commonSeps = CommonSeps_getInstance();
         endIndex = JR_len(twoDimensionalIntArray);
-        endIndex2 = JR_len(twoDimensionalIntArray[0]);
+        endIndex2 = JR_len(twoDimensionalIntArray[JR_index((void *)(twoDimensionalIntArray), 0)]);
         { int index; for (index = 0; index < endIndex; index++) {
             stringBuffer.append(commonSeps.BRACE_OPEN);
             { int index2; for (index2 = 0; index2 < endIndex2; index2++) {
-                stringBuffer.appendint(((int) twoDimensionalIntArray[index][index2]));
+                stringBuffer.appendint(((int) twoDimensionalIntArray[JR_index((void *)(twoDimensionalIntArray), index)][index2]));
                 stringBuffer.append(commonSeps.COMMA_SEP);
             } }
             stringBuffer.append(commonSeps.BRACE_CLOSE);
@@ -159,7 +159,7 @@ public:
         commonSeps = CommonSeps_getInstance();
         { int index; for (index = 0; index < JR_len(objectArray); index++) {
             jtemp1 = StringUtil_getInstance();
-            stringBuffer.append(jtemp1.toString1(objectArray[index]));
+            stringBuffer.append(jtemp1.toString1(objectArray[JR_index((void *)(objectArray), index)]));
             stringBuffer.append(commonSeps.COMMA_SEP);
         } }
         return stringBuffer.toString();
@@ -171,7 +171,7 @@ public:
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         commonSeps = CommonSeps_getInstance();
         { int index; for (index = 0; index < JR_len(byteArray); index++) {
-            stringBuffer.appendbyte(byteArray[index]);
+            stringBuffer.appendbyte(byteArray[JR_index((void *)(byteArray), index)]);
             stringBuffer.append(commonSeps.COMMA_SEP);
         } }
         return stringBuffer.toString();

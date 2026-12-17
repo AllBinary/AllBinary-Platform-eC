@@ -150,7 +150,7 @@ public:
         image.getRGB((void *)(pixels), 0, width, 0, 0, width, height);
         imageData = (EclipseImageData { }).jinit_EclipseImageData_4(width, height, 32, (PaletteData { }).jinit_PaletteData_3(0xFF0000, 0xFF00, 0xFF));
         { int index; for (index = 0; index < JR_len(pixels); index++) {
-            pixels[index] &= 0xFFFFFF;
+            pixels[JR_index((void *)(pixels), index)] &= 0xFFFFFF;
         } }
         { int row; for (row = 0; row < height; row++) {
             imageData.setPixels_5_intintintintAint(0, row, width, (void *)(pixels), row * width);
@@ -193,8 +193,8 @@ public:
         x = 0;
         y = 0;
         { int index; for (index = 0; index < this.size; index++) {
-            this.characterArray[0] = this.pattern.charAt(index);
-            this._characterWidth[index] = bounds.getMaxX();
+            this.characterArray[JR_index((void *)(this.characterArray), 0)] = this.pattern.charAt(index);
+            this._characterWidth[JR_index((void *)(this._characterWidth), index)] = bounds.getMaxX();
             jtemp8 = bounds.getPoint();
             if (bounds.getMaxY() - jtemp8.getX() > biggestHeight) {
                 jtemp9 = bounds.getPoint();
@@ -202,7 +202,7 @@ public:
             }
             x = (index % this.CELLS_PER_ROW) * cellSize;
             x += (cellSize >> 1);
-            x -= (this._characterWidth[index] >> 1);
+            x -= (this._characterWidth[JR_index((void *)(this._characterWidth), index)] >> 1);
             y = -(cellSize >> 1);
             if (index >= this.CELLS_PER_ROW) {
                 y += cellSize;
@@ -227,7 +227,7 @@ public:
             }
             y += cellSize;
             y -= (cellSize >> 2);
-            graphics.drawChar(this.characterArray[0], x, y, 0);
+            graphics.drawChar(this.characterArray[JR_index((void *)(this.characterArray), 0)], x, y, 0);
         } }
         return image;
    }
@@ -236,35 +236,35 @@ public:
         CommonStrings commonStrings;
         commonStrings = CommonStrings_getInstance();
         { int index; for (index = 0; index < this.size; index++) {
-            this.characterArray[0] = this.pattern.charAt(index);
-            if (this.characterArray[0] == ((uint16) ' ')) {
-                this._characterWidth[index] = (fontSize / 4);
+            this.characterArray[JR_index((void *)(this.characterArray), 0)] = this.pattern.charAt(index);
+            if (this.characterArray[JR_index((void *)(this.characterArray), 0)] == ((uint16) ' ')) {
+                this._characterWidth[JR_index((void *)(this._characterWidth), index)] = (fontSize / 4);
             } else {
                 int shortPatternIndex;
                 int w;
-                shortPatternIndex = this.shortPattern.indexOfChar_1(this.characterArray[0]);
-                w = ((int) (this.widthFloatArray[shortPatternIndex] / 75.0f)) + 19;
-                this._characterWidth[index] = w;
-                if (this.characterArray[0] == ((uint16) '.') || this.characterArray[0] == ((uint16) '1')) {
-                    this._characterWidth[index] += 4;
+                shortPatternIndex = this.shortPattern.indexOfChar_1(this.characterArray[JR_index((void *)(this.characterArray), 0)]);
+                w = ((int) (this.widthFloatArray[JR_index((void *)(this.widthFloatArray), shortPatternIndex)] / 75.0f)) + 19;
+                this._characterWidth[JR_index((void *)(this._characterWidth), index)] = w;
+                if (this.characterArray[JR_index((void *)(this.characterArray), 0)] == ((uint16) '.') || this.characterArray[JR_index((void *)(this.characterArray), 0)] == ((uint16) '1')) {
+                    this._characterWidth[JR_index((void *)(this._characterWidth), index)] += 4;
                 }
-                if (this.characterArray[0] >= ((uint16) 'a') && this.characterArray[0] < ((uint16) 'k')) {
-                    this._characterWidth[index] -= 2;
+                if (this.characterArray[JR_index((void *)(this.characterArray), 0)] >= ((uint16) 'a') && this.characterArray[JR_index((void *)(this.characterArray), 0)] < ((uint16) 'k')) {
+                    this._characterWidth[JR_index((void *)(this._characterWidth), index)] -= 2;
                 }
-                if (this.characterArray[0] >= ((uint16) 'k') && this.characterArray[0] < ((uint16) 'v')) {
-                    this._characterWidth[index] -= 4;
+                if (this.characterArray[JR_index((void *)(this.characterArray), 0)] >= ((uint16) 'k') && this.characterArray[JR_index((void *)(this.characterArray), 0)] < ((uint16) 'v')) {
+                    this._characterWidth[JR_index((void *)(this._characterWidth), index)] -= 4;
                 }
-                if (this.characterArray[0] >= ((uint16) 'v') && this.characterArray[0] < ((uint16) 'z')) {
-                    this._characterWidth[index] -= 8;
+                if (this.characterArray[JR_index((void *)(this.characterArray), 0)] >= ((uint16) 'v') && this.characterArray[JR_index((void *)(this.characterArray), 0)] < ((uint16) 'z')) {
+                    this._characterWidth[JR_index((void *)(this._characterWidth), index)] -= 8;
                 }
-                if (this.characterArray[0] == ((uint16) 'D')) {
-                    this._characterWidth[index] -= 4;
+                if (this.characterArray[JR_index((void *)(this.characterArray), 0)] == ((uint16) 'D')) {
+                    this._characterWidth[JR_index((void *)(this._characterWidth), index)] -= 4;
                 }
-                if (this.characterArray[0] >= ((uint16) 'A') && this.characterArray[0] <= ((uint16) 'Z')) {
-                    this._characterWidth[index] -= 2;
+                if (this.characterArray[JR_index((void *)(this.characterArray), 0)] >= ((uint16) 'A') && this.characterArray[JR_index((void *)(this.characterArray), 0)] <= ((uint16) 'Z')) {
+                    this._characterWidth[JR_index((void *)(this._characterWidth), index)] -= 2;
                 }
             }
-            this._characterWidth[index] = ((int) (this._characterWidth[index] * this.widthScale));
+            this._characterWidth[JR_index((void *)(this._characterWidth), index)] = ((int) (this._characterWidth[JR_index((void *)(this._characterWidth), index)] * this.widthScale));
         } }
         return this._characterWidth;
    }

@@ -82,7 +82,7 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 PlayerGameInput playerGameInput;
-                playerGameInput = ((PlayerGameInput)(this.list.objectArray[index]));
+                playerGameInput = ((PlayerGameInput)(this.list.objectArray[JR_index((void *)(this.list.objectArray), index)]));
                 playerGameInput.onUpKeyEvent(eventObject);
                 JR_pop(&jtry1);
                 } else {

@@ -168,9 +168,9 @@ public:
             anyType = null;
             size = JR_len(objectArray);
             { int index; for (index = 0; index < size; index++) {
-                outputStream.writeUTF(((JString)(objectArray[index])));
+                outputStream.writeUTF(((JString)(objectArray[JR_index((void *)(objectArray), index)])));
                 outputStream.writeUTF(commonSeps.EQUALS);
-                anyType = ((JObject)(objectArray[index]));
+                anyType = ((JObject)(objectArray[JR_index((void *)(objectArray), index)]));
                 value = ((JString)(hashtable.get_(anyType)));
                 outputStream.writeUTF(value);
             } }
@@ -196,7 +196,7 @@ public:
    virtual ABHashtable get_(int index)
    {
         ABHashtable hashtable;
-        hashtable = ((ABHashtable)(this.valueList.objectArray[index]));
+        hashtable = ((ABHashtable)(this.valueList.objectArray[JR_index((void *)(this.valueList.objectArray), index)]));
         return hashtable;
    }
 };

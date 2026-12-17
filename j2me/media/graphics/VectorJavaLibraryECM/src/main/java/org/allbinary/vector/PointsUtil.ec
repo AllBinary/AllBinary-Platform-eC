@@ -39,15 +39,15 @@ public:
         newPoints = ((int * * *) JR_newArray3(sizeof(int), size, 0, 0));
         { int index; for (index = 0; index < size; index++) {
             int size2;
-            size2 = JR_len(points[index]);
-            newPoints[index] = ((int * *) JR_newArray2(sizeof(int), 2, size2, 2));
+            size2 = JR_len(points[JR_index((void *)(points), index)]);
+            newPoints[JR_index((void *)(newPoints), index)] = ((int * *) JR_newArray2(sizeof(int), 2, size2, 2));
             { int index2; for (index2 = 0; index2 < size2; index2++) {
-                if (points[index][index2][0] != 1000) {
-                    newPoints[index][index2][0] = points[index][index2][0] + x;
-                    newPoints[index][index2][1] = points[index][index2][1] + y;
+                if (points[JR_index((void *)(points), index)][index2][0] != 1000) {
+                    newPoints[JR_index((void *)(newPoints), index)][index2][0] = points[JR_index((void *)(points), index)][index2][0] + x;
+                    newPoints[JR_index((void *)(newPoints), index)][index2][1] = points[JR_index((void *)(points), index)][index2][1] + y;
                 } else {
-                    newPoints[index][index2][0] = 1000;
-                    newPoints[index][index2][1] = 1000;
+                    newPoints[JR_index((void *)(newPoints), index)][index2][0] = 1000;
+                    newPoints[JR_index((void *)(newPoints), index)][index2][1] = 1000;
                 }
             } }
         } }
@@ -62,12 +62,12 @@ public:
         int * * newPoints;
         newPoints = ((int * *) JR_newArray2(sizeof(int), 2, JR_len(points), 2));
         { int index2; for (index2 = 0; index2 < JR_len(points); index2++) {
-            if (points[index2][0] != 1000) {
-                newPoints[index2][0] = points[index2][0] + x;
-                newPoints[index2][1] = points[index2][1] + y;
+            if (points[JR_index((void *)(points), index2)][0] != 1000) {
+                newPoints[JR_index((void *)(newPoints), index2)][0] = points[JR_index((void *)(points), index2)][0] + x;
+                newPoints[JR_index((void *)(newPoints), index2)][1] = points[JR_index((void *)(points), index2)][1] + y;
             } else {
-                newPoints[index2][0] = 1000;
-                newPoints[index2][1] = 1000;
+                newPoints[JR_index((void *)(newPoints), index2)][0] = 1000;
+                newPoints[JR_index((void *)(newPoints), index2)][1] = 1000;
             }
         } }
         return newPoints;

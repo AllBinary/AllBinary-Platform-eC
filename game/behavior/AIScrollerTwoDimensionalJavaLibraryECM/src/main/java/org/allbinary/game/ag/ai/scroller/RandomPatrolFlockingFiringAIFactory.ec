@@ -48,8 +48,8 @@ public:
    {
         JObject * artificialIntelligenceInterface;
         artificialIntelligenceInterface = ((JObject *) JR_newArray(sizeof(JObject), 2));
-        artificialIntelligenceInterface[0] = (RandomPatrolAI { }).jinit_RandomPatrolAI_3(hashtable, ownerLayerInterface, gameInput);
-        artificialIntelligenceInterface[1] = (TimedFireAI { }).jinit_TimedFireAI_3(1800, ownerLayerInterface, gameInput);
+        artificialIntelligenceInterface[JR_index((void *)(artificialIntelligenceInterface), 0)] = (RandomPatrolAI { }).jinit_RandomPatrolAI_3(hashtable, ownerLayerInterface, gameInput);
+        artificialIntelligenceInterface[JR_index((void *)(artificialIntelligenceInterface), 1)] = (TimedFireAI { }).jinit_TimedFireAI_3(1800, ownerLayerInterface, gameInput);
         return (ArrayAI { }).jinit_ArrayAI_3((void *)(artificialIntelligenceInterface), ownerLayerInterface, gameInput);
    }
 };

@@ -115,7 +115,7 @@ public:
         size = list.size();
         anyType = null;
         { int index; for (index = 0; index < size; index++) {
-            anyType = list.objectArray[index];
+            anyType = list.objectArray[JR_index((void *)(list.objectArray), index)];
             jtemp4 = (StringMaker { }).jinit_StringMaker_0();
             jtemp3 = jtemp4.append(NAME);
             jtemp2 = jtemp3.append(anyType.toString());

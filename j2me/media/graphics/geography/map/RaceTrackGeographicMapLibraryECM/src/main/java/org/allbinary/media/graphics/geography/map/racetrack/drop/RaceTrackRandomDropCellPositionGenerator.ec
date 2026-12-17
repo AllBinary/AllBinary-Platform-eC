@@ -86,8 +86,8 @@ public:
         geographicMapCellPosition = ((GeographicMapCellPosition)(this.list.get_(index)));
         point = geographicMapCellPosition.getPoint();
         randomCell = this.myRandomFactory.getAbsoluteNextInt(this.totalCells);
-        row = this.rowArray[randomCell];
-        column = this.columnArray[randomCell];
+        row = this.rowArray[JR_index((void *)(this.rowArray), randomCell)];
+        column = this.columnArray[JR_index((void *)(this.columnArray), randomCell)];
         x = point.getX() + (row * this.cellWidth);
         y = point.getY() + (column * this.cellHeight);
         jtemp1 = DropLayerFactory_getInstance();

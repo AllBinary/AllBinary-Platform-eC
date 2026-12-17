@@ -45,18 +45,18 @@ public:
         BasicTouchInputFactory basicTouchInputFactory;
         basicTouchInputFactory = BasicTouchInputFactory_getInstance();
         { int index; for (index = JR_len(this.cancelInputArray) - 1; index >= 0; index--) {
-            this.cancelInputArray[index] = basicTouchInputFactory.NONE;
+            this.cancelInputArray[JR_index((void *)(this.cancelInputArray), index)] = basicTouchInputFactory.NONE;
         } }
-        this.cancelInputArray[basicTouchInputFactory.UP.getSourceId()] = basicTouchInputFactory.DOWN;
-        this.cancelInputArray[basicTouchInputFactory.DOWN.getSourceId()] = basicTouchInputFactory.UP;
-        this.cancelInputArray[basicTouchInputFactory.LEFT.getSourceId()] = basicTouchInputFactory.RIGHT;
-        this.cancelInputArray[basicTouchInputFactory.RIGHT.getSourceId()] = basicTouchInputFactory.LEFT;
+        this.cancelInputArray[JR_index((void *)(this.cancelInputArray), basicTouchInputFactory.UP.getSourceId())] = basicTouchInputFactory.DOWN;
+        this.cancelInputArray[JR_index((void *)(this.cancelInputArray), basicTouchInputFactory.DOWN.getSourceId())] = basicTouchInputFactory.UP;
+        this.cancelInputArray[JR_index((void *)(this.cancelInputArray), basicTouchInputFactory.LEFT.getSourceId())] = basicTouchInputFactory.RIGHT;
+        this.cancelInputArray[JR_index((void *)(this.cancelInputArray), basicTouchInputFactory.RIGHT.getSourceId())] = basicTouchInputFactory.LEFT;
       }
       return this;
    }
    virtual TouchButtonInput getCancel(TouchButtonInput touchButtonInput)
    {
-        return this.cancelInputArray[touchButtonInput.getSourceId()];
+        return this.cancelInputArray[JR_index((void *)(this.cancelInputArray), touchButtonInput.getSourceId())];
    }
 };
 

@@ -168,17 +168,17 @@ public:
    }
    virtual void initInputProcessors()
    {
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_LEFT)] = (RTSPlayerLeftGameInputProcessor { }).jinit_RTSPlayerLeftGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM0)] = this.inputProcessorArray[(Canvas_jclinit(), Canvas_LEFT)];
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)] = (RTSPlayerRightGameInputProcessor { }).jinit_RTSPlayerRightGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_POUND)] = this.inputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)];
-        this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)] = (RTSPlayerFireGameInputProcessor { }).jinit_RTSPlayerFireGameInputProcessor_1(this);
-        this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM3)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
-        this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM3)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
-        this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_LEFT)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
-        this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_RIGHT)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
-        this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM0)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
-        this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_POUND)] = this.removeInputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM1)];
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_LEFT))] = (RTSPlayerLeftGameInputProcessor { }).jinit_RTSPlayerLeftGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM0))] = this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_LEFT))];
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_RIGHT))] = (RTSPlayerRightGameInputProcessor { }).jinit_RTSPlayerRightGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_POUND))] = this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_RIGHT))];
+        this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM1))] = (RTSPlayerFireGameInputProcessor { }).jinit_RTSPlayerFireGameInputProcessor_1(this);
+        this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM3))] = this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM1))];
+        this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM3))] = this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM1))];
+        this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_LEFT))] = this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM1))];
+        this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_RIGHT))] = this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM1))];
+        this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM0))] = this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM1))];
+        this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_POUND))] = this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM1))];
         GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
         GameInputProcessorUtil_init((void *)(this.removeInputProcessorArray));
    }
@@ -206,9 +206,9 @@ public:
                 jtemp10.processInputKey(key);
                 jtemp11 = this.getSelectedBuildingPlayerGameInput();
                 jtemp11.processInputKey(key);
-                jtemp12 = this.inputProcessorArray[key];
+                jtemp12 = this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), key)];
                 jtemp12.processEvent(layerManager, gameKeyEvent);
-                jtemp13 = this.removeInputProcessorArray[key];
+                jtemp13 = this.removeInputProcessorArray[JR_index((void *)(this.removeInputProcessorArray), key)];
                 jtemp13.processEvent(layerManager, gameKeyEvent);
             } }
             if (this.isIsSingleKeyProcessing()) {

@@ -83,7 +83,7 @@ public:
    {
         if (this.xArray != null) {
             { int index; for (index = 0; index < JR_len(this.xArray); index++) {
-                this.xArray[index] = this.getX() + (index * 16);
+                this.xArray[JR_index((void *)(this.xArray), index)] = this.getX() + (index * 16);
             } }
         }
    }
@@ -112,7 +112,7 @@ public:
         this.myFontProcessor.process(graphics);
         { int index; for (index = 0; index < this.max; index++) {
             if (this.timeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime)) {
-                this.animationInterface.paintXY(graphics, this.xArray[index], this.getY());
+                this.animationInterface.paintXY(graphics, this.xArray[JR_index((void *)(this.xArray), index)], this.getY());
             }
         } }
    }

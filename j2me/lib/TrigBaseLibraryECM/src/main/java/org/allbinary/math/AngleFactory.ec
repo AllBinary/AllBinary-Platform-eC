@@ -67,24 +67,24 @@ public:
         commonPhoneStrings = CommonPhoneStrings_getInstance();
         total = ((short) JR_len(this.angleArray));
         this.UP = (NamedAngle { }).jinit_NamedAngle_2(((short) 0), commonPhoneStrings.UP);
-        this.angleArray[0] = this.UP;
+        this.angleArray[JR_index((void *)(this.angleArray), 0)] = this.UP;
         { int index; for (index = 1; index < 90; index++) {
-            this.angleArray[index] = (MathAngle { }).jinit_MathAngle_1(((short) index));
+            this.angleArray[JR_index((void *)(this.angleArray), index)] = (MathAngle { }).jinit_MathAngle_1(((short) index));
         } }
         this.RIGHT = (NamedAngle { }).jinit_NamedAngle_2(((short) 90), commonPhoneStrings.RIGHT);
-        this.angleArray[90] = this.RIGHT;
+        this.angleArray[JR_index((void *)(this.angleArray), 90)] = this.RIGHT;
         { int index; for (index = 91; index < 180; index++) {
-            this.angleArray[index] = (MathAngle { }).jinit_MathAngle_1(((short) index));
+            this.angleArray[JR_index((void *)(this.angleArray), index)] = (MathAngle { }).jinit_MathAngle_1(((short) index));
         } }
         this.DOWN = (NamedAngle { }).jinit_NamedAngle_2(((short) 180), commonPhoneStrings.DOWN);
-        this.angleArray[180] = this.DOWN;
+        this.angleArray[JR_index((void *)(this.angleArray), 180)] = this.DOWN;
         { int index; for (index = 181; index < 270; index++) {
-            this.angleArray[index] = (MathAngle { }).jinit_MathAngle_1(((short) index));
+            this.angleArray[JR_index((void *)(this.angleArray), index)] = (MathAngle { }).jinit_MathAngle_1(((short) index));
         } }
         this.LEFT = (NamedAngle { }).jinit_NamedAngle_2(((short) 270), commonPhoneStrings.LEFT);
-        this.angleArray[270] = this.LEFT;
+        this.angleArray[JR_index((void *)(this.angleArray), 270)] = this.LEFT;
         { int index; for (index = 271; index < ((int) total); index++) {
-            this.angleArray[index] = (MathAngle { }).jinit_MathAngle_1(((short) index));
+            this.angleArray[JR_index((void *)(this.angleArray), index)] = (MathAngle { }).jinit_MathAngle_1(((short) index));
         } }
       }
       return this;
@@ -93,7 +93,7 @@ public:
    {
         int adjustedIndex;
         adjustedIndex = this.frameUtil.adjustAngleToFrameAngle(index);
-        return this.angleArray[adjustedIndex];
+        return this.angleArray[JR_index((void *)(this.angleArray), adjustedIndex)];
    }
    virtual MathAngle getClosestDirection(int angle)
    {

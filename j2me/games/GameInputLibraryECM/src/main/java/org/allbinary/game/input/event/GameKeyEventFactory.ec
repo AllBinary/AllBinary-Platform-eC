@@ -67,20 +67,20 @@ public:
         { int index; for (index = this.MAX_SOURCES; --index >= 0; ) {
             
             { int index2; for (index2 = size; --index2 >= 0; ) {
-                this.ARRAY[index][index2] = GameKeyEvent_createEvent(nullUtil.NULL_OBJECT, index, index2);
+                this.ARRAY[JR_index((void *)(this.ARRAY), index)][index2] = GameKeyEvent_createEvent(nullUtil.NULL_OBJECT, index, index2);
             } }
         } }
    }
    virtual GameKeyEvent getInstanceForKey(JObject anyType, int key)
    {
         GameKeyEvent gameKeyEvent;
-        gameKeyEvent = this.ARRAY[((int (*)(void *))JR_method(anyType, "getSourceId"))(anyType)][key];
+        gameKeyEvent = this.ARRAY[JR_index((void *)(this.ARRAY), ((int (*)(void *))JR_method(anyType, "getSourceId"))(anyType))][key];
         return gameKeyEvent;
    }
    virtual GameKeyEvent getInstanceForInput(JObject anyType, Input input)
    {
         GameKeyEvent gameKeyEvent;
-        gameKeyEvent = this.ARRAY[((int (*)(void *))JR_method(anyType, "getSourceId"))(anyType)][input.getId()];
+        gameKeyEvent = this.ARRAY[JR_index((void *)(this.ARRAY), ((int (*)(void *))JR_method(anyType, "getSourceId"))(anyType))][input.getId()];
         return gameKeyEvent;
    }
 };

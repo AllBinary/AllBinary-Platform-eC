@@ -51,11 +51,11 @@ public:
         int j;
         length = JR_len(data);
         i = length - 1;
-        while (data[i - 1] >= data[i]) {
+        while (data[JR_index((void *)(data), i - 1)] >= data[JR_index((void *)(data), i)]) {
             i = i - 1;
         }
         j = length;
-        while (data[j - 1] <= data[i - 1]) {
+        while (data[JR_index((void *)(data), j - 1)] <= data[JR_index((void *)(data), i - 1)]) {
             j = j - 1;
         }
         this.swap((void *)(data), i - 1, j - 1);
@@ -70,9 +70,9 @@ public:
    virtual void swap(int * data, int a, int b)
    {
         int temp;
-        temp = data[a];
-        data[a] = data[b];
-        data[b] = temp;
+        temp = data[JR_index((void *)(data), a)];
+        data[JR_index((void *)(data), a)] = data[JR_index((void *)(data), b)];
+        data[JR_index((void *)(data), b)] = temp;
    }
    virtual int64 factorial(int dataLength)
    {
@@ -125,7 +125,7 @@ void OrderedIntArrayPermutationUtil_main_(JString * args)
         TOTAL = 3;
         data = ((int *) JR_newArray(sizeof(int), TOTAL));
         { int i; for (i = 0; i < TOTAL; i++) {
-            data[i] = i;
+            data[JR_index((void *)(data), i)] = i;
         } }
         permutationVisitor = (IntPermutationVisitor { }).jinit_IntPermutationVisitor_1((void *)(data));
         ORIGINAL_DATA_LABEL = JR_lit("Original Data: ");

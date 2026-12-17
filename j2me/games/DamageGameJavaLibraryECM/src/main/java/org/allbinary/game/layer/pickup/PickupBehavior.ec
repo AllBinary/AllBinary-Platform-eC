@@ -164,7 +164,7 @@ public:
             countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory();
             
             { int index2; for (index2 = JR_len(pickedUpLayerTypeArray); --index2 >= 0; ) {
-                if (countedPickedUpLayerInterfaceFactory.getPickedUpLayerType() == pickedUpLayerTypeArray[index2]) {
+                if (countedPickedUpLayerInterfaceFactory.getPickedUpLayerType() == pickedUpLayerTypeArray[JR_index((void *)(pickedUpLayerTypeArray), index2)]) {
                     if (nextCountedLayerInterfaceFactory.getTotal() > 0) {
                         return nextCountedLayerInterfaceFactory;
                     }

@@ -48,7 +48,7 @@ public:
         layerInterface = null;
         dropLayerInterface = null;
         { int index; for (index = 0; index < size; index++) {
-            layerInterface = ((AllBinaryLayer)(list.objectArray[index]));
+            layerInterface = ((AllBinaryLayer)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             dropLayerInterface = ((JObject)(layerInterface));
             layerInterface = ((AllBinaryLayer)(((JObject)((void * (*)(void *))JR_method(dropLayerInterface, "getDroppedLayer"))(dropLayerInterface))));
             allBinaryLayerManager.append(layerInterface);

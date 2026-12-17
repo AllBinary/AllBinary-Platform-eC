@@ -71,7 +71,7 @@ public:
         enumeration = hashtable.keys();
         while (this.enumerationUtil.hasMoreElements(enumeration)) {
             jtemp1 = index; index++;
-            objectArray[jtemp1] = this.enumerationUtil.nextElement(enumeration);
+            objectArray[JR_index((void *)(objectArray), jtemp1)] = this.enumerationUtil.nextElement(enumeration);
         }
         return objectArray;
    }

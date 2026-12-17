@@ -66,7 +66,7 @@ JString DatabaseEncoder_encode(char * value)
             array = value;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();
             { int index; for (index = 0; index < JR_len(array); index++) {
-                jtemp1 = (Byte { }).jinit_Byte_1(array[index]);
+                jtemp1 = (Byte { }).jinit_Byte_1(array[JR_index((void *)(array), index)]);
                 stringBuffer.append(jtemp1.toString());
                 if (index < JR_len(array) - 1) {
                     jtemp2 = CommonSeps_getInstance();
@@ -112,8 +112,8 @@ char * DatabaseEncoder_decode(JString value)
             decode = ((char *) JR_newArray(sizeof(char), size));
             byteOfData = null;
             { int index; for (index = 0; index < size; index++) {
-                byteOfData = ((JString)(vector.objectArray[index]));
-                decode[index] = Byte_parseByte(byteOfData);
+                byteOfData = ((JString)(vector.objectArray[JR_index((void *)(vector.objectArray), index)]));
+                decode[JR_index((void *)(decode), index)] = Byte_parseByte(byteOfData);
             } }
             { char * jreturnValue = decode; JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);

@@ -181,16 +181,16 @@ public:
    }
    virtual void initInputProcessors()
    {
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_UP)] = (ScrollMapUpGameInputProcessor { }).jinit_ScrollMapUpGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_DOWN)] = (ScrollMapDownGameInputProcessor { }).jinit_ScrollMapDownGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM9)] = (ScrollMapRightGameInputProcessor { }).jinit_ScrollMapRightGameInputProcessor_1(this);
-        this.inputProcessorArray[(Canvas_jclinit(), Canvas_KEY_NUM7)] = (ScrollMapLeftGameInputProcessor { }).jinit_ScrollMapLeftGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_UP))] = (ScrollMapUpGameInputProcessor { }).jinit_ScrollMapUpGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_DOWN))] = (ScrollMapDownGameInputProcessor { }).jinit_ScrollMapDownGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM9))] = (ScrollMapRightGameInputProcessor { }).jinit_ScrollMapRightGameInputProcessor_1(this);
+        this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), (Canvas_jclinit(), Canvas_KEY_NUM7))] = (ScrollMapLeftGameInputProcessor { }).jinit_ScrollMapLeftGameInputProcessor_1(this);
         GameInputProcessorUtil_init((void *)(this.inputProcessorArray));
    }
    virtual void processInputKey(int key)
    {
       GameInputProcessor jtemp11;
-        jtemp11 = this.inputProcessorArray[key];
+        jtemp11 = this.inputProcessorArray[JR_index((void *)(this.inputProcessorArray), key)];
         jtemp11.processEvent(AllBinaryGameLayerManager_getNullInstance(), (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
    }
    virtual void processInput(AllBinaryLayerManager layerManager)

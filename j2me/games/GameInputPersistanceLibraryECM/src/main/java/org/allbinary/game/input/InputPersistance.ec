@@ -214,8 +214,8 @@ public:
             inputObjectArray = (void *)(this.hashtableUtil.getKeysAsArray(hashtable));
             size = JR_len(inputObjectArray);
             { int index; for (index = 0; index < size; index++) {
-                gameActionInput = ((Input)(inputObjectArray[index]));
-                list = ((BasicArrayList)(hashtable.get_(((JObject)(inputObjectArray[index])))));
+                gameActionInput = ((Input)(inputObjectArray[JR_index((void *)(inputObjectArray), index)]));
+                list = ((BasicArrayList)(hashtable.get_(((JObject)(inputObjectArray[JR_index((void *)(inputObjectArray), index)])))));
                 { int index2; for (index2 = 0; index2 < list.size(); index2++) {
                     JString gameActionInputIdAsString;
                     JString inputIdAsString;
@@ -223,7 +223,7 @@ public:
                     gameActionInputIdAsString = jtemp6.toString();
                     outputStream.writeUTF(gameActionInputIdAsString);
                     outputStream.writeUTF(commonSeps.EQUALS);
-                    input = ((Input)(list.objectArray[index2]));
+                    input = ((Input)(list.objectArray[JR_index((void *)(list.objectArray), index2)]));
                     jtemp7 = smallIntegerSingletonFactory.getAt(input.getId());
                     inputIdAsString = jtemp7.toString();
                     outputStream.writeUTF(inputIdAsString);

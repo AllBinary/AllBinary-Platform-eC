@@ -56,7 +56,7 @@ public:
         layerInterface = null;
         { int index; for (index = 0; index < size; index++) {
             JObject layerInterfaceCanBeNull;
-            layerInterfaceCanBeNull = list.objectArray[index];
+            layerInterfaceCanBeNull = list.objectArray[JR_index((void *)(list.objectArray), index)];
             if (layerInterfaceCanBeNull != null) {
                 layerInterface = ((AllBinaryLayer)(layerInterfaceCanBeNull));
                 allBinaryLayerManager.remove(layerInterface);

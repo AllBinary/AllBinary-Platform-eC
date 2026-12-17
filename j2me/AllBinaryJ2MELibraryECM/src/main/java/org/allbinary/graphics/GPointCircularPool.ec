@@ -35,7 +35,7 @@ public:
         this.circularIndexUtil = CircularIndexUtil_createInstance(size);
         this.OBJECT_ARRAY = ((JObject *) JR_newArray(sizeof(JObject), size));
         { int index; for (index = size - 1; index >= 0; index--) {
-            this.OBJECT_ARRAY[index] = CustomGPoint_getInstance3(0, 0);
+            this.OBJECT_ARRAY[JR_index((void *)(this.OBJECT_ARRAY), index)] = CustomGPoint_getInstance3(0, 0);
         } }
       }
       return this;

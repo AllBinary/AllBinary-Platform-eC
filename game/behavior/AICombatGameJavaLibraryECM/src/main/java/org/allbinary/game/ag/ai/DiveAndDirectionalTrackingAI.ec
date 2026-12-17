@@ -335,7 +335,7 @@ public:
         jtemp13 = this.getLastDirection();
         value = jtemp13.getValue();
         if (value < 4) {
-            BasicAI::setLastKey(this.directionToKeyMap[value]);
+            BasicAI::setLastKey(this.directionToKeyMap[JR_index((void *)(this.directionToKeyMap), value)]);
         }
    }
    virtual void setLastKey(int lastKey)

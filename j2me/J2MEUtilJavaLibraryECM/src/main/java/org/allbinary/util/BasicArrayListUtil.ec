@@ -53,7 +53,7 @@ public:
    {
         int i_random;
         i_random = this.getRandomIndex(list);
-        return list.objectArray[i_random];
+        return list.objectArray[JR_index((void *)(list.objectArray), i_random)];
    }
    virtual int getRandomIndex(BasicArrayList list)
    {
@@ -90,7 +90,7 @@ public:
         stringBuffer.appendint(size);
         { int index; for (index = size - 1; index >= 0; index--) {
             BasicArrayList usedList;
-            usedList = ((BasicArrayList)(list.objectArray[index]));
+            usedList = ((BasicArrayList)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
             stringBuffer.append(S_LABEL);
             stringBuffer.appendint(usedList.size());
         } }

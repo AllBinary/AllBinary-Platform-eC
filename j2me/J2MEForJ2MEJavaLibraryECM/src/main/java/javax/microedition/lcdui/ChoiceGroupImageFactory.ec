@@ -72,14 +72,14 @@ public:
    }
    virtual void init(Image * imageArray)
    {
-        this.imgMultiOff = imageArray[0];
-        this.imageArray[0] = this.imgMultiOff;
-        this.imgMultiOn = imageArray[1];
-        this.imageArray[1] = this.imgMultiOn;
-        this.imgRadioOff = imageArray[2];
-        this.imageArray[2] = this.imgRadioOff;
-        this.imgRadioOn = imageArray[3];
-        this.imageArray[3] = this.imgRadioOn;
+        this.imgMultiOff = imageArray[JR_index((void *)(imageArray), 0)];
+        this.imageArray[JR_index((void *)(this.imageArray), 0)] = this.imgMultiOff;
+        this.imgMultiOn = imageArray[JR_index((void *)(imageArray), 1)];
+        this.imageArray[JR_index((void *)(this.imageArray), 1)] = this.imgMultiOn;
+        this.imgRadioOff = imageArray[JR_index((void *)(imageArray), 2)];
+        this.imageArray[JR_index((void *)(this.imageArray), 2)] = this.imgRadioOff;
+        this.imgRadioOn = imageArray[JR_index((void *)(imageArray), 3)];
+        this.imageArray[JR_index((void *)(this.imageArray), 3)] = this.imgRadioOn;
    }
 };
 
