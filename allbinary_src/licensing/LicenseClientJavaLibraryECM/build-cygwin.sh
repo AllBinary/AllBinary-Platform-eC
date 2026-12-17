@@ -169,16 +169,43 @@ perl -i -e '
 
 # The symbols of every file (ecp does not fail on errors, ecc reports them), 4 at a time (ecp reads only its file: the
 # symbols are the same as one at a time)
-export ecp ecc gcc
+# eC integration s6: the Ecere tools and gcc are Windows programs, so a path over MAX_PATH (259 characters) is silently
+# not opened: ecp of a deep module (microemu-jsr-135-no-javax in a scratch copy) wrote no .sym for every file whose name
+# made "<flat>\..\obj\<name>.sym" longer than 259 characters, with no message and exit 0, and the users of those classes
+# failed far away ("Couldn't open ..\obj\X.sym"). The tools now get the absolute Windows obj folder (no "flat\..\"), a
+# module whose folder plus its longest file name is still too long fails here, ecp's output is kept in ../obj/<name>.ecp.log,
+# and a file without a .sym after ecp fails the module with that output. No retries.
+flat_windows="$(cygpath -w "$flat")"
+obj_windows="$(cygpath -w "$object_dir/obj")"
+longest_name="$(ls *.ec | perl -ne 'chomp; s/\.ec$//; $m = length($_) if length($_) > $m; END { print $m + 0 }')"
+if [ $(( ${#flat_windows} + longest_name + 4 )) -gt 259 ] || [ $(( ${#obj_windows} + longest_name + 5 )) -gt 259 ]; then
+    fail "the folder $flat_windows (${#flat_windows} characters) and the longest file name ($longest_name characters) of $artifact are over the Windows path limit of 259 characters"
+fi
+export ecp ecc gcc obj_windows
 export ec_cflags="$7"
-ls *.ec | xargs -P "${EC_JOBS:-4}" -I{} bash -c 'f="$1"; "$ecp" -cpp gcc -I. -c "$f" -o "../obj/${f%.ec}.sym" -symbols ../obj > /dev/null 2>&1' _ {}
+ls *.ec | xargs -P "${EC_JOBS:-4}" -I{} bash -c 'f="$1"; "$ecp" -cpp gcc -I. -c "$f" -o "$obj_windows\\${f%.ec}.sym" -symbols "$obj_windows" > "../obj/${f%.ec}.ecp.log" 2>&1; echo "ecp exit $?" >> "../obj/${f%.ec}.ecp.log"' _ {}
+ec_count=0
+sym_missing=""
+for f in *.ec; do
+    ec_count=$((ec_count + 1))
+    [ -e "../obj/${f%.ec}.sym" ] || sym_missing="$sym_missing ${f%.ec}"
+done
+if [ -n "$sym_missing" ]; then
+    missing_count="$(echo $sym_missing | wc -w)"
+    for base in $(echo $sym_missing | tr ' ' '\n' | head -20); do
+        echo "== ecp output of $base.ec (no $base.sym):"
+        head -c 2000 "../obj/$base.ecp.log"
+    done
+    fail "ecp wrote no symbol file for $missing_count of $ec_count files of $artifact:$sym_missing"
+fi
+echo "eC symbols: $ec_count of $ec_count files"
 
 # Each project file: ecc then gcc -c, 4 at a time; the problems of a file go to ../obj/<file>.serious
 check_file() {
     local name="$1"
     local base="${name%.ec}"
     local output status serious gcc_output
-    output="$("$ecc" -cpp gcc -I. -c "$name" -o "../obj/$base.c" -symbols ../obj 2>&1)"
+    output="$("$ecc" -cpp gcc -I. -c "$name" -o "$obj_windows\\$base.c" -symbols "$obj_windows" 2>&1)"
     status=$?
     # The missing declarations ecc only warns about. An undeclared class that the file does not name comes from the
     # declarations of a dependency (a field type of an optional dependency of it), which Java does not need either.
@@ -203,7 +230,7 @@ $name: ecp wrote no class symbols (an eC construct ecp can not parse)"
     if [ "$status" = "0" ] && [ -z "$serious" ]; then
         # An integer used as a pointer (or the reverse) is an error: ecc reads an unknown type of another module as a class
         # shellcheck disable=SC2086
-        gcc_output="$("$gcc" -c $ec_cflags -Werror=int-conversion -Werror=incompatible-pointer-types -Werror=implicit-function-declaration -Wno-pointer-sign -Wno-discarded-qualifiers "../obj/$base.c" -o "../obj/$base.o" 2>&1)"
+        gcc_output="$("$gcc" -c $ec_cflags -Werror=int-conversion -Werror=incompatible-pointer-types -Werror=implicit-function-declaration -Wno-pointer-sign -Wno-discarded-qualifiers "$obj_windows\\$base.c" -o "$obj_windows\\$base.o" 2>&1)"
         if [ $? -ne 0 ]; then
             serious="$(echo "$gcc_output" | grep -E 'error:' | head -20)"
             [ -z "$serious" ] && serious="$gcc_output"
@@ -303,7 +330,8 @@ perl -e '
 ' > "$object_dir/$crash.c" || fail "the crash handler generator failed for $artifact"
 cp "$runner.ec" "$object_dir/$runner.ec"
 echo "eC static initializers to run: $clinit_count"
-"$ecp" -cpp gcc -I. -c "$runner.ec" -o "../obj/$runner.sym" -symbols ../obj > /dev/null 2>&1
+"$ecp" -cpp gcc -I. -c "$runner.ec" -o "$obj_windows\\$runner.sym" -symbols "$obj_windows" > "../obj/$runner.ecp.log" 2>&1
+[ -e "../obj/$runner.sym" ] || { head -c 2000 "../obj/$runner.ecp.log"; fail "ecp wrote no symbol file for $runner.ec of $artifact"; }
 # The modules the runner reaches through the imports
 perl -e '
     my %seen; my @queue = ($ARGV[0]);
@@ -322,12 +350,12 @@ export ec_cflags="$7"
 compile_module() {
     local base="$1"
     [ -s "../obj/$base.o" ] && return 0
-    if ! "$ecc" -cpp gcc -I. -c "$base.ec" -o "../obj/$base.c" -symbols ../obj > "../obj/$base.ecc.log" 2>&1 || [ ! -s "../obj/$base.c" ]; then
+    if ! "$ecc" -cpp gcc -I. -c "$base.ec" -o "$obj_windows\\$base.c" -symbols "$obj_windows" > "../obj/$base.ecc.log" 2>&1 || [ ! -s "../obj/$base.c" ]; then
         echo "eC static initializers: ecc failed on $base.ec: $(grep -m 3 -E 'error' "../obj/$base.ecc.log" | tr '\n' ' ')"
         return 0
     fi
     # shellcheck disable=SC2086
-    if ! "$gcc" -c $ec_cflags -w "../obj/$base.c" -o "../obj/$base.o" > "../obj/$base.gcc.log" 2>&1; then
+    if ! "$gcc" -c $ec_cflags -w "$obj_windows\\$base.c" -o "$obj_windows\\$base.o" >"../obj/$base.gcc.log" 2>&1; then
         echo "eC static initializers: gcc failed on $base.c: $(grep -m 3 'error' "../obj/$base.gcc.log" | tr '\n' ' ')"
     fi
 }
@@ -340,8 +368,8 @@ fi
 # The module loader (ecs) and the link
 { while IFS= read -r m; do echo "$m.sym"; done < "$object_dir/reached.txt"; while IFS= read -r m; do echo "$m.imp"; done < "$object_dir/reached.txt"; } > ../obj/ecs_inputs.txt
 (cd ../obj && "$sdk_dir/bin/ecs.exe" -console @ecs_inputs.txt -symbols . -o "$runner.main.ec") > "$object_dir/ecs.log" 2>&1 || { cat "$object_dir/ecs.log"; fail "ecs failed for $artifact"; }
-(cd ../obj && "$ecp" -cpp gcc -I../flat -c "$runner.main.ec" -o "$runner.main.sym" -symbols . && \
-    "$ecc" -cpp gcc -I../flat -c "$runner.main.ec" -o "$runner.main.c" -symbols . && \
+(cd ../obj && "$ecp" -cpp gcc -I"$flat_windows" -c "$runner.main.ec" -o "$runner.main.sym" -symbols . && \
+    "$ecc" -cpp gcc -I"$flat_windows" -c "$runner.main.ec" -o "$runner.main.c" -symbols . && \
     "$gcc" -c $ec_cflags -w "$runner.main.c" -o "$runner.main.o") > "$object_dir/main.log" 2>&1 || { head -40 "$object_dir/main.log"; fail "the module loader of $artifact does not compile"; }
 exe="allbinary_ec_clinits.exe"
 # shellcheck disable=SC2086
