@@ -161,7 +161,7 @@ public:
             jtemp21 = jtemp22.append(this.DID_NOT_REMOVE);
             jtemp20 = jtemp21.append(layerInterface.getName());
             this.logUtil.putF(jtemp20.toString(), this, this.REMOVE);
-            LayerManagerLogging_removeFailed = true;
+            LayerManagerLogging_removeFailed = 1;
         }
    }
    void log(LayerManager layerManager)

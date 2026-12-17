@@ -39,20 +39,20 @@ public:
    {
         JObject * objectArray;
         
-        objectArray = ((JObject *)((void * (*)(void *))JR_method(hashMap.keySet(), "toArray"))(hashMap.keySet()));
+        objectArray = (void *)(((JObject *)((void * (*)(void *))JR_method(hashMap.keySet(), "toArray"))(hashMap.keySet())));
         return objectArray;
    }
    virtual JObject * getMapAsArray(JObject map)
    {
         JObject * objectArray;
         
-        objectArray = ((JObject *)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map)), "toArray"))(((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map))));
+        objectArray = (void *)(((JObject *)((void * (*)(void *))JR_method(((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map)), "toArray"))(((JObject)((void * (*)(void *))JR_method(map, "keySet"))(map)))));
         return objectArray;
    }
    virtual JObject * getSetAsArray(JObject set_)
    {
         JObject * objectArray;
-        objectArray = ((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_));
+        objectArray = (void *)(((JObject *)((void * (*)(void *))JR_method(set_, "toArray"))(set_)));
         return objectArray;
    }
 };

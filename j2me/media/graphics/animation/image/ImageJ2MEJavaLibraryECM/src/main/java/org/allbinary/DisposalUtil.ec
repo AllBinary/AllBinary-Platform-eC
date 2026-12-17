@@ -22,7 +22,7 @@
 #include <setjmp.h>
 import "allbinary_java"
 import "Image"
-import "Resource"
+import "EclipseResource"
 
 public class DisposalUtil : JObject
 {
@@ -36,7 +36,7 @@ public:
    virtual void disposeImage(Image image)
    {
    }
-   virtual void disposeResource(Resource resource)
+   virtual void disposeResource(EclipseResource resource)
    {
         if (!resource.isDisposed()) {
             resource.dispose();

@@ -279,6 +279,7 @@ public:
    virtual void paint(Graphics graphics)
    {
       BasicColor jtemp22;
+      BasicColor jtemp23;
         int halfWidth;
         JString * inputInfo;
         int size;
@@ -317,8 +318,8 @@ public:
             deltaX += this.updateMyFontProperties.actionStringDeltaXArray[index];
             { int index2; for (index2 = 0; index2 < size2; index2++) {
                 input = ((Input)(list.objectArray[index2]));
-                
-                graphics.setColor(this.inputBasicColorArray[index][index2].intValue());
+                jtemp23 = this.inputBasicColorArray[index][index2];
+                graphics.setColor(jtemp23.intValue());
                 graphics.drawString(input.getName(), halfWidth - beginWidth + deltaX, y, this.anchor);
                 deltaX += this.updateMyFontProperties.inputDeltaXArray[index][index2];
                 sep = this.updateMyFontProperties.sepArray[index][index2];

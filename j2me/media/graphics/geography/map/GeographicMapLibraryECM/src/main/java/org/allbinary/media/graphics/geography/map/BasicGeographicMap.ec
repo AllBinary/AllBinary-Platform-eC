@@ -229,7 +229,7 @@ public:
                 y = yPortion * index;
                 cellPositionArray[index][index2] = this.getCellPositionAtXY(x, y);
                 if (currentCellPositionArray[index][index2] != cellPositionArray[index][index2]) {
-                    hasChanged = true;
+                    hasChanged = 1;
                 }
             } }
         } }

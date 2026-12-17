@@ -30,7 +30,7 @@ public:
    {
       jinit_GenericOperatingSystem_0();
       {
-        this.scalable = true;
+        this.scalable = 1;
       }
       return this;
    }

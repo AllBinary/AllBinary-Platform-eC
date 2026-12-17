@@ -49,7 +49,7 @@ public:
    {
       StringUtil jtemp1;
     jtemp1 = StringUtil_getInstance();
-    this.weaponProperties = jtemp1.getArrayInstance();
+    this.weaponProperties = (void *)(jtemp1.getArrayInstance());
     this.rtsLayer = CollidableDestroyableDamageableLayer_getNullInstance();
    }
    RTSLayerHudPaintable jinit_RTSLayerHudPaintable_0()
@@ -84,7 +84,7 @@ public:
         jtemp3 = this.getRtsLayer();
         partInterface = ((BasicWeaponPart)(jtemp3.getPartInterfaceArray()[0]));
         jtemp4 = partInterface.getWeaponProperties();
-        this.weaponProperties = jtemp4.toStringArray();
+        this.weaponProperties = (void *)(jtemp4.toStringArray());
         this.myFontProcessor = this.updateMyFontProcessor;
    }
    virtual void paint(Graphics graphics)

@@ -79,7 +79,7 @@ public:
    {
       GameStatisticsFactory jtemp2;
         jtemp2 = GameStatisticsFactory_getInstance();
-        this.baseRefreshHelperCharArray = jtemp2.to2DCharArray();
+        this.baseRefreshHelperCharArray = (void *)(jtemp2.to2DCharArray());
    }
    virtual void paint(Graphics graphics)
    {

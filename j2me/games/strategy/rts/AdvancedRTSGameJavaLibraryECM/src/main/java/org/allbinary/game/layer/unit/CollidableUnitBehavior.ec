@@ -50,7 +50,7 @@ public:
    void jfields_CollidableUnitBehavior()
    {
     this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil_getInstance();
-    this.simpleSteeringVisitor = (CollidableUnitBehavior_SimpleSteeringVisitor { }).jinit_CollidableUnitBehavior_SimpleSteeringVisitor_0();
+    this.simpleSteeringVisitor = (CollidableUnitBehavior_SimpleSteeringVisitor { jouter_CollidableUnitBehavior_SimpleSteeringVisitor = this }).jinit_CollidableUnitBehavior_SimpleSteeringVisitor_0();
    }
    CollidableUnitBehavior jinit_CollidableUnitBehavior_1(bool collidable)
    {
@@ -200,6 +200,7 @@ void CollidableUnitBehavior_jclinit()
 public class CollidableUnitBehavior_SimpleSteeringVisitor : SteeringVisitor
 {
 public:
+   CollidableUnitBehavior jouter_CollidableUnitBehavior_SimpleSteeringVisitor;
 
    CollidableUnitBehavior_SimpleSteeringVisitor jinit_CollidableUnitBehavior_SimpleSteeringVisitor_0()
    {
@@ -230,7 +231,7 @@ public:
                     bool clear;
                     jtemp2 = this.getList();
                     allbinaryLayer = ((CollidableCompositeLayer)(jtemp2.get_(0)));
-                    clear = this.steer(ownerLayer, allbinaryLayer);
+                    clear = this.jouter_CollidableUnitBehavior_SimpleSteeringVisitor.steer(ownerLayer, allbinaryLayer);
                     if (clear) {
                         jtemp3 = this.getList();
                         jtemp3.clear();

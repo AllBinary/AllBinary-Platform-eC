@@ -62,7 +62,7 @@ public:
         jfields_LevelHudWidget();
         this.primitiveLongUtil = PrimitiveLongUtil_createPowerOfTen(1000);
         LEVEL = JR_lit("Lv ");
-        this.levelString = LEVEL.toCharArray();
+        this.levelString = (void *)(LEVEL.toCharArray());
         this.maxlevel = maxlevel;
         this.level = maxlevel;
         this.update();
@@ -80,7 +80,7 @@ public:
    }
    void update()
    {
-        this.levelNumberCharArray = this.primitiveLongUtil.getCharArray(this.level);
+        this.levelNumberCharArray = (void *)(this.primitiveLongUtil.getCharArray(this.level));
         this.levelNumberTotalDigits = this.primitiveLongUtil.getCurrentTotalDigits();
    }
    virtual void setLevel(int level)

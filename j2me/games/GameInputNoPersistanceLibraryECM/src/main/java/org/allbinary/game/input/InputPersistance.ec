@@ -106,7 +106,7 @@ public:
         gameActionInput = null;
         list = null;
         input = null;
-        inputObjectArray = this.hashtableUtil.getKeysAsArray(hashtable);
+        inputObjectArray = (void *)(this.hashtableUtil.getKeysAsArray(hashtable));
         size = JR_len(inputObjectArray);
         { int index; for (index = 0; index < size; index++) {
             gameActionInput = ((Input)(inputObjectArray[index]));

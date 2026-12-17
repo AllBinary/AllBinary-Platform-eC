@@ -61,7 +61,7 @@ public:
     this.myFontProcessor = this.updateMyFontProcessor;
     this.anchor = (Anchor_jclinit(), Anchor_TOP_LEFT);
     jtemp1 = StringUtil_getInstance();
-    this.inputInfo = jtemp1.getArrayInstance();
+    this.inputInfo = (void *)(jtemp1.getArrayInstance());
     jtemp2 = NullUtil_getInstance();
     this.beginWidthArray = jtemp2.NULL_INT_ARRAY;
    }

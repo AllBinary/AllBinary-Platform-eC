@@ -131,7 +131,7 @@ public:
    {
       DirectionFactory jtemp3;
       TrackingEventHandler jtemp4;
-        this.diveP = false;
+        this.diveP = 0;
         jtemp3 = DirectionFactory_getInstance();
         this.directionOfTarget = jtemp3.NOT_BORDERED_WITH;
         jtemp4 = TrackingEventHandler_getInstance();
@@ -156,8 +156,8 @@ public:
         this.lastTrackingLayerInterface = lastTrackingEvent.getLayerInterface();
         layerInterface = this.lastTrackingLayerInterface;
         ownerLayerInterface = this.getOwnerLayerInterface();
-        groupArray = layerInterface.getGroupInterface();
-        ownerGroupArray = ownerLayerInterface.getGroupInterface();
+        groupArray = (void *)(layerInterface.getGroupInterface());
+        ownerGroupArray = (void *)(ownerLayerInterface.getGroupInterface());
         if (groupArray == ownerGroupArray) {
             return;
         }
@@ -223,7 +223,7 @@ public:
    void setDive()
    {
       TrackingEventHandler jtemp5;
-        this.diveP = true;
+        this.diveP = 1;
         this.velocityInterface.zero();
         jtemp5 = TrackingEventHandler_getInstance();
         jtemp5.removeListener(this);
@@ -264,7 +264,7 @@ public:
    void drop()
    {
         if (this.timeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime)) {
-            this.initialDropped = true;
+            this.initialDropped = 1;
             this.aiVistor.visit(this);
         }
    }

@@ -104,7 +104,7 @@ public:
    virtual void setTotal(int total)
    {
         this.total = total;
-        this.totalString = this.primitiveLongUtil.getCharArray(total);
+        this.totalString = (void *)(this.primitiveLongUtil.getCharArray(total));
         this.myFontProcessor = this.updateMyFontProcessor;
    }
    virtual void paint(Graphics graphics)

@@ -64,7 +64,7 @@ public:
             }
             buffer.write(ch);
         }
-        decrypted = ((char *)((void * (*)(void *, void *))JR_method(cryptInterface, "decrypt"))(cryptInterface, buffer.toByteArray()));
+        decrypted = (void *)(((char *)((void * (*)(void *, void *))JR_method(cryptInterface, "decrypt"))(cryptInterface, (void *)(buffer.toByteArray()))));
         decryptedString = JString_fromBytes((void *)(decrypted), 0, JR_len((void *)(decrypted)));
         index = decryptedString.indexOf_1(this.XML_START);
         if (index > 0) {

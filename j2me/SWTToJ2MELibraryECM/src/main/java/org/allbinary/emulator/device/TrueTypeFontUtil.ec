@@ -35,7 +35,7 @@ import "GL10"
 import "BasicColor"
 import "BasicColorFactory"
 import "ImageLoader"
-import "ImageData"
+import "EclipseImageData"
 import "PaletteData"
 import "CommonSeps"
 import "SWT"
@@ -140,7 +140,7 @@ public:
         int width;
         int height;
         int * pixels;
-        ImageData imageData;
+        EclipseImageData imageData;
         jtemp4 = BasicColorFactory_getInstance();
         image = this.getFontBitmap(null, this.cellSize, jtemp4.WHITE);
         imageLoader = (ImageLoader { }).jinit_ImageLoader_0();
@@ -148,7 +148,7 @@ public:
         height = image.getHeight();
         pixels = ((int *) JR_newArray(sizeof(int), width * height));
         image.getRGB((void *)(pixels), 0, width, 0, 0, width, height);
-        imageData = (ImageData { }).jinit_ImageData_4(width, height, 32, (PaletteData { }).jinit_PaletteData_3(0xFF0000, 0xFF00, 0xFF));
+        imageData = (EclipseImageData { }).jinit_EclipseImageData_4(width, height, 32, (PaletteData { }).jinit_PaletteData_3(0xFF0000, 0xFF00, 0xFF));
         { int index; for (index = 0; index < JR_len(pixels); index++) {
             pixels[index] &= 0xFFFFFF;
         } }
@@ -156,7 +156,7 @@ public:
             imageData.setPixels_5_intintintintAint(0, row, width, (void *)(pixels), row * width);
         } }
         imageData.transparentPixel = imageData.getPixel(0, 0);
-        imageLoader.data = ((ImageData *) JR_arrayOfRef(1, imageData));
+        imageLoader.data = ((EclipseImageData *) JR_arrayOfRef(1, imageData));
         jtemp5 = CommonSeps_getInstance();
         jtemp6 = CanvasStrings_getInstance();
         imageLoader.save_2_Stringint(JR_concat(JR_ofString(jtemp5.PERIOD), JR_ofString(jtemp6.FONT_ATLAS)), (SWT_jclinit(), SWT_IMAGE_PNG));
@@ -242,7 +242,7 @@ public:
             } else {
                 int shortPatternIndex;
                 int w;
-                shortPatternIndex = this.shortPattern.indexOf(this.characterArray[0]);
+                shortPatternIndex = this.shortPattern.indexOfChar_1(this.characterArray[0]);
                 w = ((int) (this.widthFloatArray[shortPatternIndex] / 75.0f)) + 19;
                 this._characterWidth[index] = w;
                 if (this.characterArray[0] == ((uint16) '.') || this.characterArray[0] == ((uint16) '1')) {

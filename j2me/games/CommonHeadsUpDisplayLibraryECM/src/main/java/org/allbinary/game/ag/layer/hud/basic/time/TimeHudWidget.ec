@@ -74,7 +74,7 @@ public:
    }
    void set_()
    {
-        this.string = this.timer.getTimeChars();
+        this.string = (void *)(this.timer.getTimeChars());
         this.totalDigits = this.timer.getCurrentTotalDigits();
    }
    virtual HudTimer getTimer()

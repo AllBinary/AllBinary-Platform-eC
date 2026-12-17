@@ -36,7 +36,7 @@ public:
         float largestSize;
         float scale;
         displayInfoSingleton = DisplayInfoSingleton_getInstance();
-        last = displayInfoSingleton.getLast();
+        last = (void *)(displayInfoSingleton.getLast());
         width = ((float) last[displayInfoSingleton.WIDTH]);
         height = ((float) last[displayInfoSingleton.HEIGHT]);
         largestSize = width;

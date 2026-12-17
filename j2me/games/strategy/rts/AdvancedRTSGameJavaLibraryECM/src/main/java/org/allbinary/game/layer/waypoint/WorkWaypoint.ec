@@ -73,7 +73,7 @@ public:
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource();
                 if (geologicalResource.getTotal() >= 1) {
                     int maxResourceLoad;
-                    outOfResources = false;
+                    outOfResources = 0;
                     maxResourceLoad = ((int) unitLayer.getMaxResourceLoad());
                     geologicalResource.remove(maxResourceLoad);
                     unitLayer.setLoad(maxResourceLoad);

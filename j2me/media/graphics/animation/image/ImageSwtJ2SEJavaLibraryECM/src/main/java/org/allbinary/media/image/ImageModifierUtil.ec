@@ -27,7 +27,7 @@ import "Features"
 import "BasicColor"
 import "SwtImmutableImage"
 import "SwtMutableImage"
-import "ImageData"
+import "EclipseImageData"
 import "Image"
 import "OpenGLFeatureFactory"
 import "OpenGLESImage"
@@ -67,7 +67,7 @@ public:
         short b;
         int width;
         int height;
-        ImageData imageData;
+        EclipseImageData imageData;
         newBufferedImage = null;
         if (image.isMutable()) {
             SwtMutableImage swtImage;
@@ -119,7 +119,7 @@ public:
         int rx;
         int gx;
         int bx;
-        ImageData imageData;
+        EclipseImageData imageData;
         jtemp1 = OpenGLFeatureFactory_getInstance();
         if (this.features.isFeature(jtemp1.OPENGL)) {
             if (image.getType() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
@@ -183,6 +183,7 @@ public:
    }
    virtual void setAlphaSWT(Image image, int alphaInt)
    {
+      EclipseImageData jtemp3;
         char alpha;
         Image newBufferedImage;
         alpha = ((char) alphaInt);
@@ -196,8 +197,8 @@ public:
             swtImage = ((SwtImmutableImage)(image));
             newBufferedImage = ((Image)(swtImage.getImage()));
         }
-        
-        newBufferedImage.getImageData().alpha = alpha;
+        jtemp3 = newBufferedImage.getImageData();
+        jtemp3.alpha = alpha;
    }
    virtual Image * getImageArray(Image * originalImageArray)
    {

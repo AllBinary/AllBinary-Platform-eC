@@ -54,12 +54,12 @@ public:
       BasicVelocityProperties jtemp8;
         BasicConstantVelocityMovement::process(layer);
         if (this.oscillate < this.oscillateMin) {
-            this.oscillatePositive = true;
+            this.oscillatePositive = 1;
             jtemp4 = this.getVelocityProperties();
             jtemp3 = jtemp4.getVelocityYBasicDecimalP();
             jtemp3.addint(3000);
         } else if (this.oscillate > this.oscillateMax) {
-            this.oscillatePositive = false;
+            this.oscillatePositive = 0;
             jtemp2 = this.getVelocityProperties();
             jtemp1 = jtemp2.getVelocityYBasicDecimalP();
             jtemp1.subtractint(3000);

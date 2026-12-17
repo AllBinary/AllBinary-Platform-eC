@@ -121,7 +121,7 @@ public:
                 this.removeLowestHighScore();
             }
             recordStore = RecordStore_openRecordStore(this.getRecordId(this.abeClientInformation), true);
-            highScoreBytes = newHighScore.getAsBytes();
+            highScoreBytes = (void *)(newHighScore.getAsBytes());
             recordId = recordStore.addRecord((void *)(highScoreBytes), 0, JR_len(highScoreBytes));
             this.load();
             JR_pop(&jtry1);
@@ -192,7 +192,7 @@ public:
             while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement"))(recordEnum)) {
                 int id;
                 id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId"))(recordEnum);
-                recordAsBytes = this.tsUtil.getRecord(recordStore, id);
+                recordAsBytes = (void *)(this.tsUtil.getRecord(recordStore, id));
                 if (recordAsBytes != null) {
                     JString name;
                     int64 nextScore;
@@ -272,7 +272,7 @@ public:
             while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement"))(recordEnum)) {
                 int id;
                 id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId"))(recordEnum);
-                recordAsBytes = this.tsUtil.getRecord(recordStore, id);
+                recordAsBytes = (void *)(this.tsUtil.getRecord(recordStore, id));
                 if (recordAsBytes != null) {
                     byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordAsBytes));
                     inputStream = (DataInputStream { }).jinit_DataInputStream_1(byteArrayInputStream);

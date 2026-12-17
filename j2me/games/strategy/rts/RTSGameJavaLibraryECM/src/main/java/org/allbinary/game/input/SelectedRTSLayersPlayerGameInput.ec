@@ -156,7 +156,7 @@ public:
                 capital = ((Capital)((void * (*)(void *))JR_method(this.rtsPlayerLayerInterface, "getCapital"))(this.rtsPlayerLayerInterface));
                 upgradeCost = rtsLayer.getUpgradeCost();
                 if (upgradeCost <= capital.getTotalMoney()) {
-                    anyChanged = true;
+                    anyChanged = 1;
                     ((void (*)(void *, void *))JR_method(this.rtsPlayerLayerInterface, "add"))(this.rtsPlayerLayerInterface, UpgradeSound_getInstance());
                     rtsLayer.upgrade();
                     capital.removeMoney(upgradeCost);
@@ -191,7 +191,7 @@ public:
             if (rtsLayer.isDowngradeable()) {
                 int downgradeCost;
                 Capital capital;
-                anyChanged = true;
+                anyChanged = 1;
                 ((void (*)(void *, void *))JR_method(this.rtsPlayerLayerInterface, "add"))(this.rtsPlayerLayerInterface, DowngradeSound_getInstance());
                 downgradeCost = rtsLayer.getDowngradeCost();
                 rtsLayer.downgrade();

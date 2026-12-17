@@ -109,7 +109,7 @@ public:
    virtual void onPressedMotionGestureEvent(MotionGestureEvent ev)
    {
       TouchMotionGestureFactory jtemp2;
-        this.isMouseGestureOccurring = true;
+        this.isMouseGestureOccurring = 1;
         jtemp2 = TouchMotionGestureFactory_getInstance();
         this.currentMotionGesture = jtemp2.NO_MOTION;
         this.onMotionGestureEvent(ev);
@@ -131,7 +131,7 @@ public:
             if (this.isMouseGestureOccurring == false) {
                 JR_pop(&jtry1); return;
             }
-            this.isMouseGestureOccurring = false;
+            this.isMouseGestureOccurring = 0;
             ((void (*)(void *, void *))JR_method(this.signed_, "onMotionGestureCompleted"))(this.signed_, this.motionGestureCollection);
             this.motionGestureCollection.clear();
             JR_pop(&jtry1);

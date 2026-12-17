@@ -71,7 +71,7 @@ public:
 
    void jfields_CollidableDestroyableDamageableLayer()
    {
-    this.partInterfaceArrayP = PartInterfaceUtil_getZeroArray();
+    this.partInterfaceArrayP = (void *)(PartInterfaceUtil_getZeroArray());
     this.allBinaryGameLayerManagerP = AllBinaryGameLayerManager_getNullInstance();
     this.isDraggable = false;
     this.isDragged = false;
@@ -242,7 +242,7 @@ public:
         positionStrings = PositionStrings_getInstance();
         CollidableCompositeLayer::toStringAppend(stringBuffer);
         stringBuffer.append(commonSeps.NEW_LINE);
-        groupInterfaceArray = this.getGroupInterface();
+        groupInterfaceArray = (void *)(this.getGroupInterface());
         size = JR_len(groupInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
             jtemp5 = groupInterfaceArray[index];

@@ -143,7 +143,7 @@ public:
         this.setValue(0);
         this.inGameProcessor = Processor_getInstance();
         this.paintable = this.GAUGE_PAINTABLE;
-        this.inProgress = true;
+        this.inProgress = 1;
    }
    virtual void startBackground(bool background)
    {
@@ -161,7 +161,7 @@ public:
       GameCommandsFactory jtemp3;
         jtemp3 = GameCommandsFactory_getInstance();
         this.allbinaryMidlet.commandAction(jtemp3.SHOW_GAME_CANVAS, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
-        this.inProgress = false;
+        this.inProgress = 0;
         this.inGame();
    }
    virtual void inGame()
@@ -246,7 +246,7 @@ public:
         graphics.setColor(this.backgroundBasicColor.intValue());
         graphics.fillRect(0, 0, this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight());
         this.gauge.paintXY(graphics, 0, 0);
-        this.hasPainted = true;
+        this.hasPainted = 1;
    }
    virtual void paintThreed(Graphics graphics)
    {

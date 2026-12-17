@@ -128,7 +128,7 @@ public:
         { int index; for (index = 0; index < size; index++) {
             if (this.remove(list.get_(index))) {
             } else {
-                result = false;
+                result = 0;
             }
         } }
         return result;
@@ -148,7 +148,7 @@ public:
    virtual bool addAllList(BasicArrayList list)
    {
         JObject * newObjectArray;
-        newObjectArray = list.toArray();
+        newObjectArray = (void *)(list.toArray());
         return this.addAll((void *)(newObjectArray));
    }
    virtual bool addAll(JObject * newObjectArray)
@@ -170,7 +170,7 @@ public:
             if (newCapacity < minSize) {
                 newCapacity = minSize;
             }
-            this.objectArray = this.arrayUtil.copyOf((void *)(this.objectArray), newCapacity);
+            this.objectArray = (void *)(this.arrayUtil.copyOf((void *)(this.objectArray), newCapacity));
         }
    }
    virtual void trimToSize()
@@ -178,7 +178,7 @@ public:
         int oldCapacity;
         oldCapacity = JR_len(this.objectArray);
         if (this.currentIndex < oldCapacity) {
-            this.objectArray = this.arrayUtil.copyOf((void *)(this.objectArray), this.currentIndex);
+            this.objectArray = (void *)(this.arrayUtil.copyOf((void *)(this.objectArray), this.currentIndex));
         }
    }
    virtual int indexOf(JObject anyType)

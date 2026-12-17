@@ -64,7 +64,7 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            this.paintableTable = this.createPaintableTable();
+            this.paintableTable = (void *)(this.createPaintableTable());
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -102,14 +102,15 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
+      Paintable jtemp2;
         int totalColumns;
         int totalRows;
         totalColumns = this.touchButtonLocationHelper.getTotalColumns();
         totalRows = this.touchButtonLocationHelper.getTotalRows();
         { int index; for (index = totalColumns - 1; index >= 0; index--) {
             { int rowIndex; for (rowIndex = totalRows - 1; rowIndex >= 0; rowIndex--) {
-                
-                this.paintableTable[index][rowIndex].paint(graphics);
+                jtemp2 = this.paintableTable[index][rowIndex];
+                jtemp2.paint(graphics);
             } }
         } }
    }

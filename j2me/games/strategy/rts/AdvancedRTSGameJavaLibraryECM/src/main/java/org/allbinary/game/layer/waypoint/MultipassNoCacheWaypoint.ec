@@ -108,7 +108,7 @@ public:
         raceTrackGeographicMapCellTypeFactory = raceTrackGeographicMap.getGeographicMapCellTypeFactory();
         customMapGenerator = ((CustomMapGenerator)(raceTrackGeographicMap.getCustomMapGenerator()));
         customMapGenerator.copyMapIntoCustomMap();
-        customMapArray = customMapGenerator.getCustomMapArray();
+        customMapArray = (void *)(customMapGenerator.getCustomMapArray());
         customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
         customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
         jtemp1 = PathFindingInfoFactory_getInstance();

@@ -41,7 +41,7 @@ public:
    {
         JObject * artificialIntelligenceInterfaceArray;
         int size;
-        artificialIntelligenceInterfaceArray = this.getArtificialIntelligenceInterface();
+        artificialIntelligenceInterfaceArray = (void *)(this.getArtificialIntelligenceInterface());
         size = JR_len(artificialIntelligenceInterfaceArray);
         { int index; for (index = 0; index < size; index++) {
             this.setIndex(index);

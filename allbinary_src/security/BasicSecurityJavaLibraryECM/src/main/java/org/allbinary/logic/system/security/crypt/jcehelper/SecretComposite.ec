@@ -51,7 +51,7 @@ public:
    }
    virtual char * encrypt(char * array)
    {
-        array = this.mutilate((void *)(array));
+        array = (void *)(this.mutilate((void *)(array)));
         this.cipher.init(Cipher_ENCRYPT_MODE, this.secretKey);
         return this.cipher.doFinal((void *)(array));
    }
@@ -66,7 +66,7 @@ public:
             char value;
             value = this.key[index];
             if (((int) value) < 8 && ((int) value) > 0) {
-                array = this.byteUtil.xorByte((void *)(array), ((int) value));
+                array = (void *)(this.byteUtil.xorByte((void *)(array), ((int) value)));
             }
         } }
         return array;

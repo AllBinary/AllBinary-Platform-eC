@@ -99,14 +99,14 @@ public:
    }
    virtual void remove(AllBinaryLayer layerInterface)
    {
-        JR_monitorEnter(this.anyType);
+        JR_monitorEnter((JObject)(void *)(this.anyType));
         {
             bool result;
             this.layerManagerLogging.remove(layerInterface);
             result = this.list.remove(layerInterface);
             this.layerManagerLogging.removeResult(this, layerInterface, result);
         }
-        JR_monitorExit(this.anyType);
+        JR_monitorExit((JObject)(void *)(this.anyType));
    }
    virtual Layer getLayerAt(int index)
    {
@@ -118,18 +118,18 @@ public:
    }
    virtual void cleanup()
    {
-        JR_monitorEnter(this.anyType);
+        JR_monitorEnter((JObject)(void *)(this.anyType));
         {
             this.list.clear();
             this.layerManagerLogging.clear();
             this.tsUtil.gc();
             this.tsUtil.gc();
         }
-        JR_monitorExit(this.anyType);
+        JR_monitorExit((JObject)(void *)(this.anyType));
    }
    virtual void paint(Graphics g, int x, int y)
    {
-        JR_monitorEnter(this.anyType);
+        JR_monitorEnter((JObject)(void *)(this.anyType));
         {
             Layer comp;
             comp = null;
@@ -141,7 +141,7 @@ public:
                 }
             } }
         }
-        JR_monitorExit(this.anyType);
+        JR_monitorExit((JObject)(void *)(this.anyType));
    }
 };
 

@@ -66,14 +66,14 @@ public:
         } else {
             if (save) {
                 if (!this.saved) {
-                    this.saved = true;
+                    this.saved = 1;
                     this.savedList = this.list;
                     this.list = this.LIST;
                 } else {
                 }
             } else {
                 this.list = this.savedList;
-                this.saved = false;
+                this.saved = 0;
             }
         }
    }

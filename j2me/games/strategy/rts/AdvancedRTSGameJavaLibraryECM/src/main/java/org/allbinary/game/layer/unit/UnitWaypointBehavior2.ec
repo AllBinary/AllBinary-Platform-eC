@@ -86,7 +86,7 @@ public:
     this.nextUnvisitedPathGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
     this.afterNextUnvisitedPathGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
     this.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer_getNullInstance();
-    this.buildingSteeringVisitor = (UnitWaypointBehavior2_BuildingSteeringVisitor { }).jinit_UnitWaypointBehavior2_BuildingSteeringVisitor_0();
+    this.buildingSteeringVisitor = (UnitWaypointBehavior2_BuildingSteeringVisitor { jouter_UnitWaypointBehavior2_BuildingSteeringVisitor = this }).jinit_UnitWaypointBehavior2_BuildingSteeringVisitor_0();
    }
    UnitWaypointBehavior2 jinit_UnitWaypointBehavior2_2(UnitLayer ownerAdvancedRTSGameLayer, AdvancedRTSGameLayer fakeWaypoint)
    {
@@ -297,7 +297,7 @@ public:
                     list = jtemp8.getPathsListFromCacheOnly(geographicMapCellPosition);
                     this.setWaypointPathsList(list);
                     if (this.waypointPathsListP == null) {
-                        this.waitingOnWaypointPath = true;
+                        this.waitingOnWaypointPath = 1;
                         jtemp10 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
                         jtemp10.update(this.unitWaypointStrings.THINKING, this.basicColorFactory.GREEN);
                         this.runWaypointPathTask(targetLayer);
@@ -337,21 +337,21 @@ public:
             if (geographicMapCellPosition.getColumn() == this.afterNextUnvisitedPathGeographicMapCellPosition.getColumn()) {
             } else if (point.getX() < afterNextPoint.getX()) {
                 if (unitLayer.getXP() + unitLayer.getHalfWidth() < point.getX()) {
-                    beyondMidPoint = false;
+                    beyondMidPoint = 0;
                 }
             } else {
                 if (unitLayer.getXP() + unitLayer.getHalfWidth() > point.getX()) {
-                    beyondMidPoint = false;
+                    beyondMidPoint = 0;
                 }
             }
             if (geographicMapCellPosition.getRow() == this.afterNextUnvisitedPathGeographicMapCellPosition.getRow()) {
             } else if (point.getY() < afterNextPoint.getY()) {
                 if (unitLayer.getYP() + unitLayer.getHalfHeight() < point.getY()) {
-                    beyondMidPoint = false;
+                    beyondMidPoint = 0;
                 }
             } else {
                 if (unitLayer.getYP() + unitLayer.getHalfHeight() > point.getY()) {
-                    beyondMidPoint = false;
+                    beyondMidPoint = 0;
                 }
             }
             if (beyondMidPoint) {
@@ -381,7 +381,7 @@ public:
             }
         } }
         if (this.targetWithoutCachedPathLayerInterface != CollidableDestroyableDamageableLayer_getNullInstance()) {
-            this.waitingOnTargetPath = true;
+            this.waitingOnTargetPath = 1;
             jtemp19 = this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper();
             jtemp19.update(this.unitWaypointStrings.THINKING_ABOUT_TARGET, this.basicColorFactory.GREEN);
             this.runWaypointPathTask(((AdvancedRTSGameLayer)(this.currentTargetLayerInterfaceP)));
@@ -591,6 +591,7 @@ public class UnitWaypointBehavior2_BuildingSteeringVisitor : SteeringVisitor
 {
 public:
    BasicArrayList positionList;
+   UnitWaypointBehavior2 jouter_UnitWaypointBehavior2_BuildingSteeringVisitor;
 
    void jfields_UnitWaypointBehavior2_BuildingSteeringVisitor()
    {
@@ -629,7 +630,7 @@ public:
                     allbinaryLayer = ((AllBinaryLayer)(jtemp29.get_(0)));
                     jtemp30 = this.getPositionList();
                     cellPosition = ((GeographicMapCellPosition)(jtemp30.get_(0)));
-                    clear = this.buildingChase(allbinaryLayer, cellPosition);
+                    clear = this.jouter_UnitWaypointBehavior2_BuildingSteeringVisitor.buildingChase(allbinaryLayer, cellPosition);
                     if (clear) {
                         jtemp31 = this.getList();
                         jtemp31.clear();

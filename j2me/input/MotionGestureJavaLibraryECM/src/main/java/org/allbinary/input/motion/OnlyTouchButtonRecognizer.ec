@@ -46,13 +46,13 @@ public:
    virtual void processStartMotionEvent(int x, int y, int deviceId, int modifiers)
    {
         if (this.touchButtonRecognizer.pressTouchButtonInput(x, y, deviceId)) {
-            this.touchButtonProcessing = true;
+            this.touchButtonProcessing = 1;
         }
    }
    virtual void processEndMotionEvent(int x, int y, int deviceId, int modifiers)
    {
         if (this.touchButtonProcessing) {
-            this.touchButtonProcessing = false;
+            this.touchButtonProcessing = 0;
         }
         if (this.touchButtonRecognizer.releaseTouchButtonInput(x, y, deviceId)) {
             return;

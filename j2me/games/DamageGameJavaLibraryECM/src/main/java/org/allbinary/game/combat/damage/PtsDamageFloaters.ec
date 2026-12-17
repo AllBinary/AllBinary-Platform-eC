@@ -65,7 +65,7 @@ public:
         this.primitiveLongUtil = PrimitiveLongUtil_createPowerOfTen(100000);
         this.layerInterface = layerInterface;
         jtemp5 = CharArrayFactory_getInstance();
-        CHAR_ARRAY = jtemp5.getZeroCharArray();
+        CHAR_ARRAY = (void *)(jtemp5.getZeroCharArray());
         { int index; for (index = JR_len(this.lastDamageString) - 1; index >= 0; index--) {
             this.lastDamageString[index] = CHAR_ARRAY;
         } }
@@ -77,7 +77,7 @@ public:
         int index;
         index = this.circularIndexUtil.getIndex();
         this.lastDamage[index] = damage;
-        this.lastDamageString[index] = this.primitiveLongUtil.getCharArray(this.lastDamage[index]);
+        this.lastDamageString[index] = (void *)(this.primitiveLongUtil.getCharArray(this.lastDamage[index]));
         this.lastDamageStringSizeArray[index] = this.primitiveLongUtil.getCurrentTotalDigits();
         this.circularIndexUtil.next();
    }
@@ -94,7 +94,7 @@ public:
                 int delta;
                 delta = 10 * (index + 2);
                 this.basicSetColorUtil.setBasicColorP(graphics, (PtsDamageFloaters_jclinit(), PtsDamageFloaters_basicColorArrayIndexer).get_());
-                graphics.drawChars(this.lastDamageString[index], 0, this.lastDamageStringSizeArray[index], x - this.myRandomFactory.getNextInt(delta), y - delta, 0);
+                graphics.drawChars((void *)(this.lastDamageString[index]), 0, this.lastDamageStringSizeArray[index], x - this.myRandomFactory.getNextInt(delta), y - delta, 0);
                 (PtsDamageFloaters_jclinit(), PtsDamageFloaters_basicColorArrayIndexer).next();
             }
             this.lastDamage[index] = 0;

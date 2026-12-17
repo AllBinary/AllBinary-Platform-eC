@@ -94,7 +94,7 @@ public:
             if (!this.hasDetected) {
                 Log log;
                 this.logUtil.putF(JR_concat(JR_ofString(JR_lit("osName: ")), JR_ofString(osName)), this, this.commonStrings.GET_INSTANCE);
-                this.hasDetected = true;
+                this.hasDetected = 1;
                 if (osName.indexOf_1(operatingSystems.LINUX) >= 0) {
                     jtemp8 = LogConfigTypeFactory_getInstance();
                     if ((LogConfigTypes_jclinit(), LogConfigTypes_LOGGING).contains(jtemp8.FACTORYERROR)) {

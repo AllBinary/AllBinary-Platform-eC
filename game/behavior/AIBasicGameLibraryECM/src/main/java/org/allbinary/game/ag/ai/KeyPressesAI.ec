@@ -48,7 +48,7 @@ public:
         jfields_KeyPressesAI();
         this.keys = ((Integer *) JR_newArray(sizeof(Integer), hashtable.size()));
         jtemp1 = HashtableUtil_getInstance();
-        objectArray = jtemp1.getKeysAsArray(hashtable);
+        objectArray = (void *)(jtemp1.getKeysAsArray(hashtable));
         size = JR_len(objectArray);
         { int index; for (index = 0; index < size; index++) {
             this.keys[index] = ((Integer)(hashtable.get_(((JObject)(objectArray[index])))));

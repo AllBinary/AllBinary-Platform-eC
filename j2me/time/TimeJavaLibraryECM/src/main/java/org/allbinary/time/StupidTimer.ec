@@ -79,13 +79,13 @@ public:
                 PreLogUtil_put(jtemp5.toString(), this, this.commonStrings.VISIT);
             }
             index++;
-            JR_monitorEnter(this);
+            JR_monitorEnter((JObject)(void *)(this));
             {
                 this.threadObjectUtil.waitObjectFor(this, 1800);
             }
-            JR_monitorExit(this);
+            JR_monitorExit((JObject)(void *)(this));
             if (timeDelayHelper.isTimeTNT()) {
-                tookTooLong = true;
+                tookTooLong = 1;
                 break;
             }
         }
@@ -101,11 +101,11 @@ public:
    }
    virtual void stopWaiting()
    {
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             this.threadObjectUtil.notifyObject(this);
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
 };
 

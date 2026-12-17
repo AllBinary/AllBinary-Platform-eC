@@ -92,14 +92,14 @@ public:
             jtemp2 = DataOutputStreamFactory_getInstance();
             dataOutputStream = jtemp2.getInstance2(this.filePath, this.INITFILENAME);
             jtemp3 = (WeakCrypt { }).jinit_WeakCrypt_1(1);
-            licenseIdCrypted = tsUtil.getByteArray(jtemp3.encrypt(initData.getLicenseId()));
+            licenseIdCrypted = (void *)(tsUtil.getByteArray(jtemp3.encrypt(initData.getLicenseId())));
             dataOutputStream.writeUTF(DatabaseEncoder_encode((void *)(licenseIdCrypted)));
             numberOfLicenseServers = initData.getNumberOfServers();
             dataOutputStream.writeInt(numberOfLicenseServers);
             licenseServerCrypted = null;
             { int index; for (index = 0; index < numberOfLicenseServers; index++) {
                 jtemp4 = (WeakCrypt { }).jinit_WeakCrypt_1(3);
-                licenseServerCrypted = tsUtil.getByteArray(jtemp4.encrypt(initData.getServer(index)));
+                licenseServerCrypted = (void *)(tsUtil.getByteArray(jtemp4.encrypt(initData.getServer(index))));
                 dataOutputStream.writeUTF(DatabaseEncoder_encode((void *)(licenseServerCrypted)));
             } }
             JR_pop(&jtry1);
@@ -156,7 +156,7 @@ public:
                 JString licenseServerDecoded;
                 iData = (AbDataInputStream { }).jinit_AbDataInputStream_1(iFile);
                 initInfo = (LicenseInitInfo { }).jinit_LicenseInitInfo_0();
-                decodedByteArray = DatabaseEncoder_decode(iData.readUTF());
+                decodedByteArray = (void *)(DatabaseEncoder_decode(iData.readUTF()));
                 licenseIdDecoded = JString_fromBytes((void *)(decodedByteArray), 0, JR_len((void *)(decodedByteArray)));
                 jtemp7 = (WeakCrypt { }).jinit_WeakCrypt_1(1);
                 initInfo.setLicenseId(jtemp7.decrypt(licenseIdDecoded));
@@ -168,7 +168,7 @@ public:
                 NEXT_FILE = jtemp8.toString();
                 licenseServerDecoded = null;
                 { int index; for (index = 0; index < numberOfLicenseServers; index++) {
-                    decodedByteArray = DatabaseEncoder_decode(iData.readUTF());
+                    decodedByteArray = (void *)(DatabaseEncoder_decode(iData.readUTF()));
                     licenseServerDecoded = JString_fromBytes((void *)(decodedByteArray), 0, JR_len((void *)(decodedByteArray)));
                     jtemp12 = (WeakCrypt { }).jinit_WeakCrypt_1(3);
                     initInfo.setServer(jtemp12.decrypt(licenseServerDecoded), index);

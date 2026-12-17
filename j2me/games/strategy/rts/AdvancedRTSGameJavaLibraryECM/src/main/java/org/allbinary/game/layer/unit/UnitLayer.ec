@@ -581,6 +581,7 @@ public:
    }
    virtual void processInput(AllBinaryLayerManager layerManager)
    {
+      GameInputProcessor jtemp32;
         BasicArrayList list;
         int size;
         list = this.getGameKeyEventList();
@@ -590,8 +591,8 @@ public:
             int key;
             anyType = list.get_(index);
             key = GameKeyEventUtil_getKey(anyType);
-            
-            this.inputProcessorArray[key].processEvent(layerManager, (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
+            jtemp32 = this.inputProcessorArray[key];
+            jtemp32.processEvent(layerManager, (GameKeyEvent_jclinit(), GameKeyEvent_NONE));
         } }
         list.clear();
         this.groundFriction();
@@ -692,7 +693,7 @@ public:
         jtemp45 = SensorActionFactory_getInstance();
         if (jtemp44.getSensorAction() == jtemp45.EVADE) {
             this.rtsLogHelper.evade(this);
-            evading = true;
+            evading = 1;
             targetAngle += 180;
         }
         angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP();

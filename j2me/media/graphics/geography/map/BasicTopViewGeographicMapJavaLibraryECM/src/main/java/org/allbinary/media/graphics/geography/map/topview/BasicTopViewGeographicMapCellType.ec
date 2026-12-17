@@ -120,7 +120,7 @@ BasicTopViewGeographicMapCellType BasicTopViewGeographicMapCellType_createType(J
 {
         BasicArrayList types;
         types = (BasicArrayListS { }).jinit_BasicArrayListS_1(1);
-        types.add(type);
+        types.add(Integer_valueOf(type));
         return (BasicTopViewGeographicMapCellType { }).jinit_BasicTopViewGeographicMapCellType_3(name, types, cost);
 }
 

@@ -540,7 +540,7 @@ public:
         formType = jtemp18.getFormType();
         gameLimitedCommandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory_getInstance();
         commandTextItemArrayFactory = gameLimitedCommandTextItemArrayFactory.getCommandTextItemArrayFactory();
-        items = commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor());
+        items = (void *)(commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor()));
         rectangle = this.formUtil.createFormRectangle();
         jtemp19 = StringUtil_getInstance();
         this.setMenuForm(CommandCurrentSelectionFormFactory_getInstance8(jtemp19.EMPTY_STRING, (void *)(items), rectangle, formType, 25, false, this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor()));
@@ -591,7 +591,7 @@ public:
         scrollSelectionForm.deleteAll();
         gameLimitedCommandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory_getInstance();
         commandTextItemArrayFactory = gameLimitedCommandTextItemArrayFactory.getCommandTextItemArrayFactory();
-        items = commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor());
+        items = (void *)(commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor()));
         size = JR_len(items);
         { int index; for (index = 0; index < size; index++) {
             scrollSelectionForm.append(items[index]);
@@ -711,11 +711,11 @@ public:
         features = Features_getInstance();
         jtemp24 = GameFeatureFactory_getInstance();
         if (features.isFeature(jtemp24.CHEATING)) {
-            this.isCheating = true;
+            this.isCheating = 1;
             this.cheatProcessor = (CheatGameInputProcessor { }).jinit_CheatGameInputProcessor_1(this);
             this.gameKeyEventHandler.addListener(this.cheatProcessor);
         } else {
-            this.isCheating = false;
+            this.isCheating = 0;
             this.cheatProcessor = NoPlayerGameInput_getInstance();
         }
         this.realEndGameProcessor = (EndGameProcessor { }).jinit_EndGameProcessor_1(this);
@@ -1343,11 +1343,11 @@ public:
    }
    virtual void notifyDonePainting()
    {
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             this.threadObjectUtil.notifyObject(this);
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
    virtual void shouldWait()
    {

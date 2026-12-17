@@ -114,7 +114,7 @@ public:
                 layerInterface.paint(graphics);
                 graphics.setColor(this.countedTotalStringColor);
                 countedLayerInterfaceFactory.paint(graphics);
-                charArray = countedLayerInterfaceFactory.getTotalString();
+                charArray = (void *)(countedLayerInterfaceFactory.getTotalString());
                 graphics.drawChars((void *)(charArray), 0, JR_len(charArray), widthEdge - countedLayerInterfaceFactory.getXOffset(), y, 0);
                 count++;
             }

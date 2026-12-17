@@ -70,7 +70,7 @@ public:
                 JR_push(&jtry1);
                 if (setjmp(jtry1.buf) == 0) {
                 task2 = this.threadPool.getTask();
-                this.threadPool.runningTask = true;
+                this.threadPool.runningTask = 1;
                 this.threadPool.startTask(task2);
                 JR_pop(&jtry1);
                 } else {
@@ -96,7 +96,7 @@ public:
                 if (setjmp(jtry2.buf) == 0) {
                 ((void (*)(void *))JR_method(task2, "run"))(task2);
                 this.threadPool.completedTask(task2);
-                this.threadPool.runningTask = false;
+                this.threadPool.runningTask = 0;
                 JR_pop(&jtry2);
                 } else {
                 Throwable jcaught2 = jtry2.exception;

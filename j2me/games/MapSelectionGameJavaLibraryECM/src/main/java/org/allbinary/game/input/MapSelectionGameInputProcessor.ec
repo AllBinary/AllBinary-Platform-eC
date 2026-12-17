@@ -65,7 +65,7 @@ public:
    {
     this.logUtil = LogUtil_getInstance();
     this.inputTimeHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1(650);
-    this.abRunnable = (MapSelectionGameInputProcessor_MapSelectionRunnable { }).jinit_MapSelectionGameInputProcessor_MapSelectionRunnable_1(this);
+    this.abRunnable = (MapSelectionGameInputProcessor_MapSelectionRunnable { jouter_MapSelectionGameInputProcessor_MapSelectionRunnable = this }).jinit_MapSelectionGameInputProcessor_MapSelectionRunnable_1(this);
    }
    MapSelectionGameInputProcessor jinit_MapSelectionGameInputProcessor_4(AllBinaryGameCanvas gameCanvas, JObject raceTrackGeographicMapInterfaceFactoryInterface, PreGameSelectorPaintable mapSelectorPaintable, int lockedIndex)
    {
@@ -157,6 +157,7 @@ public class MapSelectionGameInputProcessor_MapSelectionRunnable : ABRunnable
 {
 public:
    MapSelectionGameInputProcessor inputProcessor;
+   MapSelectionGameInputProcessor jouter_MapSelectionGameInputProcessor_MapSelectionRunnable;
    MapSelectionGameInputProcessor_MapSelectionRunnable jinit_MapSelectionGameInputProcessor_MapSelectionRunnable_1(MapSelectionGameInputProcessor inputProcessor)
    {
       jinit_ABRunnable_0();

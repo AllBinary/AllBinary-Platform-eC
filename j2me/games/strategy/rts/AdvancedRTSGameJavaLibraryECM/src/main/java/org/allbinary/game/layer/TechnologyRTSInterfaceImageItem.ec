@@ -68,9 +68,9 @@ public:
     this.DOLLAR = JR_lit("$");
     this.myFontProcessor = (UpdateMyFontProcessor { }).jinit_UpdateMyFontProcessor_1(this);
     jtemp1 = CharArrayFactory_getInstance();
-    this.costString = jtemp1.getZeroCharArray();
+    this.costString = (void *)(jtemp1.getZeroCharArray());
     jtemp2 = CharArrayFactory_getInstance();
-    this.levelString = jtemp2.getZeroCharArray();
+    this.levelString = (void *)(jtemp2.getZeroCharArray());
    }
    TechnologyRTSInterfaceImageItem jinit_TechnologyRTSInterfaceImageItem_6(JString label, Image img, int layout, JString altText, BasicColor basicColor, JObject rtsInterface)
    {
@@ -111,9 +111,9 @@ public:
       JObject jtemp3;
       JObject jtemp4;
         jtemp3 = this.getRtsInterface();
-        this.costString = this.primitiveLongUtil.getCharArray(((int (*)(void *))JR_method(jtemp3, "getUpgradeCost"))(jtemp3));
+        this.costString = (void *)(this.primitiveLongUtil.getCharArray(((int (*)(void *))JR_method(jtemp3, "getUpgradeCost"))(jtemp3)));
         jtemp4 = this.getRtsInterface();
-        this.levelString = this.primitiveLongUtil.getCharArray(((int (*)(void *))JR_method(jtemp4, "getLevel"))(jtemp4));
+        this.levelString = (void *)(this.primitiveLongUtil.getCharArray(((int (*)(void *))JR_method(jtemp4, "getLevel"))(jtemp4)));
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {

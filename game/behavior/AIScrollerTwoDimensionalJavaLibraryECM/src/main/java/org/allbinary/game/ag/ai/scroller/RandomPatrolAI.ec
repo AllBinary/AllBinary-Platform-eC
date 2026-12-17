@@ -60,13 +60,13 @@ public:
         if (this.changedDirection) {
             BasePatrolAI::processKeyAI((Canvas_jclinit(), Canvas_KEY_NUM1));
             this.updateRandomDistance();
-            this.changedDirection = false;
+            this.changedDirection = 0;
         }
    }
    virtual void nextDirection()
    {
         BasePatrolAI::nextDirection();
-        this.changedDirection = true;
+        this.changedDirection = 1;
    }
 };
 

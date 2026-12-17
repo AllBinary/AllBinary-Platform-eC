@@ -116,7 +116,7 @@ public:
             motionGestureInput = completeMotionGestureInputEvent.getMotionGestureInput();
             if (motionGestureInput == touchMotionGestureFactory.RELEASED) {
                 this.logUtil.putF(this.RELEASE, this, this.METHOD_NAME);
-                this.released = true;
+                this.released = 1;
                 JR_pop(&jtry1); return;
             }
             jtemp3 = TouchMotionGestureFactory_getInstance();
@@ -128,7 +128,7 @@ public:
                 this.logUtil.putF(this.IGNORE, this, this.METHOD_NAME);
                 JR_pop(&jtry1); return;
             }
-            this.released = false;
+            this.released = 0;
             jtemp9 = StringUtil_getInstance();
             jtemp8 = (StringMaker { }).jinit_StringMaker_0();
             jtemp7 = jtemp8.append(JR_lit("GameKey: "));

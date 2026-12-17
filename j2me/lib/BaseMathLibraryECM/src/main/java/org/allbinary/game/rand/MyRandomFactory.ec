@@ -179,10 +179,10 @@ void MyRandomFactory_main_(JString * args)
         JR_println(JR_ofString(stringBuilder.toString()));
         found = false;
         { int index; for (index = 0; index < size; index++) {
-            found = false;
+            found = 0;
             { int index2; for (index2 = 0; index2 < size; index2++) {
                 if (intArray[index2] == index) {
-                    found = true;
+                    found = 1;
                 }
             } }
             if (!found) {

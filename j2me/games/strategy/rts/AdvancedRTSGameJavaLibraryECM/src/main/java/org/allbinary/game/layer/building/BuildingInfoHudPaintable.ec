@@ -185,10 +185,11 @@ public:
    int row;
    int prefixLength;
    bool positionBeforeMeasurement;
+   BuildingInfoHudPaintable jouter_BuildingInfoHudPaintable_BuildingNumberHud;
    BuildingInfoHudPaintable_BuildingNumberHud jinit_BuildingInfoHudPaintable_BuildingNumberHud_9(JString label, int maximum, BasicHudFactory basicHudFactory, BasicColor basicColor, int baseTextX, int baseY, int row, int prefixLength, bool positionBeforeMeasurement)
    {
       {
-            jinit_SelectionHudPaintable_6(label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor);
+            jinit_NumberStringHud_6(label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor);
             this.baseTextX = baseTextX;
             this.baseY = baseY;
             this.row = row;
@@ -201,13 +202,13 @@ public:
    {
             Font font;
             if (!this.positionBeforeMeasurement) {
-                SelectionHudPaintable::updateMeasurement(graphics);
+                NumberStringHud::updateMeasurement(graphics);
             }
             font = graphics.getFont();
             this.updateMaxWidth = this.baseTextX + this.prefixLength * font.getHeight();
             this.updateMaxHeight = this.baseY + this.row * font.getHeight();
             if (this.positionBeforeMeasurement) {
-                SelectionHudPaintable::updateMeasurement(graphics);
+                NumberStringHud::updateMeasurement(graphics);
             }
    }
 };

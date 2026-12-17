@@ -223,10 +223,10 @@ public:
                 this.doubleClickTimeHelper.delay = this.DOUBLE_CLICK_DELAY;
                 this.doubleClickTimeHelper.setStartTimeTNT();
             }
-            this.hasPressed = false;
+            this.hasPressed = 0;
         } else if (motionGestureInput == touchMotionGestureFactory.PRESSED) {
             this.doubleClickTimeHelper.delay = 0;
-            this.hasPressed = true;
+            this.hasPressed = 1;
         }
    }
    virtual JString toString()

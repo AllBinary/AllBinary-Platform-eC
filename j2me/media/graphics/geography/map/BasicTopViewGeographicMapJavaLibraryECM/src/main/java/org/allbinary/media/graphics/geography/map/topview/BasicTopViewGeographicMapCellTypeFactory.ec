@@ -71,7 +71,7 @@ public:
         this.maxTileId = maxTileId;
         basicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings_getInstance();
         geographicMapCellTypeFactory = GeographicMapCellTypeFactory_getInstance();
-        geographicMapCellTypeArray = geographicMapCellTypeFactory.getGeographicMapCellTypeArray();
+        geographicMapCellTypeArray = (void *)(geographicMapCellTypeFactory.getGeographicMapCellTypeArray());
         type = 0;
         if (geographicMapCellTypeArray[type] == null) {
             jtemp1 = CommonStrings_getInstance();
@@ -86,7 +86,7 @@ public:
         STAIRS_DOWN_CELL_TYPE = BLOCK_CELL_TYPE;
         OTHER_CELL_TYPE = BLOCK_CELL_TYPE;
         jtemp2 = HashtableUtil_getInstance();
-        keyArray = jtemp2.getKeysAsArray(tileTypeToTileIdsMap);
+        keyArray = (void *)(jtemp2.getKeysAsArray(tileTypeToTileIdsMap));
         size = JR_len(keyArray);
         idsWithTypeList = null;
         key = null;

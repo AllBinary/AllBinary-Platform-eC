@@ -26,9 +26,9 @@ import "CommonStrings"
 import "ImageUtil"
 import "GameFeatureFactory"
 import "Features"
-import "Image"
+import "EclipseImage"
 import "GC"
-import "ImageData"
+import "EclipseImageData"
 import "SWT"
 
 public class ImageSwtRotationUtil : JObject
@@ -58,7 +58,7 @@ public:
       }
       return this;
    }
-   virtual Image getRotatedImage(Image bufferedImage, int totalAngle)
+   virtual EclipseImage getRotatedImage(EclipseImage bufferedImage, int totalAngle)
    {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
@@ -66,7 +66,7 @@ public:
         }
         return bufferedImage;
    }
-   Image getRotatedImage2(Image bufferedImage, Image newBufferedImage, GC gc, float angle)
+   EclipseImage getRotatedImage2(EclipseImage bufferedImage, EclipseImage newBufferedImage, GC gc, float angle)
    {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
@@ -74,20 +74,20 @@ public:
         }
         return bufferedImage;
    }
-   virtual Image rotateImage(Image originalSwtImage, Image newSwtImage, GC gc, int totalAngle)
+   virtual EclipseImage rotateImage(EclipseImage originalSwtImage, EclipseImage newSwtImage, GC gc, int totalAngle)
    {
         return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle);
    }
-   virtual Image getRotatedImageSWT(Image bufferedImage, Image newSwtImage, GC gc, int totalAngle)
+   virtual EclipseImage getRotatedImageSWT(EclipseImage bufferedImage, EclipseImage newSwtImage, GC gc, int totalAngle)
    {
         return this.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle);
    }
-   virtual Image * getRotatedImages(Image bufferedImage, int numberOfFrames, int totalAngle)
+   virtual EclipseImage * getRotatedImages(EclipseImage bufferedImage, int numberOfFrames, int totalAngle)
    {
-        Image * bufferedImageArray;
+        EclipseImage * bufferedImageArray;
         int angle;
         int size;
-        bufferedImageArray = ((Image *) JR_newArray(sizeof(Image), numberOfFrames));
+        bufferedImageArray = ((EclipseImage *) JR_newArray(sizeof(EclipseImage), numberOfFrames));
         angle = 0;
         size = JR_len(bufferedImageArray);
         { int index; for (index = 0; index < size; index++) {
@@ -96,20 +96,20 @@ public:
         } }
         return bufferedImageArray;
    }
-   virtual Image createSpriteImage(Image * bufferedImageArray)
+   virtual EclipseImage createSpriteImage(EclipseImage * bufferedImageArray)
    {
-      Rectangle jtemp1;
-      Rectangle jtemp2;
+      EclipseRectangle jtemp1;
+      EclipseRectangle jtemp2;
         int columns;
         int rows;
         int size;
-        Image firstBufferedImage;
-        ImageData imageData;
-        Image bufferedImage;
+        EclipseImage firstBufferedImage;
+        EclipseImageData imageData;
+        EclipseImage bufferedImage;
         GC gc;
         int columnIndex;
         int rowIndex;
-        Image nextBufferedImage;
+        EclipseImage nextBufferedImage;
         columns = 9;
         rows = 0;
         size = JR_len(bufferedImageArray);
@@ -138,7 +138,7 @@ public:
             imageData = nextBufferedImage.getImageData();
             jtemp1 = bufferedImage.getBounds();
             jtemp2 = bufferedImage.getBounds();
-            gc.drawImage(bufferedImage, 0, 0, jtemp1.width, jtemp2.height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height);
+            gc.drawImage_9(bufferedImage, 0, 0, jtemp1.width, jtemp2.height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height);
             columnIndex++;
         } }
         gc.dispose();

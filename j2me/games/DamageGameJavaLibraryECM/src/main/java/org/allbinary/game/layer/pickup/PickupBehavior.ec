@@ -155,7 +155,7 @@ public:
         CountedLayerInterfaceFactoryPart nextCountedLayerInterfaceFactory;
         CountedPickedUpLayerInterfaceFactory countedPickedUpLayerInterfaceFactory;
         collidableDestroyableDamageableLayer = ((CollidableDestroyableDamageableLayer)(this.ownerLayerInterface));
-        partInterfaceArray = collidableDestroyableDamageableLayer.getPartInterfaceArray();
+        partInterfaceArray = (void *)(collidableDestroyableDamageableLayer.getPartInterfaceArray());
         size = JR_len(partInterfaceArray);
         nextCountedLayerInterfaceFactory = null;
         countedPickedUpLayerInterfaceFactory = null;
@@ -182,7 +182,7 @@ public:
         CountedLayerInterfaceFactoryPart nextCountedLayerInterfaceFactory;
         currentSlot = 0;
         collidableDestroyableDamageableLayer = ((CollidableDestroyableDamageableLayer)(this.ownerLayerInterface));
-        partInterfaceArray = collidableDestroyableDamageableLayer.getPartInterfaceArray();
+        partInterfaceArray = (void *)(collidableDestroyableDamageableLayer.getPartInterfaceArray());
         size = JR_len(partInterfaceArray);
         nextCountedLayerInterfaceFactory = null;
         { int index; for (index = this.countedIndex; index < size; index++) {

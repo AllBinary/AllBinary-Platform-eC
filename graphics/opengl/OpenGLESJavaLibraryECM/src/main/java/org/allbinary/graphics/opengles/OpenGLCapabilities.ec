@@ -182,14 +182,14 @@ public:
             this.glVendor = ((JString)((void * (*)(void *, int))JR_method(gl, "glGetString"))(gl, (GL10_jclinit(), GL10_GL_VENDOR)));
             this.glExtensions = ((JString)((void * (*)(void *, int))JR_method(gl, "glGetString"))(gl, (GL10_jclinit(), GL10_GL_EXTENSIONS)));
             if (this.glExtensions.indexOf_1(this.GL_EXT_GPU_SHADER_100) >= 0) {
-                this.glExtensionGPUShader100 = true;
+                this.glExtensionGPUShader100 = 1;
             } else {
-                this.glExtensionGPUShader100 = false;
+                this.glExtensionGPUShader100 = 0;
             }
             if (this.glExtensions.indexOf_1(this.GL_EXT_GPU_SHADER4) >= 0) {
-                this.glExtensionGPUShader4 = true;
+                this.glExtensionGPUShader4 = 1;
             } else {
-                this.glExtensionGPUShader4 = false;
+                this.glExtensionGPUShader4 = 0;
             }
             if (this.glRenderer == null) {
                 this.glRenderer = this.stringUtil.EMPTY_STRING;
@@ -197,12 +197,12 @@ public:
             jtemp3 = this.glRenderer.toLowerCase();
             if (jtemp3.indexOf_1(JR_lit("pixelflinger")) >= 0) {
                 this.acceleratedString = JR_concat(JR_ofString(JR_lit("Probably Not for ")), JR_ofString(this.glRenderer));
-                this.possiblyAccelerated = false;
+                this.possiblyAccelerated = 0;
             } else {
                 this.acceleratedString = JR_concat(JR_ofString(JR_lit("Probably for ")), JR_ofString(this.glRenderer));
-                this.possiblyAccelerated = true;
+                this.possiblyAccelerated = 1;
             }
-            this.glExtensionDrawTexture = false;
+            this.glExtensionDrawTexture = 0;
             if (this.glVersionString == null) {
                 this.glVersionString = this.stringUtil.EMPTY_STRING;
                 this.glVersion = this.VERSION_UNK;
@@ -259,7 +259,7 @@ public:
             maxTextureSizeArray = ((int *) JR_newArray(sizeof(int), 1));
             ((void (*)(void *, int, void *, int))JR_method(gl, "glGetIntegerv_3"))(gl, (GL10_jclinit(), GL10_GL_MAX_TEXTURE_SIZE), (void *)(maxTextureSizeArray), 0);
             this.maxTextureSize = maxTextureSizeArray[0];
-            this.initialized = true;
+            this.initialized = 1;
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

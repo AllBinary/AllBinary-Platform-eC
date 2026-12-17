@@ -53,7 +53,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             ABCustomItem * items;
-            items = ((ABCustomItem *)((void * (*)(void *))JR_method(itemArrayFactoryInterface, "getItems"))(itemArrayFactoryInterface));
+            items = (void *)(((ABCustomItem *)((void * (*)(void *))JR_method(itemArrayFactoryInterface, "getItems"))(itemArrayFactoryInterface)));
             scrollSelectionForm = RTSScrollSelectionFormFactory_getInstance2(label, (void *)(items));
             JR_pop(&jtry1);
             } else {

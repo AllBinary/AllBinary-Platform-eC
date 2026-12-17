@@ -87,8 +87,8 @@ public:
    {
         this.scaleProperties = scaleProperties;
         if (this.scaleProperties.shouldScale) {
-            this.scaleProperties.scaleWidth = ((int) (this.animationFactoryInitializationVisitor.width * this.scaleProperties.scaleX));
-            this.scaleProperties.scaleHeight = ((int) (this.animationFactoryInitializationVisitor.height * this.scaleProperties.scaleY));
+            this.scaleProperties.scaleWidth = ((int) (((float) this.animationFactoryInitializationVisitor.width) * this.scaleProperties.scaleX));
+            this.scaleProperties.scaleHeight = ((int) (((float) this.animationFactoryInitializationVisitor.height) * this.scaleProperties.scaleY));
         } else {
         }
    }
@@ -108,7 +108,7 @@ public:
         commonSeps = CommonSeps_getInstance();
         commonLabels = CommonLabels_getInstance();
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
-        stringBuffer.append(JObject::toString());
+        stringBuffer.append(JR_objectToString(this));
         stringBuffer.append(commonLabels.HEIGHT_LABEL);
         stringBuffer.appendint(this.image.getHeight());
         stringBuffer.append(commonSeps.SPACE);

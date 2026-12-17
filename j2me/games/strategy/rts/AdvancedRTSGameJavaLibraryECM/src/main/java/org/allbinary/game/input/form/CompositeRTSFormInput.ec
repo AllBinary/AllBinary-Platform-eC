@@ -50,8 +50,8 @@ public:
         this.itemIndex = itemIndex;
         this.isPrimaryWaypointCreator = isPrimaryWaypointCreator;
         this.rtsFormInputArray = ((RTSFormInput *) JR_newArray(sizeof(RTSFormInput), 2));
-        this.rtsFormInputArray[0] = (WaypointRTSFormInput { }).jinit_WaypointRTSFormInput_2(this.groupInterfaceArray, isPrimaryWaypointCreator);
-        this.rtsFormInputArray[1] = (UnitRTSFormInput { }).jinit_UnitRTSFormInput_1(this.groupInterfaceArray);
+        this.rtsFormInputArray[0] = (WaypointRTSFormInput { }).jinit_WaypointRTSFormInput_2((void *)(this.groupInterfaceArray), isPrimaryWaypointCreator);
+        this.rtsFormInputArray[1] = (UnitRTSFormInput { }).jinit_UnitRTSFormInput_1((void *)(this.groupInterfaceArray));
       }
       return this;
    }

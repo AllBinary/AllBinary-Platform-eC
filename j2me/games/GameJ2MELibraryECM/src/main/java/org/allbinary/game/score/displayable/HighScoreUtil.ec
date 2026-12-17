@@ -68,7 +68,7 @@ public:
       {
         this.highScoresFactoryInterface = highScoresFactoryInterface;
         this.highScoresHelper = highScoresHelper;
-        this.highScoresArray = ((HighScores *)((void * (*)(void *))JR_method(this.highScoresHelper, "getHighScoresArray"))(this.highScoresHelper));
+        this.highScoresArray = (void *)(((HighScores *)((void * (*)(void *))JR_method(this.highScoresHelper, "getHighScoresArray"))(this.highScoresHelper)));
         this.highScore = highScore;
         this.abeClientInformation = abeClientInformation;
         this.gameInfo = gameInfo;
@@ -78,7 +78,7 @@ public:
    virtual void setHighScoresArray(HighScores * highScoresArray)
    {
         this.highScoresArray = highScoresArray;
-        this.firstTime = false;
+        this.firstTime = 0;
         this.saveHighScore();
    }
    virtual void update(JString name)

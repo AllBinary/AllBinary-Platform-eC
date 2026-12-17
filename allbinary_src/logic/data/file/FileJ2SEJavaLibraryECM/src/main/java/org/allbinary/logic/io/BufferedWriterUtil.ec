@@ -99,7 +99,7 @@ public:
       StringMaker jtemp11;
       StringMaker jtemp12;
         if (abFile.exists()) {
-            this.logUtil.putF(JR_concat(JR_ofString(this.REMOVING_OLD), JR_ofObject(abFile.getPath())), this, this.commonStrings.CREATE);
+            this.logUtil.putF(JR_concat(JR_ofString(this.REMOVING_OLD), JR_ofString(abFile.getPath())), this, this.commonStrings.CREATE);
             abFile.delete_();
         } else {
             JString name;

@@ -78,7 +78,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             if (!this.created) {
-                this.created = true;
+                this.created = 1;
                 jtemp1 = CommonLabels_getInstance();
                 jtemp2 = OpenGLCapabilities_getInstance();
                 PreLogUtil_put(JR_concat(JR_ofString(jtemp1.START_LABEL), JR_ofString(jtemp2.toString())), this, this.renderStrings.ON_SURFACE_CREATED);
@@ -120,15 +120,17 @@ public:
    }
    virtual void onSurfaceChanged(JObject gl, OpenGLESGraphics graphics)
    {
+      OpenGLImageCache jtemp4;
         ProgressCanvas progressCanvas;
         if (!this.surfaceCreatedAndInitialized) {
             graphics.init();
-            this.surfaceCreatedAndInitialized = true;
+            this.surfaceCreatedAndInitialized = 1;
         }
         graphics.update();
         progressCanvas = ProgressCanvasFactory_getInstance();
         progressCanvas.update(graphics);
-        (((OpenGLImageCache)(OpenGLImageCacheFactory_getInstance()))).update(gl);
+        jtemp4 = (((OpenGLImageCache)(OpenGLImageCacheFactory_getInstance())));
+        jtemp4.update(gl);
         this.processRunnables();
         this.set_(gl);
    }
@@ -137,37 +139,37 @@ public:
         Image encapsulateImage;
         encapsulateImage = this.preResourceImageUtil.encapsulate(image);
         if (encapsulateImage != image) {
-            JR_monitorEnter(this.anyType);
+            JR_monitorEnter((JObject)(void *)(this.anyType));
             {
                 this.list.add(encapsulateImage);
             }
-            JR_monitorExit(this.anyType);
+            JR_monitorExit((JObject)(void *)(this.anyType));
             return encapsulateImage;
         }
         return image;
    }
    virtual void clear()
    {
-        JR_monitorEnter(this.anyType);
+        JR_monitorEnter((JObject)(void *)(this.anyType));
         {
             this.list.clear();
         }
-        JR_monitorExit(this.anyType);
+        JR_monitorExit((JObject)(void *)(this.anyType));
    }
    virtual void addRunnable(JObject runnable)
    {
-        JR_monitorEnter(this.lockObject);
+        JR_monitorEnter((JObject)(void *)(this.lockObject));
         {
             if (!this.runnableList.contains(runnable)) {
                 this.runnableList.add(runnable);
                 this.displayInfoSingleton.add(this.canvasStrings.SCALED_IMAGES);
             }
         }
-        JR_monitorExit(this.lockObject);
+        JR_monitorExit((JObject)(void *)(this.lockObject));
    }
    void processRunnables()
    {
-        JR_monitorEnter(this.lockObject);
+        JR_monitorEnter((JObject)(void *)(this.lockObject));
         {
             JObject runnable;
             int size;
@@ -179,7 +181,7 @@ public:
             } }
             this.runnableList.clear();
         }
-        JR_monitorExit(this.lockObject);
+        JR_monitorExit((JObject)(void *)(this.lockObject));
    }
    void set_(JObject gl)
    {

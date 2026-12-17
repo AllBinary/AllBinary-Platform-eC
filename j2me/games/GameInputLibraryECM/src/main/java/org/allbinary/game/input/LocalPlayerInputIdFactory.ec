@@ -138,7 +138,7 @@ public:
         jtemp14 = jtemp15.append(JR_lit("Setting PlayerInPlay with playerInputId: "));
         jtemp13 = jtemp14.appendint(playerInputId);
         this.logUtil.putF(jtemp13.toString(), this, JR_lit("setPlayerInPlay"));
-        this.playersInPlay[playerInputId] = true;
+        this.playersInPlay[playerInputId] = 1;
    }
    virtual void setPlayerOutOfPlay(int playerInputId)
    {
@@ -149,7 +149,7 @@ public:
         jtemp17 = jtemp18.append(JR_lit("Setting PlayerOutOfPlay with playerInputId: "));
         jtemp16 = jtemp17.appendint(playerInputId);
         this.logUtil.putF(jtemp16.toString(), this, JR_lit("setPlayerOutOfPlay"));
-        this.playersInPlay[playerInputId] = false;
+        this.playersInPlay[playerInputId] = 0;
    }
    virtual bool * getPlayersInPlay()
    {

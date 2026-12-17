@@ -67,8 +67,8 @@ public:
         int * * * points;
         vectorRotationAnimationInterface = ((JObject)(animationInterface));
         frame = ((int (*)(void *))JR_method(vectorRotationAnimationInterface, "getFrame"))(vectorRotationAnimationInterface);
-        framePoints = ((int * *)((void * (*)(void *, int))JR_method(vectorRotationAnimationInterface, "getPoints"))(vectorRotationAnimationInterface, frame));
-        points = this.vectorExplosionGenerator.getInstance3((void *)(framePoints), 6, this.vectorExplosionGenerator.ROTATION);
+        framePoints = (void *)(((int * *)((void * (*)(void *, int))JR_method(vectorRotationAnimationInterface, "getPoints"))(vectorRotationAnimationInterface, frame)));
+        points = (void *)(this.vectorExplosionGenerator.getInstance3((void *)(framePoints), 6, this.vectorExplosionGenerator.ROTATION));
         return (VectorRotationAnimation { }).jinit_VectorRotationAnimation_3((void *)(points), this.getBasicColorP(), this.animationBehaviorFactory.getOrCreateInstance());
    }
    void setBasicColorP(BasicColor basicColor)

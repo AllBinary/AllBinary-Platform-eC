@@ -35,7 +35,7 @@ public:
         changed = false;
         jtemp1 = this.getBasicColorP();
         if (this.getBasicColorP() == null || jtemp1.intValue() != basicColor.intValue()) {
-            changed = true;
+            changed = 1;
         }
         IndexedAnimation::setBasicColorP(basicColor);
         if (changed) {
@@ -49,7 +49,7 @@ public:
         changed = false;
         jtemp2 = this.getChangeBasicColor();
         if (this.getChangeBasicColor() == null || jtemp2.intValue() != basicColor.intValue()) {
-            changed = true;
+            changed = 1;
         }
         IndexedAnimation::changeBasicColor(basicColor);
         if (changed) {
@@ -61,7 +61,7 @@ public:
         bool changed;
         changed = false;
         if (this.alphaP != alpha) {
-            changed = true;
+            changed = 1;
         }
         IndexedAnimation::setAlpha(alpha);
         if (changed) {

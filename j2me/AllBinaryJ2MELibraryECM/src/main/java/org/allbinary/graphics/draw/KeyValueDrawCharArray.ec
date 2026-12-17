@@ -47,7 +47,7 @@ public:
       CharArrayFactory jtemp1;
     this.myFontProcessor = (UpdateMyFontProcessor { }).jinit_UpdateMyFontProcessor_1(this);
     jtemp1 = CharArrayFactory_getInstance();
-    this.value = jtemp1.getZeroCharArray();
+    this.value = (void *)(jtemp1.getZeroCharArray());
    }
    KeyValueDrawCharArray jinit_KeyValueDrawCharArray_2(JString label, int x)
    {
@@ -61,10 +61,10 @@ public:
    }
    virtual void updateMeasurement(Graphics graphics)
    {
-      JObject jtemp2;
+      Font jtemp2;
         int labelWidth;
         jtemp2 = graphics.getFont();
-        labelWidth = ((int (*)(void *, void *))JR_method(jtemp2, "stringWidth"))(jtemp2, this.LABEL) - this.LABEL.length();
+        labelWidth = jtemp2.stringWidth(this.LABEL) - this.LABEL.length();
         this.valueX = labelWidth + this.labelX;
         this.myFontProcessor = MyFontProcessor_getInstance();
    }

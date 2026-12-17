@@ -173,7 +173,7 @@ public:
                     jtemp8 = jtemp9.append(LOADING_ID);
                     jtemp7 = jtemp8.appendint(id);
                     this.logUtil.putF(jtemp7.toString(), this, this.commonStrings.LOAD);
-                    recordAsBytes = this.tsUtil.getRecord(recordStore, id);
+                    recordAsBytes = (void *)(this.tsUtil.getRecord(recordStore, id));
                     byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordAsBytes));
                     inputStream = (DataInputStream { }).jinit_DataInputStream_1(byteArrayInputStream);
                     while (inputStream.available() > 0) {
@@ -243,7 +243,7 @@ public:
             byteArrayOutputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
             outputStream = (DataOutputStream { }).jinit_DataOutputStream_1(byteArrayOutputStream);
             outputStream.writeUTF(name);
-            savedGameBytes = byteArrayOutputStream.toByteArray();
+            savedGameBytes = (void *)(byteArrayOutputStream.toByteArray());
             recordStore.addRecord((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
             this.name = name;
             JR_pop(&jtry4);

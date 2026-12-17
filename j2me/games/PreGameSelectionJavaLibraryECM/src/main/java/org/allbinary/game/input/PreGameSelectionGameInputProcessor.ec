@@ -65,7 +65,7 @@ public:
    {
     this.logUtil = LogUtil_getInstance();
     this.inputTimeHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1(650);
-    this.abRunnable = (PreGameSelectionGameInputProcessor_PreGameSelectionRunnable { }).jinit_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable_1(this);
+    this.abRunnable = (PreGameSelectionGameInputProcessor_PreGameSelectionRunnable { jouter_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable = this }).jinit_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable_1(this);
    }
    PreGameSelectionGameInputProcessor jinit_PreGameSelectionGameInputProcessor_4(AllBinaryGameCanvas gameCanvas, PreGameSelectorPaintable preGameSelectorPaintable, GameState nextGameState, int lockedIndex)
    {
@@ -163,6 +163,7 @@ public class PreGameSelectionGameInputProcessor_PreGameSelectionRunnable : ABRun
 {
 public:
    PreGameSelectionGameInputProcessor inputProcessor;
+   PreGameSelectionGameInputProcessor jouter_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable;
    PreGameSelectionGameInputProcessor_PreGameSelectionRunnable jinit_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable_1(PreGameSelectionGameInputProcessor inputProcessor)
    {
       jinit_ABRunnable_0();

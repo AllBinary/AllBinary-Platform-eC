@@ -335,7 +335,7 @@ public:
                 if (jrethrow2 != null) JR_throw(jrethrow2);
             }
             commandList.add(gameCommandsFactory.DISPLAY_ABOUT);
-            commandArray = commandList.toArray();
+            commandArray = (void *)(commandList.toArray());
             return commandArray;
         }
    }
@@ -344,7 +344,7 @@ public:
         JObject * commandArray;
         int size;
         this.removeAllCommands();
-        commandArray = this.getCustomCommands();
+        commandArray = (void *)(this.getCustomCommands());
         size = JR_len(commandArray);
         { int index; for (index = 0; index < size; index++) {
             this.addCommand(((Command)(commandArray[index])));

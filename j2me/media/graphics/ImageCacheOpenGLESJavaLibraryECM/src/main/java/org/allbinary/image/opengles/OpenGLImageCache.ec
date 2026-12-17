@@ -70,7 +70,7 @@ public:
    virtual void update(JObject gl)
    {
         this.gl = gl;
-        JR_monitorEnter(this.lock);
+        JR_monitorEnter((JObject)(void *)(this.lock));
         {
             { int index; for (index = this.list.size() - 1; index >= 0; index--) {
                 OpenGLESImage openGLESImage;
@@ -80,7 +80,7 @@ public:
                 }
             } }
         }
-        JR_monitorExit(this.lock);
+        JR_monitorExit((JObject)(void *)(this.lock));
    }
    virtual Image createImage(JString caller, int width, int height)
    {
@@ -98,13 +98,13 @@ public:
         height = textureSize;
         image2 = this.imageCache.get_(caller, width, height);
         image = this.preResourceImageUtil.encapsulate(image2);
-        JR_monitorEnter(this.lock);
+        JR_monitorEnter((JObject)(void *)(this.lock));
         {
             if (image != (NullImage_jclinit(), NullImage_NULL_IMAGE)) {
                 this.list.add(image);
             }
         }
-        JR_monitorExit(this.lock);
+        JR_monitorExit((JObject)(void *)(this.lock));
         return image;
    }
    virtual Image createImageFromInputStream(JObject key, InputStream inputStream)
@@ -113,13 +113,13 @@ public:
         Image image;
         cachedImage = this.imageCache.getWithKey(key);
         image = this.preResourceImageUtil.encapsulate(cachedImage);
-        JR_monitorEnter(this.lock);
+        JR_monitorEnter((JObject)(void *)(this.lock));
         {
             if (image != (NullImage_jclinit(), NullImage_NULL_IMAGE)) {
                 this.list.add(image);
             }
         }
-        JR_monitorExit(this.lock);
+        JR_monitorExit((JObject)(void *)(this.lock));
         return image;
    }
    virtual JObject getGlP()
@@ -133,14 +133,14 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            JR_monitorEnter(this.lock);
+            JR_monitorEnter((JObject)(void *)(this.lock));
             {
                 if (this.list.contains(image)) {
                     JR_throw((RuntimeException { }).jinit_RuntimeException_0());
                 }
                 this.list.add(image);
             }
-            JR_monitorExit(this.lock);
+            JR_monitorExit((JObject)(void *)(this.lock));
             this.renderer.add(image);
             JR_pop(&jtry1);
             } else {

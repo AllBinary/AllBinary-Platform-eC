@@ -246,7 +246,7 @@ public:
         }
         if (this.repeatedToLong.isTimeTNT()) {
             JString message;
-            message = JR_concat(JR_ofString(JR_lit("Repeating too long: ")), JR_ofObject(this.getMovementLogicAsString()));
+            message = JR_concat(JR_ofString(JR_lit("Repeating too long: ")), JR_ofString(this.getMovementLogicAsString()));
             ForcedLogUtil_log(message, this.associatedAdvancedRTSGameLayer);
         }
         return false;

@@ -29,11 +29,11 @@ public:
    }
    virtual void notifyObject(JObject anyType)
    {
-        JR_notify(anyType);
+        JR_notify((JObject)(void *)(anyType));
    }
    virtual void waitObject(JObject anyType)
    {
-        JR_wait(anyType);
+        JR_wait((JObject)(void *)(anyType));
    }
    virtual void waitObjectFor(JObject anyType, int64 delay)
    {

@@ -98,7 +98,7 @@ public:
             this.velocity = 0;
         }
         if (lastVelocity != this.velocity) {
-            this.string = this.primitiveLongUtil.getCharArray(this.velocity * 18);
+            this.string = (void *)(this.primitiveLongUtil.getCharArray(this.velocity * 18));
             jtemp3 = OpenGLFeatureUtil_getInstance();
             if (jtemp3.isAnyThreed()) {
                 this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits() + 1;

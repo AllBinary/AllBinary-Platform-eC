@@ -140,7 +140,7 @@ public:
                 if (dx >= this.rectangle.getMaxX()) {
                     if (this.logged) {
                     } else {
-                        this.logged = true;
+                        this.logged = 1;
                         jtemp4 = (StringMaker { }).jinit_StringMaker_0();
                         jtemp3 = jtemp4.append(JR_lit("painting beyond maxx: "));
                         jtemp2 = jtemp3.appendint(this.rectangle.getMaxX());

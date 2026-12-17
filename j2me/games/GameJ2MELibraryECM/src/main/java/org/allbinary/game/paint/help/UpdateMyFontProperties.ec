@@ -44,7 +44,7 @@ public:
       StringUtil jtemp5;
       NullUtil jtemp6;
     jtemp1 = StringUtil_getInstance();
-    this.actionStringArray = jtemp1.getArrayInstance();
+    this.actionStringArray = (void *)(jtemp1.getArrayInstance());
     jtemp2 = NullUtil_getInstance();
     this.keymappingBeginWidthArray = jtemp2.NULL_INT_ARRAY;
     jtemp3 = NullUtil_getInstance();

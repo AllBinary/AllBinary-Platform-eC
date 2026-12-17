@@ -84,7 +84,7 @@ public:
         this.clear();
         size = list.size();
         jtemp4 = this.getPrimitiveLongUtil();
-        this.totalCharArray = jtemp4.getCharArray(size);
+        this.totalCharArray = (void *)(jtemp4.getCharArray(size));
         { int index; for (index = list.size() - 1; index >= 0; index--) {
             RTSLayer rtsLayer;
             rtsLayer = ((RTSLayer)(list.get_(index)));

@@ -98,7 +98,7 @@ public:
         commonStrings = CommonStrings_getInstance();
         portion = 120;
         index = 0;
-        onDemandArray = ((int *)((void * (*)(void *))JR_method(layerPlacementInterfaceBasicArrayListFactoryInterface, "getOnDemandResources"))(layerPlacementInterfaceBasicArrayListFactoryInterface));
+        onDemandArray = (void *)(((int *)((void * (*)(void *))JR_method(layerPlacementInterfaceBasicArrayListFactoryInterface, "getOnDemandResources"))(layerPlacementInterfaceBasicArrayListFactoryInterface)));
         jtemp6 = (StringMaker { }).jinit_StringMaker_0();
         jtemp5 = jtemp6.append(commonStrings.START);
         jtemp4 = jtemp5.appendint(JR_len(onDemandArray));

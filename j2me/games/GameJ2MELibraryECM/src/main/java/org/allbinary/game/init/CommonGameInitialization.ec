@@ -54,6 +54,7 @@ public:
    {
       SmallIntegerSingletonFactory jtemp1;
       PointFactory jtemp2;
+      ResourceInitialization jtemp3;
         ResourceLoadingLevelFactory resourceLoadingLevelFactory;
         BaseGameInitialization::init(abeClientInformation, commandListener, level);
         resourceLoadingLevelFactory = ResourceLoadingLevelFactory_getInstance();
@@ -70,8 +71,8 @@ public:
             AngleFactory_getInstance();
             progressCanvas.addNormalPortion(50, JR_lit("Angles"));
             this.initGame();
-            
-            this.resourceInitializationArray[this.GAME_RESOURCES].init();
+            jtemp3 = this.resourceInitializationArray[this.GAME_RESOURCES];
+            jtemp3.init();
         }
         BaseGameInitialization::resourceInitialization(level);
    }

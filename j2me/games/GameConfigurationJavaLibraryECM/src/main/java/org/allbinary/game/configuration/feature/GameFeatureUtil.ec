@@ -213,7 +213,7 @@ public:
         jtemp7 = GameFeatureChoiceGroups_getExclusiveInstance();
         hashtable = jtemp7.get_();
         jtemp8 = HashtableUtil_getInstance();
-        objectArray = jtemp8.getKeysAsArray(hashtable);
+        objectArray = (void *)(jtemp8.getKeysAsArray(hashtable));
         basicArrayList = null;
         anyType = null;
         size = JR_len(objectArray);

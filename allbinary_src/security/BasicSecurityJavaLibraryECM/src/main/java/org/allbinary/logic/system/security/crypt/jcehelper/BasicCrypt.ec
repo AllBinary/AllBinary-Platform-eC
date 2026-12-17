@@ -59,7 +59,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             jtemp2 = TsUtil_getInstance();
-            key = jtemp2.getByteArray(keyAsString);
+            key = (void *)(jtemp2.getByteArray(keyAsString));
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -129,7 +129,7 @@ public:
         value = 0;
         { int index; for (index = 0; index < JR_len(this.key); index++) {
             value = this.key[index];
-            array = this.byteUtil.xor((void *)(array), value);
+            array = (void *)(this.byteUtil.xor((void *)(array), value));
         } }
         return array;
    }

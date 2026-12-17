@@ -68,7 +68,7 @@ public:
             totalVisited = jtemp2.getTotalVisited();
             currentTotalVisited = this.totalVisitedArray[index];
             if (currentTotalVisited < totalVisited) {
-                isProgressing = true;
+                isProgressing = 1;
                 this.totalVisitedArray[index] = totalVisited;
             }
         } }

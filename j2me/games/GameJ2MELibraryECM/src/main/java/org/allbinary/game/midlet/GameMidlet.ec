@@ -449,7 +449,7 @@ public:
                         if (command == gameCommandsFactory.START_COMMAND && this.isDemoLoading()) {
                             this.logUtil.putF(JR_lit("Trying to Start Game Before Loading Complete"), this, this.midletStrings.COMMAND_ACTION);
                         } else {
-                            this.startedBefore = true;
+                            this.startedBefore = 1;
                             this.createGame();
                             this.gameMidletStateFactory.setCurrentGameState(this.gameStateFactory.PLAYING_GAME_STATE);
                         }
@@ -659,7 +659,7 @@ public:
                 if (JR_isA(displayable, class(HighScoreTextBox))) {
                     HighScoreTextBox highScoreTextBox;
                     highScoreTextBox = ((HighScoreTextBox)(displayable));
-                    highScoreTextBox.submitted = true;
+                    highScoreTextBox.submitted = 1;
                 }
                 ((void (*)(void *, bool))JR_method(allbinaryGameCanvasRunnableInterface, "setHighScoreSubmitted"))(allbinaryGameCanvasRunnableInterface, true);
                 this.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable);

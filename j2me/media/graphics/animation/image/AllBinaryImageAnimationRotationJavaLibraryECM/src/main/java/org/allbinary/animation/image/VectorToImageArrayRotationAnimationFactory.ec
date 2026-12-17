@@ -68,7 +68,7 @@ public:
         jtemp2 = GameConfigurationCentral_getInstance();
         this.angleIncrement = ((int) angleFactory.TOTAL_ANGLE) / jtemp2.getGameControlFidelity();
         jtemp3 = ImageToRotationImageArrayUtil_getInstance();
-        this.imageArray = jtemp3.generate(this.getImage(), this.getAngleIncrement(), ((int) angleFactory.TOTAL_ANGLE));
+        this.imageArray = (void *)(jtemp3.generate(this.getImage(), this.getAngleIncrement(), ((int) angleFactory.TOTAL_ANGLE)));
    }
    virtual Animation getInstance1(int instanceId)
    {

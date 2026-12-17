@@ -68,7 +68,7 @@ public:
    {
       VectorRotationGenerator jtemp2;
         jtemp2 = VectorRotationGenerator_getInstance();
-        this.framePoints = jtemp2.getInstance1(this.vectorInfo);
+        this.framePoints = (void *)(jtemp2.getInstance1(this.vectorInfo));
    }
    virtual Animation getInstanceAnimation(Animation animationInterface)
    {
@@ -80,7 +80,7 @@ public:
             rotationAnimationInterface = ((IndexedAnimation)(animationInterface));
             frame = rotationAnimationInterface.getFrame();
         }
-        points = this.vectorExplosionGenerator.getInstance3(this.framePoints[frame], 6, this.vectorExplosionGenerator.ROTATION);
+        points = (void *)(this.vectorExplosionGenerator.getInstance3((void *)(this.framePoints[frame]), 6, this.vectorExplosionGenerator.ROTATION));
         return ((VectorAnimation)((void * (*)(void *, void *, void *))JR_method(this.vectorAnimationFactoryInterface, "getInstance2"))(this.vectorAnimationFactoryInterface, (void *)(points), this.basicColor));
    }
 };

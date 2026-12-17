@@ -55,7 +55,7 @@ public:
         int size2;
         layerIndex = 0;
         tileLayer = (((TileLayer)(lastMap.getLayer(layerIndex))));
-        mapArray = tileLayer.getMapArray();
+        mapArray = (void *)(tileLayer.getMapArray());
         size = JR_len(mapData);
         size2 = JR_len(mapData[0]);
         { int index; for (index = 0; index < size; index++) {

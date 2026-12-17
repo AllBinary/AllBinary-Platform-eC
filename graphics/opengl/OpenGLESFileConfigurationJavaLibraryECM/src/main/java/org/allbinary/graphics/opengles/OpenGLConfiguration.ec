@@ -279,12 +279,12 @@ public:
             if (features.isFeature(gameFeature)) {
                 if (!this.isOpenGL()) {
                     this.setOpenGL(true);
-                    modified = true;
+                    modified = 1;
                 }
             } else {
                 if (this.isOpenGL()) {
                     this.setOpenGL(false);
-                    modified = true;
+                    modified = 1;
                 }
             }
         }
@@ -292,7 +292,7 @@ public:
             if (features.isFeature(gameFeature)) {
                 if (gameFeature != this.getType()) {
                     this.setType(((OpenGLFeature)(gameFeature)));
-                    modified = true;
+                    modified = 1;
                 }
             }
         }
@@ -309,7 +309,7 @@ public:
                             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888);
                         }
                     }
-                    modified = true;
+                    modified = 1;
                 }
             }
         }
@@ -317,7 +317,7 @@ public:
             if (features.isFeature(gameFeature)) {
                 if (this.getColor() != gameFeature) {
                     this.setColor(((OpenGLFeature)(gameFeature)));
-                    modified = true;
+                    modified = 1;
                 }
             }
         }
@@ -325,7 +325,7 @@ public:
             if (features.isFeature(gameFeature)) {
                 this.setVersionSelector(((OpenGLFeature)(gameFeature)));
             }
-            modified = true;
+            modified = 1;
         }
         if (modified) {
             this.write();

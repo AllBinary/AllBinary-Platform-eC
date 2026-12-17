@@ -85,7 +85,7 @@ public:
                 this.nextDirection();
                 if (!this.isFollowLimitedByTerrain) {
                     this.logUtil.putF(JR_lit("Following Limited"), this, JR_lit("onTerrainEvent"));
-                    this.isFollowLimitedByTerrain = true;
+                    this.isFollowLimitedByTerrain = 1;
                 }
             }
         } }

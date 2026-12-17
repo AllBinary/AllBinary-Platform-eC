@@ -67,7 +67,38 @@ public:
       StringMaker jtemp13;
       StringMaker jtemp14;
       BasicGeographicMapCellPositionFactory jtemp15;
-        public class BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor : JObject
+        // local class BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor is at file scope
+        jtemp15 = geographicMapInterface.getGeographicMapCellPositionFactory();
+        jtemp15.visit((BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor { }).jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, (void *)(mapArray)));
+   }
+   void addStartPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition startGeographicMapCellPosition)
+   {
+      NullUtil jtemp16;
+        jtemp16 = NullUtil_getInstance();
+        pathFindingInfo.addStartPathFindingNode((PathFindingNode { }).jinit_PathFindingNode_2(jtemp16.NULL_OBJECT, startGeographicMapCellPosition));
+   }
+   void addEndPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition endGeographicMapCellPosition)
+   {
+      NullUtil jtemp17;
+        jtemp17 = NullUtil_getInstance();
+        pathFindingInfo.addEndPathFindingNode((PathFindingNode { }).jinit_PathFindingNode_2(jtemp17.NULL_OBJECT, endGeographicMapCellPosition));
+   }
+   virtual PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, int * * graphArray)
+   {
+        JR_throw((RuntimeException { }).jinit_RuntimeException_0());
+   }
+};
+
+
+void BasePathFindingInfoFactory_jclinit()
+{
+   static bool jdone = false;
+   if (jdone) return;
+   jdone = true;
+}
+
+
+public class BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor : JObject
 {
 public:
    int startLineId;
@@ -176,35 +207,6 @@ public:
 
 
 void BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_jclinit()
-{
-   static bool jdone = false;
-   if (jdone) return;
-   jdone = true;
-}
-
-        jtemp15 = geographicMapInterface.getGeographicMapCellPositionFactory();
-        jtemp15.visit((BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor { }).jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, (void *)(mapArray)));
-   }
-   void addStartPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition startGeographicMapCellPosition)
-   {
-      NullUtil jtemp16;
-        jtemp16 = NullUtil_getInstance();
-        pathFindingInfo.addStartPathFindingNode((PathFindingNode { }).jinit_PathFindingNode_2(jtemp16.NULL_OBJECT, startGeographicMapCellPosition));
-   }
-   void addEndPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition endGeographicMapCellPosition)
-   {
-      NullUtil jtemp17;
-        jtemp17 = NullUtil_getInstance();
-        pathFindingInfo.addEndPathFindingNode((PathFindingNode { }).jinit_PathFindingNode_2(jtemp17.NULL_OBJECT, endGeographicMapCellPosition));
-   }
-   virtual PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, int * * graphArray)
-   {
-        JR_throw((RuntimeException { }).jinit_RuntimeException_0());
-   }
-};
-
-
-void BasePathFindingInfoFactory_jclinit()
 {
    static bool jdone = false;
    if (jdone) return;

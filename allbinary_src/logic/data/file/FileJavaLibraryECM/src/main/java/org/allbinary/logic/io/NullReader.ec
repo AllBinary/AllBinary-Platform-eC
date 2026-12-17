@@ -33,7 +33,7 @@ public:
       jinit_Reader_0();
       return this;
    }
-   virtual int read_0()
+   virtual int read()
    {
         return -1;
    }
@@ -45,7 +45,7 @@ public:
    {
         return false;
    }
-   virtual int64 skip(int64 n)
+   virtual int64 skip_1(int64 n)
    {
         return 0LL;
    }

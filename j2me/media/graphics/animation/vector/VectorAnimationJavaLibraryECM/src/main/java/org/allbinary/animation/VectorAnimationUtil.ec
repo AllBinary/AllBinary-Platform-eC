@@ -46,7 +46,7 @@ public:
         framePoints = null;
         { int index; for (index = 0; index < size; index++) {
             nextBasicArrayList = ((BasicArrayList)(vector.objectArray[index]));
-            framePoints = this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList);
+            framePoints = (void *)(this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList));
             { int pointIndex; for (pointIndex = 0; pointIndex < JR_len(framePoints); pointIndex++) {
                 points[index][pointIndex][0] = framePoints[pointIndex][0];
                 points[index][pointIndex][1] = framePoints[pointIndex][1];
@@ -66,7 +66,7 @@ public:
         framePoints = null;
         { int index; for (index = 0; index < size; index++) {
             nextBasicArrayList = ((BasicArrayList)(vector.objectArray[index]));
-            framePoints = this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList);
+            framePoints = (void *)(this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList));
             points[index] = ((int * *) JR_newArray2(sizeof(int), 2, JR_len(framePoints), 2));
             { int pointIndex; for (pointIndex = 0; pointIndex < JR_len(framePoints); pointIndex++) {
                 points[index][pointIndex][0] = framePoints[pointIndex][0];

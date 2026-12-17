@@ -58,9 +58,9 @@ public:
     this.list = this.basicArrayListUtil.getImmutableInstance();
     jtemp1 = NullUtil_getInstance();
     this.pathFindingInfo = jtemp1.NULL_OBJECT;
-    this.FIRST_RUNNABLE = (MultipassWaypointPathRunnable_FirstRunnable { }).jinit_MultipassWaypointPathRunnable_FirstRunnable_1(this);
-    this.SECOND_RUNNABLE = (MultipassWaypointPathRunnable_SecondRunnable { }).jinit_MultipassWaypointPathRunnable_SecondRunnable_1(this);
-    this.END_RUNNABLE = (MultipassWaypointPathRunnable_EndRunnable { }).jinit_MultipassWaypointPathRunnable_EndRunnable_1(this);
+    this.FIRST_RUNNABLE = (MultipassWaypointPathRunnable_FirstRunnable { jouter_MultipassWaypointPathRunnable_FirstRunnable = this }).jinit_MultipassWaypointPathRunnable_FirstRunnable_1(this);
+    this.SECOND_RUNNABLE = (MultipassWaypointPathRunnable_SecondRunnable { jouter_MultipassWaypointPathRunnable_SecondRunnable = this }).jinit_MultipassWaypointPathRunnable_SecondRunnable_1(this);
+    this.END_RUNNABLE = (MultipassWaypointPathRunnable_EndRunnable { jouter_MultipassWaypointPathRunnable_EndRunnable = this }).jinit_MultipassWaypointPathRunnable_EndRunnable_1(this);
     this.ALREADY_ENDED_RUNNABLE = null /* Java anonymous class of ARunnable: not converted */;
     this.currentPassRunnable = this.FIRST_RUNNABLE;
    }
@@ -77,7 +77,7 @@ public:
         this.runningP = isRunning;
         if (this.runningP) {
             this.reset();
-            this.done = false;
+            this.done = 0;
         }
    }
    virtual void run()
@@ -118,7 +118,7 @@ public:
    {
         this.reset2();
         this.currentPassRunnable = this.ALREADY_ENDED_RUNNABLE;
-        this.done = true;
+        this.done = 1;
    }
    virtual bool isDone()
    {
@@ -128,7 +128,7 @@ public:
    {
         this.reset2();
         this.currentPassRunnable = this.FIRST_RUNNABLE;
-        this.done = false;
+        this.done = 0;
    }
    void processFirstRunnable()
    {
@@ -257,6 +257,7 @@ public class MultipassWaypointPathRunnable_FirstRunnable : ARunnable
 {
 public:
    MultipassWaypointPathRunnable multipassWaypointPathRunnable;
+   MultipassWaypointPathRunnable jouter_MultipassWaypointPathRunnable_FirstRunnable;
    MultipassWaypointPathRunnable_FirstRunnable jinit_MultipassWaypointPathRunnable_FirstRunnable_1(MultipassWaypointPathRunnable multipassWaypointPathRunnable)
    {
       jinit_ARunnable_0();
@@ -284,6 +285,7 @@ public class MultipassWaypointPathRunnable_SecondRunnable : ARunnable
 {
 public:
    MultipassWaypointPathRunnable multipassWaypointPathRunnable;
+   MultipassWaypointPathRunnable jouter_MultipassWaypointPathRunnable_SecondRunnable;
    MultipassWaypointPathRunnable_SecondRunnable jinit_MultipassWaypointPathRunnable_SecondRunnable_1(MultipassWaypointPathRunnable multipassWaypointPathRunnable)
    {
       jinit_ARunnable_0();
@@ -310,6 +312,7 @@ public class MultipassWaypointPathRunnable_EndRunnable : ARunnable
 {
 public:
    MultipassWaypointPathRunnable multipassWaypointPathRunnable;
+   MultipassWaypointPathRunnable jouter_MultipassWaypointPathRunnable_EndRunnable;
    MultipassWaypointPathRunnable_EndRunnable jinit_MultipassWaypointPathRunnable_EndRunnable_1(MultipassWaypointPathRunnable multipassWaypointPathRunnable)
    {
       jinit_ARunnable_0();

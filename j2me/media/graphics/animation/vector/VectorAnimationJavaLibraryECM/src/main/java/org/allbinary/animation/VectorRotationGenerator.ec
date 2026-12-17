@@ -88,7 +88,7 @@ public:
                 pointsBasicArrayList.add(this.getListAtAngle(width, height, pointBasicArrayList, this.angleFactory.getAt(index)));
                 index += angleIncrement;
             }
-            newPoints = this.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, pointBasicArrayList.size());
+            newPoints = (void *)(this.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, pointBasicArrayList.size()));
             { int * * * jreturnValue = newPoints; JR_pop(&jtry1); return jreturnValue; }
             JR_pop(&jtry1);
             } else {

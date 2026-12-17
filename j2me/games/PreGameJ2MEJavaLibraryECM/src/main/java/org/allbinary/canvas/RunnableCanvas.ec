@@ -142,11 +142,11 @@ public:
         this.running = running;
         if (!this.running) {
             this.thread = (NullThread_jclinit(), NullThread_NULL_THREAD);
-            JR_monitorEnter(this);
+            JR_monitorEnter((JObject)(void *)(this));
             {
                 this.threadObjectUtil.notifyObject(this);
             }
-            JR_monitorExit(this);
+            JR_monitorExit((JObject)(void *)(this));
         }
         jtemp8 = (StringMaker { }).jinit_StringMaker_0();
         jtemp7 = jtemp8.append(this.IS_RUNNING);
@@ -224,12 +224,12 @@ public:
    }
    void stopWaiting()
    {
-        this.notified = true;
-        JR_monitorEnter(this);
+        this.notified = 1;
+        JR_monitorEnter((JObject)(void *)(this));
         {
             this.threadObjectUtil.notifyObject(this);
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
         this.repaint();
    }
    virtual void waitOnNotify(int64 wait)

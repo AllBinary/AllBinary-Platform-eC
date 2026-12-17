@@ -64,7 +64,7 @@ public:
    virtual void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collisionLayer)
    {
         CollidableDestroyableDamageableBehavior::collide(ownerLayer, collisionLayer);
-        this.collided = true;
+        this.collided = 1;
    }
    virtual bool isCollisionInterface(CollidableCompositeLayer ownerLayer, JObject collidableInterfaceCompositeInterface)
    {
@@ -86,7 +86,7 @@ public:
         ownerDamageableInterface = ((JObject)(ownerLayer));
         damageableInterface = ((JObject)(collidableInterfaceCompositeInterface));
         this.damageUtil.process(ownerDamageableInterface, damageableInterface);
-        this.collided = true;
+        this.collided = 1;
    }
    virtual CollisionType getCollisionTypeWith(AllBinaryLayer layerInterface)
    {

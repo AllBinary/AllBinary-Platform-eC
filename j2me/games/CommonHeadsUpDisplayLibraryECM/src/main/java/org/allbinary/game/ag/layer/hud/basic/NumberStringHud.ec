@@ -54,7 +54,7 @@ public:
       {
         jinit_BasicHud_4(location, direction, bufferZone, basicColor);
         this.prependString = prependString;
-        this.PREPEND_STRING = prependString.toCharArray();
+        this.PREPEND_STRING = (void *)(prependString.toCharArray());
         jtemp1 = PrimitiveLongSingleton_getInstance();
         this.valueString = jtemp1.NUMBER_CHAR_ARRAYS[0];
         this.primitiveLongUtil = PrimitiveLongUtil_createPowerOfTen(max + 1);
@@ -88,7 +88,7 @@ public:
         if (this.value > this.max) {
             this.value = 0;
         }
-        this.valueString = this.primitiveLongUtil.getCharArray(this.value);
+        this.valueString = (void *)(this.primitiveLongUtil.getCharArray(this.value));
         this.valueTotalDigits = this.primitiveLongUtil.getCurrentTotalDigits();
    }
    virtual void reduce(int value)

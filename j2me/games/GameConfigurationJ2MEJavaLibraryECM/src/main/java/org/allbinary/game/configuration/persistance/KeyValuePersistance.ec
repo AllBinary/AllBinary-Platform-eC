@@ -99,7 +99,7 @@ public:
                 jtemp2 = stringBuffer.append(this.persistanceStrings.LOADING_ID);
                 jtemp1 = jtemp2.appendint(id);
                 this.logUtil.putF(jtemp1.toString(), this, this.persistanceStrings.LOAD_ALL);
-                recordAsBytes = this.tsUtil.getRecord(recordStore, id);
+                recordAsBytes = (void *)(this.tsUtil.getRecord(recordStore, id));
                 if (recordAsBytes != null) {
                     byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordAsBytes));
                     inputStream = (DataInputStream { }).jinit_DataInputStream_1(byteArrayInputStream);
@@ -164,7 +164,7 @@ public:
             value = null;
             commonSeps = CommonSeps_getInstance();
             jtemp7 = HashtableUtil_getInstance();
-            objectArray = jtemp7.getKeysAsArray(hashtable);
+            objectArray = (void *)(jtemp7.getKeysAsArray(hashtable));
             anyType = null;
             size = JR_len(objectArray);
             { int index; for (index = 0; index < size; index++) {
@@ -175,7 +175,7 @@ public:
                 outputStream.writeUTF(value);
             } }
             tsUtil = TsUtil_getInstance();
-            savedGameBytes = tsUtil.getByteArray(byteArrayOutputStream.toString());
+            savedGameBytes = (void *)(tsUtil.getByteArray(byteArrayOutputStream.toString()));
             recordStore.addRecord((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
             JR_pop(&jtry2);
             } else {

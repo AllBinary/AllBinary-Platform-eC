@@ -77,11 +77,11 @@ public:
         this.deleteAll();
         if (list.size() > 0) {
             this.add(list, JR_lit("Select A Saved Game"), (Choice_jclinit(), Choice_EXCLUSIVE));
-            this.areChoices = true;
+            this.areChoices = 1;
         } else {
             jtemp2 = StringUtil_getInstance();
             this.meUtil.appendItem(this, (StringItem { }).jinit_StringItem_3(JR_lit("No Saved Games"), jtemp2.EMPTY_STRING, (LcduiItem_jclinit(), LcduiItem_PLAIN)));
-            this.areChoices = false;
+            this.areChoices = 0;
         }
         CommandForm::update();
    }

@@ -36,7 +36,7 @@ public:
       NullUtil jtemp1;
     this.circularIndexUtil = (CircularIndexUtil_jclinit(), CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL);
     jtemp1 = NullUtil_getInstance();
-    this.OBJECT_ARRAY = jtemp1.NULL_OBJECT_ARRAY;
+    this.OBJECT_ARRAY = (void *)(jtemp1.NULL_OBJECT_ARRAY);
    }
 
    BaseCircularPool jinit_BaseCircularPool_0()

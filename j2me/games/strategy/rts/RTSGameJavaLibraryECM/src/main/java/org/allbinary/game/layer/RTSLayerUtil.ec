@@ -80,7 +80,7 @@ public:
         int size;
         BasicWeaponPart partInterface;
         rtsLayer.setLevel(rtsLayer.getLevel() - 1);
-        partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        partInterfaceArray = (void *)(rtsLayer.getPartInterfaceArray());
         size = JR_len(partInterfaceArray);
         partInterface = null;
         
@@ -96,7 +96,7 @@ public:
         int size;
         BasicWeaponPart partInterface;
         rtsLayer.setLevel(rtsLayer.getLevel() + 1);
-        partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        partInterfaceArray = (void *)(rtsLayer.getPartInterfaceArray());
         size = JR_len(partInterfaceArray);
         partInterface = null;
         
@@ -125,7 +125,7 @@ public:
         BasicWeaponPart partInterface;
         WeaponProperties weaponProperties;
         total = 0;
-        partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        partInterfaceArray = (void *)(rtsLayer.getPartInterfaceArray());
         size = JR_len(partInterfaceArray);
         partInterface = null;
         weaponProperties = null;
@@ -148,7 +148,7 @@ public:
         WeaponProperties weaponProperties;
         int downgradeWeaponCost;
         int currentWeaponCost;
-        partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        partInterfaceArray = (void *)(rtsLayer.getPartInterfaceArray());
         size = JR_len(partInterfaceArray);
         downgradeCost = 0;
         partInterface = null;
@@ -182,7 +182,7 @@ public:
         int upgradedWeaponCost;
         int currentWeaponCost;
         upgradeCost = 0;
-        partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        partInterfaceArray = (void *)(rtsLayer.getPartInterfaceArray());
         size = JR_len(partInterfaceArray);
         partInterface = null;
         weaponProperties = null;

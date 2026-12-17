@@ -25,11 +25,11 @@ import "GraphicsStrings"
 import "ShapeTypeFactory"
 import "PositionStrings"
 import "PrimitiveIntUtil"
-import "JSONObject"
+import "JsonMeJSONObject"
 import "BasicArrayListD"
 import "BasicArrayList"
-import "JSONException"
-import "JSONArray"
+import "JsonMeJSONException"
+import "JsonMeJSONArray"
 import "ShapeType"
 import "StringMaker"
 import "CommonSeps"
@@ -79,7 +79,7 @@ public:
     this.ERROR_MISSING_KEY_PREFIX = JR_lit("Missing key: ");
     this.ERROR_INVALID_NUMBER_PREFIX = JR_lit("Invalid number for key: ");
     this.ERROR_EXPECTED_OBJECT_PREFIX = JR_lit("Expected object for: ");
-    this.EMPTY_POINTS = PrimitiveIntUtil_getTwoDimensionalArrayInstance();
+    this.EMPTY_POINTS = (void *)(PrimitiveIntUtil_getTwoDimensionalArrayInstance());
     this.SHAPE_SEPARATOR = ((int *) JR_arrayOfInt(sizeof(int), 2, 1000, 1000));
     this.CIRCLE_SEGMENTS = 16;
    }
@@ -100,17 +100,17 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            JSONObject root;
+            JsonMeJSONObject root;
             JObject svgValue;
-            JSONObject svg;
+            JsonMeJSONObject svg;
             BasicArrayList pointVector;
             JObject * objectArray;
             int size;
-            root = (JSONObject { }).jinit_JSONObject_1_String(svgAsJson);
+            root = (JsonMeJSONObject { }).jinit_JsonMeJSONObject_1_String(svgAsJson);
             svgValue = root.opt(this.KEY_SVG);
             svg = (svgValue == null ? root : this.asObject(svgValue, this.KEY_SVG));
             pointVector = (BasicArrayListD { }).jinit_BasicArrayListD_0();
-            objectArray = svg.keysAsArray();
+            objectArray = (void *)(svg.keysAsArray());
             size = JR_len(objectArray);
             { int index; for (index = 0; index < size; index++) {
                 JString key;
@@ -129,8 +129,8 @@ public:
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
-            if (JR_isA(jcaught1, class(JSONException))) {
-            JSONException e = (JSONException)jcaught1;
+            if (JR_isA(jcaught1, class(JsonMeJSONException))) {
+            JsonMeJSONException e = (JsonMeJSONException)jcaught1;
             JR_throw((IllegalArgumentException { }).jinit_IllegalArgumentException_2(this.ERROR_PARSE_SVG_JSON, e));
             }
             else jrethrow1 = jcaught1;
@@ -140,10 +140,10 @@ public:
    }
    void addShapes(BasicArrayList pointVector, JObject value, ShapeType shapeType)
    {
-        if (JR_isA(value, class(JSONArray))) {
-            JSONArray array;
+        if (JR_isA(value, class(JsonMeJSONArray))) {
+            JsonMeJSONArray array;
             int size;
-            array = ((JSONArray)(value));
+            array = ((JsonMeJSONArray)(value));
             size = array.length();
             { int index; for (index = 0; index < size; index++) {
                 this.addShape(pointVector, array.opt(index), shapeType);
@@ -154,7 +154,7 @@ public:
    }
    void addShape(BasicArrayList pointVector, JObject value, ShapeType shapeType)
    {
-        JSONObject shape;
+        JsonMeJSONObject shape;
         shape = this.asObject(value, shapeType.getName());
         if (shapeType == this.shapeTypeFactory.LINE) {
             this.addLine(pointVector, shape);
@@ -164,13 +164,13 @@ public:
             this.addRectangle(pointVector, shape);
         }
    }
-   void addLine(BasicArrayList pointVector, JSONObject line)
+   void addLine(BasicArrayList pointVector, JsonMeJSONObject line)
    {
         this.addPoint(pointVector, this.readInt_2(line, this.KEY_X1), this.readInt_2(line, this.KEY_Y1));
         this.addPoint(pointVector, this.readInt_2(line, this.KEY_X2), this.readInt_2(line, this.KEY_Y2));
         this.addSeparator(pointVector);
    }
-   void addCircle(BasicArrayList pointVector, JSONObject circle)
+   void addCircle(BasicArrayList pointVector, JsonMeJSONObject circle)
    {
         int cx;
         int cy;
@@ -182,14 +182,14 @@ public:
             double angle;
             int x;
             int y;
-            angle = (Math_PI * 2.0 * index) / this.CIRCLE_SEGMENTS;
+            angle = (Math_PI * 2.0 * ((double) index)) / ((double) this.CIRCLE_SEGMENTS);
             x = ((int) ((int64) floor((((double) cx) + (cos(angle) * ((double) radius))) + 0.5)));
             y = ((int) ((int64) floor((((double) cy) + (sin(angle) * ((double) radius))) + 0.5)));
             this.addPoint(pointVector, x, y);
         } }
         this.addSeparator(pointVector);
    }
-   void addRectangle(BasicArrayList pointVector, JSONObject rectangle)
+   void addRectangle(BasicArrayList pointVector, JsonMeJSONObject rectangle)
    {
         int x;
         int y;
@@ -214,7 +214,7 @@ public:
    {
         pointVector.add((void *)(((int *) JR_arrayOfInt(sizeof(int), 2, this.SHAPE_SEPARATOR[0], this.SHAPE_SEPARATOR[1]))));
    }
-   int readInt_2(JSONObject anyType, JString key)
+   int readInt_2(JsonMeJSONObject anyType, JString key)
    {
         JObject value;
         value = anyType.get_(key);
@@ -223,7 +223,7 @@ public:
         }
         return this.toInt(value, key);
    }
-   int readInt_3(JSONObject anyType, JString key, int defaultValue)
+   int readInt_3(JsonMeJSONObject anyType, JString key, int defaultValue)
    {
         {
             JR_Frame jtry2;
@@ -258,10 +258,10 @@ public:
         }
         JR_throw((IllegalArgumentException { }).jinit_IllegalArgumentException_1(JR_concat(JR_ofString(this.ERROR_INVALID_NUMBER_PREFIX), JR_ofString(key))));
    }
-   JSONObject asObject(JObject value, JString name)
+   JsonMeJSONObject asObject(JObject value, JString name)
    {
-        if (JR_isA(value, class(JSONObject))) {
-            return ((JSONObject)(value));
+        if (JR_isA(value, class(JsonMeJSONObject))) {
+            return ((JsonMeJSONObject)(value));
         }
         JR_throw((IllegalArgumentException { }).jinit_IllegalArgumentException_1(JR_concat(JR_ofString(this.ERROR_EXPECTED_OBJECT_PREFIX), JR_ofString(name))));
    }
@@ -307,7 +307,7 @@ void SVGAsJSONSimpleLoader_main_(JString * args)
         int size;
         svgAsJson = JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("{\"svg\": {\n")), JR_ofString(JR_lit("    \"rect\": {\n")))), JR_ofString(JR_lit("        \"width\": 20,\n")))), JR_ofString(JR_lit("        \"fill\": \"#008c00\",\n")))), JR_ofString(JR_lit("        \"height\": 20\n")))), JR_ofString(JR_lit("    },\n")))), JR_ofString(JR_lit("    \"xmlns\": \"http://www.w3.org/2000/svg\",\n")))), JR_ofString(JR_lit("    \"width\": 20,\n")))), JR_ofString(JR_lit("    \"height\": 20\n")))), JR_ofString(JR_lit("}}\n")));
         jtemp3 = SVGAsJSONSimpleLoader_getInstance();
-        points = jtemp3.load(svgAsJson);
+        points = (void *)(jtemp3.load(svgAsJson));
         stringBuilder = (StringMaker { }).jinit_StringMaker_0();
         size = JR_len(points);
         { int index; for (index = 0; index < size; index++) {

@@ -66,7 +66,7 @@ public:
             if (!isHTML) {
                 while (!highScoresCanvas.hasPainted) {
                 }
-                highScoresCanvas.hasPainted = false;
+                highScoresCanvas.hasPainted = 0;
             }
             stringMaker = (StringMaker { }).jinit_StringMaker_0();
             systemWrapper = ABSystemWrapper_getInstance();

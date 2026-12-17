@@ -46,7 +46,7 @@ public:
         Image * imageArray;
         features = Features_getInstance();
         choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
-        imageArray = choiceGroupFactory.getImageArray();
+        imageArray = (void *)(choiceGroupFactory.getImageArray());
         jtemp1 = OpenGLFeatureFactory_getInstance();
         if (features.isDefault(jtemp1.OPENGL)) {
             PreResourceImageUtil preResourceImageUtil;
@@ -67,7 +67,7 @@ public:
         Image * imageArray;
         features = Features_getInstance();
         choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
-        imageArray = choiceGroupFactory.getImageArray();
+        imageArray = (void *)(choiceGroupFactory.getImageArray());
         jtemp2 = OpenGLFeatureFactory_getInstance();
         if (features.isDefault(jtemp2.OPENGL)) {
             PreResourceImageUtil preResourceImageUtil;
@@ -88,7 +88,7 @@ public:
         Image * imageArray;
         features = Features_getInstance();
         choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
-        imageArray = choiceGroupFactory.getImageArray();
+        imageArray = (void *)(choiceGroupFactory.getImageArray());
         jtemp3 = OpenGLFeatureFactory_getInstance();
         if (features.isDefault(jtemp3.OPENGL)) {
             PreResourceImageUtil preResourceImageUtil;

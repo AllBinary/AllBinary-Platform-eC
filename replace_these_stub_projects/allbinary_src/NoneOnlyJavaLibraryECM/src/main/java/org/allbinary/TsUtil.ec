@@ -40,7 +40,7 @@ public:
    {
         JObject anyType;
         anyType = ((JObject)(any));
-        JR_wait(anyType);
+        JR_wait((JObject)(void *)(anyType));
    }
    virtual char * getRecord(JObject anyType, int recordId)
    {

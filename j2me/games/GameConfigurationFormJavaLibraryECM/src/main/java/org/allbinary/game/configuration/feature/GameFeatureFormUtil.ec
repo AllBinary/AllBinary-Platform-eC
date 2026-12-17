@@ -108,7 +108,7 @@ public:
         ADD_CHOICE_GROUP = JR_lit("addChoiceGroup");
         size = hashtable.size();
         jtemp5 = HashtableUtil_getInstance();
-        objectArray = jtemp5.getKeysAsArray(hashtable);
+        objectArray = (void *)(jtemp5.getKeysAsArray(hashtable));
         name = null;
         { int index; for (index = 0; index < size; index++) {
             name = ((JString)(objectArray[index]));

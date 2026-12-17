@@ -387,9 +387,9 @@ public:
         this.logUtil.putF(stringBuffer.toString(), this, JR_lit("isSurroundingCellsOffMap"));
         isSurroundOffMap = false;
         if (occupySize == 1 && surroundSize != 8) {
-            isSurroundOffMap = true;
+            isSurroundOffMap = 1;
         } else if (occupySize == 4 && surroundSize != 12) {
-            isSurroundOffMap = true;
+            isSurroundOffMap = 1;
         }
         if (occupySize == 0 || isSurroundOffMap) {
             return true;

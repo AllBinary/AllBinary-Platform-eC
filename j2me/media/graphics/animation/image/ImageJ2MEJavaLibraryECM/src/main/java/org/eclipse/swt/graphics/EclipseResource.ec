@@ -8,11 +8,11 @@
 #include <setjmp.h>
 import "allbinary_java"
 
-public class Resource : JObject
+public class EclipseResource : JObject
 {
 public:
 
-   Resource jinit_Resource_0()
+   EclipseResource jinit_EclipseResource_0()
    {
       jinit_JObject_0();
       return this;
@@ -27,7 +27,7 @@ public:
 };
 
 
-void Resource_jclinit()
+void EclipseResource_jclinit()
 {
    static bool jdone = false;
    if (jdone) return;

@@ -74,7 +74,7 @@ public:
         { int index; for (index = JR_len(this.highScoresArrayP) - 1; index >= 0; index--) {
             highScores = this.highScoresArrayP[index];
             if (highScores.getTotal() > 0) {
-                anyScores = true;
+                anyScores = 1;
             }
         } }
         return anyScores;

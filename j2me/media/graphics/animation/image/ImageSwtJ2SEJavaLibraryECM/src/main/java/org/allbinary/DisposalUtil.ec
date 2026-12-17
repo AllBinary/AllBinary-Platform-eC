@@ -23,7 +23,7 @@
 import "allbinary_java"
 import "CommonStrings"
 import "SwtMutableImage"
-import "Resource"
+import "EclipseResource"
 import "Image"
 
 public class DisposalUtil : JObject
@@ -50,11 +50,11 @@ public:
         if (image.isMutable()) {
             SwtMutableImage mutableImage;
             mutableImage = ((SwtMutableImage)(image));
-            this.disposeResource(((Resource)(mutableImage.getImage())));
+            this.disposeResource(((EclipseResource)(mutableImage.getImage())));
         } else {
         }
    }
-   virtual void disposeResource(Resource resource)
+   virtual void disposeResource(EclipseResource resource)
    {
         if (!resource.isDisposed()) {
             JR_println(JR_ofString(this.commonStrings.CLOSE));

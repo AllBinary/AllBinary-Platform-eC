@@ -82,6 +82,7 @@ public:
    }
    virtual Image get_(JString caller, int width, int height)
    {
+      BasicArrayList jtemp5;
         int foundIndex;
         Image image;
         foundIndex = this.getIndexWH(width, height);
@@ -102,8 +103,8 @@ public:
                     this.heights[this.nextIndex] = height;
                     this.nextIndex++;
                 }
-                
-                this.listOfList[foundIndex].add(image);
+                jtemp5 = this.listOfList[foundIndex];
+                jtemp5.add(image);
             }
         }
         return image;

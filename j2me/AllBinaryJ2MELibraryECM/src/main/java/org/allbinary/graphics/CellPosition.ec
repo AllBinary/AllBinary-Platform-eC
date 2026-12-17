@@ -25,7 +25,7 @@ import "V"
 import "StringMaker"
 import "CommonSeps"
 
-public class CellPosition : V
+public class CellPosition : JObject
 {
 public:
    int id;
@@ -33,7 +33,7 @@ public:
    int row;
    CellPosition jinit_CellPosition_4(int column, int row, int columns, int rows)
    {
-      jinit_V_0();
+      jinit_JObject_0();
       {
         this.column = column;
         this.row = row;

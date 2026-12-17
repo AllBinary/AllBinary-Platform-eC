@@ -98,7 +98,7 @@ public:
    virtual void init(InputToGameKeyMapping inputToGameKeyMapping)
    {
         if (!this.initialized) {
-            this.initialized = true;
+            this.initialized = 1;
             this.list.add(this.UP);
             this.list.add(this.LEFT);
             this.list.add(this.RIGHT);

@@ -77,7 +77,7 @@ public:
         if (scaleX != scaleY) {
             JR_throw((RuntimeException { }).jinit_RuntimeException_0());
         }
-        this.hasChanged = true;
+        this.hasChanged = 1;
         this.font = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), ((int) (((float) this.fontSize) * scaleX)));
    }
    virtual void setTextWithOnMeasure(JString text, TextChangeListener textChangeListener)
@@ -87,7 +87,7 @@ public:
    virtual void setText(JString text)
    {
         if (this.lastText != text) {
-            this.hasChanged = true;
+            this.hasChanged = 1;
             this.lastText = text;
             TextAnimation::setText(text);
         }
@@ -100,7 +100,7 @@ public:
    {
         if (this.hasChanged) {
             this.textWidth = this.font.stringWidth(this.textArrayP[0]);
-            this.hasChanged = false;
+            this.hasChanged = 0;
         }
         return this.textWidth;
    }

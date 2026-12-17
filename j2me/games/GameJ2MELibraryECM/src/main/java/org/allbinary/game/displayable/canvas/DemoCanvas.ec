@@ -380,7 +380,7 @@ public:
                 if (jrethrow2 != null) JR_throw(jrethrow2);
             }
             commandList.add(gameCommandsFactory.DISPLAY_ABOUT);
-            commandArray = commandList.toArray();
+            commandArray = (void *)(commandList.toArray());
             return commandArray;
         }
    }
@@ -389,7 +389,7 @@ public:
         JObject * commandArray;
         int size;
         this.removeAllCommands();
-        commandArray = this.getCustomCommands();
+        commandArray = (void *)(this.getCustomCommands());
         size = JR_len(commandArray);
         { int index; for (index = 0; index < size; index++) {
             this.addCommand(((Command)(commandArray[index])));
@@ -427,7 +427,7 @@ public:
         this.close();
         jtemp23 = DemoLimitedCommandTextItemArrayFactory_getInstance();
         commandTextItemArrayFactory = jtemp23.getCommandTextItemArrayFactory();
-        items = commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.basicColorFactory.BLACK, this.basicColorFactory.WHITE);
+        items = (void *)(commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.basicColorFactory.BLACK, this.basicColorFactory.WHITE));
         jtemp24 = FormTypeFactory_getInstance();
         formType = jtemp24.getFormType();
         rectangle = this.formUtil.createFormRectangle();
@@ -902,10 +902,7 @@ public:
                 currentDisplayableFactory.setRunnable(demoGameRunnable);
                 currentDisplayableFactory.setMyCanvas(this);
             } else {
-                while (this.isRunning()) {
-                    this.run3();
-                }
-                this.end();
+                this.runCanvasLoop();
             }
             JR_pop(&jtry5);
             } else {
@@ -919,6 +916,13 @@ public:
             if (jrethrow5 != null) JR_throw(jrethrow5);
         }
         this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN);
+   }
+   void runCanvasLoop()
+   {
+        while (this.isRunning()) {
+            this.run3();
+        }
+        this.end();
    }
    virtual void run3()
    {

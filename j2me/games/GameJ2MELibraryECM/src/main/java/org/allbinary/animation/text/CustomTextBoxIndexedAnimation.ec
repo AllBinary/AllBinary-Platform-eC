@@ -91,7 +91,7 @@ public:
    {
       ABTextFieldItem jtemp4;
         if (this.lastText != text) {
-            this.hasChanged = true;
+            this.hasChanged = 1;
             this.lastText = text;
             jtemp4 = this.customTextBox.getTextFieldItem();
             jtemp4.setString(text);

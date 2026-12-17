@@ -180,7 +180,7 @@ public:
       StringMaker jtemp31;
       StringMaker jtemp32;
       StringMaker jtemp33;
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             CommonSeps commonSeps;
             Features features;
@@ -223,7 +223,7 @@ public:
                 this.setUsedRunnable(NullWaitGameRunnable_getInstance());
             }
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
    virtual Displayable getDisplayable()
    {

@@ -55,7 +55,7 @@ public:
    {
         if (this.gravityActionIndex == 0) {
             this.gravityActionIndex++;
-            this.isFallingWithoutJumpAttempt = true;
+            this.isFallingWithoutJumpAttempt = 1;
         }
    }
    virtual void land(VelocityProperties velocityProperties)
@@ -68,9 +68,9 @@ public:
    virtual void landReset()
    {
         this.gravityActionIndex = 0;
-        this.isFallingWithoutJumpAttempt = false;
-        this.isJumpAction = true;
-        this.isJumpOver = false;
+        this.isFallingWithoutJumpAttempt = 0;
+        this.isJumpAction = 1;
+        this.isJumpOver = 0;
    }
    virtual void up(VelocityProperties velocityProperties, BasicAccelerationProperties acceleration, InitialJumpBehavior jumpBehavior, int accelerationMultiplier)
    {
@@ -89,7 +89,7 @@ public:
         }
         if (this.isJumpAction) {
             jumpBehavior.process();
-            this.isJumpAction = false;
+            this.isJumpAction = 0;
         }
    }
    virtual void inputFrames(VelocityProperties velocityProperties)
@@ -97,7 +97,7 @@ public:
       BasicDecimal jtemp3;
         jtemp3 = velocityProperties.getVelocityYBasicDecimalP();
         if (this.gravityActionIndex > 0 && jtemp3.getUnscaled() > 0LL) {
-            this.isJumpOver = true;
+            this.isJumpOver = 1;
         }
    }
 };

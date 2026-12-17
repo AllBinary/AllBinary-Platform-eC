@@ -98,7 +98,7 @@ public:
                 while (this.list.size() > this.max) {
                     this.list.removeAt(0);
                 }
-                played = true;
+                played = 1;
             }
             { bool jreturnValue = played; JR_pop(&jtry2); return jreturnValue; }
             JR_pop(&jtry2);

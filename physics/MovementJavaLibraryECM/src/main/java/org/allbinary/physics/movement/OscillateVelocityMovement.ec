@@ -50,9 +50,9 @@ public:
       BasicVelocityProperties jtemp4;
         BasicConstantVelocityMovement::process(layer);
         if (this.oscillate < this.oscillateMin) {
-            this.oscillatePositive = true;
+            this.oscillatePositive = 1;
         } else if (this.oscillate > this.oscillateMax) {
-            this.oscillatePositive = false;
+            this.oscillatePositive = 0;
         }
         if (this.oscillatePositive) {
             this.oscillate++;

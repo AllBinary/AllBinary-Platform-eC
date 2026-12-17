@@ -54,7 +54,7 @@ public:
         this.raceTrackGeographicMap = raceTrackGeographicMap;
         this.geographicMapCellTypeFactory = this.raceTrackGeographicMap.getGeographicMapCellTypeFactory();
         jtemp1 = raceTrackGeographicMap.getRaceTrackData();
-        mapArray = jtemp1.getMapArray();
+        mapArray = (void *)(jtemp1.getMapArray());
         size2 = JR_len(mapArray[0]);
         this.customMapArray = ((int * *) JR_newArray2(sizeof(int), 2, JR_len(mapArray), size2));
         if (JR_len(mapArray) != JR_len(this.customMapArray) || JR_len(mapArray[0]) != JR_len(this.customMapArray[0])) {
@@ -69,7 +69,7 @@ public:
         int * * mapArray;
         int startIndex2;
         jtemp2 = this.raceTrackGeographicMap.getRaceTrackData();
-        mapArray = jtemp2.getMapArray();
+        mapArray = (void *)(jtemp2.getMapArray());
         startIndex2 = JR_len(mapArray[0]) - 1;
         { int index; for (index = JR_len(mapArray) - 1; index >= 0; index--) {
             { int index2; for (index2 = startIndex2; index2 >= 0; index2--) {

@@ -44,10 +44,10 @@ public:
    {
         if (this.isEven) {
             BasicAI::processKeyAI(this.direction[0]);
-            this.isEven = false;
+            this.isEven = 0;
         } else {
             BasicAI::processKeyAI((Canvas_jclinit(), Canvas_KEY_NUM1));
-            this.isEven = true;
+            this.isEven = 1;
         }
    }
 };

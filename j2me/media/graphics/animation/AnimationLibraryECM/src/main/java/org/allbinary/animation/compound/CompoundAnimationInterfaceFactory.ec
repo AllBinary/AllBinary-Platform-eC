@@ -52,7 +52,7 @@ public:
         int size;
         Animation * animationInterfaceArray;
         size = JR_len(this.basicAnimationInterfaceFactoryInterfaceArrayP);
-        animationInterfaceArray = this.createArray(size);
+        animationInterfaceArray = (void *)(this.createArray(size));
         { int index; for (index = 0; index < size; index++) {
             jtemp1 = this.basicAnimationInterfaceFactoryInterfaceArrayP[index];
             animationInterfaceArray[index] = ((Animation)((void * (*)(void *, int))JR_method(jtemp1, "getInstance1"))(jtemp1, instanceId));

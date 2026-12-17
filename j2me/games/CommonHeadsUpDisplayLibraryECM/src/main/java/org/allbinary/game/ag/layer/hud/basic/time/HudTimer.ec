@@ -83,7 +83,7 @@ public:
                 this.hundrethsString = this.MAX;
             }
         } else if (lastLowerTime != this.hundredthTime) {
-            this.hundrethsString = this.primitiveLongUtil.getCharArray(((int) this.hundredthTime));
+            this.hundrethsString = (void *)(this.primitiveLongUtil.getCharArray(((int) this.hundredthTime)));
             this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits();
         }
    }

@@ -88,10 +88,10 @@ public:
         int beginIndex;
         beginIndex = aPath.indexOf_1(this.commonSeps.COLON);
         if (beginIndex >= 0) {
-            this.hasSchemaP = true;
+            this.hasSchemaP = 1;
             return aPath.substring_2(0, beginIndex);
         }
-        this.hasSchemaP = false;
+        this.hasSchemaP = 0;
         return this.EMPTY_STRING;
    }
    virtual bool hasSchema()

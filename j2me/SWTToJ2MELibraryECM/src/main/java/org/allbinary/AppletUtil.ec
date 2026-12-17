@@ -46,7 +46,7 @@ void AppletUtil_jclinit()
 
 void AppletUtil_setApplet()
 {
-        AppletUtil_applet = true;
+        AppletUtil_applet = 1;
 }
 
 bool AppletUtil_isAppletLoader(JObject anyType)

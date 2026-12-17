@@ -45,7 +45,7 @@ public:
             GeographicMapCellTypeFactory geographicMapCellTypeFactory;
             GeographicMapCellType * geographicMapCellTypeArray;
             geographicMapCellTypeFactory = GeographicMapCellTypeFactory_getInstance();
-            geographicMapCellTypeArray = geographicMapCellTypeFactory.getGeographicMapCellTypeArray();
+            geographicMapCellTypeArray = (void *)(geographicMapCellTypeFactory.getGeographicMapCellTypeArray());
             if (geographicMapCellTypeArray[type] == null || reset == 1) {
                 geographicMapCellTypeArray[type] = this;
             } else {

@@ -70,16 +70,16 @@ public:
             Integer * repeatLikelyhoodIntegerArray;
             this.i_random = this.myRandomFactory.getAbsoluteNextInt(this.inputProbability.getMax());
             repeat = false;
-            repeatLikelyhoodIntegerArray = this.inputProbability.getRepeatLikelyhoodIntegerArray();
+            repeatLikelyhoodIntegerArray = (void *)(this.inputProbability.getRepeatLikelyhoodIntegerArray());
             jtemp3 = repeatLikelyhoodIntegerArray[this.getLastKey()];
             if (this.getLastKey() != -1 && jtemp3.intValue() >= this.i_random) {
-                repeat = true;
+                repeat = 1;
             }
             if (!repeat) {
                 Integer * * likelyhoodIntegerArray;
                 int size;
                 Integer * likelyhoodIntegerKeyArray;
-                likelyhoodIntegerArray = this.inputProbability.getLikelyhoodIntegerArray();
+                likelyhoodIntegerArray = (void *)(this.inputProbability.getLikelyhoodIntegerArray());
                 this.i_random = this.myRandomFactory.getAbsoluteNextInt(this.inputProbability.getMax());
                 size = JR_len(this.keyArray);
                 likelyhoodIntegerKeyArray = null;

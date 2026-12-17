@@ -26,15 +26,15 @@ import "CommonStrings"
 import "CommonSeps"
 import "BareMain"
 import "EclipseDisplay"
-import "Image"
-import "ImageData"
+import "EclipseImage"
+import "EclipseImageData"
 import "StringMaker"
 import "GC"
 import "Transform"
 import "SWT"
-import "Canvas"
+import "EclipseCanvas"
 import "PaintListener"
-import "PaintEvent"
+import "EclipsePaintEvent"
 import "Composite"
 import "CommonLabels"
 
@@ -80,20 +80,20 @@ public:
       }
       return this;
    }
-   virtual Image create(int width, int height)
+   virtual EclipseImage create(int width, int height)
    {
         EclipseDisplay display;
         display = BareMain_shell.getDisplay();
-        return (Image { }).jinit_Image_3_Deviceintint(display, width, height);
+        return (EclipseImage { }).jinit_EclipseImage_3_EclipseDeviceintint(display, width, height);
    }
-   virtual Image * createBufferedImage(Image * bufferedImageArray, int percent, bool scale)
+   virtual EclipseImage * createBufferedImage(EclipseImage * bufferedImageArray, int percent, bool scale)
    {
         int size;
-        Image * scaledBufferedImageArray;
-        Image bufferedImage;
-        ImageData imageData;
+        EclipseImage * scaledBufferedImageArray;
+        EclipseImage bufferedImage;
+        EclipseImageData imageData;
         size = JR_len(bufferedImageArray);
-        scaledBufferedImageArray = ((Image *) JR_newArray(sizeof(Image), size));
+        scaledBufferedImageArray = ((EclipseImage *) JR_newArray(sizeof(EclipseImage), size));
         bufferedImage = null;
         imageData = null;
         { int index; for (index = 0; index < size; index++) {
@@ -107,14 +107,14 @@ public:
         } }
         return scaledBufferedImageArray;
    }
-   virtual Image * createBufferedImage2(Image * bufferedImageArray, float percent, bool scale)
+   virtual EclipseImage * createBufferedImage2(EclipseImage * bufferedImageArray, float percent, bool scale)
    {
         int size;
-        Image * scaledBufferedImageArray;
-        Image bufferedImage;
-        ImageData imageData;
+        EclipseImage * scaledBufferedImageArray;
+        EclipseImage bufferedImage;
+        EclipseImageData imageData;
         size = JR_len(bufferedImageArray);
-        scaledBufferedImageArray = ((Image *) JR_newArray(sizeof(Image), size));
+        scaledBufferedImageArray = ((EclipseImage *) JR_newArray(sizeof(EclipseImage), size));
         bufferedImage = null;
         imageData = null;
         { int index; for (index = 0; index < size; index++) {
@@ -128,26 +128,26 @@ public:
         } }
         return scaledBufferedImageArray;
    }
-   virtual Image * createBufferedImage3(Image * bufferedImageArray, int width, int height, bool scale)
+   virtual EclipseImage * createBufferedImage3(EclipseImage * bufferedImageArray, int width, int height, bool scale)
    {
         int size;
-        Image * scaledBufferedImageArray;
+        EclipseImage * scaledBufferedImageArray;
         size = JR_len(bufferedImageArray);
-        scaledBufferedImageArray = ((Image *) JR_newArray(sizeof(Image), size));
+        scaledBufferedImageArray = ((EclipseImage *) JR_newArray(sizeof(EclipseImage), size));
         { int index; for (index = 0; index < size; index++) {
             scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImageArray[index], width, height, scale);
         } }
         return scaledBufferedImageArray;
    }
-   virtual Image createBufferedImage4(Image bufferedImage, int newWidth, int newHeight)
+   virtual EclipseImage createBufferedImage4(EclipseImage bufferedImage, int newWidth, int newHeight)
    {
         return this.createBufferedImage5(bufferedImage, newWidth, newHeight, true);
    }
-   virtual Image createBufferedImage5(Image bufferedImage, int newWidth, int newHeight, bool scale)
+   virtual EclipseImage createBufferedImage5(EclipseImage bufferedImage, int newWidth, int newHeight, bool scale)
    {
         return this.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false);
    }
-   virtual Image createBufferedImage6(Image bufferedImage, int newWidth, int newHeight, bool scale, bool allowTranslate)
+   virtual EclipseImage createBufferedImage6(EclipseImage bufferedImage, int newWidth, int newHeight, bool scale, bool allowTranslate)
    {
       StringMaker jtemp1;
       StringMaker jtemp2;
@@ -166,9 +166,9 @@ public:
       StringMaker jtemp15;
       StringMaker jtemp16;
       StringMaker jtemp17;
-      Rectangle jtemp18;
-      Rectangle jtemp19;
-        ImageData imageData;
+      EclipseRectangle jtemp18;
+      EclipseRectangle jtemp19;
+        EclipseImageData imageData;
         float width;
         float height;
         float d_newWidth;
@@ -179,7 +179,7 @@ public:
         float ratioY;
         float dx;
         float dy;
-        Image newBufferedImage;
+        EclipseImage newBufferedImage;
         GC gc;
         Transform affineTransform;
         imageData = bufferedImage.getImageData();
@@ -220,7 +220,7 @@ public:
             jtemp13 = jtemp14.appendfloat(dy);
             this.logUtil.putF(jtemp13.toString(), this, this.CREATE_BUFFERED_IMAGE);
         }
-        newBufferedImage = (Image { }).jinit_Image_3_Deviceintint(BareMain_shell.getDisplay(), newWidth, newHeight);
+        newBufferedImage = (EclipseImage { }).jinit_EclipseImage_3_EclipseDeviceintint(BareMain_shell.getDisplay(), newWidth, newHeight);
         gc = (GC { }).jinit_GC_1(newBufferedImage);
         affineTransform = (Transform { }).jinit_Transform_1(gc.getDevice());
         affineTransform.scale(ratioX, ratioY);
@@ -230,22 +230,22 @@ public:
         gc.setInterpolation((SWT_jclinit(), SWT_HIGH));
         jtemp18 = bufferedImage.getBounds();
         jtemp19 = bufferedImage.getBounds();
-        gc.drawImage(bufferedImage, 0, 0, jtemp18.width, jtemp19.height, 0, 0, newWidth, newHeight);
+        gc.drawImage_9(bufferedImage, 0, 0, jtemp18.width, jtemp19.height, 0, 0, newWidth, newHeight);
         gc.dispose();
         return newBufferedImage;
    }
-   virtual Canvas drawTransformedImage(Image image, Composite parent, int dx, int dy, int width, int height)
+   virtual EclipseCanvas drawTransformedImage(EclipseImage image, Composite parent, int dx, int dy, int width, int height)
    {
-        Canvas imageCanvas;
-        imageCanvas = (Canvas { }).jinit_Canvas_2(parent, (SWT_jclinit(), SWT_NONE));
+        EclipseCanvas imageCanvas;
+        imageCanvas = (EclipseCanvas { }).jinit_EclipseCanvas_2(parent, (SWT_jclinit(), SWT_NONE));
         imageCanvas.addPaintListener(null /* Java anonymous class of PaintListener: not converted */);
         return imageCanvas;
    }
-   virtual JString toString1(Image bufferedImage)
+   virtual JString toString1(EclipseImage bufferedImage)
    {
         CommonLabels commonLabels;
         StringMaker stringBuffer;
-        ImageData imageData;
+        EclipseImageData imageData;
         commonLabels = CommonLabels_getInstance();
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         imageData = bufferedImage.getImageData();

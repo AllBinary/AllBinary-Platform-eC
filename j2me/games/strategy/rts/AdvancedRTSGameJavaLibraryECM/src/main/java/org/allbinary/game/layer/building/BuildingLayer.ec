@@ -124,10 +124,10 @@ public:
         JObject advancedRTSPlayerLayerInterface;
         advancedRTSPlayerLayerInterface = ((JObject)(rtsPlayerLayerInterface));
         if (((bool (*)(void *))JR_method(advancedRTSPlayerLayerInterface, "isLocalPlayer"))(advancedRTSPlayerLayerInterface)) {
-            this.local = true;
+            this.local = 1;
             this.addVisibility();
         } else {
-            this.local = false;
+            this.local = 0;
         }
         AdvancedRTSGameLayer::initVisibility(rtsPlayerLayerInterface);
    }

@@ -35,7 +35,7 @@ public:
 
    void jfields_AllBinaryOrientationSensor()
    {
-    this.sensorDataFloatArray = PrimitiveFloatUtil_getArrayInstance();
+    this.sensorDataFloatArray = (void *)(PrimitiveFloatUtil_getArrayInstance());
     this.listener = NoCompleteMotionGestureInputEventListener_getInstance();
    }
    virtual void setCompleteMotionGestureInputEventListener(JObject completeMotionGestureInputEventListenerInterface)

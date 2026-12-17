@@ -166,7 +166,7 @@ public:
             }
             jtemp18 = this.resourceInitializationArray[this.GAME_CHANGABLE_RESOURCES];
             jtemp18.init();
-            this.allLoaded = true;
+            this.allLoaded = 1;
         }
    }
    virtual bool resourceAnimationChange()
@@ -191,7 +191,7 @@ public:
    {
       FeaturedResourceRelativeRelationshipFactory jtemp21;
         FeaturedAnimationInterfaceFactoryInterfaceFactory featuredAnimationInterfaceFactoryInterfaceFactory;
-        this.allLoaded = false;
+        this.allLoaded = 0;
         GameFeatureImageCacheFactory_releaseAll();
         featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
         featuredAnimationInterfaceFactoryInterfaceFactory.clear();

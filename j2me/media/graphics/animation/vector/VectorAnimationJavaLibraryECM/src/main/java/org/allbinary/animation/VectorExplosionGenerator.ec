@@ -76,7 +76,7 @@ public:
         int * * * newPoints;
         pointsBasicArrayList = this.getInstanceStartFrame((void *)(points), howMuch, type, true);
         tempBasicArrayList = ((BasicArrayList)(pointsBasicArrayList.objectArray[0]));
-        newPoints = this.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, tempBasicArrayList.size());
+        newPoints = (void *)(this.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, tempBasicArrayList.size()));
         return newPoints;
    }
    virtual BasicArrayList getInstanceStartFrame(int * * points, int howMuch, VectorExplosionType type, bool startFrame)

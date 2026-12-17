@@ -256,7 +256,7 @@ public:
         ABCustomItem * items;
         Rectangle rectangle;
         jtemp20 = (CommandTextItemArrayFactory { }).jinit_CommandTextItemArrayFactory_1((AllCommandsVisitor { }).jinit_AllCommandsVisitor_0());
-        items = jtemp20.getInstance3(this.getCommandStack(), this.backgroundBasicColor, this.foregroundBasicColor);
+        items = (void *)(jtemp20.getInstance3(this.getCommandStack(), this.backgroundBasicColor, this.foregroundBasicColor));
         rectangle = this.createRectangle(JR_len(items));
         jtemp21 = StringUtil_getInstance();
         jtemp22 = FormTypeFactory_getInstance();

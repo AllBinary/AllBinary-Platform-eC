@@ -113,7 +113,7 @@ public:
                 jtemp2 = stringBuffer.append(this.persistanceStrings.LOADING_ID);
                 jtemp1 = jtemp2.appendint(id);
                 this.logUtil.putF(jtemp1.toString(), this, this.persistanceStrings.LOAD_ALL);
-                recordAsBytes = this.tsUtil.getRecord(recordStore, id);
+                recordAsBytes = (void *)(this.tsUtil.getRecord(recordStore, id));
                 if (recordAsBytes != null) {
                     int value;
                     byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordAsBytes));
@@ -211,7 +211,7 @@ public:
             savedGameBytes = null;
             commonSeps = CommonSeps_getInstance();
             smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
-            inputObjectArray = this.hashtableUtil.getKeysAsArray(hashtable);
+            inputObjectArray = (void *)(this.hashtableUtil.getKeysAsArray(hashtable));
             size = JR_len(inputObjectArray);
             { int index; for (index = 0; index < size; index++) {
                 gameActionInput = ((Input)(inputObjectArray[index]));
@@ -229,7 +229,7 @@ public:
                     outputStream.writeUTF(inputIdAsString);
                 } }
             } }
-            savedGameBytes = byteArrayOutputStream.toByteArray();
+            savedGameBytes = (void *)(byteArrayOutputStream.toByteArray());
             recordStore.addRecord((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
             JR_pop(&jtry2);
             } else {

@@ -72,7 +72,7 @@ public:
         commonLabels = CommonLabels_getInstance();
         progressCanvas = ProgressCanvasFactory_getInstance();
         ((void (*)(void *))JR_method(this.soundsFactoryInterface, "init"))(this.soundsFactoryInterface);
-        soundInterfaceArray = ((Sound *)((void * (*)(void *))JR_method(this.soundsFactoryInterface, "getSoundInterfaceArray"))(this.soundsFactoryInterface));
+        soundInterfaceArray = (void *)(((Sound *)((void * (*)(void *))JR_method(this.soundsFactoryInterface, "getSoundInterfaceArray"))(this.soundsFactoryInterface)));
         smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
         indexInteger = null;
         indexString = null;
@@ -107,7 +107,7 @@ public:
         ProgressCanvas progressCanvas;
         JObject player;
         this.logUtil.putF(this.commonStrings.START, this, this.soundStrings.STOP_ALL);
-        soundInterfaceArray = ((Sound *)((void * (*)(void *))JR_method(this.soundsFactoryInterface, "getSoundInterfaceArray"))(this.soundsFactoryInterface));
+        soundInterfaceArray = (void *)(((Sound *)((void * (*)(void *))JR_method(this.soundsFactoryInterface, "getSoundInterfaceArray"))(this.soundsFactoryInterface)));
         progressCanvas = ProgressCanvasFactory_getInstance();
         player = null;
         { int index; for (index = 0; index < JR_len(soundInterfaceArray); index++) {
@@ -128,7 +128,7 @@ public:
         ProgressCanvas progressCanvas;
         JObject player;
         this.logUtil.putF(this.commonStrings.START, this, this.soundStrings.CLOSE_ALL);
-        soundInterfaceArray = ((Sound *)((void * (*)(void *))JR_method(this.soundsFactoryInterface, "getSoundInterfaceArray"))(this.soundsFactoryInterface));
+        soundInterfaceArray = (void *)(((Sound *)((void * (*)(void *))JR_method(this.soundsFactoryInterface, "getSoundInterfaceArray"))(this.soundsFactoryInterface)));
         progressCanvas = ProgressCanvasFactory_getInstance();
         player = null;
         { int index; for (index = 0; index < JR_len(soundInterfaceArray); index++) {

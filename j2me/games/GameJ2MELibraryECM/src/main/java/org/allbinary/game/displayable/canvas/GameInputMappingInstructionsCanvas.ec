@@ -70,14 +70,14 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-      JObject jtemp5;
+      Font jtemp5;
         int halfWidth;
         int beginWidth;
         this.myFontProcessor.process(graphics);
         this.colorFillPaintable.paint(graphics);
         halfWidth = this.displayInfo.getLastHalfWidth();
         jtemp5 = graphics.getFont();
-        beginWidth = (((int (*)(void *, void *))JR_method(jtemp5, "stringWidth"))(jtemp5, this.TITLE) >> 1);
+        beginWidth = (jtemp5.stringWidth(this.TITLE) >> 1);
         graphics.setColor(this.foregroundColor);
         graphics.drawString(this.TITLE, halfWidth - beginWidth, this.fontHeight, this.anchor);
         this.drawStringUtil.drawCenterStrings(graphics, (void *)(this.instructions), this.displayInfo.getLastWidth(), this.fontHeight, halfWidth, 3 * this.fontHeight);

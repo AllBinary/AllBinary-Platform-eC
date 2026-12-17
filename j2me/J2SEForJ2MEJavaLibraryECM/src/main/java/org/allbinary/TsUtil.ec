@@ -55,7 +55,7 @@ public:
    {
         JObject anyType;
         anyType = ((JObject)(any));
-        JR_wait(anyType);
+        JR_wait((JObject)(void *)(anyType));
    }
    virtual char * getRecord(JObject anyType, int recordId)
    {
@@ -64,12 +64,12 @@ public:
         char * data;
         recordStore = ((RecordStore)(anyType));
         data = null;
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             data = ((char *) JR_newArray(sizeof(char), recordStore.getRecordSize(recordId)));
-            recordStore.getRecord(recordId, (void *)(data), 0);
+            recordStore.getRecord_3(recordId, (void *)(data), 0);
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
         jtemp1 = NullUtil_getInstance();
         return (JR_len(data) < 1 ? jtemp1.NULL_BYTE_ARRAY : data);
    }

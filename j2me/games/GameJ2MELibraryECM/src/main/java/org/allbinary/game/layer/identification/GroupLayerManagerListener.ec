@@ -73,7 +73,7 @@ public:
    virtual int getGroupSizeFromInterface(JObject groupInterfaceCompositeInterface)
    {
         Group * groupInterfaceArray;
-        groupInterfaceArray = ((Group *)((void * (*)(void *))JR_method(groupInterfaceCompositeInterface, "getGroupInterface"))(groupInterfaceCompositeInterface));
+        groupInterfaceArray = (void *)(((Group *)((void * (*)(void *))JR_method(groupInterfaceCompositeInterface, "getGroupInterface"))(groupInterfaceCompositeInterface)));
         return this.getGroupSize(groupInterfaceArray[0]);
    }
    virtual int getGroupSize(Group groupInterface)
@@ -189,7 +189,7 @@ public:
         int id;
         BasicArrayList groupList;
         layerInterface = layerManagerEvent.getLayerInterface();
-        groupInterfaceArray = layerInterface.getGroupInterface();
+        groupInterfaceArray = (void *)(layerInterface.getGroupInterface());
         size = JR_len(groupInterfaceArray);
         id = 0;
         groupList = null;
@@ -218,7 +218,7 @@ public:
         int id;
         BasicArrayList groupList;
         layerInterface = layerManagerEvent.getLayerInterface();
-        groupInterfaceArray = layerInterface.getGroupInterface();
+        groupInterfaceArray = (void *)(layerInterface.getGroupInterface());
         size = JR_len(groupInterfaceArray);
         id = 0;
         groupList = null;

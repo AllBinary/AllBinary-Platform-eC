@@ -118,7 +118,7 @@ public:
    virtual void update()
    {
         this.len = 0;
-        this.costString = this.primitiveLongUtil.getCharArray(((int (*)(void *))JR_method(this.layerInterfaceFactoryInterface, "getCost"))(this.layerInterfaceFactoryInterface));
+        this.costString = (void *)(this.primitiveLongUtil.getCharArray(((int (*)(void *))JR_method(this.layerInterfaceFactoryInterface, "getCost"))(this.layerInterfaceFactoryInterface)));
         this.len = this.primitiveLongUtil.getCurrentTotalDigits();
    }
    virtual void paintXY(Graphics graphics, int x, int y)

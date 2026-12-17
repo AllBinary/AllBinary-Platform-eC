@@ -94,7 +94,7 @@ public:
                 }
                 if (jrethrow2 != null) JR_throw(jrethrow2);
             }
-            key = this.tsUtil.getByteArray(keyAsString);
+            key = (void *)(this.tsUtil.getByteArray(keyAsString));
             jtemp1 = KeySpecFactory_getInstance();
             keySpec = jtemp1.getInstance2(this.algorithm, (void *)(key));
             keyFactory = SecretKeyFactory_getInstance1(this.algorithm);

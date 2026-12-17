@@ -55,7 +55,7 @@ public:
    virtual bool isValid(GeographicMapCellPosition geographicMapCellPosition)
    {
         int * * customMapArray;
-        customMapArray = this.customMapGenerator.getCustomMapArray();
+        customMapArray = (void *)(this.customMapGenerator.getCustomMapArray());
         if (geographicMapCellPosition.getColumn() >= JR_len(customMapArray[0])) {
             StringMaker stringBuffer;
             stringBuffer = (StringMaker { }).jinit_StringMaker_0();

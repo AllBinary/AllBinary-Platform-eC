@@ -90,7 +90,7 @@ int PathParser_parsePath(JString d, int * outX, int * outY, int maxPoints)
         int startX;
         int startY;
         int idx;
-        tokens = PathParser_tokenize(d);
+        tokens = (void *)(PathParser_tokenize(d));
         count = ((int *) JR_arrayOfInt(sizeof(int), 1, 0));
         fixedPoint = FixedPoint_getInstance();
         curX = 0;

@@ -76,7 +76,7 @@ public:
    {
         if (!this.isAlive) {
             PooledThread pooledThread;
-            this.isAlive = true;
+            this.isAlive = 1;
             this.taskQueue = (BasicArrayListD { }).jinit_BasicArrayListD_0();
             pooledThread = null;
             { int i; for (i = 0; i < this.numThreads; i++) {
@@ -92,7 +92,7 @@ public:
    }
    virtual void runTaskWithPriority(JObject task)
    {
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             if (!this.isAlive) {
                 this.init();
@@ -118,71 +118,71 @@ public:
                     index = this.taskQueue.indexOf(lowerPriorityRunnable);
                     this.taskQueue.addAt(index, task);
                 }
-                JR_notify(this);
+                JR_notify((JObject)(void *)(this));
             }
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
    virtual void runTask(JObject task)
    {
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             if (!this.isAlive) {
                 this.init();
             }
             if (task != null) {
                 this.taskQueue.add(task);
-                JR_notify(this);
+                JR_notify((JObject)(void *)(this));
             }
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
    virtual JObject getTask()
    {
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             JObject runnable;
             while (this.taskQueue.size() == 0) {
                 if (!this.isAlive) {
                     return this.NULL_RUNNABLE;
                 }
-                JR_wait(this);
+                JR_wait((JObject)(void *)(this));
             }
             runnable = ((JObject)(this.taskQueue.removeAt(0)));
             return runnable;
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
    virtual void clear()
    {
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             if (this.isAlive) {
                 this.taskQueue.clear();
             }
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
    virtual void close()
    {
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
             if (this.isAlive) {
-                this.isAlive = false;
+                this.isAlive = 0;
                 this.taskQueue.clear();
             }
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
    virtual void join()
    {
-        JR_monitorEnter(this);
+        JR_monitorEnter((JObject)(void *)(this));
         {
-            this.isAlive = false;
+            this.isAlive = 0;
             this.taskQueue.clear();
-            JR_notifyAll(this);
+            JR_notifyAll((JObject)(void *)(this));
         }
-        JR_monitorExit(this);
+        JR_monitorExit((JObject)(void *)(this));
    }
    virtual bool isBusy()
    {
@@ -203,7 +203,7 @@ public:
    virtual void threadStopped()
    {
         if (this.numThreads == 1) {
-            this.isAlive = false;
+            this.isAlive = 0;
             this.taskQueue.clear();
         }
    }

@@ -321,7 +321,7 @@ public:
                 this.processSelectionBoxMotionInput(layerManager);
             }
             if (endDrag) {
-                this.isDragging = false;
+                this.isDragging = 0;
             }
         }
         jtemp28 = this.getMotionGestureInputList();

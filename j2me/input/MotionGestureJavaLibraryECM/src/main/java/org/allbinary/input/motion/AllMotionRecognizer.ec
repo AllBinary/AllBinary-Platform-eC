@@ -60,7 +60,7 @@ public:
    virtual void processStartMotionEvent(int x, int y, int deviceId, int modifiers)
    {
         if (this.touchButtonRecognizer.pressTouchButtonInput(x, y, deviceId)) {
-            this.touchButtonProcessing = true;
+            this.touchButtonProcessing = 1;
         }
         if (!this.touchButtonProcessing) {
             CustomGPoint point;
@@ -82,7 +82,7 @@ public:
             this.motionGestureRecognizer.processReleasedMotionEvent(point, deviceId, modifiers);
         }
         if (this.touchButtonProcessing) {
-            this.touchButtonProcessing = false;
+            this.touchButtonProcessing = 0;
         }
    }
    virtual void processDraggedMotionEvent(int x, int y, int deviceId, int modifiers)

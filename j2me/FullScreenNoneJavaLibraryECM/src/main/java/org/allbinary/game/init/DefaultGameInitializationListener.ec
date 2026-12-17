@@ -88,7 +88,7 @@ public:
             jtemp2 = FeatureResourceInitializationUtil_getInstance();
             jtemp2.init(gameInitializedEvent.getLevel());
             if (this.firstTime) {
-                this.firstTime = false;
+                this.firstTime = 0;
             } else {
                 this.swtJOGLProcessor.onSurfaceChanged();
             }

@@ -48,7 +48,7 @@ public:
    {
         JObject anyType;
         anyType = ((JObject)(any));
-        JR_wait(anyType);
+        JR_wait((JObject)(void *)(anyType));
    }
    virtual int compareTo(JString a, JString b)
    {

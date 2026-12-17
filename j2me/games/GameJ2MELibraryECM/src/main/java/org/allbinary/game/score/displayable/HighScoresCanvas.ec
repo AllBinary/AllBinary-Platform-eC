@@ -138,7 +138,7 @@ public:
             this.highScoresCanvasInputProcessor.paint(graphics);
         }
         GameCommandCanvas::paint(graphics);
-        this.hasPainted = true;
+        this.hasPainted = 1;
    }
    virtual void executeUpdate()
    {
@@ -216,7 +216,7 @@ public:
             HighScores * highScoresArray;
             index = this.highScoreCommandsFactory.getIndex(command);
             nextIndex = index + 1;
-            highScoresArray = this.highScoresHelper.getHighScoresArray();
+            highScoresArray = (void *)(this.highScoresHelper.getHighScoresArray());
             if (nextIndex >= JR_len(highScoresArray)) {
                 nextIndex = 0;
             }

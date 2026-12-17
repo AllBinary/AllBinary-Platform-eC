@@ -125,7 +125,7 @@ public:
             beginWidth = this.lastWidth[index];
             graphics.drawString(this.stringArray[index], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - this.lineYOffsetArray[index], this.anchor);
         } }
-        this.hasChanged = false;
+        this.hasChanged = 0;
         this.fontDebugFactory.setFont(existingFont, graphics);
    }
    virtual void update()

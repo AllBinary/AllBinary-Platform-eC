@@ -55,7 +55,7 @@ public:
     this.PERCENT = JR_lit("%");
     this.rtsLayer = CollidableDestroyableDamageableLayer_getNullInstance();
     jtemp1 = CharArrayFactory_getInstance();
-    this.percentCompleteArray = jtemp1.getZeroCharArray();
+    this.percentCompleteArray = (void *)(jtemp1.getZeroCharArray());
    }
    UpgradableRTSLayerHudPaintable jinit_UpgradableRTSLayerHudPaintable_0()
    {
@@ -112,7 +112,7 @@ public:
             this.percentCompleteX = 16;
         }
         jtemp2 = this.getPrimitiveLongUtil();
-        this.percentCompleteArray = jtemp2.getCharArray(this.percentComplete);
+        this.percentCompleteArray = (void *)(jtemp2.getCharArray(this.percentComplete));
         jtemp3 = this.getPrimitiveLongUtil();
         this.currentTotalDigits = jtemp3.getCurrentTotalDigits();
    }

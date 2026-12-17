@@ -123,7 +123,7 @@ public:
         hashtable = GameConfigurationTextInput_getHashtable();
         size = hashtable.size();
         jtemp6 = HashtableUtil_getInstance();
-        objectArray = jtemp6.getKeysAsArray(hashtable);
+        objectArray = (void *)(jtemp6.getKeysAsArray(hashtable));
         gameConfigurationTextInput = null;
         textField = null;
         { int index; for (index = 0; index < size; index++) {

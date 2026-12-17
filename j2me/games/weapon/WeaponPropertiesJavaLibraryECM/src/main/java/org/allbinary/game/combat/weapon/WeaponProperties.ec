@@ -60,7 +60,7 @@ public:
             jtemp2 = jtemp3.append(MESSAGE);
             jtemp1 = jtemp2.appendlong(speed);
             PreLogUtil_put(jtemp1.toString(), this, commonStrings.CONSTRUCTOR);
-            WeaponProperties_messageSent = true;
+            WeaponProperties_messageSent = 1;
         }
         this.setReloadTime(reloadTime);
         this.setTargetingTime(targetingTime);

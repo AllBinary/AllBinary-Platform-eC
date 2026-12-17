@@ -36,13 +36,13 @@ public:
    virtual TiledLayer getInstance1(RaceTrackData raceTrackData)
    {
         int * * mapArray;
-        mapArray = raceTrackData.getMapArray();
+        mapArray = (void *)(raceTrackData.getMapArray());
         return (TiledLayer { }).jinit_TiledLayer_5(JR_len(mapArray[0]), JR_len(mapArray), raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight());
    }
    virtual TiledLayer getMiniInstance(RaceTrackData raceTrackData)
    {
         int * * mapArray;
-        mapArray = raceTrackData.getMapArray();
+        mapArray = (void *)(raceTrackData.getMapArray());
         return (TiledLayer { }).jinit_TiledLayer_5(JR_len(mapArray[0]), JR_len(mapArray), raceTrackData.getMiniTileSetImage(), raceTrackData.getMiniCellWidth(), raceTrackData.getMiniCellHeight());
    }
 };
