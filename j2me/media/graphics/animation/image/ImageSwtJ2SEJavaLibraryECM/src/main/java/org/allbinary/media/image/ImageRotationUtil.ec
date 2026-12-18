@@ -28,6 +28,7 @@ import "OpenGLFeatureFactory"
 import "OpenGLESImage"
 import "PreLogUtil"
 import "SwtOpenGLESImageBridge"
+import "EclipseImage"
 import "GC"
 import "SwtMutableImage"
 
@@ -54,9 +55,9 @@ public:
    {
       OpenGLFeatureFactory jtemp1;
         Image originalImage2;
-        Image originalSwtImage;
+        EclipseImage originalSwtImage;
         GC gc;
-        Image copySwtImage;
+        EclipseImage copySwtImage;
         originalImage2 = originalImage;
         jtemp1 = OpenGLFeatureFactory_getInstance();
         if (this.features.isFeature(jtemp1.OPENGL)) {
@@ -69,13 +70,13 @@ public:
                 PreLogUtil_put(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("OpenGL but image is: ")), JR_ofObject(image))), JR_ofString(JR_lit(" type: ")))), JR_ofInt(image.getType())), this, JR_lit("rotateImage"));
             }
         }
-        originalSwtImage = (((Image)(originalImage2.getImage())));
+        originalSwtImage = (((EclipseImage)(originalImage2.getImage())));
         gc = null;
         copySwtImage = null;
         if (image.isMutable()) {
             SwtMutableImage swtImage;
             swtImage = ((SwtMutableImage)(image));
-            copySwtImage = ((Image)(swtImage.getImage()));
+            copySwtImage = ((EclipseImage)(swtImage.getImage()));
             gc = swtImage.getGc();
             this.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle);
         } else {

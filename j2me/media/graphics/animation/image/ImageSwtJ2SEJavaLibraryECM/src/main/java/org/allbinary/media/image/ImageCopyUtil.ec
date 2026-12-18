@@ -40,6 +40,7 @@ import "PostLoadSwtMutableImageProcessor"
 import "DisplayInfoSingleton"
 import "OpenGLESImageProperties"
 import "OpenGLESDeviceImageTranslate"
+import "EclipseImage"
 
 public class ImageCopyUtil : JObject
 {
@@ -277,12 +278,12 @@ public:
    }
    virtual Image createImageScale(Image originalImage, float canvasScale, bool resize)
    {
-      Image jtemp4;
+      EclipseImage jtemp4;
       EclipseImageData jtemp5;
-      Image jtemp6;
-      Image jtemp7;
+      EclipseImage jtemp6;
+      EclipseImage jtemp7;
       EclipseImageData jtemp8;
-      Image jtemp9;
+      EclipseImage jtemp9;
         int newWidth;
         int newHeight;
         Image image;
@@ -310,7 +311,7 @@ public:
             int * newPixelArray;
             int width;
             int height;
-            jtemp7 = (((Image)(originalImage.getImage())));
+            jtemp7 = (((EclipseImage)(originalImage.getImage())));
             originalImageData = jtemp7.getImageData();
             mutableImage2 = ((SwtMutableImage)(image));
             halfWidthDelta = (newWidth - originalImage.getWidth()) / 2;
@@ -327,7 +328,7 @@ public:
                     newPixelArray[JR_index((void *)(newPixelArray), index + (index2 * width))] = originalPixelArray[JR_index((void *)(originalPixelArray), (index - halfWidthDelta) + ((index2 - halfHeightDelta) * width))];
                 } }
             } }
-            jtemp9 = (((Image)(mutableImage2.getImage())));
+            jtemp9 = (((EclipseImage)(mutableImage2.getImage())));
             jtemp8 = jtemp9.getImageData();
             jtemp8.setPixels_5_intintintintAint(0, 0, image.getWidth(), (void *)(newPixelArray), 0);
             return image;
@@ -341,7 +342,7 @@ public:
             int width;
             int height;
             originalImmutableImage = ((SwtImmutableImage)(image));
-            jtemp4 = (((Image)(originalImage.getImage())));
+            jtemp4 = (((EclipseImage)(originalImage.getImage())));
             originalImageData = jtemp4.getImageData();
             halfWidthDelta = (newWidth - originalImage.getWidth()) / 2;
             halfHeightDelta = (newHeight - originalImage.getHeight()) / 2;
@@ -357,7 +358,7 @@ public:
                     newPixelArray[JR_index((void *)(newPixelArray), index + (index2 * width))] = originalPixelArray[JR_index((void *)(originalPixelArray), (index - halfWidthDelta) + ((index2 - halfHeightDelta) * width))];
                 } }
             } }
-            jtemp6 = (((Image)(originalImmutableImage.getImage())));
+            jtemp6 = (((EclipseImage)(originalImmutableImage.getImage())));
             jtemp5 = jtemp6.getImageData();
             jtemp5.setPixels_5_intintintintAint(0, 0, image.getWidth(), (void *)(newPixelArray), 0);
             return image;

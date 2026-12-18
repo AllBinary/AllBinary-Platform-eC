@@ -25,6 +25,7 @@ import "LogUtil"
 import "ImageCopyUtil"
 import "Features"
 import "BasicColor"
+import "EclipseImage"
 import "SwtImmutableImage"
 import "SwtMutableImage"
 import "EclipseImageData"
@@ -61,7 +62,7 @@ public:
    }
    virtual void setColor(Image unusedOriginalImage, Image image, int imageIndex, BasicColor basicColor)
    {
-        Image newBufferedImage;
+        EclipseImage newBufferedImage;
         short r;
         short g;
         short b;
@@ -72,11 +73,11 @@ public:
         if (image.isMutable()) {
             SwtMutableImage swtImage;
             swtImage = ((SwtMutableImage)(image));
-            newBufferedImage = ((Image)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
         } else {
             SwtImmutableImage swtImage;
             swtImage = ((SwtImmutableImage)(image));
-            newBufferedImage = ((Image)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
         }
         r = basicColor.red;
         g = basicColor.green;
@@ -111,7 +112,7 @@ public:
    virtual void changeColor(Image unusedOriginalImage, Image image, int imageIndex, BasicColor basicColor)
    {
       OpenGLFeatureFactory jtemp1;
-        Image newBufferedImage;
+        EclipseImage newBufferedImage;
         float MAX;
         float r;
         float g;
@@ -136,11 +137,11 @@ public:
         if (image.isMutable()) {
             SwtMutableImage swtImage;
             swtImage = ((SwtMutableImage)(image));
-            newBufferedImage = ((Image)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
         } else {
             SwtImmutableImage swtImage;
             swtImage = ((SwtImmutableImage)(image));
-            newBufferedImage = ((Image)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
         }
         MAX = 255.0f;
         r = (((float) basicColor.red)) / MAX;
@@ -185,17 +186,17 @@ public:
    {
       EclipseImageData jtemp3;
         char alpha;
-        Image newBufferedImage;
+        EclipseImage newBufferedImage;
         alpha = ((char) alphaInt);
         newBufferedImage = null;
         if (image.isMutable()) {
             SwtMutableImage swtImage;
             swtImage = ((SwtMutableImage)(image));
-            newBufferedImage = ((Image)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
         } else {
             SwtImmutableImage swtImage;
             swtImage = ((SwtImmutableImage)(image));
-            newBufferedImage = ((Image)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
         }
         jtemp3 = newBufferedImage.getImageData();
         jtemp3.alpha = alpha;
