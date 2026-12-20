@@ -72,8 +72,8 @@ public:
         METHOD_NAME = JR_lit("setDefault");
         SELECTED_ARRAY_RETURN = JR_lit("selectedArray_return[");
         SELECTED_SEP = JR_lit("] = ");
-        selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size()));
-        total = choiceGroup.getSelectedFlags((void *)(selectedArray_return));
+        selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size_0()));
+        total = choiceGroup.getSelectedFlags_1_booleanA((void *)(selectedArray_return));
         stringBuffer.append(JR_lit("Multiple Total Choices: "));
         stringBuffer.appendint(total);
         this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
@@ -89,14 +89,14 @@ public:
             stringBuffer.append(SELECTED_SEP);
             stringBuffer.appendboolean(isSelected);
             this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
-            selectedChoiceLabel = choiceGroup.getString(index);
+            selectedChoiceLabel = choiceGroup.getString_1_int(index);
             gameFeature = Feature_getInstance1(selectedChoiceLabel);
             if (features.isDefault(gameFeature)) {
                 features.add(gameFeature);
-                choiceGroup.setSelectedIndex(index, true);
+                choiceGroup.setSelectedIndex_2_intboolean(index, true);
             } else {
                 features.remove(gameFeature);
-                choiceGroup.setSelectedIndex(index, false);
+                choiceGroup.setSelectedIndex_2_intboolean(index, false);
             }
         } }
    }
@@ -113,8 +113,8 @@ public:
         METHOD_NAME = JR_lit("updateMultiple");
         SELECTED_ARRAY_RETURN = JR_lit("selectedArray_return[");
         SELECTED_SEP = JR_lit("] = ");
-        selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size()));
-        total = choiceGroup.getSelectedFlags((void *)(selectedArray_return));
+        selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size_0()));
+        total = choiceGroup.getSelectedFlags_1_booleanA((void *)(selectedArray_return));
         stringBuffer.append(JR_lit("Multiple Total Choices: "));
         stringBuffer.appendint(total);
         this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
@@ -130,7 +130,7 @@ public:
             stringBuffer.append(SELECTED_SEP);
             stringBuffer.appendboolean(isSelected);
             this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
-            selectedChoiceLabel = choiceGroup.getString(index);
+            selectedChoiceLabel = choiceGroup.getString_1_int(index);
             gameFeature = Feature_getInstance1(selectedChoiceLabel);
             if (!isSelected && features.isFeature(gameFeature)) {
                 features.remove(gameFeature);
@@ -151,8 +151,8 @@ public:
         METHOD_NAME = JR_lit("updateExclusive");
         SELECTED_ARRAY_RETURN = JR_lit("selectedArray_return[");
         SELECTED_SEP = JR_lit("] = ");
-        selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size()));
-        total = choiceGroup.getSelectedFlags((void *)(selectedArray_return));
+        selectedArray_return = ((bool *) JR_newArray(sizeof(bool), choiceGroup.size_0()));
+        total = choiceGroup.getSelectedFlags_1_booleanA((void *)(selectedArray_return));
         stringBuffer.append(JR_lit("Exclusive Total Choices: 1=="));
         stringBuffer.appendint(total);
         this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
@@ -167,7 +167,7 @@ public:
             this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
             if (isSelected) {
                 JString selectedChoiceLabel;
-                selectedChoiceLabel = choiceGroup.getString(index);
+                selectedChoiceLabel = choiceGroup.getString_1_int(index);
                 this.updateExclusive(selectedChoiceLabel);
             }
         } }

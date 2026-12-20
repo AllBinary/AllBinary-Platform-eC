@@ -202,7 +202,7 @@ public:
    {
         this.currentThread = this.thread;
    }
-   virtual void showNotify()
+   virtual void showNotify_0()
    {
         {
             JR_Frame jtry1;
@@ -230,7 +230,7 @@ public:
             this.threadObjectUtil.notifyObject(this);
         }
         JR_monitorExit((JObject)(void *)(this));
-        this.repaint();
+        this.repaint_0();
    }
    virtual void waitOnNotify(int64 wait)
    {

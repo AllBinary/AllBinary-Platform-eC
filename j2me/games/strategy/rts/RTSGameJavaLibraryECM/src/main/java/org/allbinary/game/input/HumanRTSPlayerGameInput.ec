@@ -489,7 +489,7 @@ public:
             int rectX2;
             int rectY2;
             jtemp57 = BasicColorFactory_getInstance();
-            graphics.setColor(jtemp57.RED.intValue());
+            graphics.setColor_1_int(jtemp57.RED.intValue());
             rectX1 = this.startPoint.getX();
             rectY1 = this.startPoint.getY();
             rectX2 = this.endPoint.getX();
@@ -502,7 +502,7 @@ public:
                 rectY2 = rectY1;
                 rectY1 = this.endPoint.getY();
             }
-            graphics.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1);
+            graphics.drawRect_4_intintintint(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1);
         }
    }
    virtual void onMotionGestureEvent(MotionGestureEvent motionGestureEvent)

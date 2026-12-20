@@ -100,14 +100,14 @@ public:
         }
         originalImage2 = originalImage;
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
-            if (originalImage.getType() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
+            if (originalImage.getType_0() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
                 OpenGLESImage openGLESImage;
                 openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(originalImage);
                 originalImage2 = SwtOpenGLESImageBridge_getBitmapImage(openGLESImage);
             }
         }
         image = null;
-        if (originalImage2.isMutable()) {
+        if (originalImage2.isMutable_0()) {
             SwtMutableImage originalMutableImage;
             originalMutableImage = ((SwtMutableImage)(originalImage2));
             image = (SwtMutableImage { }).jinit_SwtMutableImage_1(SwtDeviceComponent_createImage_1_EclipseImage(originalMutableImage.image.getImageData()));
@@ -132,41 +132,41 @@ public:
             if (SwtOpenGLESImageBridge_isCustomScaling(this.openGLESImageExclusionUtil, originalImage)) {
                 return this.createImage2(originalImage, width, height, mutable);
             }
-            if (originalImage.getType() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
+            if (originalImage.getType_0() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
                 OpenGLESImage openGLESImage;
                 openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(originalImage);
                 originalImage2 = SwtOpenGLESImageBridge_getBitmapImage(openGLESImage);
             }
         }
         image = null;
-        if (originalImage2.isMutable() && mutable) {
+        if (originalImage2.isMutable_0() && mutable) {
             SwtMutableImage originalMutableImage;
             originalMutableImage = ((SwtMutableImage)(originalImage2));
-            if (originalMutableImage.getImage() != null) {
+            if (originalMutableImage.getImage_0() != null) {
                 EclipseImageData imageData2;
                 EclipseImageData imageData;
                 imageData2 = originalMutableImage.image.getImageData();
                 imageData = imageData2.scaledTo(width, height);
                 image = (SwtMutableImage { }).jinit_SwtMutableImage_1(SwtDeviceComponent_createImage_1_EclipseImageData(imageData));
             } else {
-                image = (SwtMutableImage { }).jinit_SwtMutableImage_2(originalMutableImage.getName(), (PostLoadSwtMutableImageProcessor { }).jinit_PostLoadSwtMutableImageProcessor_1(originalMutableImage));
+                image = (SwtMutableImage { }).jinit_SwtMutableImage_2(originalMutableImage.getName_0(), (PostLoadSwtMutableImageProcessor { }).jinit_PostLoadSwtMutableImageProcessor_1(originalMutableImage));
             }
         } else {
             SwtImmutableImage originalImmutableImage;
             originalImmutableImage = ((SwtImmutableImage)(originalImage2));
-            if (originalImmutableImage.getImage() != null) {
+            if (originalImmutableImage.getImage_0() != null) {
                 EclipseImageData imageData2;
                 imageData2 = originalImmutableImage.image.getImageData();
                 if (width > 0 && height > 0) {
                     EclipseImageData imageData;
                     imageData = imageData2.scaledTo(width, height);
-                    image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImage.getName(), SwtDeviceComponent_createImage_1_EclipseImageData(imageData));
+                    image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImage.getName_0(), SwtDeviceComponent_createImage_1_EclipseImageData(imageData));
                 } else {
                     this.logUtil.putF(this.UNABLE, this, this.commonStrings.CONSTRUCTOR);
-                    image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImmutableImage.getName(), (PostLoadSwtImmutableImageProcessor { }).jinit_PostLoadSwtImmutableImageProcessor_1(originalImmutableImage));
+                    image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImmutableImage.getName_0(), (PostLoadSwtImmutableImageProcessor { }).jinit_PostLoadSwtImmutableImageProcessor_1(originalImmutableImage));
                 }
             } else {
-                image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImmutableImage.getName(), (PostLoadSwtImmutableImageProcessor { }).jinit_PostLoadSwtImmutableImageProcessor_1(originalImmutableImage));
+                image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImmutableImage.getName_0(), (PostLoadSwtImmutableImageProcessor { }).jinit_PostLoadSwtImmutableImageProcessor_1(originalImmutableImage));
             }
         }
         image = SwtOpenGLESImageBridge_addImage(this.openGLUtil, image);
@@ -188,7 +188,7 @@ public:
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
             DisplayInfoSingleton displayInfoSingleton;
             displayInfoSingleton = DisplayInfoSingleton_getInstance();
-            if (originalImage.getType() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
+            if (originalImage.getType_0() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
                 OpenGLESImage openGLESImage;
                 OpenGLESImageProperties openGLESImageProperties;
                 int openGLWidth;
@@ -203,7 +203,7 @@ public:
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2;
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75f;
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75f;
-                if (originalImage.getHeight() % 2 != 0) {
+                if (originalImage.getHeight_0() % 2 != 0) {
                     openGLESImageProperties.scaleX2 += 1.0f / ((float) openGLWidth);
                     openGLESImageProperties.scaleY2 += 1.0f / ((float) openGLHeight);
                 }
@@ -214,11 +214,11 @@ public:
                 image = originalImage;
                 openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(SwtOpenGLESImageBridge_addImage(this.openGLUtil, image));
                 openGLESImageProperties = openGLESImage.openGLESImageProperties;
-                openGLESImageProperties.scaleX2 = ((((float) width)) / ((float) openGLESImage.getWidth()));
+                openGLESImageProperties.scaleX2 = ((((float) width)) / ((float) openGLESImage.getWidth_0()));
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2;
-                openGLESImageProperties.scaleY2 = ((((float) height)) / ((float) openGLESImage.getHeight()));
+                openGLESImageProperties.scaleY2 = ((((float) height)) / ((float) openGLESImage.getHeight_0()));
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2;
-                jtemp1 = image.getName();
+                jtemp1 = image.getName_0();
                 if (jtemp1.startsWith_1(this.INFORMATION)) {
                     OpenGLESDeviceImageTranslate openGLESDeviceImageTranslate;
                     openGLESImage.openGLESImageTranslate = (OpenGLESDeviceImageTranslate { }).jinit_OpenGLESDeviceImageTranslate_0();
@@ -230,14 +230,14 @@ public:
                 } else {
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75f;
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75f;
-                    jtemp2 = image.getName();
+                    jtemp2 = image.getName_0();
                     if (jtemp2.startsWith_1(this.LEADERBOARD)) {
                         OpenGLESDeviceImageTranslate openGLESDeviceImageTranslate;
                         openGLESImage.openGLESImageTranslate = (OpenGLESDeviceImageTranslate { }).jinit_OpenGLESDeviceImageTranslate_0();
                         openGLESDeviceImageTranslate = ((OpenGLESDeviceImageTranslate)(openGLESImage.openGLESImageTranslate));
                         openGLESDeviceImageTranslate.translateX = ((float) (-displayInfoSingleton.getLastWidth() / 40)) / openGLESImageProperties.scaleX;
                     }
-                    jtemp3 = image.getName();
+                    jtemp3 = image.getName_0();
                     if (jtemp3.startsWith_1(this.LEADERBOARD)) {
                     } else {
                         openGLESImageProperties.scaleX = 1.0f;
@@ -247,29 +247,29 @@ public:
                 image = SwtOpenGLESImageBridge_asImage(openGLESImage);
             }
         } else {
-            if (originalImage2.isMutable() && mutable) {
+            if (originalImage2.isMutable_0() && mutable) {
                 SwtMutableImage originalMutableImage;
                 originalMutableImage = ((SwtMutableImage)(originalImage2));
-                if (originalMutableImage.getImage() != null) {
+                if (originalMutableImage.getImage_0() != null) {
                     EclipseImageData imageData2;
                     EclipseImageData imageData;
                     imageData2 = originalMutableImage.image.getImageData();
                     imageData = imageData2.scaledTo(width, height);
                     image = (SwtMutableImage { }).jinit_SwtMutableImage_1(SwtDeviceComponent_createImage_1_EclipseImageData(imageData));
                 } else {
-                    image = (SwtMutableImage { }).jinit_SwtMutableImage_2(originalMutableImage.getName(), (PostLoadSwtMutableImageProcessor { }).jinit_PostLoadSwtMutableImageProcessor_1(originalMutableImage));
+                    image = (SwtMutableImage { }).jinit_SwtMutableImage_2(originalMutableImage.getName_0(), (PostLoadSwtMutableImageProcessor { }).jinit_PostLoadSwtMutableImageProcessor_1(originalMutableImage));
                 }
             } else {
                 SwtImmutableImage originalImmutableImage;
                 originalImmutableImage = ((SwtImmutableImage)(originalImage2));
-                if (originalImmutableImage.getImage() != null) {
+                if (originalImmutableImage.getImage_0() != null) {
                     EclipseImageData imageData2;
                     EclipseImageData imageData;
                     imageData2 = originalImmutableImage.image.getImageData();
                     imageData = imageData2.scaledTo(width, height);
-                    image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImage.getName(), SwtDeviceComponent_createImage_1_EclipseImageData(imageData));
+                    image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImage.getName_0(), SwtDeviceComponent_createImage_1_EclipseImageData(imageData));
                 } else {
-                    image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImmutableImage.getName(), (PostLoadSwtImmutableImageProcessor { }).jinit_PostLoadSwtImmutableImageProcessor_1(originalImmutableImage));
+                    image = (SwtImmutableImage { }).jinit_SwtImmutableImage_2(originalImmutableImage.getName_0(), (PostLoadSwtImmutableImageProcessor { }).jinit_PostLoadSwtImmutableImageProcessor_1(originalImmutableImage));
                 }
             }
             image = SwtOpenGLESImageBridge_addImage(this.openGLUtil, image);
@@ -291,8 +291,8 @@ public:
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
         }
-        newWidth = ((int) (((float) originalImage.getWidth()) * canvasScale));
-        newHeight = ((int) (((float) originalImage.getHeight()) * canvasScale));
+        newWidth = ((int) (((float) originalImage.getWidth_0()) * canvasScale));
+        newHeight = ((int) (((float) originalImage.getHeight_0()) * canvasScale));
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;
@@ -302,7 +302,7 @@ public:
             }
         }
         image = this.createImageWH(originalImage, newWidth, newHeight, true);
-        if (image.isMutable()) {
+        if (image.isMutable_0()) {
             EclipseImageData originalImageData;
             SwtMutableImage mutableImage2;
             int halfWidthDelta;
@@ -311,15 +311,15 @@ public:
             int * newPixelArray;
             int width;
             int height;
-            jtemp7 = (((EclipseImage)(originalImage.getImage())));
+            jtemp7 = (((EclipseImage)(originalImage.getImage_0())));
             originalImageData = jtemp7.getImageData();
             mutableImage2 = ((SwtMutableImage)(image));
-            halfWidthDelta = (newWidth - originalImage.getWidth()) / 2;
-            halfHeightDelta = (newHeight - originalImage.getHeight()) / 2;
-            originalPixelArray = ((int *) JR_newArray(sizeof(int), originalImage.getWidth() * originalImage.getHeight()));
-            newPixelArray = ((int *) JR_newArray(sizeof(int), image.getWidth() * image.getHeight()));
-            width = originalImage.getWidth();
-            height = originalImage.getHeight();
+            halfWidthDelta = (newWidth - originalImage.getWidth_0()) / 2;
+            halfHeightDelta = (newHeight - originalImage.getHeight_0()) / 2;
+            originalPixelArray = ((int *) JR_newArray(sizeof(int), originalImage.getWidth_0() * originalImage.getHeight_0()));
+            newPixelArray = ((int *) JR_newArray(sizeof(int), image.getWidth_0() * image.getHeight_0()));
+            width = originalImage.getWidth_0();
+            height = originalImage.getHeight_0();
             { int i; for (i = 0; i < height; i++) {
                 originalImageData.getPixels_5_intintintintAint(0, i, width, (void *)(originalPixelArray), (i * width));
             } }
@@ -328,9 +328,9 @@ public:
                     newPixelArray[JR_index((void *)(newPixelArray), index + (index2 * width))] = originalPixelArray[JR_index((void *)(originalPixelArray), (index - halfWidthDelta) + ((index2 - halfHeightDelta) * width))];
                 } }
             } }
-            jtemp9 = (((EclipseImage)(mutableImage2.getImage())));
+            jtemp9 = (((EclipseImage)(mutableImage2.getImage_0())));
             jtemp8 = jtemp9.getImageData();
-            jtemp8.setPixels_5_intintintintAint(0, 0, image.getWidth(), (void *)(newPixelArray), 0);
+            jtemp8.setPixels_5_intintintintAint(0, 0, image.getWidth_0(), (void *)(newPixelArray), 0);
             return image;
         } else {
             SwtImmutableImage originalImmutableImage;
@@ -342,14 +342,14 @@ public:
             int width;
             int height;
             originalImmutableImage = ((SwtImmutableImage)(image));
-            jtemp4 = (((EclipseImage)(originalImage.getImage())));
+            jtemp4 = (((EclipseImage)(originalImage.getImage_0())));
             originalImageData = jtemp4.getImageData();
-            halfWidthDelta = (newWidth - originalImage.getWidth()) / 2;
-            halfHeightDelta = (newHeight - originalImage.getHeight()) / 2;
-            originalPixelArray = ((int *) JR_newArray(sizeof(int), originalImage.getWidth() * originalImage.getHeight()));
-            newPixelArray = ((int *) JR_newArray(sizeof(int), image.getWidth() * image.getHeight()));
-            width = originalImage.getWidth();
-            height = originalImage.getHeight();
+            halfWidthDelta = (newWidth - originalImage.getWidth_0()) / 2;
+            halfHeightDelta = (newHeight - originalImage.getHeight_0()) / 2;
+            originalPixelArray = ((int *) JR_newArray(sizeof(int), originalImage.getWidth_0() * originalImage.getHeight_0()));
+            newPixelArray = ((int *) JR_newArray(sizeof(int), image.getWidth_0() * image.getHeight_0()));
+            width = originalImage.getWidth_0();
+            height = originalImage.getHeight_0();
             { int i; for (i = 0; i < height; i++) {
                 originalImageData.getPixels_5_intintintintAint(0, i, width, (void *)(originalPixelArray), (i * width));
             } }
@@ -358,9 +358,9 @@ public:
                     newPixelArray[JR_index((void *)(newPixelArray), index + (index2 * width))] = originalPixelArray[JR_index((void *)(originalPixelArray), (index - halfWidthDelta) + ((index2 - halfHeightDelta) * width))];
                 } }
             } }
-            jtemp6 = (((EclipseImage)(originalImmutableImage.getImage())));
+            jtemp6 = (((EclipseImage)(originalImmutableImage.getImage_0())));
             jtemp5 = jtemp6.getImageData();
-            jtemp5.setPixels_5_intintintintAint(0, 0, image.getWidth(), (void *)(newPixelArray), 0);
+            jtemp5.setPixels_5_intintintintAint(0, 0, image.getWidth_0(), (void *)(newPixelArray), 0);
             return image;
         }
    }

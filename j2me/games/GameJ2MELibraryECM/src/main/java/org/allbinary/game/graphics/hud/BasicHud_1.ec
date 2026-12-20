@@ -245,15 +245,15 @@ public:
    {
         this.myFontProcessor.process(graphics);
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP());
-        graphics.drawString(string, this.x, this.getY(), this.hudGraphicsPosition.getAnchor());
-        graphics.drawString(string2, this.x + offset, this.getY(), this.hudGraphicsPosition.getAnchor());
+        graphics.drawString_4_Stringintintint(string, this.x, this.getY(), this.hudGraphicsPosition.getAnchor());
+        graphics.drawString_4_Stringintintint(string2, this.x + offset, this.getY(), this.hudGraphicsPosition.getAnchor());
    }
    virtual void paintSSOO(Graphics graphics, JString string, JString string2, int offset, int offset2)
    {
         this.myFontProcessor.process(graphics);
-        graphics.setColor(this.getColor());
-        graphics.drawString(string, this.x + offset, this.getY(), this.hudGraphicsPosition.getAnchor());
-        graphics.drawString(string2, this.x + offset2, this.getY(), this.hudGraphicsPosition.getAnchor());
+        graphics.setColor_1_int(this.getColor());
+        graphics.drawString_4_Stringintintint(string, this.x + offset, this.getY(), this.hudGraphicsPosition.getAnchor());
+        graphics.drawString_4_Stringintintint(string2, this.x + offset2, this.getY(), this.hudGraphicsPosition.getAnchor());
    }
    virtual void paintDXY(Graphics graphics, uint16 * charArray, int offset, int len, uint16 * charArray2, int offset2, int len2, int xOffset, int xOffset2)
    {
@@ -261,8 +261,8 @@ public:
         this.myFontProcessor.process(graphics);
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP());
         y = this.getY();
-        graphics.drawChars((void *)(charArray), offset, len, this.x + xOffset, y, this.hudGraphicsPosition.getAnchor());
-        graphics.drawChars((void *)(charArray2), offset2, len2, this.x + xOffset2, y, this.hudGraphicsPosition.getAnchor());
+        graphics.drawChars_6_charAintintintintint((void *)(charArray), offset, len, this.x + xOffset, y, this.hudGraphicsPosition.getAnchor());
+        graphics.drawChars_6_charAintintintintint((void *)(charArray2), offset2, len2, this.x + xOffset2, y, this.hudGraphicsPosition.getAnchor());
    }
    virtual void paintDX(Graphics graphics, uint16 * charArray, int offset, int len, uint16 * charArray2, int offset2, int len2, int xOffset)
    {
@@ -270,8 +270,8 @@ public:
         this.myFontProcessor.process(graphics);
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP());
         y = this.getY();
-        graphics.drawChars((void *)(charArray), offset, len, this.x, y, this.hudGraphicsPosition.getAnchor());
-        graphics.drawChars((void *)(charArray2), offset2, len2, this.x + xOffset, y, this.hudGraphicsPosition.getAnchor());
+        graphics.drawChars_6_charAintintintintint((void *)(charArray), offset, len, this.x, y, this.hudGraphicsPosition.getAnchor());
+        graphics.drawChars_6_charAintintintintint((void *)(charArray2), offset2, len2, this.x + xOffset, y, this.hudGraphicsPosition.getAnchor());
    }
    virtual void paintOffsetAndLength(Graphics graphics, uint16 * charArray, int offset, int len)
    {
@@ -279,7 +279,7 @@ public:
         this.myFontProcessor.process(graphics);
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP());
         y = this.getY();
-        graphics.drawChars((void *)(charArray), offset, len, this.x, y, this.hudGraphicsPosition.getAnchor());
+        graphics.drawChars_6_charAintintintintint((void *)(charArray), offset, len, this.x, y, this.hudGraphicsPosition.getAnchor());
    }
    virtual void paintString(Graphics graphics, JString string)
    {
@@ -287,7 +287,7 @@ public:
         this.myFontProcessor.process(graphics);
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP());
         y = this.getY() + this.offsetY;
-        graphics.drawString(string, this.x, y, this.hudGraphicsPosition.getAnchor());
+        graphics.drawString_4_Stringintintint(string, this.x, y, this.hudGraphicsPosition.getAnchor());
    }
 };
 

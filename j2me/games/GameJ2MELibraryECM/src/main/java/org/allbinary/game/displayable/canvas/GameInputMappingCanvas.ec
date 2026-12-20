@@ -106,20 +106,20 @@ public:
       GameCommandsFactory jtemp6;
         this.removeAllCommands();
         jtemp6 = GameCommandsFactory_getInstance();
-        this.addCommand(jtemp6.CLOSE_AND_SHOW_GAME_CANVAS);
-        this.addCommand((GameInputMappingCanvas_jclinit(), GameInputMappingCanvas_DEFAULT));
-        this.addCommand((GameInputMappingInstructionsCanvas_jclinit(), GameInputMappingInstructionsCanvas_DISPLAY));
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command(jtemp6.CLOSE_AND_SHOW_GAME_CANVAS);
+        this.addCommand_1_Command((GameInputMappingCanvas_jclinit(), GameInputMappingCanvas_DEFAULT));
+        this.addCommand_1_Command((GameInputMappingInstructionsCanvas_jclinit(), GameInputMappingInstructionsCanvas_DISPLAY));
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
-   virtual void keyPressed(int keyCode)
+   virtual void keyPressed_1_int(int keyCode)
    {
         this.keyPressedByDevice(keyCode, 0);
    }
-   virtual void keyReleased(int keyCode)
+   virtual void keyReleased_1_int(int keyCode)
    {
         this.keyReleasedByDevice(keyCode, 0);
    }
-   virtual void keyRepeated(int keyCode)
+   virtual void keyRepeated_1_int(int keyCode)
    {
         this.keyRepeatedByDevice(keyCode, 0);
    }
@@ -289,12 +289,12 @@ public:
         this.helpPaintable.update(this.selectedGameKey, this.selectedInput);
         this.repaintBehavior.onChangeRepaint(this);
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
         this.colorFillPaintable.paint(graphics);
         this.helpPaintable.paint(graphics);
         this.paintable.paint(graphics);
-        GameCommandCanvas::paint(graphics);
+        GameCommandCanvas::paint_1_Graphics(graphics);
    }
 };
 

@@ -37,12 +37,12 @@ public:
 
    void jfields_AllBinaryJ2METiledLayer()
    {
-    this.font2 = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), 4);
+    this.font2 = Font_getFont_3_intintint((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), 4);
    }
    AllBinaryJ2METiledLayer jinit_AllBinaryJ2METiledLayer_4(Integer dataId, TiledLayer tiledLayer, int * * mapTwoDArray, int debugColor)
    {
       {
-        jinit_AllBinaryTiledLayer_5(dataId, tiledLayer.getWidth(), tiledLayer.getHeight(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight());
+        jinit_AllBinaryTiledLayer_5(dataId, tiledLayer.getWidth_0(), tiledLayer.getHeight_0(), tiledLayer.getCellWidth_0(), tiledLayer.getCellHeight_0());
         jfields_AllBinaryJ2METiledLayer();
         this.tiledLayerP = tiledLayer;
         this.debugColor = debugColor;
@@ -52,7 +52,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        this.tiledLayerP.paint(graphics);
+        this.tiledLayerP.paint_1_Graphics(graphics);
    }
    virtual void paintDebug(Graphics graphics)
    {
@@ -74,27 +74,27 @@ public:
         int tileWidth;
         CommonSeps commonSeps;
         StringMaker stringMaker;
-        font = graphics.getFont();
-        graphics.setFont(this.font2);
-        graphics.setColor(this.debugColor);
-        x = this.tiledLayerP.getX();
-        y = this.tiledLayerP.getY();
+        font = graphics.getFont_0();
+        graphics.setFont_1_Font(this.font2);
+        graphics.setColor_1_int(this.debugColor);
+        x = this.tiledLayerP.getX_0();
+        y = this.tiledLayerP.getY_0();
         firstColumn = 0;
         firstRow = 0;
-        totalColumns = this.tiledLayerP.getColumns();
-        totalRows = this.tiledLayerP.getRows();
+        totalColumns = this.tiledLayerP.getColumns_0();
+        totalRows = this.tiledLayerP.getRows_0();
         x0 = x;
         tile = 0;
-        tileHeight = this.tiledLayerP.getCellHeight();
-        tileWidth = this.tiledLayerP.getCellWidth();
+        tileHeight = this.tiledLayerP.getCellHeight_0();
+        tileWidth = this.tiledLayerP.getCellWidth_0();
         commonSeps = CommonSeps_getInstance();
         stringMaker = (StringMaker { }).jinit_StringMaker_0();
         { int rowIndex; for (rowIndex = firstRow; rowIndex < totalRows; rowIndex++, y += tileHeight) {
             x = x0;
             { int columnIndex; for (columnIndex = firstColumn; columnIndex < totalColumns; columnIndex++, x += tileWidth) {
-                tile = this.tiledLayerP.getCell(columnIndex, rowIndex);
+                tile = this.tiledLayerP.getCell_2_intint(columnIndex, rowIndex);
                 if (tile < 0) {
-                    tile = this.tiledLayerP.getAnimatedTile(tile);
+                    tile = this.tiledLayerP.getAnimatedTile_1_int(tile);
                 }
                 if (tile == 0) {
                     continue;
@@ -106,19 +106,19 @@ public:
                 jtemp3 = jtemp4.appendint(rowIndex);
                 jtemp2 = jtemp3.append(commonSeps.COLON);
                 jtemp1 = jtemp2.appendint(tile);
-                graphics.drawString(jtemp1.toString(), x + 5, y + 10, 0);
+                graphics.drawString_4_Stringintintint(jtemp1.toString(), x + 5, y + 10, 0);
             } }
         } }
-        graphics.setFont(font);
+        graphics.setFont_1_Font(font);
    }
    virtual void moveDXY(int dx, int dy)
    {
-        this.tiledLayerP.move(dx, dy);
+        this.tiledLayerP.move_2_intint(dx, dy);
         AllBinaryTiledLayer::moveDXY(-dx, -dy);
    }
    virtual void setPosition(int x, int y, int z)
    {
-        this.tiledLayerP.setPosition(x, y);
+        this.tiledLayerP.setPosition_2_intint(x, y);
         AllBinaryTiledLayer::setPosition(-x, -y, z);
    }
    virtual TiledLayer getTiledLayer()
@@ -127,31 +127,31 @@ public:
    }
    virtual int getCellWidth()
    {
-        return this.tiledLayerP.getCellWidth();
+        return this.tiledLayerP.getCellWidth_0();
    }
    virtual int getCellHeight()
    {
-        return this.tiledLayerP.getCellHeight();
+        return this.tiledLayerP.getCellHeight_0();
    }
    virtual int getCell(int col, int row)
    {
-        return this.tiledLayerP.getCell(col, row);
+        return this.tiledLayerP.getCell_2_intint(col, row);
    }
    virtual int getColumns()
    {
-        return this.tiledLayerP.getColumns();
+        return this.tiledLayerP.getColumns_0();
    }
    virtual int getRows()
    {
-        return this.tiledLayerP.getRows();
+        return this.tiledLayerP.getRows_0();
    }
    virtual void setCell(int col, int row, int index)
    {
-        this.tiledLayerP.setCell(col, row, index);
+        this.tiledLayerP.setCell_3_intintint(col, row, index);
    }
    virtual int getAnimatedTile(int animationTileIndex)
    {
-        return this.tiledLayerP.getAnimatedTile(animationTileIndex);
+        return this.tiledLayerP.getAnimatedTile_1_int(animationTileIndex);
    }
 };
 

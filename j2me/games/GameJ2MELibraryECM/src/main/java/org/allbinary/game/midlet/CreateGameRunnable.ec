@@ -78,7 +78,7 @@ public:
             this.logUtil.putF(this.commonStrings.START_RUNNABLE, this, this.commonStrings.RUN);
             progressCanvas = ProgressCanvasFactory_getInstance();
             jtemp2 = MyCommandsFactory_getInstance();
-            this.demoGameMidlet.commandAction(jtemp2.SET_DISPLAYABLE, progressCanvas);
+            this.demoGameMidlet.commandAction_2_CommandDisplayable(jtemp2.SET_DISPLAYABLE, progressCanvas);
             this.demoGameMidlet.stopGameCanvasRunnableInterface();
             this.demoGameMidlet.setGameCanvasRunnableInterface(this.demoGameMidlet.createGameCanvasRunnableInterface());
             jtemp3 = this.demoGameMidlet.getGameCanvasRunnableInterface();

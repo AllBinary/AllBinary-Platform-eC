@@ -73,9 +73,9 @@ public:
    {
       MathUtil jtemp2;
         Font font;
-        font = graphics.getFont();
+        font = graphics.getFont_0();
         jtemp2 = MathUtil_getInstance();
-        this.updateMaxWidth = font.getSize() * (5 + jtemp2.getTotalDigits(this.powerOfTenVelocity) + 1);
+        this.updateMaxWidth = font.getSize_0() * (5 + jtemp2.getTotalDigits(this.powerOfTenVelocity) + 1);
         BasicHud::updateMeasurement(graphics);
         this.offset = MyFontProcessor_defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) + MyFontProcessor_defaultStringWidth(font, 2);
         this.offset2 = this.offset - MyFontProcessor_defaultStringWidth(font, this.totalDigits) - MyFontProcessor_defaultStringWidth(font, 2);

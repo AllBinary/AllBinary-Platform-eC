@@ -90,7 +90,7 @@ AdjustedImageArrayRotationAnimation AdjustedImageArrayRotationAnimation_createAn
       Image jtemp2;
         jtemp1 = imageArray[JR_index((void *)(imageArray), 0)];
         jtemp2 = imageArray[JR_index((void *)(imageArray), 0)];
-        return (AdjustedImageArrayRotationAnimation { }).jinit_AdjustedImageArrayRotationAnimation_6((void *)(imageArray), angleInfo, totalAngle, -(jtemp1.getWidth() >> 2), -(jtemp2.getHeight() >> 2), animationBehavior);
+        return (AdjustedImageArrayRotationAnimation { }).jinit_AdjustedImageArrayRotationAnimation_6((void *)(imageArray), angleInfo, totalAngle, -(jtemp1.getWidth_0() >> 2), -(jtemp2.getHeight_0() >> 2), animationBehavior);
 }
 
 

@@ -93,7 +93,7 @@ public:
         jtemp4 = StringUtil_getInstance();
         title = jtemp4.EMPTY_STRING;
         if (newDisplay != (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS)) {
-            title = newDisplay.getTitle();
+            title = newDisplay.getTitle_0();
             jtemp9 = (StringMaker { }).jinit_StringMaker_0();
             jtemp8 = jtemp9.append(this.SETTING_);
             jtemp10 = StringUtil_getInstance();
@@ -103,17 +103,17 @@ public:
             this.logUtil.putF(jtemp5.toString(), this, this.SET_DISPLAY);
         }
         display = this.getDisplay();
-        display.setCurrent(newDisplay);
+        display.setCurrent_1_Displayable(newDisplay);
    }
    virtual Display getDisplay()
    {
-        return Display_getDisplay(this);
+        return Display_getDisplay_1_MIDlet(this);
    }
    virtual Displayable getCurrentDisplayable()
    {
       Display jtemp11;
-        jtemp11 = Display_getDisplay(this);
-        return jtemp11.getCurrent();
+        jtemp11 = Display_getDisplay_1_MIDlet(this);
+        return jtemp11.getCurrent_0();
    }
    virtual void setDestroyed(bool destroyed)
    {
@@ -123,13 +123,13 @@ public:
    {
         return this.midletDestroyed;
    }
-   virtual void startApp()
+   virtual void startApp_0()
    {
       EventStrings jtemp12;
         jtemp12 = EventStrings_getInstance();
         ForcedLogUtil_log(jtemp12.PERFORMANCE_MESSAGE, this);
    }
-   virtual void pauseApp()
+   virtual void pauseApp_0()
    {
       EventStrings jtemp13;
         jtemp13 = EventStrings_getInstance();
@@ -138,7 +138,7 @@ public:
    virtual void destroyAppInRunnable(bool unconditional, bool isProgress)
    {
    }
-   virtual void destroyApp(bool unconditional)
+   virtual void destroyApp_1_boolean(bool unconditional)
    {
         JString METHOD_NAME;
         METHOD_NAME = JR_lit("AllBinaryMidlet::destroyApp");
@@ -199,7 +199,7 @@ public:
         jtemp24 = StdUtil_getInstance();
         return jtemp24.NULL_TABLE;
    }
-   virtual void commandAction(Command command, Displayable displayable)
+   virtual void commandAction_2_CommandDisplayable(Command command, Displayable displayable)
    {
    }
 };

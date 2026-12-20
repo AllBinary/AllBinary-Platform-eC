@@ -54,7 +54,7 @@ public:
     this.characterArray = ((uint16 *) JR_newArray(sizeof(uint16), 1));
     this.size = this.pattern.length();
     this.lastCapIndex = this.pattern.indexOfChar_1(((uint16) 'Z'));
-    this.currentFont = Font_getDefaultFont();
+    this.currentFont = Font_getDefaultFont_0();
    }
    TrueTypeFontUtilBase jinit_TrueTypeFontUtilBase_1(int scale)
    {

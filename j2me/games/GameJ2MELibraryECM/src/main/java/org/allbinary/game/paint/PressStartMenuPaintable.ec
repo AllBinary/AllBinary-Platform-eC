@@ -88,10 +88,10 @@ public:
    {
       Font jtemp3;
         Font font;
-        font = graphics.getFont();
-        jtemp3 = graphics.getFont();
-        this.beginWidth = (jtemp3.stringWidth(this.startString) >> 1);
-        this.line = (4 * MyFontProcessor_defaultCharWidth(font)) + (font.getHeight() >> 1);
+        font = graphics.getFont_0();
+        jtemp3 = graphics.getFont_0();
+        this.beginWidth = (jtemp3.stringWidth_1_String(this.startString) >> 1);
+        this.line = (4 * MyFontProcessor_defaultCharWidth(font)) + (font.getHeight_0() >> 1);
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void paint(Graphics graphics)
@@ -105,7 +105,7 @@ public:
         }
         if (this.isFlash()) {
             this.myFontProcessor.process(graphics);
-            graphics.drawString(this.startString, this.displayInfo.getLastHalfWidth() - this.beginWidth, this.displayInfo.getLastHeight() - this.line, this.anchor);
+            graphics.drawString_4_Stringintintint(this.startString, this.displayInfo.getLastHalfWidth() - this.beginWidth, this.displayInfo.getLastHeight() - this.line, this.anchor);
         }
    }
    void setFlash(bool flash)

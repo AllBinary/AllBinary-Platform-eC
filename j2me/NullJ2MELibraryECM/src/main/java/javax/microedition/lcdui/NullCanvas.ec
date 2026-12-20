@@ -23,69 +23,69 @@ public:
       }
       return this;
    }
-   virtual void setFullScreenMode(bool mode)
+   virtual void setFullScreenMode_1_boolean(bool mode)
    {
    }
-   virtual void sizeChanged(int w, int h)
+   virtual void sizeChanged_2_intint(int w, int h)
    {
    }
-   virtual Stack getCommandStack()
-   {
-        JR_throw((RuntimeException { }).jinit_RuntimeException_0());
-   }
-   virtual bool isCommand(Command command)
+   virtual Stack getCommandStack_0()
    {
         JR_throw((RuntimeException { }).jinit_RuntimeException_0());
    }
-   virtual void addCommand(Command command)
-   {
-   }
-   virtual void removeCommand(Command command)
-   {
-   }
-   virtual void removeAllCommands()
-   {
-   }
-   virtual void setCommandListener(JObject l)
-   {
-   }
-   virtual JObject getCustomCommandListener()
+   virtual bool isCommand_1_Command(Command command)
    {
         JR_throw((RuntimeException { }).jinit_RuntimeException_0());
    }
-   virtual bool isPaused()
+   virtual void addCommand_1_Command(Command command)
+   {
+   }
+   virtual void removeCommand_1_Command(Command command)
+   {
+   }
+   virtual void removeAllCommands_0()
+   {
+   }
+   virtual void setCommandListener_1_CommandListener(JObject l)
+   {
+   }
+   virtual JObject getCustomCommandListener_0()
    {
         JR_throw((RuntimeException { }).jinit_RuntimeException_0());
    }
-   virtual void removePauseCommand()
-   {
-   }
-   virtual void pause()
-   {
-   }
-   virtual void unPause()
-   {
-   }
-   virtual void process()
-   {
-   }
-   virtual void paint(Graphics graphics)
-   {
-   }
-   virtual void destroy()
-   {
-   }
-   virtual void setPaused(bool isPaused)
+   virtual bool isPaused_0()
    {
         JR_throw((RuntimeException { }).jinit_RuntimeException_0());
    }
-   virtual void pointerDragged(int x, int y)
+   virtual void removePauseCommand_0()
    {
    }
-   virtual void pointerPressed(int x, int y)
+   virtual void pause_0()
    {
    }
-   virtual void pointerReleased(int x, int y)
+   virtual void unPause_0()
+   {
+   }
+   virtual void process_0()
+   {
+   }
+   virtual void paint_1_Graphics(Graphics graphics)
+   {
+   }
+   virtual void destroy_0()
+   {
+   }
+   virtual void setPaused_1_boolean(bool isPaused)
+   {
+        JR_throw((RuntimeException { }).jinit_RuntimeException_0());
+   }
+   virtual void pointerDragged_2_intint(int x, int y)
+   {
+   }
+   virtual void pointerPressed_2_intint(int x, int y)
+   {
+   }
+   virtual void pointerReleased_2_intint(int x, int y)
    {
    }
 };

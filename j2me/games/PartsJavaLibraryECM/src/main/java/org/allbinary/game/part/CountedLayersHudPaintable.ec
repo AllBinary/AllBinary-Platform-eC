@@ -71,15 +71,15 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.height = font.getHeight();
-        if (this.dropSize > font.getHeight()) {
+        font = graphics.getFont_0();
+        this.height = font.getHeight_0();
+        if (this.dropSize > font.getHeight_0()) {
             this.height = this.dropSize;
         }
         if (CountedLayersHudPaintable_XXStringWidth == 0) {
             JString XXString;
             XXString = JR_lit("XX");
-            CountedLayersHudPaintable_XXStringWidth = font.stringWidth(XXString);
+            CountedLayersHudPaintable_XXStringWidth = font.stringWidth_1_String(XXString);
         }
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
@@ -112,16 +112,16 @@ public:
                 y = 40 + (count * this.height);
                 layerInterface.setPosition(widthEdge, y, layerInterface.getZP());
                 layerInterface.paint(graphics);
-                graphics.setColor(this.countedTotalStringColor);
+                graphics.setColor_1_int(this.countedTotalStringColor);
                 countedLayerInterfaceFactory.paint(graphics);
                 charArray = (void *)(countedLayerInterfaceFactory.getTotalString());
-                graphics.drawChars((void *)(charArray), 0, JR_len(charArray), widthEdge - countedLayerInterfaceFactory.getXOffset(), y, 0);
+                graphics.drawChars_6_charAintintintintint((void *)(charArray), 0, JR_len(charArray), widthEdge - countedLayerInterfaceFactory.getXOffset(), y, 0);
                 count++;
             }
         } }
         if (count > 0) {
-            graphics.setColor(this.countedPartsBorder);
-            graphics.drawRect(lastWidth - (CountedLayersHudPaintable_XXStringWidth + this.dropSize), 40, CountedLayersHudPaintable_XXStringWidth + this.dropSize, (count * this.height) + 3);
+            graphics.setColor_1_int(this.countedPartsBorder);
+            graphics.drawRect_4_intintintint(lastWidth - (CountedLayersHudPaintable_XXStringWidth + this.dropSize), 40, CountedLayersHudPaintable_XXStringWidth + this.dropSize, (count * this.height) + 3);
         }
    }
    virtual void paintThreed(Graphics graphics)

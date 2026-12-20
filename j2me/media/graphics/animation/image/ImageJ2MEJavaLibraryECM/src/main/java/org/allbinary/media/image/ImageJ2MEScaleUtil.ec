@@ -56,10 +56,10 @@ public:
         int dx;
         int dy;
         Image scaledImage;
-        sourceWidth = image.getWidth();
-        sourceHeight = image.getHeight();
-        originalData = ((int *) JR_newArray(sizeof(int), image.getWidth() * image.getHeight()));
-        image.getRGB((void *)(originalData), 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight());
+        sourceWidth = image.getWidth_0();
+        sourceHeight = image.getHeight_0();
+        originalData = ((int *) JR_newArray(sizeof(int), image.getWidth_0() * image.getHeight_0()));
+        image.getRGB_7_intAintintintintintint((void *)(originalData), 0, image.getWidth_0(), 0, 0, image.getWidth_0(), image.getHeight_0());
         scaledData = ((int *) JR_newArray(sizeof(int), width * height));
         heightRatioFactor = (8 * sourceHeight) / height;
         widthRatioFactor = (8 * sourceWidth) / width;
@@ -76,7 +76,7 @@ public:
                 scaledData[JR_index((void *)(scaledData), jtemp2)] = originalData[JR_index((void *)(originalData), (sourceWidth * dy) + dx)];
             } }
         } }
-        scaledImage = Image_createRGBImage((void *)(scaledData), width, height, true);
+        scaledImage = Image_createRGBImage_4_intAintintboolean((void *)(scaledData), width, height, true);
         return scaledImage;
    }
 };

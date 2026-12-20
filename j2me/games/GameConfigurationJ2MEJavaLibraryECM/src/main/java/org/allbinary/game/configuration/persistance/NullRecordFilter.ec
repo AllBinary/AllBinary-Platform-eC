@@ -37,7 +37,7 @@ public:
       jinit_JObject_0();
       return this;
    }
-   virtual bool matches(char * candidate)
+   virtual bool matches_1_byteA(char * candidate)
    {
         return true;
    }

@@ -93,7 +93,7 @@ public:
                 sound = ((Sound)(this.list.removeAt(0)));
                 if (sound != null) {
                     jtemp1 = sound.getPlayerP();
-                    ((void (*)(void *))JR_method(jtemp1, "start"))(jtemp1);
+                    ((void (*)(void *))JR_method(jtemp1, "start_0"))(jtemp1);
                 }
                 while (this.list.size() > this.max) {
                     this.list.removeAt(0);

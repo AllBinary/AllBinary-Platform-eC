@@ -95,41 +95,41 @@ public:
    virtual void paintFrame(Graphics graphics, int frame, int x, int y)
    {
         this.setFrame(frame);
-        this.sprite.setPosition(x, y);
-        this.sprite.paint(graphics);
+        this.sprite.setPosition_2_intint(x, y);
+        this.sprite.paint_1_Graphics(graphics);
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        this.sprite.setPosition(x, y);
-        this.sprite.paint(graphics);
+        this.sprite.setPosition_2_intint(x, y);
+        this.sprite.paint_1_Graphics(graphics);
    }
    virtual void paint(Graphics graphics)
    {
-        this.sprite.paint(graphics);
+        this.sprite.paint_1_Graphics(graphics);
    }
    virtual void nextFrame()
    {
-        this.sprite.nextFrame();
+        this.sprite.nextFrame_0();
    }
    virtual void previousFrame()
    {
-        this.sprite.prevFrame();
+        this.sprite.prevFrame_0();
    }
    virtual int getSize()
    {
-        return this.sprite.getRawFrameCount();
+        return this.sprite.getRawFrameCount_0();
    }
    virtual void setFrame(int frame)
    {
-        this.sprite.setFrame(frame);
+        this.sprite.setFrame_1_int(frame);
    }
    virtual int getFrame()
    {
-        return this.sprite.getFrame();
+        return this.sprite.getFrame_0();
    }
    virtual bool isLastFrame()
    {
-        if (this.sprite.getFrame() == this.getSize() - 1) {
+        if (this.sprite.getFrame_0() == this.getSize() - 1) {
             return true;
         } else {
             return false;

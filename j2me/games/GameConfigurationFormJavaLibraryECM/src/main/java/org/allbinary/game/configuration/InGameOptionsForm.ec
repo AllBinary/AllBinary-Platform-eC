@@ -56,9 +56,9 @@ public:
       GameCommandsFactory jtemp6;
         this.removeAllCommands();
         jtemp6 = GameCommandsFactory_getInstance();
-        this.addCommand(jtemp6.CLOSE_AND_SHOW_GAME_CANVAS);
-        this.addCommand((InGameOptionsForm_jclinit(), InGameOptionsForm_DEFAULT));
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command(jtemp6.CLOSE_AND_SHOW_GAME_CANVAS);
+        this.addCommand_1_Command((InGameOptionsForm_jclinit(), InGameOptionsForm_DEFAULT));
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
 };
 

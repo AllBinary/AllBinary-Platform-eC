@@ -33,7 +33,7 @@ public:
    TopToBottomImageAnimationFactory jinit_TopToBottomImageAnimationFactory_3(Image image, int * sequenceArray, AnimationBehaviorFactory animationBehaviorFactory)
    {
       {
-        jinit_BaseImageAnimationFactory_7(image, (void *)(sequenceArray), image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        jinit_BaseImageAnimationFactory_7(image, (void *)(sequenceArray), image.getWidth_0(), image.getHeight_0(), 0, 0, animationBehaviorFactory);
       }
       return this;
    }

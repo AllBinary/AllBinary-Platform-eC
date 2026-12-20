@@ -91,24 +91,24 @@ public:
                     Image image;
                     FONT_ATLAS_1024 = JR_lit("/font_1024.png");
                     jtemp3 = ResourceUtil_getInstance();
-                    image = Image_createImageFromInputStream(jtemp3.getResourceAsStream(FONT_ATLAS_1024));
-                    image.setName(canvasStrings.FONT_ATLAS);
+                    image = Image_createImageFromInputStream_1_InputStream(jtemp3.getResourceAsStream(FONT_ATLAS_1024));
+                    image.setName_1_String(canvasStrings.FONT_ATLAS);
                     this.fontImage = ((OpenGLESImage)(this.preResourceImageUtil.encapsulate(image)));
                 } else if (openGLCapabilities.isTextureSizeValid(512)) {
                     JString FONT_ATLAS_512;
                     Image image;
                     FONT_ATLAS_512 = JR_lit("/font_512.png");
                     jtemp2 = ResourceUtil_getInstance();
-                    image = Image_createImageFromInputStream(jtemp2.getResourceAsStream(FONT_ATLAS_512));
-                    image.setName(canvasStrings.FONT_ATLAS);
+                    image = Image_createImageFromInputStream_1_InputStream(jtemp2.getResourceAsStream(FONT_ATLAS_512));
+                    image.setName_1_String(canvasStrings.FONT_ATLAS);
                     this.fontImage = ((OpenGLESImage)(this.preResourceImageUtil.encapsulate(image)));
                 } else {
                     JString FONT_ATLAS_512;
                     Image image;
                     FONT_ATLAS_512 = JR_lit("/font_512.png");
                     jtemp1 = ResourceUtil_getInstance();
-                    image = Image_createImageFromInputStream(jtemp1.getResourceAsStream(FONT_ATLAS_512));
-                    image.setName(canvasStrings.FONT_ATLAS);
+                    image = Image_createImageFromInputStream_1_InputStream(jtemp1.getResourceAsStream(FONT_ATLAS_512));
+                    image.setName_1_String(canvasStrings.FONT_ATLAS);
                     this.fontImage = ((OpenGLESImage)(this.preResourceImageUtil.encapsulate(image)));
                 }
                 { Image jreturnValue = this.fontImage; JR_pop(&jtry1); return jreturnValue; }
@@ -144,10 +144,10 @@ public:
         jtemp4 = BasicColorFactory_getInstance();
         image = this.getFontBitmap(null, this.cellSize, jtemp4.WHITE);
         imageLoader = (ImageLoader { }).jinit_ImageLoader_0();
-        width = image.getWidth();
-        height = image.getHeight();
+        width = image.getWidth_0();
+        height = image.getHeight_0();
         pixels = ((int *) JR_newArray(sizeof(int), width * height));
-        image.getRGB((void *)(pixels), 0, width, 0, 0, width, height);
+        image.getRGB_7_intAintintintintintint((void *)(pixels), 0, width, 0, 0, width, height);
         imageData = (EclipseImageData { }).jinit_EclipseImageData_4(width, height, 32, (PaletteData { }).jinit_PaletteData_3(0xFF0000, 0xFF00, 0xFF));
         { int index; for (index = 0; index < JR_len(pixels); index++) {
             pixels[JR_index((void *)(pixels), index)] &= 0xFFFFFF;
@@ -184,9 +184,9 @@ public:
         cellsPerRow5 = this.CELLS_PER_ROW * 5;
         cellsPerRow6 = this.CELLS_PER_ROW * 6;
         cellsPerRow7 = this.CELLS_PER_ROW * 7;
-        image = Image_createImageWH(this.textureSize, this.textureSize);
-        graphics = image.getGraphics();
-        graphics.setColor(basicColor.intValue());
+        image = Image_createImageWH_2_intint(this.textureSize, this.textureSize);
+        graphics = image.getGraphics_0();
+        graphics.setColor_1_int(basicColor.intValue());
         biggestHeight = 0;
         jtemp7 = PointFactory_getInstance();
         bounds = (Rectangle { }).jinit_Rectangle_3(jtemp7.createXY(0, 0), cellSize, cellSize);
@@ -227,7 +227,7 @@ public:
             }
             y += cellSize;
             y -= (cellSize >> 2);
-            graphics.drawChar(this.characterArray[JR_index((void *)(this.characterArray), 0)], x, y, 0);
+            graphics.drawChar_4_charintintint(this.characterArray[JR_index((void *)(this.characterArray), 0)], x, y, 0);
         } }
         return image;
    }

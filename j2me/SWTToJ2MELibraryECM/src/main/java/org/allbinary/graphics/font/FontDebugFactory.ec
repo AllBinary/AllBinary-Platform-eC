@@ -35,7 +35,7 @@ public:
    }
    virtual void setFont(Font font, Graphics graphics)
    {
-        graphics.setFont(font);
+        graphics.setFont_1_Font(font);
    }
 };
 

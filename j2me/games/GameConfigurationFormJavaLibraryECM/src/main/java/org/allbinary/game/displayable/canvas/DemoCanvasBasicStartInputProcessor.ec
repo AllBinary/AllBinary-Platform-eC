@@ -69,7 +69,7 @@ public:
         jtemp8 = GameCommandsFactory_getInstance();
         jtemp7 = this.getCanvas();
         jtemp6 = jtemp7.getCustomCommandListener();
-        ((void (*)(void *, void *, void *))JR_method(jtemp6, "commandAction"))(jtemp6, jtemp8.START_COMMAND, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
+        ((void (*)(void *, void *, void *))JR_method(jtemp6, "commandAction_2_CommandDisplayable"))(jtemp6, jtemp8.START_COMMAND, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
         return size;
    }
 };

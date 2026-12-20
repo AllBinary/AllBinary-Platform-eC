@@ -77,8 +77,8 @@ public:
       SWTJOGLProcessor jtemp2;
         Font font;
         int adjustedFontHeight;
-        font = graphics.getFont();
-        this.fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.fontHeight = font.getHeight_0();
         adjustedFontHeight = ((int) (-(((double) this.fontHeight) * 2.00)));
         jtemp2 = SWTJOGLProcessor_getInstance();
         this.offsetY = (jtemp2.isJOGL() ? adjustedFontHeight : 0);
@@ -100,7 +100,7 @@ public:
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
         size = JR_len(this.textArrayP);
         { int index; for (index = 0; index < size; index++) {
-            graphics.drawString(this.textArrayP[JR_index((void *)(this.textArrayP), index)], x, y + this.offsetY + (index * this.fontHeight), this.anchor);
+            graphics.drawString_4_Stringintintint(this.textArrayP[JR_index((void *)(this.textArrayP), index)], x, y + this.offsetY + (index * this.fontHeight), this.anchor);
         } }
    }
    virtual void setTextWithOnMeasure(JString text, TextChangeListener textChangeListener)

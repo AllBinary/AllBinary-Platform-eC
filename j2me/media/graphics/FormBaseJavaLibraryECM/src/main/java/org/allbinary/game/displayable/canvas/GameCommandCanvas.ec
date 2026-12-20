@@ -184,15 +184,15 @@ public:
             if (setjmp(jtry2.buf) == 0) {
             Font font;
             Rectangle rectangle;
-            font = graphics.getFont();
+            font = graphics.getFont_0();
             jtemp12 = (StringMaker { }).jinit_StringMaker_0();
             jtemp11 = jtemp12.append(this.commonStrings.START);
             jtemp10 = jtemp11.append(this.canvasStrings.FD_WIDTH);
             jtemp9 = jtemp10.appendint(MyFontProcessor_defaultCharWidth(font));
             jtemp8 = jtemp9.append(this.canvasStrings.FD_HEIGHT);
-            jtemp7 = jtemp8.appendint(font.getHeight());
+            jtemp7 = jtemp8.appendint(font.getHeight_0());
             this.logUtil.putF(jtemp7.toString(), this, this.canvasStrings.UPDATE_MEASUREMENT);
-            this.fontHeight = font.getHeight();
+            this.fontHeight = font.getHeight_0();
             rectangle = this.createRectangle(this.menuForm.size());
             jtemp13 = FormTypeFactory_getInstance();
             this.menuForm.init(rectangle, jtemp13.VERTICAL_CENTER_FORM);
@@ -234,8 +234,8 @@ public:
       GameCommandsFactory jtemp19;
         this.removeAllCommands();
         jtemp19 = GameCommandsFactory_getInstance();
-        this.addCommand(jtemp19.CLOSE_AND_SHOW_GAME_CANVAS);
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command(jtemp19.CLOSE_AND_SHOW_GAME_CANVAS);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void initMenu()
    {
@@ -308,15 +308,15 @@ public:
    {
         return GameCommandCanvas_id;
    }
-   virtual void keyPressed(int keyCode)
+   virtual void keyPressed_1_int(int keyCode)
    {
         this.keyPressedByDevice(keyCode, 0);
    }
-   virtual void keyReleased(int keyCode)
+   virtual void keyReleased_1_int(int keyCode)
    {
         this.keyReleasedByDevice(keyCode, 0);
    }
-   virtual void keyRepeated(int keyCode)
+   virtual void keyRepeated_1_int(int keyCode)
    {
         this.keyRepeatedByDevice(keyCode, 0);
    }
@@ -417,7 +417,7 @@ public:
             if (jrethrow4 != null) JR_throw(jrethrow4);
         }
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
         this.myFontProcessor.process(graphics);
         this.menuPaintable.paint(graphics);

@@ -70,8 +70,8 @@ public:
    }
    virtual void fillRect(Graphics graphics)
    {
-        graphics.setColor(this.backgroundColor);
-        graphics.fillRect(this.x, this.y, this.rectangle.getWidth(), this.rectangle.getHeight());
+        graphics.setColor_1_int(this.backgroundColor);
+        graphics.fillRect_4_intintintint(this.x, this.y, this.rectangle.getWidth(), this.rectangle.getHeight());
    }
    virtual void init(Rectangle rectangle, FormType formType)
    {
@@ -90,8 +90,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.fontHeight = font.getHeight_0();
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual int paintHorizontal(Graphics graphics, int index, ABCustomItem item, int dx, int dy)
@@ -133,7 +133,7 @@ public:
             dx = this.x;
             dy = this.y;
             this.rectPaintable.paint(graphics);
-            graphics.drawString(this.getTitle(), this.x, this.y - this.fontHeight, 0);
+            graphics.drawString_4_Stringintintint(this.getTitle(), this.x, this.y - this.fontHeight, 0);
             item = null;
             { int index; for (index = start; index < size; index++) {
                 item = this.get_(index);

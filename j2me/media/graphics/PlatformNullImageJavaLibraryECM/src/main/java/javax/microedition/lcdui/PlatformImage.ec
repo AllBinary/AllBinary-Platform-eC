@@ -36,43 +36,43 @@ public:
       jinit_JObject_0();
       return this;
    }
-   virtual JObject getImage(JObject graphicsSurface2)
+   virtual JObject getImage_1_Object(JObject graphicsSurface2)
    {
         return (NullImage_jclinit(), NullImage_NULL_IMAGE);
    }
-   virtual int getSurfaceWidth(JObject graphicsSurface2, int width)
+   virtual int getSurfaceWidth_2_Objectint(JObject graphicsSurface2, int width)
    {
         return width;
    }
-   virtual int getSurfaceHeight(JObject graphicsSurface2, int height)
+   virtual int getSurfaceHeight_2_Objectint(JObject graphicsSurface2, int height)
    {
         return height;
    }
-   virtual int getWidth(Image image, int width)
+   virtual int getWidth_2_Imageint(Image image, int width)
    {
         return width;
    }
-   virtual int getHeight(Image image, int height)
+   virtual int getHeight_2_Imageint(Image image, int height)
    {
         return height;
    }
-   virtual Graphics getGraphics(JObject graphicsSurface, int width, int height, Image image)
+   virtual Graphics getGraphics_4_ObjectintintImage(JObject graphicsSurface, int width, int height, Image image)
    {
         JR_throw((RuntimeException { }).jinit_RuntimeException_0());
    }
-   virtual void drawImage(Image image, int x, int y, int anchor, Graphics g2, JObject g)
+   virtual void drawImage_6_ImageintintintGraphicsObject(Image image, int x, int y, int anchor, Graphics g2, JObject g)
    {
    }
-   virtual void drawRegion(Image image, int x_src, int y_src, int width, int height, int transform, int x_dst, int y_dst, int anchor, Graphics g)
+   virtual void drawRegion_10_ImageintintintintintintintintGraphics(Image image, int x_src, int y_src, int width, int height, int transform, int x_dst, int y_dst, int anchor, Graphics g)
    {
    }
-   virtual void getRGB(int * argb, int offset, int scanlength, int x, int y, int width, int height, Image image)
+   virtual void getRGB_8_intAintintintintintintImage(int * argb, int offset, int scanlength, int x, int y, int width, int height, Image image)
    {
    }
-   virtual void setRGB(int * argb, int offset, int scanlength, int x, int y, int width, int height, Image image)
+   virtual void setRGB_8_intAintintintintintintImage(int * argb, int offset, int scanlength, int x, int y, int width, int height, Image image)
    {
    }
-   virtual int * getData(Image image)
+   virtual int * getData_1_Image(Image image)
    {
       NullUtil jtemp1;
         jtemp1 = NullUtil_getInstance();

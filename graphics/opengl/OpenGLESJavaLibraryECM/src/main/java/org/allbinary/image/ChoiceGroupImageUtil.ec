@@ -46,7 +46,7 @@ public:
         Image * imageArray;
         features = Features_getInstance();
         choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
-        imageArray = (void *)(choiceGroupFactory.getImageArray());
+        imageArray = (void *)(choiceGroupFactory.getImageArray_0());
         jtemp1 = OpenGLFeatureFactory_getInstance();
         if (features.isDefault(jtemp1.OPENGL)) {
             PreResourceImageUtil preResourceImageUtil;
@@ -56,7 +56,7 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 imageArray[JR_index((void *)(imageArray), index)] = preResourceImageUtil.encapsulate(imageArray[JR_index((void *)(imageArray), index)]);
             } }
-            choiceGroupFactory.init((void *)(imageArray));
+            choiceGroupFactory.init_1_ImageA((void *)(imageArray));
         }
    }
    virtual void update_1_GL(JObject gl)
@@ -67,7 +67,7 @@ public:
         Image * imageArray;
         features = Features_getInstance();
         choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
-        imageArray = (void *)(choiceGroupFactory.getImageArray());
+        imageArray = (void *)(choiceGroupFactory.getImageArray_0());
         jtemp2 = OpenGLFeatureFactory_getInstance();
         if (features.isDefault(jtemp2.OPENGL)) {
             PreResourceImageUtil preResourceImageUtil;
@@ -78,7 +78,7 @@ public:
                 preResourceImageUtil.updateGL(gl, imageArray[JR_index((void *)(imageArray), index)]);
             } }
         }
-        choiceGroupFactory.init((void *)(imageArray));
+        choiceGroupFactory.init_1_ImageA((void *)(imageArray));
    }
    virtual void update_1_Graphics(Graphics graphics)
    {
@@ -88,7 +88,7 @@ public:
         Image * imageArray;
         features = Features_getInstance();
         choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
-        imageArray = (void *)(choiceGroupFactory.getImageArray());
+        imageArray = (void *)(choiceGroupFactory.getImageArray_0());
         jtemp3 = OpenGLFeatureFactory_getInstance();
         if (features.isDefault(jtemp3.OPENGL)) {
             PreResourceImageUtil preResourceImageUtil;
@@ -99,7 +99,7 @@ public:
                 preResourceImageUtil.update(graphics, imageArray[JR_index((void *)(imageArray), index)]);
             } }
         }
-        choiceGroupFactory.init((void *)(imageArray));
+        choiceGroupFactory.init_1_ImageA((void *)(imageArray));
    }
 };
 

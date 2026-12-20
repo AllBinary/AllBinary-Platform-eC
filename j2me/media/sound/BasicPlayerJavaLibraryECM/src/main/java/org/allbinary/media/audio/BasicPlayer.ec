@@ -56,39 +56,39 @@ public:
       jinit_JObject_0();
       jfields_BasicPlayer();
       {
-        this.setLoopCount(0);
+        this.setLoopCount_1_int(0);
         this.setState((Player_jclinit(), Player_UNREALIZED));
       }
       return this;
    }
-   virtual JString getContentType()
+   virtual JString getContentType_0()
    {
       StringUtil jtemp1;
         jtemp1 = StringUtil_getInstance();
         return jtemp1.EMPTY_STRING;
    }
-   virtual JObject getControl(JString controlType)
+   virtual JObject getControl_1_String(JString controlType)
    {
         return (NullControl { }).jinit_NullControl_0();
    }
-   virtual JObject * getControls()
+   virtual JObject * getControls_0()
    {
         return ((JObject *) JR_newArray(sizeof(JObject), 0));
    }
-   virtual void close()
+   virtual void close_0()
    {
    }
-   virtual void addPlayerListener(JObject playerListener)
+   virtual void addPlayerListener_1_PlayerListener(JObject playerListener)
    {
         if (!this.listenersList.contains(playerListener)) {
             this.listenersList.add(playerListener);
         }
    }
-   virtual void removePlayerListener(JObject playerListener)
+   virtual void removePlayerListener_1_PlayerListener(JObject playerListener)
    {
         this.listenersList.remove(playerListener);
    }
-   virtual int getState()
+   virtual int getState_0()
    {
         return this.stateP;
    }
@@ -96,24 +96,24 @@ public:
    {
         this.stateP = state;
    }
-   virtual int64 getDuration()
+   virtual int64 getDuration_0()
    {
         return 0LL;
    }
-   virtual int64 getMediaTime()
+   virtual int64 getMediaTime_0()
    {
         return 0LL;
    }
-   virtual void deallocate()
+   virtual void deallocate_0()
    {
    }
-   virtual void prefetch()
+   virtual void prefetch_0()
    {
    }
-   virtual void realize()
+   virtual void realize_0()
    {
    }
-   virtual void setLoopCount(int count)
+   virtual void setLoopCount_1_int(int count)
    {
         this.loopCountP = count;
    }
@@ -121,15 +121,15 @@ public:
    {
         return this.loopCountP;
    }
-   virtual int64 setMediaTime(int64 now)
+   virtual int64 setMediaTime_1_long(int64 now)
    {
         return 0LL;
    }
-   virtual void start()
+   virtual void start_0()
    {
         this.setState((Player_jclinit(), Player_STARTED));
    }
-   virtual void stop()
+   virtual void stop_0()
    {
         this.setState((Player_jclinit(), Player_PREFETCHED));
    }

@@ -63,16 +63,16 @@ public:
    {
       Font jtemp2;
         int labelWidth;
-        jtemp2 = graphics.getFont();
-        labelWidth = jtemp2.stringWidth(this.LABEL) - this.LABEL.length();
+        jtemp2 = graphics.getFont_0();
+        labelWidth = jtemp2.stringWidth_1_String(this.LABEL) - this.LABEL.length();
         this.valueX = labelWidth + this.labelX;
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void paint(Graphics graphics, int y)
    {
         this.myFontProcessor.process(graphics);
-        graphics.drawString(this.LABEL, this.labelX, y, 0);
-        graphics.drawChars((void *)(this.value), 0, this.len, this.valueX, y, 0);
+        graphics.drawString_4_Stringintintint(this.LABEL, this.labelX, y, 0);
+        graphics.drawChars_6_charAintintintintint((void *)(this.value), 0, this.len, this.valueX, y, 0);
    }
    virtual void update(uint16 * value, int len)
    {

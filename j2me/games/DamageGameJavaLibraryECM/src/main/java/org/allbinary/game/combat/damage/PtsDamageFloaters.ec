@@ -94,7 +94,7 @@ public:
                 int delta;
                 delta = 10 * (index + 2);
                 this.basicSetColorUtil.setBasicColorP(graphics, (PtsDamageFloaters_jclinit(), PtsDamageFloaters_basicColorArrayIndexer).get_());
-                graphics.drawChars((void *)(this.lastDamageString[JR_index((void *)(this.lastDamageString), index)]), 0, this.lastDamageStringSizeArray[JR_index((void *)(this.lastDamageStringSizeArray), index)], x - this.myRandomFactory.getNextInt(delta), y - delta, 0);
+                graphics.drawChars_6_charAintintintintint((void *)(this.lastDamageString[JR_index((void *)(this.lastDamageString), index)]), 0, this.lastDamageStringSizeArray[JR_index((void *)(this.lastDamageStringSizeArray), index)], x - this.myRandomFactory.getNextInt(delta), y - delta, 0);
                 (PtsDamageFloaters_jclinit(), PtsDamageFloaters_basicColorArrayIndexer).next();
             }
             this.lastDamage[JR_index((void *)(this.lastDamage), index)] = 0;

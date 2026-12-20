@@ -38,7 +38,7 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        graphics.drawString(this.value, x, y, 0);
+        graphics.drawString_4_Stringintintint(this.value, x, y, 0);
    }
 };
 

@@ -367,8 +367,8 @@ public:
         int aFullWidth;
         int aFullHeight;
         StringMaker stringMaker;
-        aLastWidth = displayable.getWidth();
-        aLastHeight = displayable.getHeight();
+        aLastWidth = displayable.getWidth_0();
+        aLastHeight = displayable.getHeight_0();
         aFullWidth = aLastWidth;
         aFullHeight = aLastHeight;
         stringMaker = (StringMaker { }).jinit_StringMaker_0();

@@ -64,7 +64,7 @@ public:
    }
    virtual void deleteRecoreStore(JObject abeClientInformation)
    {
-        RecordStore_deleteRecordStore(this.getRecordId(abeClientInformation));
+        RecordStore_deleteRecordStore_1_String(this.getRecordId(abeClientInformation));
    }
    virtual void deleteAll(JObject abeClientInformation)
    {
@@ -93,8 +93,8 @@ public:
             jtemp2 = jtemp3.append(this.persistanceStrings.DELETING_WITH_ID);
             jtemp1 = jtemp2.appendint(deleteId);
             this.logUtil.putF(jtemp1.toString(), this, this.commonStrings.delete_);
-            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
-            recordStore.deleteRecord(deleteId);
+            recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(abeClientInformation), true);
+            recordStore.deleteRecord_1_int(deleteId);
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -106,7 +106,7 @@ public:
             }
             if (recordStore != null) {
                 PreLogUtil_put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.commonStrings.delete_);
-                recordStore.closeRecordStore();
+                recordStore.closeRecordStore_0();
             }
             if (jrethrow1 != null) JR_throw(jrethrow1);
         }

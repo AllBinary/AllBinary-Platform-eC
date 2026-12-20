@@ -48,9 +48,9 @@ public:
         stringComponent = this.getLabelStringComponent();
         if (stringComponent != null) {
             jtemp1 = stringComponent.getForegroundBasicColor();
-            graphics.setColor(jtemp1.intValue());
+            graphics.setColor_1_int(jtemp1.intValue());
         }
-        graphics.drawString(this.getLabel(), x + 2, y, 0);
+        graphics.drawString_4_Stringintintint(this.getLabel(), x + 2, y, 0);
    }
 };
 

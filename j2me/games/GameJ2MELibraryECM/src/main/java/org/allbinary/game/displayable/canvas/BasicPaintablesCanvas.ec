@@ -45,16 +45,16 @@ public:
       }
       return this;
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
       Paintable jtemp2;
         this.colorFillPaintable.paint(graphics);
-        graphics.setColor(this.foregroundColor);
+        graphics.setColor_1_int(this.foregroundColor);
         { int index; for (index = JR_len(this.paintableArray) - 1; index >= 0; index--) {
             jtemp2 = this.paintableArray[JR_index((void *)(this.paintableArray), index)];
             jtemp2.paint(graphics);
         } }
-        GameCommandCanvas::paint(graphics);
+        GameCommandCanvas::paint_1_Graphics(graphics);
    }
 };
 

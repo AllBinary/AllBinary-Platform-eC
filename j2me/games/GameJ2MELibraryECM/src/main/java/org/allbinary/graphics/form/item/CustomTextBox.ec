@@ -63,7 +63,7 @@ public:
         textFieldItem = (ABTextFieldItem { }).jinit_ABTextFieldItem_10(this, (TextItemVisitor { }).jinit_TextItemVisitor_0(), stringUtil.EMPTY_STRING, stringUtil.EMPTY_STRING, maxSize, 0, stringUtil.EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor);
         textFieldItem.setString(text);
         this.textFieldItem = textFieldItem;
-        this.setTitle(label);
+        this.setTitle_1_String(label);
       }
       return this;
    }
@@ -81,15 +81,15 @@ public:
         this.logUtil.putF(jtemp1.toString(), this, JR_lit("onEvent"));
         this.keyPressedByDevice(keyCode, deviceId);
    }
-   virtual void keyPressed(int keyCode)
+   virtual void keyPressed_1_int(int keyCode)
    {
         this.keyPressedByDevice(keyCode, 0);
    }
-   virtual void keyReleased(int keyCode)
+   virtual void keyReleased_1_int(int keyCode)
    {
         this.keyReleasedByDevice(keyCode, 0);
    }
-   virtual void keyRepeated(int keyCode)
+   virtual void keyRepeated_1_int(int keyCode)
    {
         this.keyRepeatedByDevice(keyCode, 0);
    }
@@ -133,18 +133,18 @@ public:
    virtual void keyReleasedByDevice(int keyCode, int deviceId)
    {
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
       Font jtemp8;
-        graphics.setColor(this.backgroundColor);
-        graphics.fillRect(0, 0, this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight());
-        graphics.setColor(this.foregroundColor);
+        graphics.setColor_1_int(this.backgroundColor);
+        graphics.fillRect_4_intintintint(0, 0, this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight());
+        graphics.setColor_1_int(this.foregroundColor);
         if (!J2MEUtil_isJ2ME()) {
-            graphics.drawString(this.getTitle(), 8, 1, 0);
+            graphics.drawString_4_Stringintintint(this.getTitle_0(), 8, 1, 0);
         }
-        jtemp8 = graphics.getFont();
-        this.paintXY(graphics, 8, jtemp8.getHeight() + 2);
-        GameCommandCanvas::paint(graphics);
+        jtemp8 = graphics.getFont_0();
+        this.paintXY(graphics, 8, jtemp8.getHeight_0() + 2);
+        GameCommandCanvas::paint_1_Graphics(graphics);
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {

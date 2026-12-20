@@ -66,14 +66,14 @@ public:
         StringMaker stringBuffer;
         SmallIntegerSingletonFactory smallIntegerSingletonFactory;
         int id;
-        recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
-        recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
+        recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(abeClientInformation), true);
+        recordEnum = recordStore.enumerateRecords_3_RecordFilterRecordComparatorboolean((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
         hashtable = null;
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
         id = 0;
-        while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement"))(recordEnum)) {
-            id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId"))(recordEnum);
+        while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement_0"))(recordEnum)) {
+            id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId_0"))(recordEnum);
             stringBuffer.delete_(0, stringBuffer.length());
             jtemp2 = stringBuffer.append(this.persistanceStrings.LOADING_ID);
             jtemp1 = jtemp2.appendint(id);
@@ -83,7 +83,7 @@ public:
             this.valueList.add(hashtable);
             this.idList.add(smallIntegerSingletonFactory.getAt(id));
         }
-        recordStore.closeRecordStore();
+        recordStore.closeRecordStore_0();
    }
    virtual void save(JObject abeClientInformation, ABHashtable hashtable)
    {
@@ -102,7 +102,7 @@ public:
         jtemp5 = jtemp6.append(this.persistanceStrings.NOT_SAVING);
         jtemp4 = jtemp5.append(jtemp7.toString1(hashtable));
         PreLogUtil_put(jtemp4.toString(), this, this.commonStrings.SAVE);
-        recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
+        recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(abeClientInformation), true);
         gameActionInput = null;
         list = null;
         input = null;
@@ -115,7 +115,7 @@ public:
                 input = ((Input)(list.get_(index2)));
             } }
         } }
-        recordStore.closeRecordStore();
+        recordStore.closeRecordStore_0();
    }
 };
 

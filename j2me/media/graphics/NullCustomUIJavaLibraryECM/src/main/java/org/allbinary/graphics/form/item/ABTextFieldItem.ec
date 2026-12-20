@@ -49,7 +49,7 @@ public:
    }
    virtual int getFontHeight()
    {
-        return this.font.getHeight();
+        return this.font.getHeight_0();
    }
    virtual void setBackgroundBasicColorP(BasicColor basicColor)
    {

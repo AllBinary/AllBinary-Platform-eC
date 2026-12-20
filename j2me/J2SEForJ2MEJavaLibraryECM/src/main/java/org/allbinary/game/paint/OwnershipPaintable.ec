@@ -75,9 +75,9 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.COPYRIGHT_Y = 2 * font.getHeight();
-        this.beginWidth = (font.stringWidth(this.COPYRIGHT) >> 1);
+        font = graphics.getFont_0();
+        this.COPYRIGHT_Y = 2 * font.getHeight_0();
+        this.beginWidth = (font.stringWidth_1_String(this.COPYRIGHT) >> 1);
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void setBasicColorP(BasicColor basicColor)
@@ -94,10 +94,10 @@ public:
         int halfWidth;
         int height;
         this.myFontProcessor.process(graphics);
-        graphics.setColor(this.color);
+        graphics.setColor_1_int(this.color);
         halfWidth = this.displayInfo.getLastHalfWidth();
         height = this.displayInfo.getLastHeight();
-        graphics.drawString(this.COPYRIGHT, halfWidth - this.beginWidth, height - this.COPYRIGHT_Y, this.anchor);
+        graphics.drawString_4_Stringintintint(this.COPYRIGHT, halfWidth - this.beginWidth, height - this.COPYRIGHT_Y, this.anchor);
    }
 };
 

@@ -85,9 +85,9 @@ public:
             jtemp3 = jtemp4.append(ADD_CHOICE);
             jtemp2 = jtemp3.append(gameFeature.toString());
             this.logUtil.putF(jtemp2.toString(), this, GET_CHOICE_GROUP);
-            choiceGroup.append(gameFeature.toString(), (NullImage_jclinit(), NullImage_NULL_IMAGE));
+            choiceGroup.append_2_StringImage(gameFeature.toString(), (NullImage_jclinit(), NullImage_NULL_IMAGE));
             if (features.isFeature(gameFeature)) {
-                choiceGroup.setSelectedIndex(index, true);
+                choiceGroup.setSelectedIndex_2_intboolean(index, true);
             }
         } }
         return choiceGroup;
@@ -124,10 +124,10 @@ public:
       GameFeatureUtil jtemp8;
       GameConfigurationUtil jtemp9;
         int size;
-        size = form.size();
+        size = form.size_0();
         { int index; for (index = 0; index < size; index++) {
             LcduiItem item;
-            item = form.get_(index);
+            item = form.get__1_int(index);
             if (JR_isA(item, class(GameConfigurationGauge))) {
                 jtemp9 = GameConfigurationUtil_getInstance();
                 jtemp9.setDefault(((GameConfigurationGauge)(item)));

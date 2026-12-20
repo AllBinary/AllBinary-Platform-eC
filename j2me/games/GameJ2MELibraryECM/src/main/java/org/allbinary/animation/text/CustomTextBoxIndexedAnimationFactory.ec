@@ -73,7 +73,7 @@ public:
         CustomTextBox customTextBox;
         abToGBUtil = ABToGBUtil_getInstance();
         abCanvas = ((AllBinaryGameCanvas)(abToGBUtil.abCanvas));
-        font = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), this.scaleProperties.scaleHeight);
+        font = Font_getFont_3_intintint((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), this.scaleProperties.scaleHeight);
         jtemp1 = StringUtil_getInstance();
         jtemp2 = StringUtil_getInstance();
         jtemp3 = abCanvas.getLayerManager();

@@ -70,9 +70,9 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.topScoresWidth = (font.stringWidth(this.text) >> 1);
-        this.fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.topScoresWidth = (font.stringWidth_1_String(this.text) >> 1);
+        this.fontHeight = font.getHeight_0();
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void paint(Graphics graphics)
@@ -82,8 +82,8 @@ public:
         this.myFontProcessor.process(graphics);
         width = this.displayInfoSingleton.getLast()[this.displayInfoSingleton.WIDTH];
         jtemp1 = this.getBasicColorP();
-        graphics.setColor(jtemp1.intValue());
-        graphics.drawString(this.text, (width >> 1) - this.topScoresWidth, this.fontHeight, this.anchor);
+        graphics.setColor_1_int(jtemp1.intValue());
+        graphics.drawString_4_Stringintintint(this.text, (width >> 1) - this.topScoresWidth, this.fontHeight, this.anchor);
    }
    virtual void setBasicColorP(BasicColor basicColor)
    {

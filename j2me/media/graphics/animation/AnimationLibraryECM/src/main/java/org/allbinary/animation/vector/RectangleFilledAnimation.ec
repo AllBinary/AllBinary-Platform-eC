@@ -52,7 +52,7 @@ public:
    virtual void paintXY(Graphics graphics, int x, int y)
    {
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
-        graphics.fillRect(x, y, this.widthP, this.heightP);
+        graphics.fillRect_4_intintintint(x, y, this.widthP, this.heightP);
    }
    virtual void setWidth(int width)
    {

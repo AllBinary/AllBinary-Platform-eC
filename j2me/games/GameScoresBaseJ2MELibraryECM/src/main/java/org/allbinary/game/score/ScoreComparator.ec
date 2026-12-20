@@ -57,7 +57,7 @@ public:
    {
         return (this.isHighestBest ? Long_MAX_VALUE : 0);
    }
-   virtual int compare(char * recordOne, char * recordTwo)
+   virtual int compare_2_byteAbyteA(char * recordOne, char * recordTwo)
    {
         ByteArrayInputStream byteArrayInputStreamOne;
         DataInputStream inputStreamOne;

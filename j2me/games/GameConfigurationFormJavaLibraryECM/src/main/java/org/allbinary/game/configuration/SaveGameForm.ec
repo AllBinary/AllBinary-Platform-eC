@@ -58,9 +58,9 @@ public:
         GameCommandsFactory gameCommandsFactory;
         gameCommandsFactory = GameCommandsFactory_getInstance();
         this.removeAllCommands();
-        this.addCommand(gameCommandsFactory.SAVE);
-        this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command(gameCommandsFactory.SAVE);
+        this.addCommand_1_Command(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
 };
 

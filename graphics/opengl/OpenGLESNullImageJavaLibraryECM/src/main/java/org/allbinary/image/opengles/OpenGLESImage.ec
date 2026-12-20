@@ -83,7 +83,7 @@ public:
    virtual void draw(JObject gl, int x, int y, int z)
    {
    }
-   virtual int getType()
+   virtual int getType_0()
    {
         return OpenGLESImage_TYPE;
    }

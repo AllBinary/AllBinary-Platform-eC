@@ -88,12 +88,12 @@ public:
         int fontHeight;
         int imageHeight;
         Image image;
-        font = graphics.getFont();
-        fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        fontHeight = font.getHeight_0();
         imageHeight = 0;
         image = this.getImage();
         if (image != (NullImage_jclinit(), NullImage_NULL_IMAGE)) {
-            imageHeight = image.getHeight();
+            imageHeight = image.getHeight_0();
         }
         this.adjustedCostLabelY = -this.yOffset + imageHeight - (3 * fontHeight);
         this.adjustedCostY = -this.yOffset + imageHeight - (2 * fontHeight);
@@ -121,11 +121,11 @@ public:
         this.myFontProcessor.process(graphics);
         ABCustomImageItem::paintXY(graphics, x, y);
         xa = x + 2;
-        graphics.drawString(this.COST, xa, y + this.adjustedCostLabelY, 0);
-        graphics.drawString(this.DOLLAR, xa, y + this.adjustedCostY, 0);
-        graphics.drawChars((void *)(this.costString), 0, this.costLength, x + this.adjustedCostX, y + this.adjustedCostY, 0);
-        graphics.drawString(this.LEVEL, xa, y + this.adjustedLevelY, 0);
-        graphics.drawChars((void *)(this.levelString), 0, this.levelLength, x + this.adjustedLevelX, y + this.adjustedLevelY, 0);
+        graphics.drawString_4_Stringintintint(this.COST, xa, y + this.adjustedCostLabelY, 0);
+        graphics.drawString_4_Stringintintint(this.DOLLAR, xa, y + this.adjustedCostY, 0);
+        graphics.drawChars_6_charAintintintintint((void *)(this.costString), 0, this.costLength, x + this.adjustedCostX, y + this.adjustedCostY, 0);
+        graphics.drawString_4_Stringintintint(this.LEVEL, xa, y + this.adjustedLevelY, 0);
+        graphics.drawChars_6_charAintintintintint((void *)(this.levelString), 0, this.levelLength, x + this.adjustedLevelX, y + this.adjustedLevelY, 0);
    }
 };
 

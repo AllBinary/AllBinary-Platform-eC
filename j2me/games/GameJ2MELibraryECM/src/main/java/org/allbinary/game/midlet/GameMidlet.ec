@@ -226,7 +226,7 @@ public:
    virtual void stopAll()
    {
    }
-   virtual void pauseApp()
+   virtual void pauseApp_0()
    {
       Advertisements jtemp7;
         GameAdState gameAdState;
@@ -276,14 +276,14 @@ public:
         progressCanvas = ProgressCanvasFactory_getInstance();
         if (isProgress) {
             progressCanvas.start();
-            this.commandAction(this.myCommandsFactory.SET_DISPLAYABLE, progressCanvas);
+            this.commandAction_2_CommandDisplayable(this.myCommandsFactory.SET_DISPLAYABLE, progressCanvas);
         }
-        this.destroyApp(unconditional);
+        this.destroyApp_1_boolean(unconditional);
         if (isProgress) {
             progressCanvas.end();
         }
    }
-   virtual void destroyApp(bool unconditional)
+   virtual void destroyApp_1_boolean(bool unconditional)
    {
       GameStatisticsFactory jtemp11;
       Advertisements jtemp12;
@@ -307,7 +307,7 @@ public:
             } else {
                 this.logUtil.putF(JR_lit("Midlet Managment Error: Midlet Should Only Be Destroyed Once"), this, METHOD_NAME);
             }
-            ProgressMidlet::destroyApp(true);
+            ProgressMidlet::destroyApp_1_boolean(true);
             PreLogUtil_put(this.commonStrings.END, this, METHOD_NAME);
             JR_pop(&jtry1);
             } else {
@@ -322,7 +322,7 @@ public:
         }
         this.logUtil.putF(this.commonStrings.END, this, METHOD_NAME);
    }
-   virtual void startApp()
+   virtual void startApp_0()
    {
       Advertisements jtemp13;
         {
@@ -356,15 +356,15 @@ public:
             if (JR_isA(jcaught2, class(Exception))) {
             Exception e = (Exception)jcaught2;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, JR_lit("startApp"), e);
-            this.destroyApp(false);
-            this.notifyDestroyed();
+            this.destroyApp_1_boolean(false);
+            this.notifyDestroyed_0();
             }
             else jrethrow2 = jcaught2;
             }
             if (jrethrow2 != null) JR_throw(jrethrow2);
         }
    }
-   virtual void commandAction(Command command, Displayable displayable)
+   virtual void commandAction_2_CommandDisplayable(Command command, Displayable displayable)
    {
       StringMaker jtemp14;
       StringMaker jtemp15;
@@ -409,7 +409,7 @@ public:
             }
             label = this.NO_COMMAND;
             if (command != null) {
-                label = command.getLabel();
+                label = command.getLabel_0();
             }
             jtemp18 = (StringMaker { }).jinit_StringMaker_0();
             jtemp17 = jtemp18.append(this.COMMAND_NAME);
@@ -422,7 +422,7 @@ public:
             gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface;
             if (command == gameCommandsFactory.SHOW_GAME_CANVAS) {
                 jtemp36 = this.getDisplay();
-                if (jtemp36.getCurrent() != gameCanvasRunnableInterface && ((int (*)(void *))JR_method(allbinaryGameCanvasRunnableInterface, "getType"))(allbinaryGameCanvasRunnableInterface) != (NullGameCanvasRunnable_jclinit(), NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE).getType()) {
+                if (jtemp36.getCurrent_0() != gameCanvasRunnableInterface && ((int (*)(void *))JR_method(allbinaryGameCanvasRunnableInterface, "getType"))(allbinaryGameCanvasRunnableInterface) != (NullGameCanvasRunnable_jclinit(), NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE).getType()) {
                     this.setDisplay(((Displayable)(gameCanvasRunnableInterface)));
                 }
                 this.unPauseAppBackground(false);
@@ -501,16 +501,16 @@ public:
                 AllBinaryGameCanvas gameCanvas;
                 ((void (*)(void *))JR_method(this.debugInterface, "start"))(this.debugInterface);
                 gameCanvas = ((AllBinaryGameCanvas)(allbinaryGameCanvasRunnableInterface));
-                gameCanvas.addCommand(gameCommandsFactory.STOP_TRACE);
-                gameCanvas.removeCommand(gameCommandsFactory.START_TRACE);
+                gameCanvas.addCommand_1_Command(gameCommandsFactory.STOP_TRACE);
+                gameCanvas.removeCommand_1_Command(gameCommandsFactory.START_TRACE);
             } else if (command == gameCommandsFactory.STOP_TRACE) {
                 AllBinaryGameCanvas gameCanvas;
                 this.pauseAppBackground(false);
                 ((void (*)(void *))JR_method(this.debugInterface, "stop"))(this.debugInterface);
                 this.unPauseAppBackground(false);
                 gameCanvas = ((AllBinaryGameCanvas)(allbinaryGameCanvasRunnableInterface));
-                gameCanvas.addCommand(gameCommandsFactory.START_TRACE);
-                gameCanvas.removeCommand(gameCommandsFactory.STOP_TRACE);
+                gameCanvas.addCommand_1_Command(gameCommandsFactory.START_TRACE);
+                gameCanvas.removeCommand_1_Command(gameCommandsFactory.STOP_TRACE);
             } else if (command == gameCommandsFactory.DEFAULT_OPTIONS) {
                 Displayable tempDisplayable;
                 tempDisplayable = displayable;
@@ -526,7 +526,7 @@ public:
                     gameInputMappingCanvas = ((GameInputMappingCanvas)(tempDisplayable));
                     gameInputMappingCanvas.update();
                 }
-                this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getInputMappingInstructionsCanvas());
+                this.commandAction_2_CommandDisplayable(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getInputMappingInstructionsCanvas());
             } else if (jtemp19.isHighScoreCommand(command)) {
                 Displayable tempDisplayable;
                 tempDisplayable = displayable;
@@ -536,17 +536,17 @@ public:
                     highScoresCanvas.updateCommand(command);
                 }
             } else if (command == jtemp20.DISPLAY) {
-                this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.createHighScoresCanvas());
+                this.commandAction_2_CommandDisplayable(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.createHighScoresCanvas());
             } else if (command == (GameInputMappingInstructionsCanvas_jclinit(), GameInputMappingInstructionsCanvas_CLOSE)) {
                 JObject menuListener;
                 menuListener = ((JObject)(displayable));
                 ((void (*)(void *))JR_method(menuListener, "close"))(menuListener);
-                this.commandAction((GameInputMappingCanvas_jclinit(), GameInputMappingCanvas_DISPLAY), (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
+                this.commandAction_2_CommandDisplayable((GameInputMappingCanvas_jclinit(), GameInputMappingCanvas_DISPLAY), (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
             } else if (command == (GameInputMappingCanvas_jclinit(), GameInputMappingCanvas_DISPLAY)) {
                 if (J2MEUtil_isHTML()) {
                     this.pauseAppBackground(false);
                 }
-                this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getInputMappingCanvas());
+                this.commandAction_2_CommandDisplayable(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getInputMappingCanvas());
             } else if (command == (GameInputMappingCanvas_jclinit(), GameInputMappingCanvas_DEFAULT)) {
                 Displayable tempDisplayable;
                 tempDisplayable = displayable;
@@ -567,8 +567,8 @@ public:
                 inGameOptionsFormFactory = InGameOptionsFormFactory_getInstance();
                 inGameOptionsFormFactory.init(this, (InGameFeatures { }).jinit_InGameFeatures_0(), JR_lit("Options In Game"), layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor());
                 inGameOptionsForm = inGameOptionsFormFactory.get_();
-                inGameOptionsForm.setItemStateListener(allbinaryGameCanvasRunnableInterface);
-                this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm);
+                inGameOptionsForm.setItemStateListener_1_ItemStateListener(allbinaryGameCanvasRunnableInterface);
+                this.commandAction_2_CommandDisplayable(gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm);
             } else if (command == (InGameOptionsForm_jclinit(), InGameOptionsForm_DEFAULT)) {
                 InGameOptionsForm inGameOptionsForm;
                 jtemp27 = InGameOptionsFormFactory_getInstance();
@@ -584,12 +584,12 @@ public:
                 jtemp26 = ResizableListenerHandler_getInstance();
                 jtemp26.fireEvent(true);
                 this.setResized(false);
-                this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getGameOptionsForm());
+                this.commandAction_2_CommandDisplayable(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getGameOptionsForm());
             } else if (command == gameCommandsFactory.CLOSE_OPTIONS) {
                 StringMaker stringBuffer;
                 jtemp25 = ResizableListenerHandler_getInstance();
                 jtemp25.fireEvent(false);
-                this.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable);
+                this.commandAction_2_CommandDisplayable(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable);
                 stringBuffer = (StringMaker { }).jinit_StringMaker_0();
                 stringBuffer.append(JR_lit("Close isFullScreen/change: "));
                 stringBuffer.appendboolean(this.isFullScreen);
@@ -615,7 +615,7 @@ public:
                     jtemp24 = this.getLoadGameForm();
                     jtemp24.update();
                 }
-                this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getLoadGameForm());
+                this.commandAction_2_CommandDisplayable(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getLoadGameForm());
             } else if (command == gameCommandsFactory.LOAD_FILE) {
                 LoadGameForm loadGameForm;
                 int index;
@@ -630,7 +630,7 @@ public:
                     ((void (*)(void *))JR_method(menuListener, "close"))(menuListener);
                     jtemp22 = BasicMotionGesturesHandler_getInstance();
                     PreLogUtil_put(jtemp22.toString(), this, this.COMMAND_ACTION);
-                    this.commandAction(gameCommandsFactory.START_COMMAND, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
+                    this.commandAction_2_CommandDisplayable(gameCommandsFactory.START_COMMAND, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
                     jtemp23 = BasicMotionGesturesHandler_getInstance();
                     PreLogUtil_put(jtemp23.toString(), this, this.COMMAND_ACTION);
                 }
@@ -662,7 +662,7 @@ public:
                     highScoreTextBox.submitted = 1;
                 }
                 ((void (*)(void *, bool))JR_method(allbinaryGameCanvasRunnableInterface, "setHighScoreSubmitted"))(allbinaryGameCanvasRunnableInterface, true);
-                this.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable);
+                this.commandAction_2_CommandDisplayable(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable);
             } else if (command == gameCommandsFactory.DISPLAY_ABOUT) {
                 this.aboutCommandProcessor.process(this, gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getAboutCanvas());
             } else if (command == gameCommandsFactory.OPEN_WEB_URL) {
@@ -671,7 +671,7 @@ public:
                 VirtualKeyboardEventHandler virtualKeyboardEventHandler;
                 virtualKeyboardEventHandler = VirtualKeyboardEventHandler_getInstance();
                 virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.SHOW_EVENT);
-            } else if (this.tsUtil.compareTo(command.getLabel(), gameCommandsFactory.TOGGLE_FULLSCREEN.getLabel()) == 0) {
+            } else if (this.tsUtil.compareTo(command.getLabel_0(), gameCommandsFactory.TOGGLE_FULLSCREEN.getLabel_0()) == 0) {
                 MainFeatureFactory mainFeatureFactory;
                 bool isFullScreen;
                 mainFeatureFactory = MainFeatureFactory_getInstance();
@@ -690,7 +690,7 @@ public:
             Exception e = (Exception)jcaught3;
             jtemp39 = (StringMaker { }).jinit_StringMaker_0();
             jtemp38 = jtemp39.append(this.commonStrings.EXCEPTION_LABEL);
-            jtemp37 = jtemp38.append(command.getLabel());
+            jtemp37 = jtemp38.append(command.getLabel_0());
             this.logUtil.put(jtemp37.toString(), this, this.midletStrings.COMMAND_ACTION, e);
             jtemp40 = GameCommandsFactory_getInstance();
             if (command != jtemp40.EXIT_COMMAND) {
@@ -711,11 +711,11 @@ public:
         mainFeatureFactory = MainFeatureFactory_getInstance();
         isFullScreen = this.features.isFeature(mainFeatureFactory.FULL_SCREEN);
         jtemp41 = this.getDisplay();
-        displayable = jtemp41.getCurrent();
+        displayable = jtemp41.getCurrent_0();
         if (JR_isA(displayable, class(Canvas))) {
             Canvas canvas;
             canvas = ((Canvas)(displayable));
-            canvas.setFullScreenMode(isFullScreen);
+            canvas.setFullScreenMode_1_boolean(isFullScreen);
         }
    }
    virtual void onEvent(AllBinaryEventObject eventObject)
@@ -881,7 +881,7 @@ public:
             return false;
         }
         jtemp60 = this.getDisplay();
-        displayable = jtemp60.getCurrent();
+        displayable = jtemp60.getCurrent_0();
         if (JR_isA(displayable, class(DemoCanvas))) {
             DemoCanvas demoCanvas;
             demoCanvas = ((DemoCanvas)(displayable));

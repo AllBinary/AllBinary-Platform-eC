@@ -120,9 +120,9 @@ public:
                 this.logUtil.putF(JR_lit("Removing Lowest Score"), this, this.commonStrings.ADD);
                 this.removeLowestHighScore();
             }
-            recordStore = RecordStore_openRecordStore(this.getRecordId(this.abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(this.abeClientInformation), true);
             highScoreBytes = (void *)(newHighScore.getAsBytes());
-            recordId = recordStore.addRecord((void *)(highScoreBytes), 0, JR_len(highScoreBytes));
+            recordId = recordStore.addRecord_3_byteAintint((void *)(highScoreBytes), 0, JR_len(highScoreBytes));
             this.load();
             JR_pop(&jtry1);
             } else {
@@ -148,7 +148,7 @@ public:
                 if (setjmp(jtry2.buf) == 0) {
                 if (recordStore != null) {
                     PreLogUtil_put(JR_lit("Closing RecordStore"), this, this.commonStrings.ADD);
-                    recordStore.closeRecordStore();
+                    recordStore.closeRecordStore_0();
                 }
                 JR_pop(&jtry2);
                 } else {
@@ -182,16 +182,16 @@ public:
             char * recordAsBytes;
             ByteArrayInputStream byteArrayInputStream;
             DataInputStream inputStream;
-            recordStore = RecordStore_openRecordStore(this.getRecordId(this.abeClientInformation), true);
-            recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
+            recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(this.abeClientInformation), true);
+            recordEnum = recordStore.enumerateRecords_3_RecordFilterRecordComparatorboolean((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             scoreComparator = (((ScoreComparator)(this.recordComparatorInterface)));
             bestHighScore = (HighScore { }).jinit_HighScore_4(-1, JR_lit("none"), (GameInfo_jclinit(), GameInfo_NONE), scoreComparator.getBestScore());
             recordAsBytes = null;
             byteArrayInputStream = null;
             inputStream = null;
-            while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement"))(recordEnum)) {
+            while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement_0"))(recordEnum)) {
                 int id;
-                id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId"))(recordEnum);
+                id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId_0"))(recordEnum);
                 recordAsBytes = (void *)(this.tsUtil.getRecord(recordStore, id));
                 if (recordAsBytes != null) {
                     JString name;
@@ -202,7 +202,7 @@ public:
                     name = inputStream.readUTF();
                     nextScore = inputStream.readLong();
                     nextCurrentHighScore = (HighScore { }).jinit_HighScore_4(id, name, (GameInfo_jclinit(), GameInfo_NONE), nextScore);
-                    if (((int (*)(void *, void *, void *))JR_method(this.recordComparatorInterface, "compare"))(this.recordComparatorInterface, (void *)(nextCurrentHighScore.getAsBytes()), (void *)(bestHighScore.getAsBytes())) == (RecordComparator_jclinit(), RecordComparator_FOLLOWS)) {
+                    if (((int (*)(void *, void *, void *))JR_method(this.recordComparatorInterface, "compare_2_byteAbyteA"))(this.recordComparatorInterface, (void *)(nextCurrentHighScore.getAsBytes()), (void *)(bestHighScore.getAsBytes())) == (RecordComparator_jclinit(), RecordComparator_FOLLOWS)) {
                         bestHighScore = nextCurrentHighScore;
                     }
                 }
@@ -212,7 +212,7 @@ public:
                 jtemp11 = jtemp12.append(JR_lit("Removing Lowest HighScore: "));
                 jtemp10 = jtemp11.appendlong(bestHighScore.getScore());
                 this.logUtil.putF(jtemp10.toString(), this, this.commonStrings.LOAD);
-                recordStore.deleteRecord(bestHighScore.getId());
+                recordStore.deleteRecord_1_int(bestHighScore.getId());
             }
             JR_pop(&jtry3);
             } else {
@@ -234,7 +234,7 @@ public:
                 if (setjmp(jtry4.buf) == 0) {
                 if (recordStore != null) {
                     PreLogUtil_put(JR_lit("Closing RecordStore"), this, JR_lit("removeLowestHighScore"));
-                    recordStore.closeRecordStore();
+                    recordStore.closeRecordStore_0();
                 }
                 JR_pop(&jtry4);
                 } else {
@@ -263,15 +263,15 @@ public:
             char * recordAsBytes;
             ByteArrayInputStream byteArrayInputStream;
             DataInputStream inputStream;
-            recordStore = RecordStore_openRecordStore(this.getRecordId(this.abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(this.abeClientInformation), true);
             this.setList((BasicArrayListD { }).jinit_BasicArrayListD_0());
-            recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
+            recordEnum = recordStore.enumerateRecords_3_RecordFilterRecordComparatorboolean((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             recordAsBytes = null;
             byteArrayInputStream = null;
             inputStream = null;
-            while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement"))(recordEnum)) {
+            while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement_0"))(recordEnum)) {
                 int id;
-                id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId"))(recordEnum);
+                id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId_0"))(recordEnum);
                 recordAsBytes = (void *)(this.tsUtil.getRecord(recordStore, id));
                 if (recordAsBytes != null) {
                     byteArrayInputStream = (ByteArrayInputStream { }).jinit_ByteArrayInputStream_1((void *)(recordAsBytes));
@@ -296,7 +296,7 @@ public:
                         { int index; for (index = 0; index < size; index++) {
                             HighScore highScore;
                             highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
-                            if (((int (*)(void *, void *, void *))JR_method(this.recordComparatorInterface, "compare"))(this.recordComparatorInterface, (void *)(newHighScore.getAsBytes()), (void *)(highScore.getAsBytes())) == (RecordComparator_jclinit(), RecordComparator_PRECEDES)) {
+                            if (((int (*)(void *, void *, void *))JR_method(this.recordComparatorInterface, "compare_2_byteAbyteA"))(this.recordComparatorInterface, (void *)(newHighScore.getAsBytes()), (void *)(highScore.getAsBytes())) == (RecordComparator_jclinit(), RecordComparator_PRECEDES)) {
                                 lastIndex = index;
                                 break;
                             }
@@ -344,7 +344,7 @@ public:
                 if (setjmp(jtry6.buf) == 0) {
                 if (recordStore != null) {
                     PreLogUtil_put(JR_lit("Closing RecordStore"), this, this.commonStrings.LOAD);
-                    recordStore.closeRecordStore();
+                    recordStore.closeRecordStore_0();
                 }
                 JR_pop(&jtry6);
                 } else {
@@ -395,7 +395,7 @@ public:
                 { int index; for (index = 0; index < size; index++) {
                     HighScore highScore;
                     highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), index)]));
-                    if (((int (*)(void *, void *, void *))JR_method(this.recordComparatorInterface, "compare"))(this.recordComparatorInterface, (void *)(newHighScore.getAsBytes()), (void *)(highScore.getAsBytes())) == (RecordComparator_jclinit(), RecordComparator_FOLLOWS)) {
+                    if (((int (*)(void *, void *, void *))JR_method(this.recordComparatorInterface, "compare_2_byteAbyteA"))(this.recordComparatorInterface, (void *)(newHighScore.getAsBytes()), (void *)(highScore.getAsBytes())) == (RecordComparator_jclinit(), RecordComparator_FOLLOWS)) {
                         this.logUtil.putF(JR_lit("Obtained a High Score"), this, JR_lit("isBestScore"));
                         { bool jreturnValue = true; JR_pop(&jtry8); return jreturnValue; }
                     }

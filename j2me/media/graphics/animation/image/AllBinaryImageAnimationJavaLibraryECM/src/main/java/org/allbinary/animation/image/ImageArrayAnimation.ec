@@ -100,7 +100,7 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        graphics.drawImage(this.imageArray[JR_index((void *)(this.imageArray), this.circularIndexUtil.getIndex())], x, y, this.anchor);
+        graphics.drawImage_4_Imageintintint(this.imageArray[JR_index((void *)(this.imageArray), this.circularIndexUtil.getIndex())], x, y, this.anchor);
    }
 };
 

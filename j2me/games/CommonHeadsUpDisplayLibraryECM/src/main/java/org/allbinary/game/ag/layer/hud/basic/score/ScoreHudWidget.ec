@@ -41,8 +41,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.updateMaxWidth = font.getSize() * 5;
+        font = graphics.getFont_0();
+        this.updateMaxWidth = font.getSize_0() * 5;
         NumberStringHud::updateMeasurement(graphics);
    }
 };

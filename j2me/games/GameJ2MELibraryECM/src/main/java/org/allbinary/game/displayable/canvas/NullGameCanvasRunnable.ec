@@ -115,7 +115,7 @@ public:
    {
         return this.gameStateFactory.NO_GAME_STATE;
    }
-   virtual void itemStateChanged(LcduiItem item)
+   virtual void itemStateChanged_1_LcduiItem(LcduiItem item)
    {
    }
    virtual void paint(Graphics graphics)

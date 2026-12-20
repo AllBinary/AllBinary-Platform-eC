@@ -21,7 +21,7 @@ public:
    }
    virtual float getScaleImage(Image image)
    {
-        return this.getScaleWH(image.getWidth(), image.getHeight());
+        return this.getScaleWH(image.getWidth_0(), image.getHeight_0());
    }
    virtual float getScaleWH(int aWidth, int aHeight)
    {

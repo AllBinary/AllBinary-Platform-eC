@@ -79,12 +79,12 @@ public:
         GameCommandsFactory gameCommandsFactory;
         gameCommandsFactory = GameCommandsFactory_getInstance();
         this.removeAllCommands();
-        this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void update()
    {
-        this.deleteAll();
+        this.deleteAll_0();
         this.add(this.list, JR_lit("Difficulty"), (Choice_jclinit(), Choice_EXCLUSIVE));
         CommandForm::update();
    }
@@ -93,7 +93,7 @@ public:
         ChoiceGroup choiceGroup;
         choiceGroup = this.getChoiceGroup(list, name, option);
         if (list.size() > 0) {
-            choiceGroup.setSelectedIndex(0, true);
+            choiceGroup.setSelectedIndex_2_intboolean(0, true);
         }
         this.meUtil.appendItem(this, choiceGroup);
    }
@@ -120,29 +120,29 @@ public:
             jtemp3 = jtemp4.append(NAME);
             jtemp2 = jtemp3.append(anyType.toString());
             this.logUtil.putF(jtemp2.toString(), this, METHOD_NAME);
-            choiceGroup.append(anyType.toString(), (NullImage_jclinit(), NullImage_NULL_IMAGE));
+            choiceGroup.append_2_StringImage(anyType.toString(), (NullImage_jclinit(), NullImage_NULL_IMAGE));
         } }
         return choiceGroup;
    }
    virtual void setSelectedId(int id)
    {
         ChoiceGroup choiceGroup;
-        choiceGroup = ((ChoiceGroup)(this.get_(0)));
-        choiceGroup.setSelectedIndex(id, true);
+        choiceGroup = ((ChoiceGroup)(this.get__1_int(0)));
+        choiceGroup.setSelectedIndex_2_intboolean(id, true);
    }
    virtual int getSelectedId()
    {
         ChoiceGroup choiceGroup;
-        choiceGroup = ((ChoiceGroup)(this.get_(0)));
-        return choiceGroup.getSelectedIndex();
+        choiceGroup = ((ChoiceGroup)(this.get__1_int(0)));
+        return choiceGroup.getSelectedIndex_0();
    }
    virtual int getSelectedText()
    {
       Integer jtemp5;
         ChoiceGroup choiceGroup;
         int value;
-        choiceGroup = ((ChoiceGroup)(this.get_(0)));
-        jtemp5 = Integer_valueOfString(choiceGroup.getString(choiceGroup.getSelectedIndex()));
+        choiceGroup = ((ChoiceGroup)(this.get__1_int(0)));
+        jtemp5 = Integer_valueOfString(choiceGroup.getString_1_int(choiceGroup.getSelectedIndex_0()));
         value = jtemp5.intValue();
         return value;
    }

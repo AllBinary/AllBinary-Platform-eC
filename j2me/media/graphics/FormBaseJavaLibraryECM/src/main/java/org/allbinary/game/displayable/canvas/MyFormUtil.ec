@@ -65,7 +65,7 @@ public:
         int TOTAL_CHAR_WIDTH;
         int width;
         PointFactory pointFactory;
-        font = graphics.getFont();
+        font = graphics.getFont_0();
         displayInfo = DisplayInfoSingleton_getInstance();
         features = Features_getInstance();
         jtemp1 = OpenGLFeatureFactory_getInstance();
@@ -75,9 +75,9 @@ public:
         width = MyFontProcessor_defaultStringWidth(font, TOTAL_CHAR_WIDTH);
         pointFactory = PointFactory_getInstance();
         if (displayInfo.getLastHeight() < 320) {
-            this.popupMenuRectangle = (Rectangle { }).jinit_Rectangle_3(pointFactory.createXY(0, 25), width, (font.getHeight() * 4) + 2);
+            this.popupMenuRectangle = (Rectangle { }).jinit_Rectangle_3(pointFactory.createXY(0, 25), width, (font.getHeight_0() * 4) + 2);
         } else {
-            this.popupMenuRectangle = (Rectangle { }).jinit_Rectangle_3(pointFactory.createXY(0, displayInfo.getLastHalfHeight() - 70), width, (font.getHeight() * 5));
+            this.popupMenuRectangle = (Rectangle { }).jinit_Rectangle_3(pointFactory.createXY(0, displayInfo.getLastHalfHeight() - 70), width, (font.getHeight_0() * 5));
         }
    }
    virtual Rectangle getPopupMenuRectangle()

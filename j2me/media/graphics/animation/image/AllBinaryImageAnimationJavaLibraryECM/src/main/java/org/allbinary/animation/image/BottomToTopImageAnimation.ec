@@ -71,7 +71,7 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, (Sprite_jclinit(), Sprite_TRANS_NONE), x, y + this.startHeight, this.anchor);
+        graphics.drawRegion_9_Imageintintintintintintintint(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, (Sprite_jclinit(), Sprite_TRANS_NONE), x, y + this.startHeight, this.anchor);
    }
 };
 

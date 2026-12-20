@@ -68,7 +68,7 @@ public:
             this.logUtil.putF(this.commonStrings.START_RUNNABLE, this, this.commonStrings.RUN);
             canvas = this.commandFormInputProcessor.getCanvas();
             commandListener = canvas.getCustomCommandListener();
-            ((void (*)(void *, void *, void *))JR_method(commandListener, "commandAction"))(commandListener, this.command, canvas);
+            ((void (*)(void *, void *, void *))JR_method(commandListener, "commandAction_2_CommandDisplayable"))(commandListener, this.command, canvas);
             this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN);
             JR_pop(&jtry1);
             } else {

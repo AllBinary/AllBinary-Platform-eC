@@ -66,8 +66,8 @@ public:
         uint16 aChar;
         int * offsetXArray;
         openGLFeatureUtil = OpenGLFeatureUtil_getInstance();
-        font = graphics.getFont();
-        this.charHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.charHeight = font.getHeight_0();
         this.offsetY = 0;
         if (J2MEUtil_isHTML()) {
             this.charHeight += 1;
@@ -84,7 +84,7 @@ public:
         { int index; for (index = size - 1; index >= 0; index--) {
             aChar = string.charAt(index);
             if (openGLFeatureUtil.isAnyThreed()) {
-                offsetXArray[JR_index((void *)(offsetXArray), index)] = font.charWidth(aChar) / 2;
+                offsetXArray[JR_index((void *)(offsetXArray), index)] = font.charWidth_1_char(aChar) / 2;
             }
         } }
         this.offsetXArray = offsetXArray;
@@ -97,7 +97,7 @@ public:
         aChar = 0;
         { int index; for (index = size - 1; index >= 0; index--) {
             aChar = string.charAt(index);
-            graphics.drawChar(aChar, x + this.offsetXArray[JR_index((void *)(this.offsetXArray), index)], y + (this.charHeight * index) + this.offsetY, anchor);
+            graphics.drawChar_4_charintintint(aChar, x + this.offsetXArray[JR_index((void *)(this.offsetXArray), index)], y + (this.charHeight * index) + this.offsetY, anchor);
         } }
    }
    virtual void drawCenterString(Graphics graphics, JString string, int offset, int length, int x, int y)
@@ -111,14 +111,14 @@ public:
       StringMaker jtemp9;
       StringMaker jtemp10;
         int width;
-        jtemp3 = graphics.getFont();
-        width = (jtemp3.substringWidth(string, offset, length) >> 1);
+        jtemp3 = graphics.getFont_0();
+        width = (jtemp3.substringWidth_3_Stringintint(string, offset, length) >> 1);
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            graphics.drawSubstring(string, offset, length, x - width, y, this.anchor);
+            graphics.drawSubstring_6_Stringintintintintint(string, offset, length, x - width, y, this.anchor);
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -154,8 +154,8 @@ public:
                 int offset;
                 int currentLength;
                 int size;
-                jtemp11 = graphics.getFont();
-                width = jtemp11.stringWidth(string);
+                jtemp11 = graphics.getFont_0();
+                width = jtemp11.stringWidth_1_String(string);
                 minTotalLines = 1;
                 if (width > maxWidth) {
                     minTotalLines = (width / maxWidth) + 1;

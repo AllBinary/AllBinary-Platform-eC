@@ -75,8 +75,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.charHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.charHeight = font.getHeight_0();
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void onEvent(AllBinaryEventObject eventObject)
@@ -108,17 +108,17 @@ public:
         width = this.displayInfoSingleton.getLastWidth();
         height = this.displayInfoSingleton.getLastHeight();
         jtemp2 = this.getBasicColorP();
-        graphics.setColor(jtemp2.intValue());
+        graphics.setColor_1_int(jtemp2.intValue());
         heading = this.highScores.getHeading();
-        jtemp3 = graphics.getFont();
-        topScoresWidth = (jtemp3.stringWidth(heading) >> 1);
+        jtemp3 = graphics.getFont_0();
+        topScoresWidth = (jtemp3.stringWidth_1_String(heading) >> 1);
         charHeight = this.charHeight;
-        graphics.drawString(heading, (width >> 1) - topScoresWidth, charHeight, this.anchor);
-        graphics.drawString(this.highScores.getColumnOneHeading(), 10, charHeight * 3, this.anchor);
+        graphics.drawString_4_Stringintintint(heading, (width >> 1) - topScoresWidth, charHeight, this.anchor);
+        graphics.drawString_4_Stringintintint(this.highScores.getColumnOneHeading(), 10, charHeight * 3, this.anchor);
         columnTwoHeading = this.highScores.getColumnTwoHeading();
-        jtemp4 = graphics.getFont();
-        columnTwoHeadingWidth = jtemp4.stringWidth(columnTwoHeading);
-        graphics.drawString(columnTwoHeading, width - 10 - columnTwoHeadingWidth, charHeight * 3, this.anchor);
+        jtemp4 = graphics.getFont_0();
+        columnTwoHeadingWidth = jtemp4.stringWidth_1_String(columnTwoHeading);
+        graphics.drawString_4_Stringintintint(columnTwoHeading, width - 10 - columnTwoHeadingWidth, charHeight * 3, this.anchor);
         index = 4;
         largestSecondColumnWidth = columnTwoHeadingWidth;
         list = this.highScores.getList();
@@ -128,8 +128,8 @@ public:
         while (vectorIndex < size && charHeight * index < height - (charHeight * 2)) {
             int nextScoreWidth;
             highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), vectorIndex)]));
-            jtemp5 = graphics.getFont();
-            nextScoreWidth = jtemp5.stringWidth(highScore.getScoreString());
+            jtemp5 = graphics.getFont_0();
+            nextScoreWidth = jtemp5.stringWidth_1_String(highScore.getScoreString());
             if (nextScoreWidth > largestSecondColumnWidth) {
                 largestSecondColumnWidth = nextScoreWidth;
             }
@@ -138,8 +138,8 @@ public:
         vectorIndex = 0;
         while (vectorIndex < size && charHeight * index < height - (charHeight * 2)) {
             highScore = ((HighScore)(list.objectArray[JR_index((void *)(list.objectArray), vectorIndex)]));
-            graphics.drawString(highScore.getName(), 10, charHeight * index, this.anchor);
-            graphics.drawString(highScore.getScoreString(), width - 10 - largestSecondColumnWidth, charHeight * index, this.anchor);
+            graphics.drawString_4_Stringintintint(highScore.getName(), 10, charHeight * index, this.anchor);
+            graphics.drawString_4_Stringintintint(highScore.getScoreString(), width - 10 - largestSecondColumnWidth, charHeight * index, this.anchor);
             index++;
             vectorIndex++;
         }

@@ -115,7 +115,7 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        graphics.drawImage(this.currentImage, x, y, this.anchor);
+        graphics.drawImage_4_Imageintintint(this.currentImage, x, y, this.anchor);
    }
    virtual void close()
    {

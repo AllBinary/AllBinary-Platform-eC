@@ -44,7 +44,7 @@ public:
         jtemp3 = LockedResources_getInstance();
         jtemp2 = GameFeatureImageCacheFactory_getInstance();
         jtemp1 = jtemp2.getWithKey(jtemp3.LOCKED_DEMO_GAME_FEATURE_RESOURCE);
-        this.halfWidth = jtemp1.getWidth() / 2;
+        this.halfWidth = jtemp1.getWidth_0() / 2;
       }
       return this;
    }

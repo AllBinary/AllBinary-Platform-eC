@@ -45,17 +45,17 @@ public:
    virtual void paintFrame(Graphics graphics, int frame, int x, int y)
    {
         this.setFrame(frame);
-        this.sprite.setPosition(x + this.dx, y + this.dy);
+        this.sprite.setPosition_2_intint(x + this.dx, y + this.dy);
         SpriteIndexedAnimation::paint(graphics);
    }
    virtual void paintXY(Graphics g, int x, int y)
    {
-        this.sprite.setPosition(x + this.dx, y + this.dy);
+        this.sprite.setPosition_2_intint(x + this.dx, y + this.dy);
         SpriteIndexedAnimation::paint(g);
    }
    virtual void paint(Graphics g)
    {
-        this.sprite.setPosition(this.dx, this.dy);
+        this.sprite.setPosition_2_intint(this.dx, this.dy);
         SpriteIndexedAnimation::paint(g);
    }
 };

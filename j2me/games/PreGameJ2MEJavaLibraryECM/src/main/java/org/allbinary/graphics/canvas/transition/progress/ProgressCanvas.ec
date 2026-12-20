@@ -115,8 +115,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.gauge.setHeight(font.getHeight() + 2);
+        font = graphics.getFont_0();
+        this.gauge.setHeight(font.getHeight_0() + 2);
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void init(AllBinaryMidlet gameMidlet)
@@ -160,7 +160,7 @@ public:
    {
       GameCommandsFactory jtemp3;
         jtemp3 = GameCommandsFactory_getInstance();
-        this.allbinaryMidlet.commandAction(jtemp3.SHOW_GAME_CANVAS, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
+        this.allbinaryMidlet.commandAction_2_CommandDisplayable(jtemp3.SHOW_GAME_CANVAS, (NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
         this.inProgress = 0;
         this.inGame();
    }
@@ -236,15 +236,15 @@ public:
         this.value = ((float) value);
         this.gauge.setValue(((float) value));
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
         ((void (*)(void *, void *))JR_method(this.paintable, "paint"))(this.paintable, graphics);
    }
    virtual void paint2(Graphics graphics)
    {
         this.myFontProcessor.process(graphics);
-        graphics.setColor(this.backgroundBasicColor.intValue());
-        graphics.fillRect(0, 0, this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight());
+        graphics.setColor_1_int(this.backgroundBasicColor.intValue());
+        graphics.fillRect_4_intintintint(0, 0, this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight());
         this.gauge.paintXY(graphics, 0, 0);
         this.hasPainted = 1;
    }

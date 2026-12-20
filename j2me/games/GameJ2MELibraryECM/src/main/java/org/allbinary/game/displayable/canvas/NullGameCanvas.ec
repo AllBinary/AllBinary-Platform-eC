@@ -73,7 +73,7 @@ public:
    virtual void initCommands(JObject cmdListener)
    {
         this.removeAllCommands();
-        this.setCommandListener(cmdListener);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void buildGameInit(bool isProgress)
    {
@@ -168,7 +168,7 @@ NullGameCanvas NullGameCanvas_createCanvas(AllBinaryGameLayerManager gameLayerMa
         NullGameCanvas nullGameCanvas;
         nullGameCanvas = (NullGameCanvas { }).jinit_NullGameCanvas_1(gameLayerManager);
         nullGameCanvas.setInitialized(true);
-        nullGameCanvas.setTitle((NullGameCanvas_jclinit(), NullGameCanvas_NO_GAME));
+        nullGameCanvas.setTitle_1_String((NullGameCanvas_jclinit(), NullGameCanvas_NO_GAME));
         return nullGameCanvas;
 }
 

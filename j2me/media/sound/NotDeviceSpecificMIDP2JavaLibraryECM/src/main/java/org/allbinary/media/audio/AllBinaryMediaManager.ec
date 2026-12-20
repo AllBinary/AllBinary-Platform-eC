@@ -117,7 +117,7 @@ JObject AllBinaryMediaManager_createPlayer(JString resource)
         if (jtemp6.isFeature(jtemp7.SOUND)) {
             jtemp8 = TsUtil_getInstance();
             if (jtemp8.compareTo(resource, (Manager_jclinit(), Manager_TONE_DEVICE_LOCATOR)) == 0) {
-                return Manager_createPlayer(resource);
+                return Manager_createPlayer_1_String(resource);
             } else {
                 InputStream inputStream;
                 jtemp9 = ResourceUtil_getInstance();
@@ -139,7 +139,7 @@ void AllBinaryMediaManager_playTone(int frequency, int time, int volume)
         jtemp13 = GameFeatureFactory_getInstance();
         jtemp12 = Features_getInstance();
         if (jtemp12.isFeature(jtemp13.SOUND)) {
-            Manager_playTone(frequency, time, volume);
+            Manager_playTone_3_intintint(frequency, time, volume);
         }
 }
 

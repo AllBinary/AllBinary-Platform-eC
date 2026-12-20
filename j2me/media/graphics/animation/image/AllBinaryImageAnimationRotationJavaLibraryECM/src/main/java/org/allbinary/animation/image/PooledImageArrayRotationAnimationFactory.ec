@@ -96,7 +96,7 @@ PooledImageArrayRotationAnimationFactory PooledImageArrayRotationAnimationFactor
         totalAngle = ((int) jtemp1.TOTAL_ANGLE);
         jtemp2 = GameConfigurationCentral_getInstance();
         angleIncrement = (totalAngle / jtemp2.getGameControlFidelity());
-        return (PooledImageArrayRotationAnimationFactory { }).jinit_PooledImageArrayRotationAnimationFactory_7(image, image.getWidth(), image.getHeight(), -(image.getWidth() >> 2), -(image.getHeight() >> 2), angleIncrement, animationBehaviorFactory);
+        return (PooledImageArrayRotationAnimationFactory { }).jinit_PooledImageArrayRotationAnimationFactory_7(image, image.getWidth_0(), image.getHeight_0(), -(image.getWidth_0() >> 2), -(image.getHeight_0() >> 2), angleIncrement, animationBehaviorFactory);
 }
 
 PooledImageArrayRotationAnimationFactory PooledImageArrayRotationAnimationFactory_createDXY(Image image, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
@@ -109,7 +109,7 @@ PooledImageArrayRotationAnimationFactory PooledImageArrayRotationAnimationFactor
         totalAngle = ((int) jtemp3.TOTAL_ANGLE);
         jtemp4 = GameConfigurationCentral_getInstance();
         angleIncrement = (totalAngle / jtemp4.getGameControlFidelity());
-        return (PooledImageArrayRotationAnimationFactory { }).jinit_PooledImageArrayRotationAnimationFactory_7(image, image.getWidth(), image.getHeight(), dx, dy, angleIncrement, animationBehaviorFactory);
+        return (PooledImageArrayRotationAnimationFactory { }).jinit_PooledImageArrayRotationAnimationFactory_7(image, image.getWidth_0(), image.getHeight_0(), dx, dy, angleIncrement, animationBehaviorFactory);
 }
 
 

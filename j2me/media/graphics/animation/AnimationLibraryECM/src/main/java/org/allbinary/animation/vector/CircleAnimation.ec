@@ -62,7 +62,7 @@ public:
    virtual void paintXY(Graphics graphics, int x, int y)
    {
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
-        graphics.drawArc(x, y, this.width, this.height, 0, this.TOTAL_ANGLE);
+        graphics.drawArc_6_intintintintintint(x, y, this.width, this.height, 0, this.TOTAL_ANGLE);
    }
    virtual BasicColor getBasicColorP()
    {

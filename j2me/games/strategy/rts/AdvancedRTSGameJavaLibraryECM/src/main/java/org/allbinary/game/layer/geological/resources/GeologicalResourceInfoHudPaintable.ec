@@ -52,8 +52,8 @@ public:
    {
         Font font;
         WaypointInfoHudPaintable::updateMeasurement(graphics);
-        font = graphics.getFont();
-        this.fontHeight = (2 * font.getHeight());
+        font = graphics.getFont_0();
+        this.fontHeight = (2 * font.getHeight_0());
    }
    virtual void updateSelectionInfo()
    {

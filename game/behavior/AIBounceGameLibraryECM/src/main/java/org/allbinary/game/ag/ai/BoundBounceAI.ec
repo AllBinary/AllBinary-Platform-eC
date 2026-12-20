@@ -59,7 +59,7 @@ public:
         rectange = this.layerBounds.getRectangleP();
         jtemp1 = rectange.getPoint();
         jtemp2 = rectange.getPoint();
-        graphics.drawRect(jtemp1.getX(), jtemp2.getY(), rectange.getWidth(), rectange.getHeight());
+        graphics.drawRect_4_intintintint(jtemp1.getX(), jtemp2.getY(), rectange.getWidth(), rectange.getHeight());
    }
    virtual void processAI(AllBinaryLayerManager allBinaryLayerManager)
    {

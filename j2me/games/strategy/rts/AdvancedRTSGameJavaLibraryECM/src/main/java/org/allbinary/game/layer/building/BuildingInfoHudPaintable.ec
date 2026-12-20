@@ -112,7 +112,7 @@ public:
       MathUtil jtemp1;
         Font font;
         int totalLength;
-        font = graphics.getFont();
+        font = graphics.getFont_0();
         jtemp1 = MathUtil_getInstance();
         totalLength = this.HEALTH.length() + jtemp1.getTotalDigits(this.currentHealth);
         this.maxHealthHud.setX(this.textX + MyFontProcessor_defaultStringWidth(font, totalLength));
@@ -204,9 +204,9 @@ public:
             if (!this.positionBeforeMeasurement) {
                 NumberStringHud::updateMeasurement(graphics);
             }
-            font = graphics.getFont();
-            this.updateMaxWidth = this.baseTextX + this.prefixLength * font.getHeight();
-            this.updateMaxHeight = this.baseY + this.row * font.getHeight();
+            font = graphics.getFont_0();
+            this.updateMaxWidth = this.baseTextX + this.prefixLength * font.getHeight_0();
+            this.updateMaxHeight = this.baseY + this.row * font.getHeight_0();
             if (this.positionBeforeMeasurement) {
                 NumberStringHud::updateMeasurement(graphics);
             }

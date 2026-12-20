@@ -70,9 +70,9 @@ public:
    {
         Font font;
         SelectionHudPaintable::updateMeasurement(graphics);
-        font = graphics.getFont();
-        this.totalWidth = font.stringWidth(this.TOTAL);
-        this.textLine2Y = (this.y + font.getHeight());
+        font = graphics.getFont_0();
+        this.totalWidth = font.stringWidth_1_String(this.TOTAL);
+        this.textLine2Y = (this.y + font.getHeight_0());
    }
    virtual void update_1(BasicArrayList list)
    {
@@ -112,13 +112,13 @@ public:
    virtual void paint(Graphics graphics)
    {
       PrimitiveLongUtil jtemp6;
-        graphics.setColor(this.backgroundColor);
-        graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());
-        graphics.setColor(this.getColor());
-        graphics.drawString(this.TOTAL, this.textX, this.y, 0);
+        graphics.setColor_1_int(this.backgroundColor);
+        graphics.drawRect_4_intintintint(this.getX(), this.y, this.getWidth(), this.getHeight());
+        graphics.setColor_1_int(this.getColor());
+        graphics.drawString_4_Stringintintint(this.TOTAL, this.textX, this.y, 0);
         jtemp6 = this.getPrimitiveLongUtil();
-        graphics.drawChars((void *)(this.totalCharArray), 0, jtemp6.getCurrentTotalDigits(), this.textX + this.totalWidth, this.y, 0);
-        graphics.drawString(this.rootNamesString, this.textX, this.textLine2Y, 0);
+        graphics.drawChars_6_charAintintintintint((void *)(this.totalCharArray), 0, jtemp6.getCurrentTotalDigits(), this.textX + this.totalWidth, this.y, 0);
+        graphics.drawString_4_Stringintintint(this.rootNamesString, this.textX, this.textLine2Y, 0);
    }
 };
 

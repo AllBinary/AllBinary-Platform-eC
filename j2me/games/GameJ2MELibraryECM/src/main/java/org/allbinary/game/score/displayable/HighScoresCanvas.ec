@@ -117,8 +117,8 @@ public:
       GameCommandsFactory jtemp7;
         this.removeAllCommands();
         jtemp7 = GameCommandsFactory_getInstance();
-        this.addCommand(jtemp7.CLOSE_AND_SHOW_GAME_CANVAS);
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command(jtemp7.CLOSE_AND_SHOW_GAME_CANVAS);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void open()
    {
@@ -130,14 +130,14 @@ public:
         GameCommandCanvas::close();
         this.highScoresCanvasInputProcessor.close();
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
         this.colorFillPaintable.paint(graphics);
         this.paintable.paint(graphics);
         if (this.waitPaintable != this.paintable) {
             this.highScoresCanvasInputProcessor.paint(graphics);
         }
-        GameCommandCanvas::paint(graphics);
+        GameCommandCanvas::paint_1_Graphics(graphics);
         this.hasPainted = 1;
    }
    virtual void executeUpdate()
@@ -229,8 +229,8 @@ public:
             }
             if (index != nextIndex) {
                 this.removeAllCommands();
-                this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
-                this.addCommand(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[JR_index((void *)(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS), nextIndex)]);
+                this.addCommand_1_Command(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
+                this.addCommand_1_Command(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[JR_index((void *)(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS), nextIndex)]);
             }
         }
         this.currentCommand = command;

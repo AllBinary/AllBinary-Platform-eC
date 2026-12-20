@@ -60,8 +60,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.fontHeight = font.getHeight_0();
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void paintXY(Graphics graphics, int x, int y)
@@ -69,8 +69,8 @@ public:
         int adjustedCostY;
         this.myFontProcessor.process(graphics);
         Animation::paintXY(graphics, x, y);
-        adjustedCostY = this.image.getHeight() - this.fontHeight;
-        graphics.drawString(this.text, x, y + adjustedCostY, 0);
+        adjustedCostY = this.image.getHeight_0() - this.fontHeight;
+        graphics.drawString_4_Stringintintint(this.text, x, y + adjustedCostY, 0);
    }
 };
 

@@ -51,7 +51,7 @@ void MyFontProcessor_jclinit()
 
 int MyFontProcessor_defaultCharWidth(Font font)
 {
-        return font.charWidth(((uint16) 'C'));
+        return font.charWidth_1_char(((uint16) 'C'));
 }
 
 int MyFontProcessor_defaultStringWidth(Font font, int size)

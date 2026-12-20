@@ -77,7 +77,7 @@ public:
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            ((void (*)(void *))JR_method(this.player, "start"))(this.player);
+            ((void (*)(void *))JR_method(this.player, "start_0"))(this.player);
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;

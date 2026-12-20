@@ -80,7 +80,7 @@ public:
         size = JR_len(scaledImageArray);
         image = this.getImage();
         { int index; for (index = 0; index < size; index++) {
-            scaledImageArray[JR_index((void *)(scaledImageArray), index)] = this.animationFactoryImageScaleUtil.createImage(image, image.getWidth(), image.getHeight(), this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
+            scaledImageArray[JR_index((void *)(scaledImageArray), index)] = this.animationFactoryImageScaleUtil.createImage(image, image.getWidth_0(), image.getHeight_0(), this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
         } }
         if (this.animationFactoryInitializationVisitor.dx != 0 || this.animationFactoryInitializationVisitor.dy != 0) {
             this.animationFactoryImageScaleUtil.processAdjust(this);
@@ -116,7 +116,7 @@ AllBinaryArrayImageRotationAnimationFactory AllBinaryArrayImageRotationAnimation
         AllBinaryArrayImageRotationAnimationFactory arrayImageRotationAnimationFactory;
         jtemp1 = AngleFactory_getInstance();
         jtemp2 = GameConfigurationCentral_getInstance();
-        arrayImageRotationAnimationFactory = (AllBinaryArrayImageRotationAnimationFactory { }).jinit_AllBinaryArrayImageRotationAnimationFactory_5(image, image.getWidth(), image.getHeight(), ((int) jtemp1.TOTAL_ANGLE) / jtemp2.getGameControlFidelity(), AnimationBehaviorFactory_getInstance());
+        arrayImageRotationAnimationFactory = (AllBinaryArrayImageRotationAnimationFactory { }).jinit_AllBinaryArrayImageRotationAnimationFactory_5(image, image.getWidth_0(), image.getHeight_0(), ((int) jtemp1.TOTAL_ANGLE) / jtemp2.getGameControlFidelity(), AnimationBehaviorFactory_getInstance());
         arrayImageRotationAnimationFactory.initDXY(dx, dy);
         return arrayImageRotationAnimationFactory;
 }
@@ -124,7 +124,7 @@ AllBinaryArrayImageRotationAnimationFactory AllBinaryArrayImageRotationAnimation
 AllBinaryArrayImageRotationAnimationFactory AllBinaryArrayImageRotationAnimationFactory_createFactoryA(Image image, int dx, int dy, int angleIncrement)
 {
         AllBinaryArrayImageRotationAnimationFactory arrayImageRotationAnimationFactory;
-        arrayImageRotationAnimationFactory = (AllBinaryArrayImageRotationAnimationFactory { }).jinit_AllBinaryArrayImageRotationAnimationFactory_5(image, image.getWidth(), image.getHeight(), angleIncrement, AnimationBehaviorFactory_getInstance());
+        arrayImageRotationAnimationFactory = (AllBinaryArrayImageRotationAnimationFactory { }).jinit_AllBinaryArrayImageRotationAnimationFactory_5(image, image.getWidth_0(), image.getHeight_0(), angleIncrement, AnimationBehaviorFactory_getInstance());
         arrayImageRotationAnimationFactory.initDXY(dx, dy);
         return arrayImageRotationAnimationFactory;
 }

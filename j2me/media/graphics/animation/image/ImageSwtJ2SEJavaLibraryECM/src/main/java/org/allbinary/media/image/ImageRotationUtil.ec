@@ -61,22 +61,22 @@ public:
         originalImage2 = originalImage;
         jtemp1 = OpenGLFeatureFactory_getInstance();
         if (this.features.isFeature(jtemp1.OPENGL)) {
-            if (image.getType() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
+            if (image.getType_0() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
                 OpenGLESImage openGLESImage;
                 openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(image);
                 openGLESImage.openGLESImageProperties.angle = totalAngle;
                 return;
             } else {
-                PreLogUtil_put(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("OpenGL but image is: ")), JR_ofObject(image))), JR_ofString(JR_lit(" type: ")))), JR_ofInt(image.getType())), this, JR_lit("rotateImage"));
+                PreLogUtil_put(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_concat(JR_ofString(JR_lit("OpenGL but image is: ")), JR_ofObject(image))), JR_ofString(JR_lit(" type: ")))), JR_ofInt(image.getType_0())), this, JR_lit("rotateImage"));
             }
         }
-        originalSwtImage = (((EclipseImage)(originalImage2.getImage())));
+        originalSwtImage = (((EclipseImage)(originalImage2.getImage_0())));
         gc = null;
         copySwtImage = null;
-        if (image.isMutable()) {
+        if (image.isMutable_0()) {
             SwtMutableImage swtImage;
             swtImage = ((SwtMutableImage)(image));
-            copySwtImage = ((EclipseImage)(swtImage.getImage()));
+            copySwtImage = ((EclipseImage)(swtImage.getImage_0()));
             gc = swtImage.getGc();
             this.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle);
         } else {

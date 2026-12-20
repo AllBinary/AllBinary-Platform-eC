@@ -45,9 +45,9 @@ public:
         this.startX = 0;
         this.startY = 0;
         jtemp1 = this.getImage();
-        this.drawWidth = jtemp1.getWidth();
+        this.drawWidth = jtemp1.getWidth_0();
         jtemp2 = this.getImage();
-        this.drawHeight = jtemp2.getHeight();
+        this.drawHeight = jtemp2.getHeight_0();
         this.circularIndexUtil = CircularIndexUtil_createInstance(this.drawHeight);
         this.sequenceArray = sequenceArray;
       }

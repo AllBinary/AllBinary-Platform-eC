@@ -97,7 +97,7 @@ public:
       }
       return this;
    }
-   virtual void close()
+   virtual void close_0()
    {
       ThreadPool jtemp2;
         jtemp2 = MusicThreadPool_getInstance();
@@ -109,13 +109,13 @@ public:
         this.clip.flush();
         this.clip.close();
    }
-   virtual JString getContentType()
+   virtual JString getContentType_0()
    {
       StringUtil jtemp3;
         jtemp3 = StringUtil_getInstance();
         return jtemp3.EMPTY_STRING;
    }
-   virtual void start()
+   virtual void start_0()
    {
       ThreadPool jtemp4;
         jtemp4 = MusicThreadPool_getInstance();
@@ -126,7 +126,7 @@ public:
         this.clip.setFramePosition(0);
         this.clip.loop(this.getLoopCount());
         this.clip.start();
-        BasicPlayer::start();
+        BasicPlayer::start_0();
    }
    Clip create(AudioInputStream audioInputStream)
    {
@@ -136,7 +136,7 @@ public:
         clip.open(audioInputStream);
         return clip;
    }
-   virtual void stop()
+   virtual void stop_0()
    {
       ThreadPool jtemp5;
         jtemp5 = MusicThreadPool_getInstance();
@@ -145,13 +145,13 @@ public:
    void stop2()
    {
         this.clip.stop();
-        BasicPlayer::stop();
+        BasicPlayer::stop_0();
    }
-   virtual JObject getControl(JString controlType)
+   virtual JObject getControl_1_String(JString controlType)
    {
         return (NullControl { }).jinit_NullControl_0();
    }
-   virtual JObject * getControls()
+   virtual JObject * getControls_0()
    {
         return ((JObject *) JR_newArray(sizeof(JObject), 0));
    }
@@ -174,7 +174,7 @@ public:
         masterGainFloatControl = ((FloatControl)(this.clip.getControl(FloatControl_Type.MASTER_GAIN)));
         masterGainFloatControl.setValue(20.0f * ((float) log10(volume)));
    }
-   virtual int64 getDuration()
+   virtual int64 getDuration_0()
    {
         return this.clip.getMicrosecondLength() / 1000LL;
    }
@@ -187,7 +187,7 @@ public:
             { int index; for (index = 0; index < size; index++) {
                 JObject listener;
                 listener = ((JObject)(this.listenersList.get_(size)));
-                ((void (*)(void *, void *, void *, void *))JR_method(listener, "playerUpdate"))(listener, this, (PlayerListener_jclinit(), PlayerListener_END_OF_MEDIA), null);
+                ((void (*)(void *, void *, void *, void *))JR_method(listener, "playerUpdate_3_PlayerStringObject"))(listener, this, (PlayerListener_jclinit(), PlayerListener_END_OF_MEDIA), null);
             } }
         }
    }

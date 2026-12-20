@@ -64,9 +64,9 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.Y = 4 * font.getHeight();
-        this.beginWidth = (font.stringWidth(this.FULLSCREEN_TEXT) >> 1);
+        font = graphics.getFont_0();
+        this.Y = 4 * font.getHeight_0();
+        this.beginWidth = (font.stringWidth_1_String(this.FULLSCREEN_TEXT) >> 1);
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void paint(Graphics graphics)
@@ -76,7 +76,7 @@ public:
         this.myFontProcessor.process(graphics);
         halfWidth = this.displayInfo.getLastHalfWidth();
         height = this.displayInfo.getLastHeight();
-        graphics.drawString(this.FULLSCREEN_TEXT, halfWidth - this.beginWidth, height - this.Y, this.anchor);
+        graphics.drawString_4_Stringintintint(this.FULLSCREEN_TEXT, halfWidth - this.beginWidth, height - this.Y, this.anchor);
    }
 };
 

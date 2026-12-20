@@ -37,7 +37,7 @@ public:
    }
    virtual void paint(Graphics graphics, GPoint point, GPoint nextPoint, Layer tiledLayer)
    {
-        graphics.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP());
+        graphics.drawLine_4_intintintint(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP());
    }
 };
 

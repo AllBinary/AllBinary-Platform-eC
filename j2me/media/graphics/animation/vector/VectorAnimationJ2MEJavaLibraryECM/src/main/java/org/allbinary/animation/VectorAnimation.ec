@@ -158,7 +158,7 @@ public:
                 nextPointX = nextPoint[JR_index((void *)(nextPoint), 0)];
                 nextPointY = nextPoint[JR_index((void *)(nextPoint), 1)];
                 if (nextPointX != 1000) {
-                    graphics.drawLine(point[JR_index((void *)(point), 0)] + x, point[JR_index((void *)(point), 1)] + y, nextPointX + x, nextPointY + y);
+                    graphics.drawLine_4_intintintint(point[JR_index((void *)(point), 0)] + x, point[JR_index((void *)(point), 1)] + y, nextPointX + x, nextPointY + y);
                 } else {
                     index--;
                 }

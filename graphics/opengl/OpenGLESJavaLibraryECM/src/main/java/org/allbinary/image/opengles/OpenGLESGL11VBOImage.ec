@@ -105,12 +105,12 @@ public:
         this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 6)] = ((float) x);
         this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 9)] = this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 3)];
         this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 10)] = this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 7)];
-        this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 0)] = x_src / ((float) this.getWidth());
-        this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 1)] = (y_src + height) / ((float) this.getHeight());
-        this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 2)] = (x_src + width) / ((float) this.getWidth());
+        this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 0)] = x_src / ((float) this.getWidth_0());
+        this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 1)] = (y_src + height) / ((float) this.getHeight_0());
+        this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 2)] = (x_src + width) / ((float) this.getWidth_0());
         this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 3)] = this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 1)];
         this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 4)] = this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 0)];
-        this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 5)] = y_src / ((float) this.getHeight());
+        this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 5)] = y_src / ((float) this.getHeight_0());
         this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 6)] = this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 2)];
         this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 7)] = this.regionTextureRectangleFloatArray[JR_index((void *)(this.regionTextureRectangleFloatArray), 5)];
         this.glUtil.position(this.regionRectangleVertexFloatBuffer, 0);
@@ -132,8 +132,8 @@ public:
         this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 0)] = ((float) x);
         jtemp8 = DisplayInfoSingleton_getInstance();
         this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 7)] = ((float) (jtemp8.getLastHeight() - y));
-        this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 1)] = this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 7)] - ((float) this.getHeight());
-        this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 3)] = ((float) (x + this.getWidth()));
+        this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 1)] = this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 7)] - ((float) this.getHeight_0());
+        this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 3)] = ((float) (x + this.getWidth_0()));
         this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 4)] = this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 1)];
         this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 6)] = ((float) x);
         this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 9)] = this.regionRectangleFloatArray[JR_index((void *)(this.regionRectangleFloatArray), 3)];

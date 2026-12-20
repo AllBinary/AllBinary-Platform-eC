@@ -303,7 +303,7 @@ public:
         geographicMapInterface = ((BasicGeographicMap *)((void * (*)(void *))JR_method(geographicMapCompositeInterface, "getGeographicMapInterface"))(geographicMapCompositeInterface))[0];
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         jtemp23 = BasicColorFactory_getInstance();
-        graphics.setColor(jtemp23.GREEN.intValue());
+        graphics.setColor_1_int(jtemp23.GREEN.intValue());
         jtemp24 = this.getSelectedBuildingPlayerGameInput();
         list = jtemp24.getPaintSelectedRTSLayersList();
         width = 0;
@@ -314,14 +314,14 @@ public:
                 rtsLayer = ((RTSLayer)(list.get_(index)));
                 width = rtsLayer.getWidth();
                 height = rtsLayer.getHeight();
-                graphics.drawRect(rtsLayer.getXP() - allBinaryTiledLayer.getXP(), rtsLayer.getYP() - allBinaryTiledLayer.getYP(), width, height);
+                graphics.drawRect_4_intintintint(rtsLayer.getXP() - allBinaryTiledLayer.getXP(), rtsLayer.getYP() - allBinaryTiledLayer.getYP(), width, height);
             } }
         } else if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_jclinit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             GPoint point;
             point = geographicMapCellPosition.getPoint();
             width = allBinaryTiledLayer.getCellWidth();
             height = allBinaryTiledLayer.getCellHeight();
-            graphics.drawRect(point.getX() - allBinaryTiledLayer.getXP(), point.getY() - allBinaryTiledLayer.getYP(), width, height);
+            graphics.drawRect_4_intintintint(point.getX() - allBinaryTiledLayer.getXP(), point.getY() - allBinaryTiledLayer.getYP(), width, height);
         }
    }
    virtual void updatePaintable()

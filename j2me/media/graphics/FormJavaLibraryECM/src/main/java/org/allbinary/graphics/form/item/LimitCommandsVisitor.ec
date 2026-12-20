@@ -56,7 +56,7 @@ public:
         booleanFactory = BooleanFactory_getInstance();
         jtemp3 = GameCommandsFactory_getInstance();
         jtemp4 = GameCommandsFactory_getInstance();
-        if (this.isNotSmallDisplay || command.getPriority() == 1 || command == jtemp3.EXIT_COMMAND || command == jtemp4.EXIT_WITHOUT_PROGRESS_COMMAND) {
+        if (this.isNotSmallDisplay || command.getPriority_0() == 1 || command == jtemp3.EXIT_COMMAND || command == jtemp4.EXIT_WITHOUT_PROGRESS_COMMAND) {
             return booleanFactory.TRUE;
         } else {
             return booleanFactory.FALSE;

@@ -156,7 +156,7 @@ public:
         { int index; for (index = length; --index >= 0; ) {
             point = ((GPoint)(localPositionList.get_(index)));
             basicColor = ((BasicColor)(localBasicColorList.get_(index)));
-            graphics.setColor(basicColor.intValue());
+            graphics.setColor_1_int(basicColor.intValue());
             this.animationInterface.setBasicColorP(basicColor);
             this.animationInterface.paintXY(graphics, point.getX() + this.x, point.getY() + this.y);
         } }

@@ -58,14 +58,14 @@ public:
       StringMaker jtemp8;
       StringMaker jtemp9;
         int width;
-        jtemp2 = graphics.getFont();
-        width = (jtemp2.substringWidth(string, offset, length) >> 1);
+        jtemp2 = graphics.getFont_0();
+        width = (jtemp2.substringWidth_3_Stringintint(string, offset, length) >> 1);
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            graphics.drawSubstring(string, offset, length, x - width, y, this.anchor);
+            graphics.drawSubstring_6_Stringintintintintint(string, offset, length, x - width, y, this.anchor);
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -101,8 +101,8 @@ public:
                 int offset;
                 int currentLength;
                 int size;
-                jtemp10 = graphics.getFont();
-                width = jtemp10.stringWidth(string);
+                jtemp10 = graphics.getFont_0();
+                width = jtemp10.stringWidth_1_String(string);
                 minTotalLines = 1;
                 if (width > maxWidth) {
                     minTotalLines = (width / maxWidth) + 1;

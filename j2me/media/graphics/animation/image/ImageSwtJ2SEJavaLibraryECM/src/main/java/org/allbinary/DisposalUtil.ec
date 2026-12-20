@@ -47,10 +47,10 @@ public:
         if (image == null) {
             return;
         }
-        if (image.isMutable()) {
+        if (image.isMutable_0()) {
             SwtMutableImage mutableImage;
             mutableImage = ((SwtMutableImage)(image));
-            this.disposeResource(((EclipseResource)(mutableImage.getImage())));
+            this.disposeResource(((EclipseResource)(mutableImage.getImage_0())));
         } else {
         }
    }

@@ -61,7 +61,7 @@ public:
         timePerFrame = this.time / this.getSize();
         this.timeDelayHelper = (TimeDelayHelper { }).jinit_TimeDelayHelper_1(timePerFrame);
         this.player = player;
-        ((void (*)(void *))JR_method(this.player, "start"))(this.player);
+        ((void (*)(void *))JR_method(this.player, "start_0"))(this.player);
       }
       return this;
    }

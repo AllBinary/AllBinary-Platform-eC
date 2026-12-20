@@ -93,9 +93,9 @@ void GameConfigurationTextInput_update(TextField textField)
 {
         JObject anyType;
         GameConfigurationTextInput gameConfigurationTextInput;
-        anyType = ((JObject)(textField.getLabel()));
+        anyType = ((JObject)(textField.getLabel_0()));
         gameConfigurationTextInput = ((GameConfigurationTextInput)((GameConfigurationTextInput_jclinit(), GameConfigurationTextInput_hashtable).get_(anyType)));
-        gameConfigurationTextInput.setText(textField.getString());
+        gameConfigurationTextInput.setText(textField.getString_0());
 }
 
 ABHashtable GameConfigurationTextInput_getHashtable()

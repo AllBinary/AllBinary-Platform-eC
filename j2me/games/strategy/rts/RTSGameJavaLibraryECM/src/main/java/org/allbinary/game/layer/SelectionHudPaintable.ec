@@ -95,8 +95,8 @@ public:
         CommonButtons commonButtons;
         Font font;
         commonButtons = CommonButtons_getInstance();
-        font = graphics.getFont();
-        this.setHeight(commonButtons.STANDARD_BUTTON_SIZE + font.getHeight());
+        font = graphics.getFont_0();
+        this.setHeight(commonButtons.STANDARD_BUTTON_SIZE + font.getHeight_0());
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void update()
@@ -175,10 +175,10 @@ public:
    virtual void paint(Graphics graphics)
    {
         this.myFontProcessor.process(graphics);
-        graphics.setColor(this.backgroundColor);
-        graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());
-        graphics.setColor(this.getColor());
-        graphics.drawString(this.getName(), this.textX, this.y, 0);
+        graphics.setColor_1_int(this.backgroundColor);
+        graphics.drawRect_4_intintintint(this.getX(), this.y, this.getWidth(), this.getHeight());
+        graphics.setColor_1_int(this.getColor());
+        graphics.drawString_4_Stringintintint(this.getName(), this.textX, this.y, 0);
    }
 };
 

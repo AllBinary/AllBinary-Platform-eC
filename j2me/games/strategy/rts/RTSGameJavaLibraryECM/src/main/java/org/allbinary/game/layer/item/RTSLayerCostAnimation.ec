@@ -82,9 +82,9 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.fontHeight = font.getHeight();
-        this.adjustedCostX = font.stringWidth(this.DOLLAR);
+        font = graphics.getFont_0();
+        this.fontHeight = font.getHeight_0();
+        this.adjustedCostX = font.stringWidth_1_String(this.DOLLAR);
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void onEvent(AllBinaryEventObject event)
@@ -127,10 +127,10 @@ public:
         int xa;
         this.myFontProcessor.process(graphics);
         Animation::paintXY(graphics, x, y);
-        adjustedCostY = this.image.getHeight() - this.fontHeight;
+        adjustedCostY = this.image.getHeight_0() - this.fontHeight;
         xa = x + 2;
-        graphics.drawString(this.DOLLAR, xa, y + adjustedCostY, 0);
-        graphics.drawChars((void *)(this.costString), 0, this.len, x + this.adjustedCostX, y + adjustedCostY, 0);
+        graphics.drawString_4_Stringintintint(this.DOLLAR, xa, y + adjustedCostY, 0);
+        graphics.drawChars_6_charAintintintintint((void *)(this.costString), 0, this.len, x + this.adjustedCostX, y + adjustedCostY, 0);
    }
 };
 

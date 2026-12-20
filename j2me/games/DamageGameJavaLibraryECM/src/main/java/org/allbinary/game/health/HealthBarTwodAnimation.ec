@@ -42,7 +42,7 @@ public:
         jtemp1 = this.allbinaryLayer.getViewPosition();
         ax = jtemp1.getX();
         this.basicSetColorUtil.setBasicColorP3(graphics, this.basicColor, this.colorP);
-        graphics.fillRect(ax, this.getY() - 1, this.x2, this.thickness);
+        graphics.fillRect_4_intintintint(ax, this.getY() - 1, this.x2, this.thickness);
    }
 };
 

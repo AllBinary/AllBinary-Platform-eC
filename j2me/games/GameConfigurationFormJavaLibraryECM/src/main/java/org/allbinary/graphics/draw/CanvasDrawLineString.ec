@@ -61,8 +61,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.fontHeight = font.getHeight_0();
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void paint(Graphics graphics, JString string, int line)

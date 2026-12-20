@@ -52,7 +52,7 @@ void CustomGameMenuUtil_add(MyCanvas canvas)
         if (AppletUtil_isAppletLoader(canvas)) {
         } else if (J2MEUtil_isHTML()) {
         } else {
-            canvas.addCommand(gameCommandsFactory.EXIT_COMMAND);
+            canvas.addCommand_1_Command(gameCommandsFactory.EXIT_COMMAND);
         }
 }
 

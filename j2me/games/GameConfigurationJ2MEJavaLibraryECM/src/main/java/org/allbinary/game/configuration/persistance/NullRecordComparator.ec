@@ -37,7 +37,7 @@ public:
       jinit_JObject_0();
       return this;
    }
-   virtual int compare(char * rec1, char * rec2)
+   virtual int compare_2_byteAbyteA(char * rec1, char * rec2)
    {
         return 0;
    }

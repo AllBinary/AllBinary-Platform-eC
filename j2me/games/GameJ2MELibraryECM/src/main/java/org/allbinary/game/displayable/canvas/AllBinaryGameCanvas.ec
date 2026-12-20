@@ -385,15 +385,15 @@ public:
             Font font;
             Rectangle popupMenuRectangle;
             BasicPopupMenuPaintable basicPopupMenuPaintable;
-            font = graphics.getFont();
+            font = graphics.getFont_0();
             jtemp11 = (StringMaker { }).jinit_StringMaker_0();
             jtemp10 = jtemp11.append(this.commonStrings.START);
             jtemp9 = jtemp10.append(this.canvasStrings.FD_WIDTH);
             jtemp8 = jtemp9.appendint(MyFontProcessor_defaultCharWidth(font));
             jtemp7 = jtemp8.append(this.canvasStrings.FD_HEIGHT);
-            jtemp6 = jtemp7.appendint(font.getHeight());
+            jtemp6 = jtemp7.appendint(font.getHeight_0());
             this.logUtil.putF(jtemp6.toString(), this, this.canvasStrings.UPDATE_MEASUREMENT);
-            this.fontHeightP = font.getHeight();
+            this.fontHeightP = font.getHeight_0();
             this.myFormUtil.updateMeasurement(graphics);
             popupMenuRectangle = this.myFormUtil.getPopupMenuRectangle();
             basicPopupMenuPaintable = (((BasicPopupMenuPaintable)(this.getOpenMenuPaintable())));
@@ -838,7 +838,7 @@ public:
    {
         this.removeAllCommands();
         this.addCommands();
-        this.setCommandListener(cmdListener);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void addCommands()
    {
@@ -852,11 +852,11 @@ public:
         gameCommandsFactory = GameCommandsFactory_getInstance();
         myCommandsFactory = MyCommandsFactory_getInstance();
         if (DebugFactory_getInstance() != NoDebug_getInstance()) {
-            this.addCommand(gameCommandsFactory.START_TRACE);
+            this.addCommand_1_Command(gameCommandsFactory.START_TRACE);
         }
-        this.addCommand(gameCommandsFactory.RESTART_COMMAND);
-        this.addCommand(myCommandsFactory.PAUSE_COMMAND);
-        this.addCommand(gameCommandsFactory.QUIT_COMMAND);
+        this.addCommand_1_Command(gameCommandsFactory.RESTART_COMMAND);
+        this.addCommand_1_Command(myCommandsFactory.PAUSE_COMMAND);
+        this.addCommand_1_Command(gameCommandsFactory.QUIT_COMMAND);
         jtemp34 = OperatingSystemFactory_getInstance();
         jtemp33 = jtemp34.getOperatingSystemInstance();
         isOverScan = jtemp33.isOverScan();
@@ -866,13 +866,13 @@ public:
             jtemp35 = TouchScreenFactory_getInstance();
             jtemp36 = (InGameFeatures { }).jinit_InGameFeatures_0();
             if (jtemp35.isTouch() && jtemp36.isAny()) {
-                this.addCommand((InGameOptionsForm_jclinit(), InGameOptionsForm_DISPLAY));
+                this.addCommand_1_Command((InGameOptionsForm_jclinit(), InGameOptionsForm_DISPLAY));
             }
-            this.addCommand(gameCommandsFactory.SAVE);
-            this.addCommand(gameCommandsFactory.DISPLAY_LOAD_FORM);
+            this.addCommand_1_Command(gameCommandsFactory.SAVE);
+            this.addCommand_1_Command(gameCommandsFactory.DISPLAY_LOAD_FORM);
         }
    }
-   virtual void itemStateChanged(LcduiItem item)
+   virtual void itemStateChanged_1_LcduiItem(LcduiItem item)
    {
       StringMaker jtemp37;
       StringMaker jtemp38;
@@ -883,7 +883,7 @@ public:
             JR_push(&jtry5);
             if (setjmp(jtry5.buf) == 0) {
             JString itemLabel;
-            itemLabel = item.getLabel();
+            itemLabel = item.getLabel_0();
             jtemp39 = (StringMaker { }).jinit_StringMaker_0();
             jtemp38 = jtemp39.append(this.commonLabels.ITEM_LABEL);
             jtemp37 = jtemp38.append(itemLabel);
@@ -1245,7 +1245,7 @@ public:
    {
         this.colorFillPaintable.paint(graphics);
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
         this.myFontProcessor.process(graphics);
         this.baseGameStatistics.nextRefresh();
@@ -1269,15 +1269,15 @@ public:
    virtual void paintIntermission(Graphics graphics)
    {
    }
-   virtual void keyPressed(int keyCode)
+   virtual void keyPressed_1_int(int keyCode)
    {
         this.keyPressedByDevice(keyCode, 0);
    }
-   virtual void keyReleased(int keyCode)
+   virtual void keyReleased_1_int(int keyCode)
    {
         this.keyReleasedByDevice(keyCode, 0);
    }
-   virtual void keyRepeated(int keyCode)
+   virtual void keyRepeated_1_int(int keyCode)
    {
         this.keyRepeatedByDevice(keyCode, 0);
    }
@@ -1310,7 +1310,7 @@ public:
             progressCanvas = ProgressCanvasFactory_getInstance();
             progressCanvas.start();
             jtemp76 = this.getCustomCommandListener();
-            ((void (*)(void *, void *, void *))JR_method(jtemp76, "commandAction"))(jtemp76, myCommandsFactory.SET_DISPLAYABLE, progressCanvas);
+            ((void (*)(void *, void *, void *))JR_method(jtemp76, "commandAction_2_CommandDisplayable"))(jtemp76, myCommandsFactory.SET_DISPLAYABLE, progressCanvas);
             portion = 4;
         }
         return portion;
@@ -1538,7 +1538,7 @@ public:
         if (isLast) {
             jtemp90 = GameCommandsFactory_getInstance();
             jtemp89 = this.getCustomCommandListener();
-            ((void (*)(void *, void *, void *))JR_method(jtemp89, "commandAction"))(jtemp89, jtemp90.SET_MENU_DISPLAYABLE, textBox);
+            ((void (*)(void *, void *, void *))JR_method(jtemp89, "commandAction_2_CommandDisplayable"))(jtemp89, jtemp90.SET_MENU_DISPLAYABLE, textBox);
         }
         if (autoSubmit) {
             jtemp91 = SecondaryThreadPool_getInstance();
@@ -1797,9 +1797,9 @@ public:
    {
         return AllBinaryGameCanvas_TYPE;
    }
-   virtual JString getTitle()
+   virtual JString getTitle_0()
    {
-        return RunnableCanvas::getTitle();
+        return RunnableCanvas::getTitle_0();
    }
    virtual bool isPaused()
    {

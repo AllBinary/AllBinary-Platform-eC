@@ -64,8 +64,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.width = font.stringWidth(this.VIBRATING);
+        font = graphics.getFont_0();
+        this.width = font.stringWidth_1_String(this.VIBRATING);
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void vibrate(int duration, int type, int volume)
@@ -77,7 +77,7 @@ public:
         if (this.timeDelayHelper.isTimeTNT()) {
             this.timeDelayHelper.delay = Integer_MAX_VALUE;
             this.myFontProcessor.process(graphics);
-            graphics.drawString(this.VIBRATING, this.displayInfoSingleton.getLastHalfWidth() - (this.width >> 1), 0, this.anchor);
+            graphics.drawString_4_Stringintintint(this.VIBRATING, this.displayInfoSingleton.getLastHalfWidth() - (this.width >> 1), 0, this.anchor);
         }
    }
 };

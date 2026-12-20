@@ -71,10 +71,10 @@ public:
             this.logUtil.put(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, (Exception { }).jinit_Exception_0());
             return originalImage;
         }
-        image = this.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight());
-        if (image.isMutable()) {
-            jtemp1 = image.getGraphics();
-            jtemp1.drawImage(originalImage, 0, 0, this.anchor);
+        image = this.imageCreationUtil.createImageWH(originalImage.getWidth_0(), originalImage.getHeight_0());
+        if (image.isMutable_0()) {
+            jtemp1 = image.getGraphics_0();
+            jtemp1.drawImage_4_Imageintintint(originalImage, 0, 0, this.anchor);
             return image;
         } else {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Not Mutable")));
@@ -89,8 +89,8 @@ public:
             this.logUtil.put(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, (Exception { }).jinit_Exception_0());
             return originalImage;
         }
-        newWidth = ((int) (((float) originalImage.getWidth()) * canvasScale));
-        newHeight = ((int) (((float) originalImage.getHeight()) * canvasScale));
+        newWidth = ((int) (((float) originalImage.getWidth_0()) * canvasScale));
+        newHeight = ((int) (((float) originalImage.getHeight_0()) * canvasScale));
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;
@@ -100,14 +100,14 @@ public:
             }
         }
         image = this.imageCreationUtil.createImageWH(newWidth, newHeight);
-        if (image.isMutable()) {
+        if (image.isMutable_0()) {
             int halfWidthDelta;
             int halfHeightDelta;
             Graphics graphics;
-            halfWidthDelta = (newWidth - originalImage.getWidth()) / 2;
-            halfHeightDelta = (newHeight - originalImage.getHeight()) / 2;
-            graphics = image.getGraphics();
-            graphics.drawImage(originalImage, halfWidthDelta, halfHeightDelta, this.anchor);
+            halfWidthDelta = (newWidth - originalImage.getWidth_0()) / 2;
+            halfHeightDelta = (newHeight - originalImage.getHeight_0()) / 2;
+            graphics = image.getGraphics_0();
+            graphics.drawImage_4_Imageintintint(originalImage, halfWidthDelta, halfHeightDelta, this.anchor);
             return image;
         } else {
             JR_throw((Exception { }).jinit_Exception_1(JR_lit("Not Mutable")));

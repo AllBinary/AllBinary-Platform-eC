@@ -83,7 +83,7 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
+        font = graphics.getFont_0();
         this.textChangeListener.onMeasure();
         this.textChangeListener = TextChangeListener_getInstance();
    }

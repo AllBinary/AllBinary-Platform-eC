@@ -68,8 +68,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.fontHeight = font.getHeight_0();
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void open()
@@ -121,9 +121,9 @@ public:
         int topScoresWidth;
         this.myFontProcessor.process(graphics);
         width = this.displayInfoSingleton.getLastWidth();
-        jtemp8 = graphics.getFont();
-        topScoresWidth = (jtemp8.stringWidth(this.INSTRUCTIONS) >> 1);
-        graphics.drawString(this.INSTRUCTIONS, (width >> 1) - topScoresWidth, this.fontHeight * 2, this.anchor);
+        jtemp8 = graphics.getFont_0();
+        topScoresWidth = (jtemp8.stringWidth_1_String(this.INSTRUCTIONS) >> 1);
+        graphics.drawString_4_Stringintintint(this.INSTRUCTIONS, (width >> 1) - topScoresWidth, this.fontHeight * 2, this.anchor);
    }
 };
 

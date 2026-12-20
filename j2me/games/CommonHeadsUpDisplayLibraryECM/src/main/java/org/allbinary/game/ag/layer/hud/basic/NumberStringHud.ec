@@ -70,8 +70,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.offset = font.stringWidth(this.prependString) + MyFontProcessor_defaultCharWidth(font);
+        font = graphics.getFont_0();
+        this.offset = font.stringWidth_1_String(this.prependString) + MyFontProcessor_defaultCharWidth(font);
         BasicHud::updateMeasurement(graphics);
    }
    virtual int get_()
@@ -111,8 +111,8 @@ public:
         charArray2 = this.valueString;
         len2 = this.valueTotalDigits;
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP());
-        graphics.drawChars((void *)(charArray), 0, len, x, y, 0);
-        graphics.drawChars((void *)(charArray2), 0, len2, x - this.offset, y, 0);
+        graphics.drawChars_6_charAintintintintint((void *)(charArray), 0, len, x, y, 0);
+        graphics.drawChars_6_charAintintintintint((void *)(charArray2), 0, len2, x - this.offset, y, 0);
    }
    virtual void paintThreed(Graphics graphics)
    {

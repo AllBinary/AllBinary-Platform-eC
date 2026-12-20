@@ -115,7 +115,7 @@ public:
                 jtemp5 = soundInterfaceArray[JR_index((void *)(soundInterfaceArray), index)];
                 player = jtemp5.getPlayerP();
                 if (player != null) {
-                    ((void (*)(void *))JR_method(player, "stop"))(player);
+                    ((void (*)(void *))JR_method(player, "stop_0"))(player);
                     progressCanvas.addPortion(100, this.soundStrings.STOPPING_SOUND, index);
                 }
             }
@@ -136,7 +136,7 @@ public:
                 jtemp6 = soundInterfaceArray[JR_index((void *)(soundInterfaceArray), index)];
                 player = jtemp6.getPlayerP();
                 if (player != null) {
-                    ((void (*)(void *))JR_method(player, "close"))(player);
+                    ((void (*)(void *))JR_method(player, "close_0"))(player);
                     progressCanvas.addPortion(100, this.soundStrings.CLOSING_SOUND, index);
                 }
             }

@@ -91,8 +91,8 @@ public:
             char * recordAsBytes;
             ByteArrayInputStream byteArrayInputStream;
             DataInputStream inputStream;
-            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
-            recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
+            recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(abeClientInformation), true);
+            recordEnum = recordStore.enumerateRecords_3_RecordFilterRecordComparatorboolean((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             gameActionInputId = 0;
             inputId = 0;
             gameActionInput = null;
@@ -106,9 +106,9 @@ public:
             recordAsBytes = null;
             byteArrayInputStream = null;
             inputStream = null;
-            while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement"))(recordEnum)) {
+            while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement_0"))(recordEnum)) {
                 int id;
-                id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId"))(recordEnum);
+                id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId_0"))(recordEnum);
                 stringBuffer.delete_(0, stringBuffer.length());
                 jtemp2 = stringBuffer.append(this.persistanceStrings.LOADING_ID);
                 jtemp1 = jtemp2.appendint(id);
@@ -167,7 +167,7 @@ public:
             }
             if (recordStore != null) {
                 PreLogUtil_put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.persistanceStrings.LOAD_ALL);
-                recordStore.closeRecordStore();
+                recordStore.closeRecordStore_0();
             }
             if (jrethrow1 != null) JR_throw(jrethrow1);
         }
@@ -202,7 +202,7 @@ public:
             jtemp4 = stringBuffer.append(this.persistanceStrings.SAVING);
             jtemp3 = jtemp4.append(jtemp5.toString1(hashtable));
             PreLogUtil_put(jtemp3.toString(), this, this.commonStrings.SAVE);
-            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(abeClientInformation), true);
             byteArrayOutputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
             outputStream = (DataOutputStream { }).jinit_DataOutputStream_1(byteArrayOutputStream);
             gameActionInput = null;
@@ -230,7 +230,7 @@ public:
                 } }
             } }
             savedGameBytes = (void *)(byteArrayOutputStream.toByteArray());
-            recordStore.addRecord((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
+            recordStore.addRecord_3_byteAintint((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;
@@ -242,7 +242,7 @@ public:
             }
             if (recordStore != null) {
                 PreLogUtil_put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.commonStrings.SAVE);
-                recordStore.closeRecordStore();
+                recordStore.closeRecordStore_0();
             }
             if (jrethrow2 != null) JR_throw(jrethrow2);
         }

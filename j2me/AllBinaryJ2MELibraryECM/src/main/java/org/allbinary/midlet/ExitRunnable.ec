@@ -67,7 +67,7 @@ public:
             this.logUtil.putF(this.commonStrings.START_RUNNABLE, this, this.commonStrings.RUN);
             this.midlet.destroyAppInRunnable(false, this.isProgress);
             this.midlet.setDisplay((NullCanvas_jclinit(), NullCanvas_NULL_CANVAS));
-            this.midlet.notifyDestroyed();
+            this.midlet.notifyDestroyed_0();
             this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN);
             this.processor.process();
             JR_pop(&jtry1);

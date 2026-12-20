@@ -53,8 +53,8 @@ public:
    {
         Font font;
         SelectionHudPaintable::updateMeasurement(graphics);
-        font = graphics.getFont();
-        this.textLine2Y = (this.y + font.getHeight());
+        font = graphics.getFont_0();
+        this.textLine2Y = (this.y + font.getHeight_0());
    }
    virtual void updateSelectionInfo()
    {

@@ -289,16 +289,16 @@ public:
         width = item.getMinimumWidth();
         height = item.getMinimumHeight();
         jtemp17 = this.getButtonBasicColor();
-        graphics.setColor(jtemp17.intValue());
+        graphics.setColor_1_int(jtemp17.intValue());
         adjustedBorder = 3;
-        graphics.drawRect(x - this.halfBorder - adjustedBorder, y - this.halfBorder - adjustedBorder, width + this.border + this.adjustedExtraBorder, height + this.border + this.adjustedExtraBorder);
+        graphics.drawRect_4_intintintint(x - this.halfBorder - adjustedBorder, y - this.halfBorder - adjustedBorder, width + this.border + this.adjustedExtraBorder, height + this.border + this.adjustedExtraBorder);
         return this.scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y);
    }
    virtual int paintUnselectedItem(Graphics graphics, int index, ABCustomItem item, int x, int y)
    {
       BasicColor jtemp18;
         jtemp18 = this.getButtonBasicColor();
-        graphics.setColor(jtemp18.intValue());
+        graphics.setColor_1_int(jtemp18.intValue());
         item.paintUnselected(graphics, x, y);
         return this.scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y);
    }

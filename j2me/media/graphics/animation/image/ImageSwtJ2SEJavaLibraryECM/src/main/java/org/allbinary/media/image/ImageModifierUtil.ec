@@ -70,20 +70,20 @@ public:
         int height;
         EclipseImageData imageData;
         newBufferedImage = null;
-        if (image.isMutable()) {
+        if (image.isMutable_0()) {
             SwtMutableImage swtImage;
             swtImage = ((SwtMutableImage)(image));
-            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage_0()));
         } else {
             SwtImmutableImage swtImage;
             swtImage = ((SwtImmutableImage)(image));
-            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage_0()));
         }
         r = basicColor.red;
         g = basicColor.green;
         b = basicColor.blue;
-        width = image.getWidth();
-        height = image.getHeight();
+        width = image.getWidth_0();
+        height = image.getHeight_0();
         imageData = newBufferedImage.getImageData();
         if (imageData.depth == 24) {
             int rx;
@@ -123,7 +123,7 @@ public:
         EclipseImageData imageData;
         jtemp1 = OpenGLFeatureFactory_getInstance();
         if (this.features.isFeature(jtemp1.OPENGL)) {
-            if (image.getType() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
+            if (image.getType_0() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
                 OpenGLESImage openGLESImage;
                 openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(image);
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor_getInstance();
@@ -134,14 +134,14 @@ public:
             }
         }
         newBufferedImage = null;
-        if (image.isMutable()) {
+        if (image.isMutable_0()) {
             SwtMutableImage swtImage;
             swtImage = ((SwtMutableImage)(image));
-            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage_0()));
         } else {
             SwtImmutableImage swtImage;
             swtImage = ((SwtImmutableImage)(image));
-            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage_0()));
         }
         MAX = 255.0f;
         r = (((float) basicColor.red)) / MAX;
@@ -172,7 +172,7 @@ public:
       OpenGLFeatureFactory jtemp2;
         jtemp2 = OpenGLFeatureFactory_getInstance();
         if (this.features.isFeature(jtemp2.OPENGL)) {
-            if (image.getType() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
+            if (image.getType_0() >= (OpenGLESImage_jclinit(), OpenGLESImage_TYPE)) {
                 OpenGLESImage openGLESImage;
                 openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(image);
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor_getInstance();
@@ -189,14 +189,14 @@ public:
         EclipseImage newBufferedImage;
         alpha = ((char) alphaInt);
         newBufferedImage = null;
-        if (image.isMutable()) {
+        if (image.isMutable_0()) {
             SwtMutableImage swtImage;
             swtImage = ((SwtMutableImage)(image));
-            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage_0()));
         } else {
             SwtImmutableImage swtImage;
             swtImage = ((SwtImmutableImage)(image));
-            newBufferedImage = ((EclipseImage)(swtImage.getImage()));
+            newBufferedImage = ((EclipseImage)(swtImage.getImage_0()));
         }
         jtemp3 = newBufferedImage.getImageData();
         jtemp3.alpha = alpha;

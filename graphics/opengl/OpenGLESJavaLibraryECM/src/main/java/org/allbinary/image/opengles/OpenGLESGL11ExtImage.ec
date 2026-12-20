@@ -54,7 +54,7 @@ public:
         jfields_OpenGLESGL11ExtImage();
         jtemp1 = DisplayInfoSingleton_getInstance();
         this.onDisplayChangeEvent(jtemp1.displayChangeEvent);
-        this.rectangle = ((int *) JR_arrayOfInt(sizeof(int), 4, 0, this.getHeight(), this.getWidth(), -this.getHeight()));
+        this.rectangle = ((int *) JR_arrayOfInt(sizeof(int), 4, 0, this.getHeight_0(), this.getWidth_0(), -this.getHeight_0()));
       }
       return this;
    }
@@ -68,7 +68,7 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             this.logUtil.putF(this.commonStrings.START, this, JR_lit("onResize"));
             jtemp2 = DisplayInfoSingleton_getInstance();
-            this.a = jtemp2.getLastHeight() - this.getHeight();
+            this.a = jtemp2.getLastHeight() - this.getHeight_0();
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -103,7 +103,7 @@ public:
         ((void (*)(void *, int))JR_method(gl, "glEnable"))(gl, (GL10_jclinit(), GL10_GL_TEXTURE_2D));
         ((void (*)(void *, int, int))JR_method(gl, "glBindTexture"))(gl, (GL10_jclinit(), GL10_GL_TEXTURE_2D), this.openGLESImageProperties.textureID);
         gl11Ext = ((JObject)(gl));
-        ((void (*)(void *, float, float, float, float, float))JR_method(gl11Ext, "glDrawTexfOES"))(gl11Ext, ((float) x), ((float) (this.a - y)), ((float) z), ((float) this.getWidth()), ((float) this.getHeight()));
+        ((void (*)(void *, float, float, float, float, float))JR_method(gl11Ext, "glDrawTexfOES"))(gl11Ext, ((float) x), ((float) (this.a - y)), ((float) z), ((float) this.getWidth_0()), ((float) this.getHeight_0()));
         ((void (*)(void *, int))JR_method(gl, "glDisable"))(gl, (GL10_jclinit(), GL10_GL_TEXTURE_2D));
    }
 };

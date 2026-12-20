@@ -36,20 +36,20 @@ public:
       }
       return this;
    }
-   virtual void close()
+   virtual void close_0()
    {
    }
-   virtual JString getContentType()
+   virtual JString getContentType_0()
    {
       StringUtil jtemp1;
         jtemp1 = StringUtil_getInstance();
         return jtemp1.NULL_STRING;
    }
-   virtual JObject getControl(JString controlType)
+   virtual JObject getControl_1_String(JString controlType)
    {
         return (NullControl { }).jinit_NullControl_0();
    }
-   virtual JObject * getControls()
+   virtual JObject * getControls_0()
    {
         return ((JObject *) JR_newArray(sizeof(JObject), 0));
    }

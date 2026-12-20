@@ -66,7 +66,7 @@ void ImageAnimationFactory_jclinit()
 
 ImageAnimationFactory ImageAnimationFactory_createFactory(Image image)
 {
-        return (ImageAnimationFactory { }).jinit_ImageAnimationFactory_6(image, image.getWidth(), image.getHeight(), 0, 0, AnimationBehaviorFactory_getInstance());
+        return (ImageAnimationFactory { }).jinit_ImageAnimationFactory_6(image, image.getWidth_0(), image.getHeight_0(), 0, 0, AnimationBehaviorFactory_getInstance());
 }
 
 

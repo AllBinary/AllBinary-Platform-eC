@@ -57,32 +57,32 @@ public:
    }
    virtual void paintXY(Graphics g, int x, int y)
    {
-        this.sprite.setPosition(x, y);
+        this.sprite.setPosition_2_intint(x, y);
         this.paint(g);
    }
    virtual void paint(Graphics g)
    {
-        this.sprite.paint(g);
+        this.sprite.paint_1_Graphics(g);
    }
    virtual void nextRotation()
    {
-        this.sprite.nextFrame();
+        this.sprite.nextFrame_0();
    }
    virtual void previousRotation()
    {
-        this.sprite.prevFrame();
+        this.sprite.prevFrame_0();
    }
    virtual int getSize()
    {
-        return this.sprite.getRawFrameCount();
+        return this.sprite.getRawFrameCount_0();
    }
    virtual void setFrame(int frame)
    {
-        this.sprite.setFrame(frame);
+        this.sprite.setFrame_1_int(frame);
    }
    virtual int getFrame()
    {
-        return this.sprite.getFrame();
+        return this.sprite.getFrame_0();
    }
    virtual void setSequence(int * sequence)
    {

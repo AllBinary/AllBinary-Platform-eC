@@ -64,8 +64,8 @@ public:
    {
         Font font;
         SelectionHudPaintable::updateMeasurement(graphics);
-        font = graphics.getFont();
-        this.fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.fontHeight = font.getHeight_0();
         this.costY1 = (this.y + ((JR_len(this.weaponProperties) + 1) * this.fontHeight));
         if (!AndroidUtil_isAndroid()) {
             this.costY = this.costY1;
@@ -93,7 +93,7 @@ public:
         SelectionHudPaintable::paint(graphics);
         size = JR_len(this.weaponProperties);
         { int index; for (index = 0; index < size; index++) {
-            graphics.drawString(this.weaponProperties[JR_index((void *)(this.weaponProperties), index)], this.textX, this.y + ((index + 1) * this.fontHeight), 0);
+            graphics.drawString_4_Stringintintint(this.weaponProperties[JR_index((void *)(this.weaponProperties), index)], this.textX, this.y + ((index + 1) * this.fontHeight), 0);
         } }
    }
    virtual void setRtsLayer(RTSLayer rtsLayer)

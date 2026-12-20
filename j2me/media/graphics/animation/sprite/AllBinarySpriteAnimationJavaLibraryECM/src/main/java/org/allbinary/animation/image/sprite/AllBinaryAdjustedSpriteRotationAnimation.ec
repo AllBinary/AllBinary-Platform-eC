@@ -43,7 +43,7 @@ public:
    }
    virtual void paintXY(Graphics g, int x, int y)
    {
-        this.sprite.setPosition(x + this.dx, y + this.dy);
+        this.sprite.setPosition_2_intint(x + this.dx, y + this.dy);
         this.paint(g);
    }
 };

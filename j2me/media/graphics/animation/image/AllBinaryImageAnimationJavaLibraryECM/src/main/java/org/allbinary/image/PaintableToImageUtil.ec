@@ -56,7 +56,7 @@ Image PaintableToImageUtil_getImage(JObject paintableInterface, int width, int h
         
         jtemp1 = GameFeatureImageCacheFactory_getInstance();
         image = jtemp1.get_(JR_getClass((PaintableToImageUtil_jclinit(), PaintableToImageUtil_instance)).getName(), width, height);
-        graphics = image.getGraphics();
+        graphics = image.getGraphics_0();
         ((void (*)(void *, void *))JR_method(paintableInterface, "paint"))(paintableInterface, graphics);
         return image;
 }

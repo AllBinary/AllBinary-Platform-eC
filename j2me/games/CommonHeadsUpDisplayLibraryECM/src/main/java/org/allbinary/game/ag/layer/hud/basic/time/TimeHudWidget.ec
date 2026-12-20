@@ -62,9 +62,9 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.updateMaxWidth = font.getSize() * 5;
-        this.offset = font.stringWidth(this.TIME_STRING) + MyFontProcessor_defaultStringWidth(font, 3);
+        font = graphics.getFont_0();
+        this.updateMaxWidth = font.getSize_0() * 5;
+        this.offset = font.stringWidth_1_String(this.TIME_STRING) + MyFontProcessor_defaultStringWidth(font, 3);
         BasicHud::updateMeasurement(graphics);
    }
    virtual void update()

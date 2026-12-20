@@ -88,8 +88,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.fontHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.fontHeight = font.getHeight_0();
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual int getTotalVisited()
@@ -280,8 +280,8 @@ public:
         x = point.getX() - tiledLayer.getXP();
         y = point.getY() - tiledLayer.getYP();
         if (this.halfWidth == 0) {
-            jtemp1 = graphics.getFont();
-            this.halfWidth = (jtemp1.stringWidth(this.MISSED_INFO) >> 1);
+            jtemp1 = graphics.getFont_0();
+            this.halfWidth = (jtemp1.stringWidth_1_String(this.MISSED_INFO) >> 1);
         }
         height = 2 * this.fontHeight;
         this.animation.paintXY(graphics, x + this.halfWidth, y + (height));
@@ -298,7 +298,7 @@ public:
             GeographicMapCellPosition geographicMapCellPosition;
             Boolean isCellVisitedBoolean;
             this.myFontProcessor.process(graphics);
-            graphics.setColor(this.RED);
+            graphics.setColor_1_int(this.RED);
             localVisitedList = this.visitedList;
             size = localVisitedList.size();
             geographicMapCellPosition = null;

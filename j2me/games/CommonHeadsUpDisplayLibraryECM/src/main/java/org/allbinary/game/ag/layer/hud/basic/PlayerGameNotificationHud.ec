@@ -111,8 +111,8 @@ public:
             if (setjmp(jtry1.buf) == 0) {
             Font font;
             GameNotificationHud::updateMeasurement(graphics);
-            font = graphics.getFont();
-            this.width = font.stringWidth(this.string);
+            font = graphics.getFont_0();
+            this.width = font.stringWidth_1_String(this.string);
             this.processor.process();
             this.processor = Processor_getInstance();
             JR_pop(&jtry1);

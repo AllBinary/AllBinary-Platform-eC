@@ -50,9 +50,9 @@ public:
         mainFeatureFactory = MainFeatureFactory_getInstance();
         features = Features_getInstance();
         if (features.isFeature(mainFeatureFactory.FULL_SCREEN)) {
-            fullScreenInterface.setFullScreenMode(true);
+            fullScreenInterface.setFullScreenMode_1_boolean(true);
         } else {
-            fullScreenInterface.setFullScreenMode(false);
+            fullScreenInterface.setFullScreenMode_1_boolean(false);
         }
    }
    virtual bool isScreenChange(bool isFullScreen)
@@ -68,7 +68,7 @@ public:
    }
    virtual bool isScreenChangeCanvas(Canvas fullScreenInterface)
    {
-        return this.isScreenChange(fullScreenInterface.isFullScreenMode());
+        return this.isScreenChange(fullScreenInterface.isFullScreenMode_0());
    }
 };
 

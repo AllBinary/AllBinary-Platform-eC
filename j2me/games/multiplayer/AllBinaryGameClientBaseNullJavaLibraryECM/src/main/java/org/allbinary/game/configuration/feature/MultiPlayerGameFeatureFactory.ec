@@ -26,7 +26,7 @@ public:
         Canvas canvas;
         gameCommandsFactory = GameCommandsFactory_getInstance();
         canvas = ((Canvas)(anyType));
-        canvas.addCommand(gameCommandsFactory.QUIT_COMMAND);
+        canvas.addCommand_1_Command(gameCommandsFactory.QUIT_COMMAND);
    }
 };
 

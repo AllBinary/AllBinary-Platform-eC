@@ -36,7 +36,7 @@ public:
    }
    virtual void process(JObject midletCommandListener, Command command, Canvas canvas)
    {
-        ((void (*)(void *, void *, void *))JR_method(midletCommandListener, "commandAction"))(midletCommandListener, command, canvas);
+        ((void (*)(void *, void *, void *))JR_method(midletCommandListener, "commandAction_2_CommandDisplayable"))(midletCommandListener, command, canvas);
    }
 };
 

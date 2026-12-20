@@ -96,7 +96,7 @@ public:
         frame = this.getFrame();
         currentX = this.dx * frame;
         currentY = this.dy * frame;
-        graphics.drawImage(this.image, x + currentX, y + currentY, this.anchor);
+        graphics.drawImage_4_Imageintintint(this.image, x + currentX, y + currentY, this.anchor);
    }
    virtual void close()
    {

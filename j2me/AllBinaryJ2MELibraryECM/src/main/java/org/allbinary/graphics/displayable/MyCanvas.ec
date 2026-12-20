@@ -85,20 +85,20 @@ public:
       }
       return this;
    }
-   virtual int getWidth()
+   virtual int getWidth_0()
    {
-        return Canvas::getWidth();
+        return Canvas::getWidth_0();
    }
-   virtual int getHeight()
+   virtual int getHeight_0()
    {
-        return Canvas::getHeight();
+        return Canvas::getHeight_0();
    }
-   virtual void setFullScreenMode(bool mode)
+   virtual void setFullScreenMode_1_boolean(bool mode)
    {
-        Canvas::setFullScreenMode(mode);
+        Canvas::setFullScreenMode_1_boolean(mode);
         this.displayInfo.update(this, this.canvasStrings.SET_FULL_SCREEN_MODE);
    }
-   virtual void sizeChanged(int w, int h)
+   virtual void sizeChanged_2_intint(int w, int h)
    {
         this.displayInfo.update(this, this.canvasStrings.SIZE_CHANGED);
    }
@@ -110,29 +110,29 @@ public:
    {
         return this.commandStack.contains(command);
    }
-   virtual void addCommand(Command command)
+   virtual void addCommand_1_Command(Command command)
    {
         if (!this.commandStack.contains(command)) {
             this.commandStack.push(command);
-            Canvas::addCommand(command);
+            Canvas::addCommand_1_Command(command);
         }
    }
-   virtual void removeCommand(Command command)
+   virtual void removeCommand_1_Command(Command command)
    {
         this.commandStack.removeElement(command);
-        Canvas::removeCommand(command);
+        Canvas::removeCommand_1_Command(command);
    }
    virtual void removeAllCommands()
    {
         int size;
         size = this.commandStack.size();
         { int index; for (index = 0; index < size; index++) {
-            Canvas::removeCommand(((Command)(this.commandStack.pop())));
+            Canvas::removeCommand_1_Command(((Command)(this.commandStack.pop())));
         } }
    }
-   virtual void setCommandListener(JObject l)
+   virtual void setCommandListener_1_CommandListener(JObject l)
    {
-        Canvas::setCommandListener(l);
+        Canvas::setCommandListener_1_CommandListener(l);
         this.commandListener = l;
    }
    virtual JObject getCustomCommandListener()
@@ -147,7 +147,7 @@ public:
    {
       MyCommandsFactory jtemp2;
         jtemp2 = MyCommandsFactory_getInstance();
-        this.removeCommand(jtemp2.PAUSE_COMMAND);
+        this.removeCommand_1_Command(jtemp2.PAUSE_COMMAND);
    }
    virtual void pause()
    {
@@ -155,7 +155,7 @@ public:
         this.logUtil.putF(this.commonStrings.START, this, this.canvasStrings.PAUSE);
         this.removePauseCommand();
         jtemp3 = MyCommandsFactory_getInstance();
-        this.addCommand(jtemp3.RESUME_COMMAND);
+        this.addCommand_1_Command(jtemp3.RESUME_COMMAND);
         this.setPaused(true);
    }
    virtual void unPause()
@@ -164,16 +164,16 @@ public:
       MyCommandsFactory jtemp5;
         this.logUtil.putF(this.commonStrings.START, this, this.canvasStrings.UN_PAUSE);
         jtemp4 = MyCommandsFactory_getInstance();
-        this.removeCommand(jtemp4.RESUME_COMMAND);
+        this.removeCommand_1_Command(jtemp4.RESUME_COMMAND);
         jtemp5 = MyCommandsFactory_getInstance();
-        this.addCommand(jtemp5.PAUSE_COMMAND);
+        this.addCommand_1_Command(jtemp5.PAUSE_COMMAND);
         this.setPaused(false);
    }
    virtual void process()
    {
         this.displayInfo.process();
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
    }
    virtual void draw(Graphics graphics)
@@ -200,15 +200,15 @@ public:
    virtual void keyReleasedByDevice(int keyCode, int deviceId)
    {
    }
-   virtual void pointerDragged(int x, int y)
+   virtual void pointerDragged_2_intint(int x, int y)
    {
         this.touchME.pointerDragged(x, y);
    }
-   virtual void pointerPressed(int x, int y)
+   virtual void pointerPressed_2_intint(int x, int y)
    {
         this.touchME.pointerPressed(x, y);
    }
-   virtual void pointerReleased(int x, int y)
+   virtual void pointerReleased_2_intint(int x, int y)
    {
         this.touchME.pointerReleased(x, y);
    }

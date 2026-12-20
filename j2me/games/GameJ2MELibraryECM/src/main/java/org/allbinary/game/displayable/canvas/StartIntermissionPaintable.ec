@@ -93,7 +93,7 @@ public:
         this.lastWidth = ((int *) JR_newArray(sizeof(int), JR_len(this.stringArray)));
         this.setBasicColorP(basicColor);
         this.color = basicColor.intValue();
-        this.fontSize = font.getSize();
+        this.fontSize = font.getSize_0();
         this.font = font;
       }
       return this;
@@ -101,8 +101,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.fontHeightP = font.getHeight();
+        font = graphics.getFont_0();
+        this.fontHeightP = font.getHeight_0();
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    virtual void paint(Graphics graphics)
@@ -112,18 +112,18 @@ public:
         DisplayInfoSingleton displayInfo;
         int beginWidth;
         this.myFontProcessor.process(graphics);
-        existingFont = graphics.getFont();
+        existingFont = graphics.getFont_0();
         this.fontDebugFactory.setFont(this.font, graphics);
         displayInfo = DisplayInfoSingleton_getInstance();
         this.basicSetColorUtil.setBasicColorP3(graphics, this.basicColor, this.color);
         beginWidth = 0;
         { int index; for (index = JR_len(this.lineYOffsetArray) - 1; index >= 0; index--) {
             if (this.hasChanged) {
-                jtemp3 = graphics.getFont();
-                this.lastWidth[JR_index((void *)(this.lastWidth), index)] = (jtemp3.stringWidth(this.stringArray[JR_index((void *)(this.stringArray), index)]) >> 1);
+                jtemp3 = graphics.getFont_0();
+                this.lastWidth[JR_index((void *)(this.lastWidth), index)] = (jtemp3.stringWidth_1_String(this.stringArray[JR_index((void *)(this.stringArray), index)]) >> 1);
             }
             beginWidth = this.lastWidth[JR_index((void *)(this.lastWidth), index)];
-            graphics.drawString(this.stringArray[JR_index((void *)(this.stringArray), index)], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - this.lineYOffsetArray[JR_index((void *)(this.lineYOffsetArray), index)], this.anchor);
+            graphics.drawString_4_Stringintintint(this.stringArray[JR_index((void *)(this.stringArray), index)], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - this.lineYOffsetArray[JR_index((void *)(this.lineYOffsetArray), index)], this.anchor);
         } }
         this.hasChanged = 0;
         this.fontDebugFactory.setFont(existingFont, graphics);

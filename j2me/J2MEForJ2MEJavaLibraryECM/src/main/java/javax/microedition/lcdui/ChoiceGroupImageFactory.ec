@@ -66,11 +66,11 @@ public:
       jfields_ChoiceGroupImageFactory();
       return this;
    }
-   virtual Image * getImageArray()
+   virtual Image * getImageArray_0()
    {
         return this.imageArray;
    }
-   virtual void init(Image * imageArray)
+   virtual void init_1_ImageA(Image * imageArray)
    {
         this.imgMultiOff = imageArray[JR_index((void *)(imageArray), 0)];
         this.imageArray[JR_index((void *)(this.imageArray), 0)] = this.imgMultiOff;

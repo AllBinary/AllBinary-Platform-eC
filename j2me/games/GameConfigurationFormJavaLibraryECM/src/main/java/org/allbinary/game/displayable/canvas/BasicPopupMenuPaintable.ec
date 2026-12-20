@@ -99,7 +99,7 @@ public:
         Features features;
         bool isOpenGL;
         int BORDER;
-        font = graphics.getFont();
+        font = graphics.getFont_0();
         features = Features_getInstance();
         jtemp3 = OpenGLFeatureFactory_getInstance();
         isOpenGL = features.isDefault(jtemp3.OPENGL);
@@ -113,14 +113,14 @@ public:
             BORDER = MyFontProcessor_defaultCharWidth(font) * 2;
         }
         this.BORDER = BORDER;
-        this.heightOffset = this.rectangle.getHeight() - (font.getHeight() * (BasicPopupMenuPaintable_jclinit(), BasicPopupMenuPaintable_NAME).length());
+        this.heightOffset = this.rectangle.getHeight() - (font.getHeight_0() * (BasicPopupMenuPaintable_jclinit(), BasicPopupMenuPaintable_NAME).length());
         jtemp4 = OpenGLFeatureUtil_getInstance();
         if (jtemp4.isAnyThreed()) {
-            this.heightOffset -= font.getHeight() + 2;
+            this.heightOffset -= font.getHeight_0() + 2;
             if (AndroidUtil_isAndroid()) {
-                this.heightOffset = font.getHeight();
+                this.heightOffset = font.getHeight_0();
             } else {
-                this.heightOffset -= font.getHeight() + 2;
+                this.heightOffset -= font.getHeight_0() + 2;
             }
         }
         jtemp5 = SWTJOGLProcessor_getInstance();
@@ -158,7 +158,7 @@ public:
         this.animationInterface.paintXY(graphics, x, y);
         this.basicSetColorUtil.setBasicColorP(graphics, this.foregroundBasicColor);
         this.drawStringUtil.paintVerticle(graphics, this.label, x + this.BORDER, y + this.offset, 0);
-        graphics.drawRect(x, y, width, height);
+        graphics.drawRect_4_intintintint(x, y, width, height);
    }
 };
 

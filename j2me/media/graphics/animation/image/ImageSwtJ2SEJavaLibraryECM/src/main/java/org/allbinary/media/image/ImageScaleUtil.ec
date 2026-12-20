@@ -71,8 +71,8 @@ public:
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
         }
-        width = originalImage.getWidth();
-        height = originalImage.getHeight();
+        width = originalImage.getWidth_0();
+        height = originalImage.getHeight_0();
         scaleX = scaleNominatorX / scaleDenominatorX;
         scaleY = scaleNominatorY / scaleDenominatorY;
         scaledImage = this.imageCopyUtil.createImageWH(originalImage, ((int) (scaleX * ((float) width))), ((int) (scaleY * ((float) height))), mutable);
@@ -87,8 +87,8 @@ public:
         int width;
         int height;
         Image scaledImage;
-        width = originalImage.getWidth();
-        height = originalImage.getHeight();
+        width = originalImage.getWidth_0();
+        height = originalImage.getHeight_0();
         scaledImage = this.imageCopyUtil.createImageWH(originalImage, ((int) (scaleX * ((float) width))), ((int) (scaleY * ((float) height))), mutable);
         originalImageArray[JR_index((void *)(originalImageArray), 0)] = scaledImage;
    }

@@ -69,7 +69,7 @@ public:
         this.scaleProperties.scaleHeight = fontSize - (fontSize / 4);
         this.initScaleHeight = this.scaleProperties.scaleHeight;
         this.animationBehaviorFactory = animationBehaviorFactory;
-        this.font = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), this.initScaleHeight);
+        this.font = Font_getFont_3_intintint((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), this.initScaleHeight);
       }
       return this;
    }
@@ -90,11 +90,11 @@ public:
    }
    virtual int getWidth()
    {
-        return this.font.stringWidth(this.text);
+        return this.font.stringWidth_1_String(this.text);
    }
    virtual int getHeight()
    {
-        return this.font.getHeight();
+        return this.font.getHeight_0();
    }
 };
 

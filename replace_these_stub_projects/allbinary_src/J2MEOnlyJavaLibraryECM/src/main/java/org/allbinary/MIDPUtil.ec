@@ -42,23 +42,23 @@ public:
    }
    virtual Image createImageWH(int width, int height)
    {
-        return Image_createImageWH(width, height);
+        return Image_createImageWH_2_intint(width, height);
    }
    virtual Image createImageFromByteArray(char * imageData, int imageOffset, int imageLength)
    {
-        return Image_createImageFromByteArray((void *)(imageData), imageOffset, imageLength);
+        return Image_createImageFromByteArray_3_byteAintint((void *)(imageData), imageOffset, imageLength);
    }
    virtual Image createImageFromInputStream(InputStream inputStream)
    {
-        return Image_createImageFromInputStream(inputStream);
+        return Image_createImageFromInputStream_1_InputStream(inputStream);
    }
    virtual JObject createPlayerFromInputStream(InputStream inputStream, JString type)
    {
-        return Manager_createPlayerFromInputStream(inputStream, type);
+        return Manager_createPlayerFromInputStream_2_InputStreamString(inputStream, type);
    }
    virtual int appendItem(Form form, LcduiItem item)
    {
-        return form.appendItem(item);
+        return form.appendItem_1_LcduiItem(item);
    }
 };
 

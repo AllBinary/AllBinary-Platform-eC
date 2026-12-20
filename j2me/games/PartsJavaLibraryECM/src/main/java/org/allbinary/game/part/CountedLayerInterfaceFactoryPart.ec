@@ -77,8 +77,8 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.setXOffset(font.charsWidth((void *)(this.totalString), 0, this.primitiveLongUtil.getCurrentTotalDigits()) + (font.getSize() >> 1));
+        font = graphics.getFont_0();
+        this.setXOffset(font.charsWidth_3_charAintint((void *)(this.totalString), 0, this.primitiveLongUtil.getCurrentTotalDigits()) + (font.getSize_0() >> 1));
         this.myFontProcessor = MyFontProcessor_getInstance();
    }
    void init(int total, CountedPickedUpLayerInterfaceFactory countedPickedUpLayerInterfaceFactory)

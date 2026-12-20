@@ -86,7 +86,7 @@ void OneRowSpriteIndexedAnimationFactory_jclinit()
 OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFactoryDX(Image image, int dx, AnimationBehaviorFactory animationBehaviorFactory)
 {
         OneRowSpriteIndexedAnimationFactory oneRowSpriteIndexedAnimationFactory;
-        oneRowSpriteIndexedAnimationFactory = (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        oneRowSpriteIndexedAnimationFactory = (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight_0(), image.getHeight_0(), 0, 0, animationBehaviorFactory);
         oneRowSpriteIndexedAnimationFactory.initW(dx);
         return oneRowSpriteIndexedAnimationFactory;
 }
@@ -94,7 +94,7 @@ OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFa
 OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFactoryDXY(Image image, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)
 {
         OneRowSpriteIndexedAnimationFactory oneRowSpriteIndexedAnimationFactory;
-        oneRowSpriteIndexedAnimationFactory = (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        oneRowSpriteIndexedAnimationFactory = (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight_0(), image.getHeight_0(), 0, 0, animationBehaviorFactory);
         oneRowSpriteIndexedAnimationFactory.init(dx, dy);
         return oneRowSpriteIndexedAnimationFactory;
 }
@@ -106,7 +106,7 @@ OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFa
 
 OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory_createFactory(Image image, AnimationBehaviorFactory animationBehaviorFactory)
 {
-        return (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
+        return (OneRowSpriteIndexedAnimationFactory { }).jinit_OneRowSpriteIndexedAnimationFactory_7(image, (void *)(PrimitiveIntUtil_getArrayInstance()), image.getHeight_0(), image.getHeight_0(), 0, 0, animationBehaviorFactory);
 }
 
 

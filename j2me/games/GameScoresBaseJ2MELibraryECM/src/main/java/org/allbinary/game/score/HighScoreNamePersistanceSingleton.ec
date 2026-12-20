@@ -112,8 +112,8 @@ public:
             jtemp4 = jtemp5.append(JR_lit("Deleting: "));
             jtemp3 = jtemp4.appendint(deleteId);
             this.logUtil.putF(jtemp3.toString(), this, this.commonStrings.delete_);
-            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
-            recordStore.deleteRecord(deleteId);
+            recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(abeClientInformation), true);
+            recordStore.deleteRecord_1_int(deleteId);
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -125,7 +125,7 @@ public:
             }
             if (recordStore != null) {
                 PreLogUtil_put(JR_lit("Closing RecordStore"), this, this.commonStrings.delete_);
-                recordStore.closeRecordStore();
+                recordStore.closeRecordStore_0();
             }
             if (jrethrow1 != null) JR_throw(jrethrow1);
         }
@@ -160,15 +160,15 @@ public:
                 ByteArrayInputStream byteArrayInputStream;
                 DataInputStream inputStream;
                 LOADING_ID = JR_lit("Loading id: ");
-                recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
-                recordEnum = recordStore.enumerateRecords((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
+                recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(abeClientInformation), true);
+                recordEnum = recordStore.enumerateRecords_3_RecordFilterRecordComparatorboolean((NullRecordFilter_jclinit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_jclinit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
                 smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
                 recordAsBytes = null;
                 byteArrayInputStream = null;
                 inputStream = null;
-                while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement"))(recordEnum)) {
+                while (((bool (*)(void *))JR_method(recordEnum, "hasNextElement_0"))(recordEnum)) {
                     int id;
-                    id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId"))(recordEnum);
+                    id = ((int (*)(void *))JR_method(recordEnum, "nextRecordId_0"))(recordEnum);
                     jtemp9 = (StringMaker { }).jinit_StringMaker_0();
                     jtemp8 = jtemp9.append(LOADING_ID);
                     jtemp7 = jtemp8.appendint(id);
@@ -203,7 +203,7 @@ public:
                 if (setjmp(jtry3.buf) == 0) {
                 if (recordStore != null) {
                     PreLogUtil_put(JR_lit("Closing RecordStore"), this, this.commonStrings.LOAD);
-                    recordStore.closeRecordStore();
+                    recordStore.closeRecordStore_0();
                 }
                 JR_pop(&jtry3);
                 } else {
@@ -239,12 +239,12 @@ public:
             jtemp15 = jtemp16.append(JR_lit("Saving: "));
             jtemp14 = jtemp15.append(name);
             this.logUtil.putF(jtemp14.toString(), this, this.commonStrings.SAVE);
-            recordStore = RecordStore_openRecordStore(this.getRecordId(abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore_2_Stringboolean(this.getRecordId(abeClientInformation), true);
             byteArrayOutputStream = (ByteArrayOutputStream { }).jinit_ByteArrayOutputStream_0();
             outputStream = (DataOutputStream { }).jinit_DataOutputStream_1(byteArrayOutputStream);
             outputStream.writeUTF(name);
             savedGameBytes = (void *)(byteArrayOutputStream.toByteArray());
-            recordStore.addRecord((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
+            recordStore.addRecord_3_byteAintint((void *)(savedGameBytes), 0, JR_len(savedGameBytes));
             this.name = name;
             JR_pop(&jtry4);
             } else {
@@ -262,7 +262,7 @@ public:
                 if (setjmp(jtry5.buf) == 0) {
                 if (recordStore != null) {
                     PreLogUtil_put(JR_lit("Closing RecordStore"), this, this.commonStrings.SAVE);
-                    recordStore.closeRecordStore();
+                    recordStore.closeRecordStore_0();
                 }
                 JR_pop(&jtry5);
                 } else {

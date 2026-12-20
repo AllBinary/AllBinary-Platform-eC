@@ -59,7 +59,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        graphics.drawImage(this.image, this.x, this.y, this.anchor);
+        graphics.drawImage_4_Imageintintint(this.image, this.x, this.y, this.anchor);
         this.paintDots(graphics);
    }
 };

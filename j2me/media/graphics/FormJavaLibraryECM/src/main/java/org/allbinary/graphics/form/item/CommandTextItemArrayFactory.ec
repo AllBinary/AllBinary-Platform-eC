@@ -82,7 +82,7 @@ public:
         command = null;
         { int index; for (index = 0; index < size; index++) {
             command = ((Command)(vectorUtil.elementAt(vector, index)));
-            if (command.getPriority() < priorityLimit) {
+            if (command.getPriority_0() < priorityLimit) {
                 Boolean aBoolean;
                 aBoolean = ((Boolean)(this.visitorInterface.visit(command)));
                 if (aBoolean.booleanValue()) {

@@ -158,7 +158,7 @@ public:
       StringMaker jtemp16;
       CommonSeps jtemp17;
         int key;
-        key = canvas.getKeyCode(gameKey.getId());
+        key = canvas.getKeyCode_1_int(gameKey.getId());
         if (key < 0 && -key < JR_len(this.negativePlatformToGameKeyMapping)) {
             this.negativePlatformToGameKeyMapping[JR_index((void *)(this.negativePlatformToGameKeyMapping), -key)] = gameKey;
         } else if (key > 0) {
@@ -184,7 +184,7 @@ public:
         
         { int index; for (index = JR_len(this.mappedGameKeys); --index >= 0; ) {
             jtemp18 = this.mappedGameKeys[JR_index((void *)(this.mappedGameKeys), index)];
-            nextKey = canvas.getKeyCode(jtemp18.getId());
+            nextKey = canvas.getKeyCode_1_int(jtemp18.getId());
             if (nextKey < smallestKey) {
                 smallestKey = nextKey;
             }

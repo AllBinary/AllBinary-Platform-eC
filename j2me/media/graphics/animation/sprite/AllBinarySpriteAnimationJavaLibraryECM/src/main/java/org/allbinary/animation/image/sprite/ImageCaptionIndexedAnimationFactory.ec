@@ -97,7 +97,7 @@ public:
         Sprite sprite;
         IndexedAnimation movieIndexedAnimationInterface;
         JObject player;
-        scaledImage = this.animationFactoryImageScaleUtil.createImage(this.captionImage, this.captionImage.getWidth(), this.captionImage.getHeight(), this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
+        scaledImage = this.animationFactoryImageScaleUtil.createImage(this.captionImage, this.captionImage.getWidth_0(), this.captionImage.getHeight_0(), this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
         animationInterface = (ImageAnimation { }).jinit_ImageAnimation_2(scaledImage, this.animationBehaviorFactory.getOrCreateInstance());
         sprite = this.animationFactorySpriteScaleUtil.createImage(this.spriteMovieImage, this.frameWidth, this.frameHeight, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
         jtemp1 = BasicColorUtil_getInstance();

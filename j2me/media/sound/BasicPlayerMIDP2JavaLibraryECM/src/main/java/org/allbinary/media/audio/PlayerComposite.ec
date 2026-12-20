@@ -67,33 +67,33 @@ public:
       }
       return this;
    }
-   virtual void addPlayerListener(JObject playerListener)
+   virtual void addPlayerListener_1_PlayerListener(JObject playerListener)
    {
-        ((void (*)(void *, void *))JR_method(this.player, "addPlayerListener"))(this.player, playerListener);
+        ((void (*)(void *, void *))JR_method(this.player, "addPlayerListener_1_PlayerListener"))(this.player, playerListener);
    }
-   virtual void removePlayerListener(JObject playerListener)
+   virtual void removePlayerListener_1_PlayerListener(JObject playerListener)
    {
-        ((void (*)(void *, void *))JR_method(this.player, "removePlayerListener"))(this.player, playerListener);
+        ((void (*)(void *, void *))JR_method(this.player, "removePlayerListener_1_PlayerListener"))(this.player, playerListener);
    }
-   virtual void close()
+   virtual void close_0()
    {
-        ((void (*)(void *))JR_method(this.player, "close"))(this.player);
+        ((void (*)(void *))JR_method(this.player, "close_0"))(this.player);
    }
-   virtual void deallocate()
+   virtual void deallocate_0()
    {
-        ((void (*)(void *))JR_method(this.player, "deallocate"))(this.player);
+        ((void (*)(void *))JR_method(this.player, "deallocate_0"))(this.player);
    }
-   virtual JString getContentType()
+   virtual JString getContentType_0()
    {
-        return ((JString)((void * (*)(void *))JR_method(this.player, "getContentType"))(this.player));
+        return ((JString)((void * (*)(void *))JR_method(this.player, "getContentType_0"))(this.player));
    }
-   virtual int64 getDuration()
+   virtual int64 getDuration_0()
    {
-        return ((int64 (*)(void *))JR_method(this.player, "getDuration"))(this.player);
+        return ((int64 (*)(void *))JR_method(this.player, "getDuration_0"))(this.player);
    }
-   virtual int64 getMediaTime()
+   virtual int64 getMediaTime_0()
    {
-        return ((int64 (*)(void *))JR_method(this.player, "getMediaTime"))(this.player);
+        return ((int64 (*)(void *))JR_method(this.player, "getMediaTime_0"))(this.player);
    }
    virtual JObject getTimeBase()
    {
@@ -103,14 +103,14 @@ public:
    {
         ((void (*)(void *, void *))JR_method((((JObject)(this.player))), "setTimeBase"))((((JObject)(this.player))), timeBase);
    }
-   virtual void prefetch()
+   virtual void prefetch_0()
    {
         {
             JR_Frame jtry1;
             Throwable jrethrow1 = null;
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
-            ((void (*)(void *))JR_method(this.player, "prefetch"))(this.player);
+            ((void (*)(void *))JR_method(this.player, "prefetch_0"))(this.player);
             JR_pop(&jtry1);
             } else {
             Throwable jcaught1 = jtry1.exception;
@@ -123,14 +123,14 @@ public:
             if (jrethrow1 != null) JR_throw(jrethrow1);
         }
    }
-   virtual void realize()
+   virtual void realize_0()
    {
         {
             JR_Frame jtry2;
             Throwable jrethrow2 = null;
             JR_push(&jtry2);
             if (setjmp(jtry2.buf) == 0) {
-            ((void (*)(void *))JR_method(this.player, "realize"))(this.player);
+            ((void (*)(void *))JR_method(this.player, "realize_0"))(this.player);
             JR_pop(&jtry2);
             } else {
             Throwable jcaught2 = jtry2.exception;
@@ -143,22 +143,22 @@ public:
             if (jrethrow2 != null) JR_throw(jrethrow2);
         }
    }
-   virtual int getState()
+   virtual int getState_0()
    {
-        return ((int (*)(void *))JR_method(this.player, "getState"))(this.player);
+        return ((int (*)(void *))JR_method(this.player, "getState_0"))(this.player);
    }
-   virtual void setLoopCount(int count)
+   virtual void setLoopCount_1_int(int count)
    {
-        ((void (*)(void *, int))JR_method(this.player, "setLoopCount"))(this.player, count);
+        ((void (*)(void *, int))JR_method(this.player, "setLoopCount_1_int"))(this.player, count);
    }
-   virtual int64 setMediaTime(int64 now)
+   virtual int64 setMediaTime_1_long(int64 now)
    {
         {
             JR_Frame jtry3;
             Throwable jrethrow3 = null;
             JR_push(&jtry3);
             if (setjmp(jtry3.buf) == 0) {
-            { int64 jreturnValue = ((int64 (*)(void *, int64))JR_method(this.player, "setMediaTime"))(this.player, now); JR_pop(&jtry3); return jreturnValue; }
+            { int64 jreturnValue = ((int64 (*)(void *, int64))JR_method(this.player, "setMediaTime_1_long"))(this.player, now); JR_pop(&jtry3); return jreturnValue; }
             JR_pop(&jtry3);
             } else {
             Throwable jcaught3 = jtry3.exception;
@@ -172,7 +172,7 @@ public:
             if (jrethrow3 != null) JR_throw(jrethrow3);
         }
    }
-   virtual void start()
+   virtual void start_0()
    {
         {
             JR_Frame jtry4;
@@ -180,7 +180,7 @@ public:
             JR_push(&jtry4);
             if (setjmp(jtry4.buf) == 0) {
             if (this.timeElapsedHelper.isTime(this.gameTickTimeDelayHelper.startTime)) {
-                ((void (*)(void *))JR_method(this.player, "start"))(this.player);
+                ((void (*)(void *))JR_method(this.player, "start_0"))(this.player);
             }
             JR_pop(&jtry4);
             } else {
@@ -194,14 +194,14 @@ public:
             if (jrethrow4 != null) JR_throw(jrethrow4);
         }
    }
-   virtual void stop()
+   virtual void stop_0()
    {
         {
             JR_Frame jtry5;
             Throwable jrethrow5 = null;
             JR_push(&jtry5);
             if (setjmp(jtry5.buf) == 0) {
-            ((void (*)(void *))JR_method(this.player, "stop"))(this.player);
+            ((void (*)(void *))JR_method(this.player, "stop_0"))(this.player);
             JR_pop(&jtry5);
             } else {
             Throwable jcaught5 = jtry5.exception;
@@ -214,11 +214,11 @@ public:
             if (jrethrow5 != null) JR_throw(jrethrow5);
         }
    }
-   virtual JObject getControl(JString controlType)
+   virtual JObject getControl_1_String(JString controlType)
    {
-        return ((JObject)((void * (*)(void *, void *))JR_method(this.player, "getControl"))(this.player, controlType));
+        return ((JObject)((void * (*)(void *, void *))JR_method(this.player, "getControl_1_String"))(this.player, controlType));
    }
-   virtual JObject * getControls()
+   virtual JObject * getControls_0()
    {
         JR_throw((RuntimeException { }).jinit_RuntimeException_0());
    }

@@ -110,7 +110,7 @@ public:
         stringBuffer = (StringMaker { }).jinit_StringMaker_0();
         stringBuffer.append(JR_objectToString(this));
         stringBuffer.append(commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint(this.image.getHeight());
+        stringBuffer.appendint(this.image.getHeight_0());
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(this.animationFactoryInitializationVisitor.toString());
         return stringBuffer.toString();

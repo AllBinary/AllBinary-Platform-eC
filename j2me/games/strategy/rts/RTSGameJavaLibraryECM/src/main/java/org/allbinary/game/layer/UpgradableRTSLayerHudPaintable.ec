@@ -69,8 +69,8 @@ public:
    {
         Font font;
         SelectionHudPaintable::updateMeasurement(graphics);
-        font = graphics.getFont();
-        this.charHeight = font.getHeight();
+        font = graphics.getFont_0();
+        this.charHeight = font.getHeight_0();
         this.charWidth = MyFontProcessor_defaultCharWidth(font);
    }
    virtual void update()
@@ -121,8 +121,8 @@ public:
       Animation jtemp4;
         SelectionHudPaintable::paint(graphics);
         this.rtsLayerCompositePaintableLateInit.paint(graphics);
-        graphics.drawChars((void *)(this.percentCompleteArray), 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0);
-        graphics.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0);
+        graphics.drawChars_6_charAintintintintint((void *)(this.percentCompleteArray), 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0);
+        graphics.drawString_4_Stringintintint(this.PERCENT, this.percentCompleteX2, this.costY, 0);
         jtemp4 = this.getAnimationInterface();
         jtemp4.paintXY(graphics, this.imageX, this.y);
    }

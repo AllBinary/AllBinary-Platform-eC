@@ -45,12 +45,12 @@ public:
         
         jtemp1 = GameFeatureImageCacheFactory_getInstance();
         image = jtemp1.get_(JR_getClass((AnimationFrameToImageUtil_jclinit(), AnimationFrameToImageUtil_instance)).getName(), ((width * 3) >> 1), ((height * 3) >> 1));
-        graphics = image.getGraphics();
+        graphics = image.getGraphics_0();
         tranlateX = (width >> 2);
         tranlateY = (height >> 2);
-        graphics.translate(tranlateX, tranlateY);
+        graphics.translate_2_intint(tranlateX, tranlateY);
         animationInterface.paintXY(graphics, 0, 0);
-        graphics.translate(-tranlateX, -tranlateY);
+        graphics.translate_2_intint(-tranlateX, -tranlateY);
         return image;
    }
    virtual Image getInstanceWH(int width, int height, Animation animationInterface)
@@ -61,7 +61,7 @@ public:
         
         jtemp3 = GameFeatureImageCacheFactory_getInstance();
         image = jtemp3.get_(JR_getClass((AnimationFrameToImageUtil_jclinit(), AnimationFrameToImageUtil_instance)).getName(), width, height);
-        graphics = image.getGraphics();
+        graphics = image.getGraphics_0();
         animationInterface.paintXY(graphics, 0, 0);
         return image;
    }

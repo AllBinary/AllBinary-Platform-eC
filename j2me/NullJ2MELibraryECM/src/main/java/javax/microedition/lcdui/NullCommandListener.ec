@@ -25,7 +25,7 @@ public:
       jinit_JObject_0();
       return this;
    }
-   virtual void commandAction(Command c, Displayable d)
+   virtual void commandAction_2_CommandDisplayable(Command c, Displayable d)
    {
    }
 };

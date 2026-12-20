@@ -127,7 +127,7 @@ public:
         viewX = viewPosition.getX();
         viewY = viewPosition.getY();
         this.basicSetColorUtil.setBasicColorP(graphics, this.RED);
-        graphics.drawRect(viewX, viewY, this.getWidth(), this.getHeight());
+        graphics.drawRect_4_intintintint(viewX, viewY, this.getWidth(), this.getHeight());
    }
    virtual void setWidth(int width)
    {

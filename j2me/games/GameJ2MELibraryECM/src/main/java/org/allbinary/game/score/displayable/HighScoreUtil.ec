@@ -128,7 +128,7 @@ public:
    {
         JObject commandListener;
         commandListener = myCanvas.getCustomCommandListener();
-        ((void (*)(void *, void *, void *))JR_method(commandListener, "commandAction"))(commandListener, (HighScoreUtil_jclinit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND), myCanvas);
+        ((void (*)(void *, void *, void *))JR_method(commandListener, "commandAction_2_CommandDisplayable"))(commandListener, (HighScoreUtil_jclinit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND), myCanvas);
    }
 };
 

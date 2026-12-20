@@ -78,7 +78,7 @@ public:
         jtemp2 = GameFeatureChoiceGroups_getMultipleInstance();
         gameFeatureFormUtil.addChoiceGroup(this, jtemp2.get_(), (Choice_jclinit(), Choice_MULTIPLE));
         this.initCommands(commandListener);
-        this.setItemStateListener((GameFeatureItemStateListener { }).jinit_GameFeatureItemStateListener_1(this));
+        this.setItemStateListener_1_ItemStateListener((GameFeatureItemStateListener { }).jinit_GameFeatureItemStateListener_1(this));
         this.addTextFieldsIfSimulated();
       }
       return this;
@@ -163,8 +163,8 @@ public:
             jtemp9 = jtemp10.append(gameConfiguration.toString());
             this.logUtil.putF(jtemp9.toString(), this, METHOD_NAME);
             gauge = (GameConfigurationGauge { }).jinit_GameConfigurationGauge_1(gameConfiguration);
-            gauge.setDefaultCommand(GAUGE_CHANGE);
-            gauge.setItemCommandListener((GameFeatureItemCommandListener { }).jinit_GameFeatureItemCommandListener_1(this));
+            gauge.setDefaultCommand_1_Command(GAUGE_CHANGE);
+            gauge.setItemCommandListener_1_ItemCommandListener((GameFeatureItemCommandListener { }).jinit_GameFeatureItemCommandListener_1(this));
             this.meUtil.appendItem(this, gauge);
         } }
    }
@@ -173,9 +173,9 @@ public:
         GameCommandsFactory gameCommandsFactory;
         gameCommandsFactory = GameCommandsFactory_getInstance();
         this.removeAllCommands();
-        this.addCommand(gameCommandsFactory.CLOSE_OPTIONS);
-        this.addCommand(gameCommandsFactory.DEFAULT_OPTIONS);
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command(gameCommandsFactory.CLOSE_OPTIONS);
+        this.addCommand_1_Command(gameCommandsFactory.DEFAULT_OPTIONS);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void save(JObject abeClientInformation)
    {
@@ -192,10 +192,10 @@ public:
         BasicArrayList list;
         int size2;
         Integer integer;
-        size = this.size();
+        size = this.size_0();
         item = null;
         { int index; for (index = 0; index < size; index++) {
-            item = this.get_(index);
+            item = this.get__1_int(index);
             if (JR_isA(item, class(GameConfigurationGauge))) {
                 jtemp11 = GameConfigurationUtil_getInstance();
                 jtemp11.update(((GameConfigurationGauge)(item)));

@@ -21,7 +21,7 @@ public:
       }
       return this;
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
    }
 };

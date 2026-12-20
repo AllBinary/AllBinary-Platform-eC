@@ -228,7 +228,7 @@ public:
         this.setPaintableInterface(this.getDefaultPaintableInterface());
         if (isContinue) {
             jtemp8 = GameCommandsFactory_getInstance();
-            this.addCommand(jtemp8.CONTINUE_COMMAND);
+            this.addCommand_1_Command(jtemp8.CONTINUE_COMMAND);
         }
         jtemp10 = GameFeatureFactory_getInstance();
         jtemp9 = ChangedGameFeatureListener_getInstance();
@@ -347,10 +347,10 @@ public:
         commandArray = (void *)(this.getCustomCommands());
         size = JR_len(commandArray);
         { int index; for (index = 0; index < size; index++) {
-            this.addCommand(((Command)(commandArray[JR_index((void *)(commandArray), index)])));
+            this.addCommand_1_Command(((Command)(commandArray[JR_index((void *)(commandArray), index)])));
         } }
         CustomGameMenuUtil_add(this);
-        this.setCommandListener(cmdListener);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void initPostPaint()
    {
@@ -359,7 +359,7 @@ public:
    {
         AllBinaryMediaManager_init(EarlySoundsFactory_getInstance());
    }
-   virtual void itemStateChanged(LcduiItem item)
+   virtual void itemStateChanged_1_LcduiItem(LcduiItem item)
    {
         ForcedLogUtil_log(this.commonStrings.NOT_IMPLEMENTED, this);
    }
@@ -390,15 +390,15 @@ public:
    {
         return StartCanvas_id;
    }
-   virtual void keyPressed(int keyCode)
+   virtual void keyPressed_1_int(int keyCode)
    {
         this.keyPressedByDevice(keyCode, 0);
    }
-   virtual void keyReleased(int keyCode)
+   virtual void keyReleased_1_int(int keyCode)
    {
         this.keyReleasedByDevice(keyCode, 0);
    }
-   virtual void keyRepeated(int keyCode)
+   virtual void keyRepeated_1_int(int keyCode)
    {
         this.keyRepeatedByDevice(keyCode, 0);
    }
@@ -536,7 +536,7 @@ public:
    virtual void setHighScoreSubmitted(bool isNotUsed)
    {
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
       StatePaintable jtemp37;
         ((void (*)(void *, void *))JR_method(this.paintableInterface, "paint"))(this.paintableInterface, graphics);
@@ -876,9 +876,9 @@ public:
    {
         return this.gameInitializationInterfaceFactoryInterface;
    }
-   virtual JString getTitle()
+   virtual JString getTitle_0()
    {
-        return RunnableCanvas::getTitle();
+        return RunnableCanvas::getTitle_0();
    }
    virtual bool isPaused()
    {

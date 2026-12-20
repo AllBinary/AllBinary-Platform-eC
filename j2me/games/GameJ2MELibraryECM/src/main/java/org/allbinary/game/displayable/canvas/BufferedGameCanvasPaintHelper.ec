@@ -66,14 +66,14 @@ public:
         MyCanvas myCanvas;
         myCanvas = (((MyCanvas)(this.gameCanvas)));
         jtemp1 = this.offScreenImage[JR_index((void *)(this.offScreenImage), this.circularIndexUtil.getIndex())];
-        myCanvas.draw(jtemp1.getGraphics());
+        myCanvas.draw(jtemp1.getGraphics_0());
         this.circularIndexUtil.next();
         this.drawCircularIndexUtil.next();
    }
    virtual void paint(Graphics graphics)
    {
         this.previousImage = this.offScreenImage[JR_index((void *)(this.offScreenImage), this.drawCircularIndexUtil.getIndex())];
-        graphics.drawImage(this.previousImage, 0, 0, this.anchor);
+        graphics.drawImage_4_Imageintintint(this.previousImage, 0, 0, this.anchor);
    }
 };
 

@@ -78,7 +78,7 @@ public:
    }
    virtual void paintXY(Graphics graphics, int x, int y)
    {
-        graphics.drawImage(this.image, x, y, this.anchor);
+        graphics.drawImage_4_Imageintintint(this.image, x, y, this.anchor);
    }
    virtual Image getImage()
    {

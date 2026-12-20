@@ -37,8 +37,8 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        graphics.setColor(this.colorP);
-        graphics.fillRect(-graphics.getClipX(), -graphics.getClipY(), this.displayInfoSingleton.getLastWidth() + (graphics.getClipX() * 2), this.displayInfoSingleton.getLastHeight() + (graphics.getClipY() * 2));
+        graphics.setColor_1_int(this.colorP);
+        graphics.fillRect_4_intintintint(-graphics.getClipX_0(), -graphics.getClipY_0(), this.displayInfoSingleton.getLastWidth() + (graphics.getClipX_0() * 2), this.displayInfoSingleton.getLastHeight() + (graphics.getClipY_0() * 2));
    }
 };
 

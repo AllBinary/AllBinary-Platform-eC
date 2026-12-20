@@ -65,7 +65,7 @@ public:
    }
    virtual void paint(Graphics graphics)
    {
-        graphics.drawString(this.getCost(), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY, 0);
+        graphics.drawString_4_Stringintintint(this.getCost(), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY, 0);
    }
    virtual void setCost(JString cost)
    {

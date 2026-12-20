@@ -62,10 +62,10 @@ public:
         GameCommandsFactory gameCommandsFactory;
         gameCommandsFactory = GameCommandsFactory_getInstance();
         this.removeAllCommands();
-        this.addCommand(gameCommandsFactory.LOAD_FILE);
-        this.addCommand(gameCommandsFactory.DELETE_FILE);
-        this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command(gameCommandsFactory.LOAD_FILE);
+        this.addCommand_1_Command(gameCommandsFactory.DELETE_FILE);
+        this.addCommand_1_Command(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS);
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void update()
    {
@@ -74,7 +74,7 @@ public:
         BasicArrayList list;
         jtemp1 = GamePersistanceSingleton_getInstance();
         list = jtemp1.getIds();
-        this.deleteAll();
+        this.deleteAll_0();
         if (list.size() > 0) {
             this.add(list, JR_lit("Select A Saved Game"), (Choice_jclinit(), Choice_EXCLUSIVE));
             this.areChoices = 1;
@@ -90,7 +90,7 @@ public:
         ChoiceGroup choiceGroup;
         choiceGroup = this.getChoiceGroup(list, name, option);
         if (list.size() > 0) {
-            choiceGroup.setSelectedIndex(0, true);
+            choiceGroup.setSelectedIndex_2_intboolean(0, true);
         }
         this.meUtil.appendItem(this, choiceGroup);
    }
@@ -116,7 +116,7 @@ public:
             jtemp5 = jtemp6.append(ADDING_CHOICE);
             jtemp4 = jtemp5.append(anyType.toString());
             this.logUtil.putF(jtemp4.toString(), this, METHOD_NAME);
-            choiceGroup.append(anyType.toString(), (NullImage_jclinit(), NullImage_NULL_IMAGE));
+            choiceGroup.append_2_StringImage(anyType.toString(), (NullImage_jclinit(), NullImage_NULL_IMAGE));
         } }
         return choiceGroup;
    }
@@ -124,8 +124,8 @@ public:
    {
         if (this.areChoices) {
             ChoiceGroup choiceGroup;
-            choiceGroup = ((ChoiceGroup)(this.get_(0)));
-            return choiceGroup.getSelectedIndex();
+            choiceGroup = ((ChoiceGroup)(this.get__1_int(0)));
+            return choiceGroup.getSelectedIndex_0();
         } else {
             return -1;
         }
@@ -136,8 +136,8 @@ public:
         if (this.areChoices) {
             ChoiceGroup choiceGroup;
             int value;
-            choiceGroup = ((ChoiceGroup)(this.get_(0)));
-            jtemp7 = Integer_valueOfString(choiceGroup.getString(choiceGroup.getSelectedIndex()));
+            choiceGroup = ((ChoiceGroup)(this.get__1_int(0)));
+            jtemp7 = Integer_valueOfString(choiceGroup.getString_1_int(choiceGroup.getSelectedIndex_0()));
             value = jtemp7.intValue();
             return value;
         } else {

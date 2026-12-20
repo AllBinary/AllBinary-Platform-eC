@@ -59,7 +59,7 @@ public:
         jinit_TextAnimation_2(text, animationBehavior);
         jfields_CustomTextAnimation();
         this.fontSize = fontSize;
-        this.font = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), fontSize);
+        this.font = Font_getFont_3_intintint((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), fontSize);
       }
       return this;
    }
@@ -67,7 +67,7 @@ public:
    {
         Font existingFont;
         this.myFontProcessor.process(graphics);
-        existingFont = graphics.getFont();
+        existingFont = graphics.getFont_0();
         this.fontDebugFactory.setFont(this.font, graphics);
         TextAnimation::paintXYNoUpdate(graphics, x, y);
         this.fontDebugFactory.setFont(existingFont, graphics);
@@ -78,7 +78,7 @@ public:
             JR_throw((RuntimeException { }).jinit_RuntimeException_0());
         }
         this.hasChanged = 1;
-        this.font = Font_getFont((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), ((int) (((float) this.fontSize) * scaleX)));
+        this.font = Font_getFont_3_intintint((Font_jclinit(), Font_FACE_SYSTEM), (Font_jclinit(), Font_STYLE_PLAIN), ((int) (((float) this.fontSize) * scaleX)));
    }
    virtual void setTextWithOnMeasure(JString text, TextChangeListener textChangeListener)
    {
@@ -99,14 +99,14 @@ public:
    virtual int getWidth()
    {
         if (this.hasChanged) {
-            this.textWidth = this.font.stringWidth(this.textArrayP[JR_index((void *)(this.textArrayP), 0)]);
+            this.textWidth = this.font.stringWidth_1_String(this.textArrayP[JR_index((void *)(this.textArrayP), 0)]);
             this.hasChanged = 0;
         }
         return this.textWidth;
    }
    virtual int getFontHeight()
    {
-        return this.font.getHeight();
+        return this.font.getHeight_0();
    }
 };
 

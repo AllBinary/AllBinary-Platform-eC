@@ -106,17 +106,17 @@ public:
    {
         return 0;
    }
-   virtual void addCommand(Command command)
+   virtual void addCommand_1_Command(Command command)
    {
         this.commandStack.push(command);
-        Form::addCommand(command);
+        Form::addCommand_1_Command(command);
    }
    virtual void removeAllCommands()
    {
         int size;
         size = this.commandStack.size();
         { int index; for (index = 0; index < size; index++) {
-            Form::removeCommand(((Command)(this.commandStack.pop())));
+            Form::removeCommand_1_Command(((Command)(this.commandStack.pop())));
         } }
    }
 };

@@ -38,20 +38,20 @@ public:
       AngleFactory jtemp1;
       {
         jtemp1 = AngleFactory_getInstance();
-        jinit_HackRotationSpriteIndexedAnimation_4(sprite, image, AngleInfo_getInstance1(((short) (((int) jtemp1.TOTAL_ANGLE) / sprite.getRawFrameCount()))), animationBehavior);
-        this.angleInfo.adjustAngle(this.sprite.getFrame());
+        jinit_HackRotationSpriteIndexedAnimation_4(sprite, image, AngleInfo_getInstance1(((short) (((int) jtemp1.TOTAL_ANGLE) / sprite.getRawFrameCount_0()))), animationBehavior);
+        this.angleInfo.adjustAngle(this.sprite.getFrame_0());
       }
       return this;
    }
    virtual void nextRotation()
    {
-        this.sprite.nextFrame();
-        this.angleInfo.adjustAngle(this.sprite.getFrame());
+        this.sprite.nextFrame_0();
+        this.angleInfo.adjustAngle(this.sprite.getFrame_0());
    }
    virtual void previousRotation()
    {
-        this.sprite.prevFrame();
-        this.angleInfo.adjustAngle(this.sprite.getFrame());
+        this.sprite.prevFrame_0();
+        this.angleInfo.adjustAngle(this.sprite.getFrame_0());
    }
    virtual void setFrameByDirection(Direction direction)
    {
@@ -65,7 +65,7 @@ public:
    }
    virtual void setFrame(int index)
    {
-        this.sprite.setFrame(index);
+        this.sprite.setFrame_1_int(index);
         this.angleInfo.adjustAngle(this.getFrame());
    }
    virtual void adjustFrameToAngle(MathAngle angle)

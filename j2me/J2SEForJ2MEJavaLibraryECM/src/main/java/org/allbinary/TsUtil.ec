@@ -66,7 +66,7 @@ public:
         data = null;
         JR_monitorEnter((JObject)(void *)(this));
         {
-            data = ((char *) JR_newArray(sizeof(char), recordStore.getRecordSize(recordId)));
+            data = ((char *) JR_newArray(sizeof(char), recordStore.getRecordSize_1_int(recordId)));
             recordStore.getRecord_3(recordId, (void *)(data), 0);
         }
         JR_monitorExit((JObject)(void *)(this));

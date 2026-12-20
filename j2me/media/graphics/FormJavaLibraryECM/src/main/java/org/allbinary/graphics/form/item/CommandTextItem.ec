@@ -32,7 +32,7 @@ public:
    CommandTextItem jinit_CommandTextItem_5(Command command, int layout, JString altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
    {
       {
-        jinit_ABTextItem_5(command.getLabel(), layout, altText, backgroundBasicColor, foregroundBasicColor);
+        jinit_ABTextItem_5(command.getLabel_0(), layout, altText, backgroundBasicColor, foregroundBasicColor);
         this.command = command;
       }
       return this;

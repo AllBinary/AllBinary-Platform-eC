@@ -65,10 +65,10 @@ public:
    virtual void initCommands(JObject cmdListener)
    {
         this.removeAllCommands();
-        this.addCommand((GameInputMappingInstructionsCanvas_jclinit(), GameInputMappingInstructionsCanvas_CLOSE));
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command((GameInputMappingInstructionsCanvas_jclinit(), GameInputMappingInstructionsCanvas_CLOSE));
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
       Font jtemp5;
         int halfWidth;
@@ -76,12 +76,12 @@ public:
         this.myFontProcessor.process(graphics);
         this.colorFillPaintable.paint(graphics);
         halfWidth = this.displayInfo.getLastHalfWidth();
-        jtemp5 = graphics.getFont();
-        beginWidth = (jtemp5.stringWidth(this.TITLE) >> 1);
-        graphics.setColor(this.foregroundColor);
-        graphics.drawString(this.TITLE, halfWidth - beginWidth, this.fontHeight, this.anchor);
+        jtemp5 = graphics.getFont_0();
+        beginWidth = (jtemp5.stringWidth_1_String(this.TITLE) >> 1);
+        graphics.setColor_1_int(this.foregroundColor);
+        graphics.drawString_4_Stringintintint(this.TITLE, halfWidth - beginWidth, this.fontHeight, this.anchor);
         this.drawStringUtil.drawCenterStrings(graphics, (void *)(this.instructions), this.displayInfo.getLastWidth(), this.fontHeight, halfWidth, 3 * this.fontHeight);
-        GameCommandCanvas::paint(graphics);
+        GameCommandCanvas::paint_1_Graphics(graphics);
    }
 };
 

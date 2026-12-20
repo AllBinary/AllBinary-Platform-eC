@@ -73,9 +73,9 @@ public:
    virtual void updateMeasurement(Graphics graphics)
    {
         Font font;
-        font = graphics.getFont();
-        this.updateMaxWidth = font.getSize() * 4;
-        this.offset = font.charsWidth((void *)(this.levelString), 0, JR_len(this.levelString)) + font.getSize();
+        font = graphics.getFont_0();
+        this.updateMaxWidth = font.getSize_0() * 4;
+        this.offset = font.charsWidth_3_charAintint((void *)(this.levelString), 0, JR_len(this.levelString)) + font.getSize_0();
         BasicHud::updateMeasurement(graphics);
    }
    void update()

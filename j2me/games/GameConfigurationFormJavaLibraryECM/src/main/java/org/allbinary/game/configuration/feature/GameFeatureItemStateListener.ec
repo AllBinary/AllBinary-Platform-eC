@@ -71,7 +71,7 @@ public:
       }
       return this;
    }
-   virtual void itemStateChanged(LcduiItem item)
+   virtual void itemStateChanged_1_LcduiItem(LcduiItem item)
    {
       StringMaker jtemp1;
       StringMaker jtemp2;
@@ -84,7 +84,7 @@ public:
             JR_push(&jtry1);
             if (setjmp(jtry1.buf) == 0) {
             JString itemLabel;
-            itemLabel = item.getLabel();
+            itemLabel = item.getLabel_0();
             jtemp4 = CommonLabels_getInstance();
             jtemp3 = (StringMaker { }).jinit_StringMaker_0();
             jtemp2 = jtemp3.append(jtemp4.ITEM_LABEL);

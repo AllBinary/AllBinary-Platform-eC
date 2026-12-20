@@ -68,7 +68,7 @@ public:
       ABTextFieldItem jtemp4;
       {
         GenericOperatingSystem operatingSystemInterface;
-        jinit_CustomTextBox_8(cmdListener, JR_lit("New High Score Enter Name:"), name, 12, (TextField_jclinit(), TextField_ANY), Font_getDefaultFont(), backgrounBasicColor, foregroundBasicColor);
+        jinit_CustomTextBox_8(cmdListener, JR_lit("New High Score Enter Name:"), name, 12, (TextField_jclinit(), TextField_ANY), Font_getDefaultFont_0(), backgrounBasicColor, foregroundBasicColor);
         jfields_HighScoreTextBox();
         this.highScoreUtil = (HighScoreUtil { }).jinit_HighScoreUtil_7(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore);
         jtemp2 = OperatingSystemFactory_getInstance();
@@ -89,8 +89,8 @@ public:
         this.removeAllCommands();
         jtemp5 = PostGameCommandFactory_getInstance();
         jtemp5.addCommands(this);
-        this.addCommand((HighScoreUtil_jclinit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
-        this.setCommandListener(cmdListener);
+        this.addCommand_1_Command((HighScoreUtil_jclinit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
+        this.setCommandListener_1_CommandListener(cmdListener);
    }
    virtual void open()
    {
@@ -104,7 +104,7 @@ public:
         this.paintable = this.pleaseWait;
         this.repaintBehavior.onChangeRepaint(this);
         CustomTextBox::close();
-        this.removeCommand((HighScoreUtil_jclinit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
+        this.removeCommand_1_Command((HighScoreUtil_jclinit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
         this.update();
         if (this.submitted) {
             this.highScoreUtil.saveHighScore();
@@ -122,9 +122,9 @@ public:
         this.highScoreUtil.update(name);
         CustomTextBox::update();
    }
-   virtual void paint(Graphics graphics)
+   virtual void paint_1_Graphics(Graphics graphics)
    {
-        CustomTextBox::paint(graphics);
+        CustomTextBox::paint_1_Graphics(graphics);
         this.paintable.paint(graphics);
    }
    virtual void saveHighScore()
