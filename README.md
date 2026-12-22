@@ -6,3 +6,9 @@ conversion tools used to generate target-language code.
 
 Main project: https://github.com/AllBinary/AllBinary-Platform
 License: [LICENSE.txt](LICENSE.txt).
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JeromeStLouis_eC.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JeromeStLouis_eC.png" width="400" alt="Jérôme St-Louis — eC"></a>
+<!-- /polyglot-cards -->

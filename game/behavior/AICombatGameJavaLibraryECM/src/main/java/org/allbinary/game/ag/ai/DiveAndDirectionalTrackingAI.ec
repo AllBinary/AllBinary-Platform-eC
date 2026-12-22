@@ -325,6 +325,7 @@ public:
             jtemp11.removeListener(this);
             jtemp12 = DestroyedEventHandler_getInstance();
             jtemp12.removeListener(this);
+            this.list.clear();
         }
    }
    virtual void setLastDirection(Direction lastDirection)

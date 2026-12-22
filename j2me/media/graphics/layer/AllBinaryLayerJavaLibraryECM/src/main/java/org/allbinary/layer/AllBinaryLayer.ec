@@ -135,6 +135,9 @@ public:
    virtual void paintThreed(Graphics graphics)
    {
    }
+   virtual void release()
+   {
+   }
    virtual int getX2()
    {
         return this.getXP() + this.getWidth();
